@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Throw Trash Here — Earth-2 Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono-z { font-family: 'JetBrains Mono', monospace; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 pb-20 md:pb-10">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-amber-300 border border-amber-400/50 font-mono-z text-xs font-bold px-4 py-2 rounded-xl shadow-2xl whitespace-nowrap">
+    READY
+  </div>
+
+  <!-- Mandatory Google Sign-In & Data Authentication Gate -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-2xl mb-1">🗑️</div>
+        <h1 class="text-xl font-extrabold tracking-tight text-white">Throw Trash Here <span class="text-amber-400">Earth-2</span></h1>
+        <p class="text-xs text-slate-400">Everything discarded on Earth-1 falls through a 24-hour portal to build our civilization.</p>
+      </div>
+
+      <!-- Data & Authentication Notice -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+        <div class="font-bold text-amber-300 flex items-center gap-1.5">
+          <span>🔒</span> Data &amp; Authentication Notice
+        </div>
+        <p class="leading-relaxed text-slate-400">
+          To authenticate your Earth-2 Citizen profile, we collect minimal data:
+          <strong class="text-slate-200">Display Name</strong>,
+          <strong class="text-slate-200">Gmail Address</strong>,
+          <strong class="text-slate-200">Auth Timestamp</strong>, and your randomly assigned
+          <strong class="text-slate-200">Earth-2 Citizen ID</strong>.
+        </p>
+        <p class="text-[11px] text-slate-500 font-mono-z">
+          Preview Mode: Stored locally in browser localStorage.
+          <!-- HOOK: Replace handleGoogleAuth() with Firebase signInWithPopup(auth, googleProvider) when hosting live. -->
+        </p>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div>
+          <label for="authNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Display Name</label>
+          <input id="authNameInput" type="text" required placeholder="e.g. Aarav Sharma"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="authEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Gmail Address</label>
+          <input id="authEmailInput" type="email" required placeholder="e.g. aarav@gmail.com"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+        <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none pt-1">
+          <input id="authConsent" type="checkbox" required class="mt-0.5 accent-amber-400 w-4 h-4 rounded" />
+          <span>I agree to share my name and Gmail for authentication.</span>
+        </label>
+        <button type="submit"
+          class="w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm py-3 rounded-xl transition shadow-lg">
+          <span class="w-5 h-5 rounded-full bg-white text-blue-600 font-black text-xs flex items-center justify-center">G</span>
+          Continue with Google
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">🗑️ THROW TRASH HERE</span>
+          <span class="text-[10px] font-mono-z font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">EARTH-2</span>
+        </div>
+        <div class="text-[11px] font-mono-z text-slate-400">
+          Portal Cycle: <span id="portalCountdown" class="text-sky-300 font-bold">24:00:00</span>
+          <span class="mx-1 text-slate-600">•</span>
+          <span id="hdrCitizenName" class="text-slate-200">Citizen</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs font-mono-z font-bold flex items-center gap-2">
+          <span id="hdrBalance" class="text-emerald-400">T₹0</span>
+          <span class="text-slate-600">|</span>
+          <span id="hdrClass" class="text-amber-300 text-[10px] uppercase">Worker</span>
+        </div>
+        <button id="hdrSignOutBtn" class="bg-slate-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-semibold px-2.5 py-1.5 rounded-xl transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Top Navigation -->
+    <nav class="hidden md:flex max-w-3xl mx-auto gap-2 mt-2.5">
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="feed">📰 Feed</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="market">🌍 World Market</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="earth2">🌐 Earth-2</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="chat">💬 Open Chat</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="vault">👤 Vault</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
+
+    <!-- Portal Drop Identity Banner (Shown after sign-in / re-roll) -->
+    <div id="arrivalBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-slate-900 to-sky-500/15 border border-amber-400/40 rounded-2xl p-3.5 relative">
+      <button id="dismissArrivalBtn" class="absolute top-2.5 right-3 text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      <div class="text-[11px] font-mono-z uppercase tracking-wider text-amber-300 font-bold mb-1">🌀 Portal Drop Complete</div>
+      <div id="arrivalBannerBody" class="text-xs text-slate-200 leading-relaxed"></div>
+    </div>
+
+    <!-- ==================== TAB 1: FEED ==================== -->
+    <section id="tab-feed" class="tab-panel active space-y-4">
+      <!-- Composer -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold text-white">Throw Into Earth-2</h2>
+          <div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="modeAbstractBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg transition bg-amber-400 text-slate-950">
+              Abstract Thought
+            </button>
+            <button id="modePhysicalBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg transition text-slate-400 hover:text-white">
+              Physical Item
+            </button>
+          </div>
+        </div>
+
+        <form id="throwForm" class="space-y-3">
+          <!-- Physical Item Picker (hidden in abstract mode) -->
+          <div id="physicalPickerWrap" class="hidden space-y-2">
+            <label for="physicalSelect" class="block text-xs font-semibold text-slate-300">Select an item you currently own in your Vault:</label>
+            <select id="physicalSelect" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+            <div id="vaultEmptyNotice" class="hidden text-xs text-rose-300 bg-rose-950/50 border border-rose-500/40 rounded-xl p-2.5">
+              Vault empty — buy an item in <strong>World Market</strong> first before throwing a physical item.
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                <input id="manualPriceToggle" type="checkbox" class="accent-amber-400" />
+                Set custom T₹ price
+              </label>
+              <input id="manualPriceInput" type="number" min="1" placeholder="Price in T₹"
+                class="hidden w-32 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <textarea id="throwText" rows="2" placeholder="Throw an abstract thought (regrets, exam stress, 3 AM ideas)..."
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="throwHint" class="text-[11px] font-mono-z text-emerald-400">Abstract thoughts post to Feed (+T₹10 reward). Not listed on World Market.</span>
+            <button id="throwSubmitBtn" type="submit"
+              class="bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
+              🚀 Throw to Feed
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feed Stream -->
+      <div id="feedList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: WORLD MARKET ==================== -->
+    <section id="tab-market" class="tab-panel space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">🌍 World Market</h2>
+            <p class="text-xs text-slate-400">Trade real physical items dropped through the portal. You cannot buy your own listings.</p>
+          </div>
+          <span id="marketCountBadge" class="text-[11px] font-mono-z px-2.5 py-1 rounded-full bg-slate-950 border border-slate-700 text-amber-300">0 listings</span>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <input id="marketSearch" type="text" placeholder="Search items or sellers..."
+            class="flex-1 min-w-[160px] rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <select id="marketSort" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="newest">Newest</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="marketGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: EARTH-2 (TRENDS, BROWSER, POWER, AI) ==================== -->
+    <section id="tab-earth2" class="tab-panel space-y-4">
+      <!-- Power Conflict Meter -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">⚔️ Power Conflict Meter</h2>
+            <p class="text-xs text-slate-400">Manipulated directly by Earth-1 signals, refreshed trends, and dropped headlines.</p>
+          </div>
+          <span class="text-[10px] font-mono-z px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">EARTH-1 LINKED</span>
+        </div>
+        <div class="w-full h-4 rounded-full overflow-hidden flex border border-slate-700 bg-slate-950">
+          <div id="barElites" class="bg-amber-400 h-full transition-all duration-300" style="width: 40%"></div>
+          <div id="barWorkers" class="bg-emerald-400 h-full transition-all duration-300" style="width: 35%"></div>
+          <div id="barRebels" class="bg-rose-400 h-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-mono-z flex-wrap gap-2">
+          <span class="text-amber-300">👑 Elites: <strong id="pctElites">40%</strong></span>
+          <span class="text-emerald-300">🛠️ Workers: <strong id="pctWorkers">35%</strong></span>
+          <span class="text-rose-300">🔥 Rebels: <strong id="pctRebels">25%</strong></span>
+        </div>
+      </div>
+
+      <!-- Earth-1 Browser & 3-Tier Trends -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">🌐 Earth-1 Live Trends &amp; Browser</h2>
+            <div class="text-[11px] font-mono-z text-slate-400">
+              Last updated: <span id="trendsUpdatedAt" class="text-slate-200">—</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="trendSourceBadge" class="text-[10px] font-mono-z font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">EARTH-1 BANK</span>
+            <button id="refreshTrendsBtn" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold px-2.5 py-1.5 rounded-xl transition">
+              ↻ Refresh
+            </button>
+          </div>
+        </div>
+
+        <form id="browserForm" class="flex gap-2">
+          <input id="browserInput" type="text" placeholder="Search Earth-1 (e.g. India, AI, Cricket, Gold, Space, Economy)..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition shrink-0">
+            Browse
+          </button>
+        </form>
+
+        <!-- Instant Answer Card -->
+        <div id="browserAnswerCard" class="hidden bg-sky-950/40 border border-sky-500/40 rounded-xl p-3 text-xs text-slate-200 space-y-2"></div>
+
+        <!-- Trend / News Cards -->
+        <div id="trendsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Earth-2 Trash AI Assistant -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold text-white">🤖 Earth-2 Trash AI</h2>
+          <span class="text-[10px] font-mono-z px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">OFFLINE ASSISTANT</span>
+        </div>
+        <form id="aiForm" class="flex gap-2">
+          <input id="aiInput" type="text" placeholder="Enter any headline or item for Earth-2 interpretation &amp; T₹ value..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition shrink-0">
+            Ask AI
+          </button>
+        </form>
+        <div id="aiResultCard" class="hidden bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: OPEN CHAT ==================== -->
+    <section id="tab-chat" class="tab-panel space-y-4">
+      <div class="flex gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl">
+        <button class="chat-sub-btn flex-1 text-xs font-bold py-2 rounded-xl bg-amber-400 text-slate-950 transition" data-chat="global">
+          🌍 Global Chat
+        </button>
+        <button class="chat-sub-btn flex-1 text-xs font-bold py-2 rounded-xl text-slate-400 hover:text-white transition" data-chat="dm">
+          🔒 Personal DM
+        </button>
+      </div>
+
+      <!-- Global Chat -->
+      <div id="chat-global" class="subpanel active bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div id="globalChatList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        <form id="globalChatForm" class="flex gap-2 pt-2 border-t border-slate-800">
+          <input id="globalChatInput" type="text" placeholder="Message everyone on Earth-2..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">Send</button>
+        </form>
+      </div>
+
+      <!-- Personal DM -->
+      <div id="chat-dm" class="subpanel bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="dmPeerInput" type="text" placeholder="Enter citizen name (e.g. REWA-99)"
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          <button id="openDmBtn" type="button" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">Open</button>
+        </div>
+        <div id="dmQuickPeers" class="flex flex-wrap gap-1.5"></div>
+        <div id="dmHeader" class="text-[11px] font-mono-z text-slate-400">Select or type a citizen name to start a 1-on-1 DM.</div>
+        <div id="dmChatList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        <form id="dmChatForm" class="flex gap-2 pt-2 border-t border-slate-800">
+          <input id="dmChatInput" type="text" placeholder="Write a private message..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          <button type="submit" class="bg-em="lore">
