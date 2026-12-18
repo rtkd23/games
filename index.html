@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Peepalped Games & Apps</title>
+  <title>Peepalped Games &amp; Apps</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,13 +21,34 @@
       text-align: center;
       margin-bottom: 24px;
     }
+    .brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      object-fit: cover;
+      background: #000000;
+      border: 1px solid #d9d2c5;
+      flex-shrink: 0;
+    }
     header h1 {
       font-size: 26px;
-      margin-bottom: 6px;
+      line-height: 1.2;
     }
-    header p {
+    .creator-line {
       color: #5c5651;
       font-size: 14px;
+      margin-bottom: 4px;
+    }
+    header p.sub {
+      color: #6b645e;
+      font-size: 13px;
     }
     .grid {
       display: grid;
@@ -39,9 +60,45 @@
       border-radius: 14px;
       padding: 18px;
     }
+    .card-top {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .app-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .app-icon svg {
+      width: 22px;
+      height: 22px;
+    }
+    /* Match each app's screenshot palette */
+    .icon-parchi {
+      background: #1f1c1a;
+      color: #f7f4ee;
+    }
+    .icon-interpreting {
+      background: #2f6f5e;
+      color: #ffffff;
+    }
+    .icon-trash {
+      background: #2c3547;
+      color: #f3c64f;
+    }
     .card h2 {
       font-size: 18px;
-      margin-bottom: 6px;
+      margin-bottom: 2px;
+    }
+    .card-meta {
+      font-size: 12px;
+      color: #777069;
     }
     .card p {
       font-size: 14px;
@@ -71,36 +128,84 @@
       text-decoration: none;
       margin: 0 6px;
     }
+    .footer-credit {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #777069;
+    }
   </style>
 </head>
 <body>
   <div class="wrap">
     <header>
-      <h1>Peepalped Apps &amp; Games</h1>
-      <p>Free, zero-install browser games and tools by Ritik Dwivedi.</p>
+      <div class="brand-row">
+        <!-- Replace src with your uploaded repo file if needed, e.g. ./assets/peepalped-logo.jpg -->
+        <img
+          class="brand-logo"
+          src="https://games.peepalped.in/assets/peepalped-logo.jpg"
+          alt="Peepalped logo"
+          onerror="this.style.display='none';"
+        />
+        <h1>Peepalped Apps &amp; Games</h1>
+      </div>
+      <p class="creator-line">Created by <strong>Ritik Dwivedi</strong></p>
+      <p class="sub">Free, zero-install browser games and tools.</p>
     </header>
 
     <div class="grid">
       <div class="card">
-        <h2>Raja Mantri Chor Sipahi</h2>
+        <div class="card-top">
+          <div class="app-icon icon-parchi" aria-hidden="true">
+            <!-- Crown icon matching Raja Mantri header -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 18h18l-1.5-9-4.5 4L12 6l-3 7-4.5-4L3 18z" />
+              <path d="M3 21h18" />
+            </svg>
+          </div>
+          <div>
+            <h2>Raja Mantri Chor Sipahi</h2>
+            <div class="card-meta">4-player parchi game</div>
+          </div>
+        </div>
         <p>Classic 4-player Indian folded-paper (parchi) guessing game with AI bots and live multiplayer room codes.</p>
         <a class="btn" href="./parchi/">Play Game</a>
       </div>
 
       <div class="card">
-        <h2>interpreting u</h2>
+        <div class="card-top">
+          <div class="app-icon icon-interpreting" aria-hidden="true">
+            <!-- Compass icon matching interpreting u header -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" />
+            </svg>
+          </div>
+          <div>
+            <h2>interpreting u</h2>
+            <div class="card-meta">Life-decision interpreter</div>
+          </div>
+        </div>
         <p>An interactive life-decision web app helping you pause, reflect, and weigh choices without one rigid answer.</p>
         <a class="btn" href="./interpreting/">Open App</a>
       </div>
 
       <div class="card">
-        <h2>AIRLINK PTT</h2>
-        <p>Browser-based walkie-talkie style voice chat using room codes and PIN lock.</p>
-        <a class="btn" href="./airlink/">Open App</a>
-      </div>
-
-      <div class="card">
-        <h2>Throw Trash Here</h2>
+        <div class="card-top">
+          <div class="app-icon icon-trash" aria-hidden="true">
+            <!-- Trash basket icon matching Throw Trash Here Earth-2 -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M3 6h18" />
+              <path d="M8 6V4h8v2" />
+              <path d="M6 6l1.5 14h9L18 6" />
+              <path d="M10 11v5" />
+              <path d="M14 11v5" />
+            </svg>
+          </div>
+          <div>
+            <h2>Throw Trash Here</h2>
+            <div class="card-meta">Earth-2 experimental app</div>
+          </div>
+        </div>
         <p>A playful experimental web app with a fictional Trash Rupees (T&#8377;) economy.</p>
         <a class="btn" href="./trash/">Open App</a>
       </div>
@@ -113,7 +218,7 @@
         <a href="https://www.peepalped.in/p/ggggggg.html">Terms &amp; Conditions</a> &middot;
         <a href="https://www.peepalped.in/p/disclaimer-for-peepal-tree-website.html">Disclaimer</a>
       </p>
-      <p style="margin-top:8px;">&copy; 2026 Peepalped</p>
+      <p class="footer-credit">Created by Ritik Dwivedi &middot; &copy; 2026 Peepalped</p>
     </footer>
   </div>
 </body>
