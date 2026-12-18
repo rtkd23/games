@@ -1,0 +1,1754 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raja Mantri Chor Sipahi — राजा मंत्री चोर सिपाही</title>
+  <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --surface: #FAF8F4;
+      --surface-2: #ECE7DC;
+      --border: #DDD6C7;
+      --ink: #1D1C1A;
+      --muted: #656159;
+      --raja: #B58727;
+      --raja-bg: #F8EED6;
+      --mantri: #215D63;
+      --mantri-bg: #E0EFF0;
+      --sipahi: #345041;
+      --sipahi-bg: #E4ECE7;
+      --chor: #A53F30;
+      --chor-bg: #F7E4E1;
+      --radius: 16px;
+      --shadow: 0 10px 28px rgba(29, 28, 26, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      min-height: 100dvh;
+      background:
+        radial-gradient(circle at 50% 0%, #EFECE3 0%, var(--bg) 65%, #E7E1D4 100%);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: 14px 14px 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hidden { display: none !important; }
+
+    /* Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      color: var(--ink);
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--ink);
+      color: var(--bg);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 16px;
+      flex-shrink: 0;
+    }
+
+    .brand-title { font-size: 15px; font-weight: 800; line-height: 1.1; }
+    .brand-sub { font-size: 11px; color: var(--muted); }
+
+    .icon-actions { display: flex; align-items: center; gap: 6px; }
+
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.14s ease, background 0.14s ease, opacity 0.14s ease;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .btn-danger { background: var(--chor-bg); color: var(--chor); border-color: #E3B8B2; }
+    .btn-accent { background: var(--mantri); color: #fff; border-color: var(--mantri); }
+    .btn-gold { background: var(--raja); color: #fff; border-color: var(--raja); }
+    .btn-sm { padding: 7px 10px; font-size: 12px; border-radius: 10px; }
+
+    /* Home */
+    .fan {
+      position: relative;
+      height: 108px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 6px 0 10px;
+    }
+
+    .parchi {
+      position: relative;
+      background: linear-gradient(140deg, #FFFDF9 0%, #F4EFE4 52%, #EAE2D3 100%);
+      border: 1px solid #D4CCB9;
+      border-radius: 12px;
+      box-shadow: 0 5px 14px rgba(29, 28, 26, 0.12);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .parchi::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(to bottom, transparent 48.5%, rgba(29,28,26,0.12) 50%, transparent 51.5%),
+        linear-gradient(to right, transparent 48.5%, rgba(29,28,26,0.09) 50%, transparent 51.5%);
+    }
+
+    .fan .parchi {
+      position: absolute;
+      width: 66px;
+      height: 82px;
+      font-size: 10px;
+      font-weight: 800;
+    }
+    .fan .parchi:nth-child(1) { transform: translateX(-84px) translateY(8px) rotate(-14deg); color: var(--raja); }
+    .fan .parchi:nth-child(2) { transform: translateX(-28px) translateY(-2px) rotate(-5deg); color: var(--mantri); z-index: 2; }
+    .fan .parchi:nth-child(3) { transform: translateX(28px) translateY(-2px) rotate(5deg); color: var(--sipahi); z-index: 2; }
+    .fan .parchi:nth-child(4) { transform: translateX(84px) translateY(8px) rotate(14deg); color: var(--chor); }
+
+    .hero-title { text-align: center; margin: 0; font-size: 28px; line-height: 1.1; font-weight: 800; }
+    .hero-sub { text-align: center; color: var(--muted); font-size: 13px; margin: 6px 0 0; }
+
+    .field-label { display: block; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin-bottom: 6px; }
+    .input {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 15px;
+      font-weight: 600;
+      outline: none;
+    }
+    .input:focus { border-color: var(--ink); }
+
+    .stack { display: flex; flex-direction: column; gap: 10px; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+
+    .pts-chip { border-radius: 12px; padding: 8px 6px; text-align: center; border: 1px solid var(--border); }
+    .pts-chip strong { display: block; font-size: 11px; }
+    .pts-chip span { font-size: 12px; font-weight: 800; }
+
+    /* Lobby */
+    .code-big { font-size: 30px; font-weight: 900; letter-spacing: 0.2em; font-variant-numeric: tabular-nums; }
+
+    /* Tabletop */
+    .hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill {
+      background: var(--ink);
+      color: var(--bg);
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .tabletop {
+      position: relative;
+      flex: 1;
+      min-height: 455px;
+      border-radius: 26px;
+      padding: 12px 10px;
+      background: radial-gradient(circle at 50% 45%, #EAE4D8 0%, #DDD5C4 70%, #D0C6B2 100%);
+      border: 1px solid rgba(29, 28, 26, 0.12);
+      box-shadow: inset 0 2px 18px rgba(29, 28, 26, 0.08);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    .mid-row {
+      display: grid;
+      grid-template-columns: 84px 1fr 84px;
+      align-items: center;
+      gap: 6px;
+      margin: 4px 0;
+    }
+
+    .seat-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 6px 4px;
+      border-radius: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .seat-box.speaking {
+      background: rgba(250, 248, 244, 0.92);
+      box-shadow: 0 0 0 3px rgba(181, 135, 39, 0.45);
+    }
+    .seat-box.suspect {
+      background: rgba(250, 248, 244, 0.95);
+      box-shadow: 0 0 0 3px rgba(165, 63, 48, 0.55);
+      cursor: pointer;
+    }
+    .seat-box.suspect:active { transform: scale(0.95); }
+
+    .seat-name { font-size: 11px; font-weight: 800; max-width: 86px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 4px; }
+    .seat-score { font-size: 10px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; }
+    .role-tag {
+      margin-top: 3px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      font-size: 9px;
+      font-weight: 800;
+      text-transform: uppercase;
+      border: 1px solid transparent;
+    }
+
+    .center-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 196px;
+      gap: 8px;
+    }
+
+    .dialogue-card {
+      width: 100%;
+      max-width: 224px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 9px 11px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(29, 28, 26, 0.12);
+      animation: popIn 0.25s ease;
+    }
+    .dialogue-speaker { font-size: 10px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; }
+    .dialogue-line { font-size: 13px; font-weight: 700; margin-top: 2px; line-height: 1.25; }
+    .dialogue-sub { font-size: 10px; color: var(--muted); margin-top: 3px; }
+
+    .timer-card {
+      width: 100%;
+      max-width: 210px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px 10px;
+      box-shadow: 0 4px 12px rgba(29, 28, 26, 0.08);
+    }
+    .timer-top { display: flex; justify-content: space-between; font-size: 10px; font-weight: 800; margin-bottom: 4px; }
+    .timer-track { width: 100%; height: 6px; border-radius: 999px; background: var(--surface-2); overflow: hidden; }
+    .timer-fill { height: 100%; width: 100%; background: var(--mantri); transition: width 0.35s linear, background 0.25s ease; }
+
+    .chits-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 68px);
+      gap: 10px;
+      justify-content: center;
+    }
+    .chit-btn {
+      width: 68px;
+      height: 68px;
+      font-size: 11px;
+      font-weight: 800;
+      cursor: pointer;
+      animation: tossIn 0.55s cubic-bezier(0.2, 0.85, 0.3, 1.05) both;
+    }
+    .chit-btn:active { transform: scale(0.94); }
+    .chit-taken {
+      width: 68px;
+      height: 68px;
+      border-radius: 12px;
+      border: 1px dashed rgba(29, 28, 26, 0.25);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    @keyframes tossIn {
+      0% { transform: translateY(48px) scale(0.6) rotate(-18deg); opacity: 0; }
+      65% { transform: translateY(-16px) scale(1.08) rotate(6deg); opacity: 1; }
+      100% { transform: translateY(0) scale(1) rotate(0deg); opacity: 1; }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.92) translateY(6px); opacity: 0; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    @keyframes sweatDrop {
+      0% { transform: translateY(0); opacity: 0; }
+      35% { opacity: 0.95; }
+      100% { transform: translateY(7px); opacity: 0; }
+    }
+    .sweat-drop { animation: sweatDrop 1.7s infinite ease-in; }
+
+    /* Round Result Overlay */
+    .overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 30;
+      background: rgba(29, 28, 26, 0.58);
+      backdrop-filter: blur(2px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .overlay-card {
+      width: 100%;
+      max-width: 330px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+      animation: popIn 0.22s ease;
+    }
+
+    .result-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 11px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    /* Final Screen */
+    #view-final { position: relative; z-index: 40; }
+    .leader-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 14px;
+      border-radius: 16px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      margin-bottom: 8px;
+    }
+    .leader-row.first { background: var(--raja-bg); border-color: #DFC88E; }
+
+    /* Quick Emote Reactions Bar */
+    .reaction-bar {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 4px 0;
+    }
+    .reaction-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 3px 10px rgba(29, 28, 26, 0.08);
+      transition: transform 0.14s ease;
+    }
+    .reaction-btn:active { transform: scale(0.88); }
+
+    .emote-bubble {
+      position: absolute;
+      top: -10px;
+      right: -8px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 2px 6px;
+      font-size: 15px;
+      box-shadow: 0 4px 10px rgba(29, 28, 26, 0.16);
+      animation: popIn 0.2s ease;
+      z-index: 15;
+    }
+
+    .award-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .award-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      text-align: center;
+    }
+    .award-card strong { display: block; font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+    .award-card span { display: block; font-size: 13px; font-weight: 800; margin-top: 2px; color: var(--ink); }
+    .award-card small { font-size: 10px; color: var(--mantri); font-weight: 700; }
+
+    /* Modals */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(29, 28, 26, 0.5);
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 0;
+    }
+    @media (min-width: 520px) {
+      .backdrop { align-items: center; padding: 16px; }
+    }
+    .modal {
+      width: 100%;
+      max-width: 440px;
+      max-height: 84vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px 22px 0 0;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+    @media (min-width: 520px) { .modal { border-radius: 22px; } }
+
+    .toast {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+      white-space: nowrap;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 7px 6px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-weight: 800; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <!-- Top Header -->
+    <header class="topbar card">
+      <button type="button" class="brand" onclick="handleHomeClick()">
+        <div class="brand-mark">♔</div>
+        <div>
+          <div class="brand-title">Raja Mantri</div>
+          <div class="brand-sub">राजा मंत्री चोर सिपाही</div>
+        </div>
+      </button>
+      <div class="icon-actions">
+        <button type="button" id="btn-header-exit" class="btn btn-danger btn-sm hidden" onclick="requestExitGame()">Exit</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('scoreboard')">Scores</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('instructions')">Rules</button>
+        <button type="button" class="btn btn-sm" onclick="openModal('settings')">Audio</button>
+      </div>
+    </header>
+
+    <!-- HOME VIEW -->
+    <main id="view-home" class="stack" style="flex:1;justify-content:space-between;">
+      <div>
+        <div class="fan" aria-hidden="true">
+          <div class="parchi"><span>RAJA</span><small>1000</small></div>
+          <div class="parchi"><span>MANTRI</span><small>0500</small></div>
+          <div class="parchi"><span>SIPAHI</span><small>0300</small></div>
+          <div class="parchi"><span>CHOR</span><small>0000</small></div>
+        </div>
+        <h1 class="hero-title">Raja Mantri<br/>Chor Sipahi</h1>
+        <p class="hero-sub">Folded paper parchi • 11 rounds • 20s face-reading guess</p>
+      </div>
+
+      <section class="card stack" style="padding:16px;">
+        <div>
+          <label class="field-label" for="input-name">Your Name</label>
+          <input id="input-name" class="input" type="text" maxlength="14" placeholder="Enter your name" />
+        </div>
+
+        <button type="button" class="btn btn-primary" onclick="startQuickPlay()">Quick Play (1 Player + 3 AI)</button>
+
+        <div class="row-2">
+          <button type="button" class="btn" onclick="createOnlineRoom()">Create Room</button>
+          <button type="button" class="btn" style="background:var(--surface-2);" onclick="toggleJoinBox()">Join Room</button>
+        </div>
+
+        <div id="join-box" class="hidden stack" style="padding-top:8px;border-top:1px solid var(--border);">
+          <div>
+            <label class="field-label" for="input-join-name">Your Name</label>
+            <input id="input-join-name" class="input" type="text" maxlength="14" placeholder="Enter your name" />
+          </div>
+          <div style="display:flex;gap:8px;">
+            <input id="input-code" class="input" type="text" maxlength="4" placeholder="CODE" style="text-align:center;letter-spacing:0.25em;text-transform:uppercase;font-weight:800;" />
+            <button type="button" class="btn btn-accent" onclick="joinOnlineRoom()">Join</button>
+          </div>
+          <div id="join-status" style="font-size:11px;color:var(--muted);text-align:center;"></div>
+        </div>
+      </section>
+
+      <div class="row-4">
+        <div class="pts-chip" style="background:var(--raja-bg);color:var(--raja);"><strong>Raja</strong><span>1000</span></div>
+        <div class="pts-chip" style="background:var(--mantri-bg);color:var(--mantri);"><strong>Mantri</strong><span>0500</span></div>
+        <div class="pts-chip" style="background:var(--sipahi-bg);color:var(--sipahi);"><strong>Sipahi</strong><span>0300</span></div>
+        <div class="pts-chip" style="background:var(--chor-bg);color:var(--chor);"><strong>Chor</strong><span>0000</span></div>
+      </div>
+    </main>
+
+    <!-- LOBBY VIEW -->
+    <main id="view-lobby" class="hidden stack" style="flex:1;justify-content:space-between;">
+      <section class="card stack" style="padding:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+          <div>
+            <div class="field-label">Room Code</div>
+            <div style="display:flex;align-items:center;gap:8px;">
+              <span id="lobby-code" class="code-big">----</span>
+              <button type="button" class="btn btn-sm" onclick="copyRoomCode()">Copy</button>
+              <button type="button" class="btn btn-sm btn-accent" onclick="shareInviteLink()">Invite</button>
+            </div>
+          </div>
+          <span id="lobby-mode" class="pill" style="background:var(--mantri-bg);color:var(--mantri);">Local</span>
+        </div>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Empty seats auto-fill with AI bots when host starts (1, 2, 3, or 4 humans supported).</p>
+        <div id="lobby-seats" class="row-2"></div>
+      </section>
+
+      <div class="stack">
+        <button type="button" id="btn-start-room" class="btn btn-primary" onclick="hostStartGame()">Start Game (11 Rounds)</button>
+        <div id="lobby-wait" class="hidden" style="text-align:center;font-size:12px;color:var(--muted);padding:8px;">Waiting for host to start...</div>
+        <button type="button" class="btn btn-danger" onclick="requestExitGame()">Exit Lobby</button>
+      </div>
+    </main>
+
+    <!-- GAME VIEW -->
+    <main id="view-game" class="hidden stack" style="flex:1;">
+      <div class="hud card">
+        <div style="display:flex;align-items:center;gap:8px;">
+          <span id="hud-round" class="pill">R1 / 11</span>
+          <span id="hud-thrower" style="color:var(--muted);">Thrower: —</span>
+        </div>
+        <span id="hud-code" class="pill" style="background:var(--surface-2);color:var(--ink);">SOLO</span>
+      </div>
+
+      <section class="tabletop">
+        <div id="seat-top" style="display:flex;justify-content:center;"></div>
+
+        <div class="mid-row">
+          <div id="seat-left" style="display:flex;justify-content:center;"></div>
+
+          <div class="center-stage">
+            <div id="dialogue-box" class="dialogue-card hidden">
+              <div id="dialogue-speaker" class="dialogue-speaker">Raja</div>
+              <div id="dialogue-line" class="dialogue-line">"Raja ka mantri kaun?"</div>
+              <div class="dialogue-sub">
+                <button type="button" class="btn btn-sm" style="padding:3px 8px;font-size:10px;" onclick="speakCurrentDialogue()">Speak</button>
+                <span id="dialogue-note" style="margin-left:4px;"></span>
+              </div>
+            </div>
+
+            <div id="timer-box" class="timer-card hidden">
+              <div class="timer-top">
+                <span id="timer-label">Guess Timer</span>
+                <span id="timer-text">20s</span>
+              </div>
+              <div class="timer-track">
+                <div id="timer-bar" class="timer-fill"></div>
+              </div>
+            </div>
+
+            <div id="center-chits" class="chits-grid"></div>
+            <div id="center-action"></div>
+          </div>
+
+          <div id="seat-right" style="display:flex;justify-content:center;"></div>
+        </div>
+
+        <div id="seat-bottom" style="display:flex;justify-content:center;"></div>
+
+        <!-- Round Result Overlay -->
+        <div id="round-overlay" class="overlay hidden">
+          <div class="overlay-card">
+            <div style="text-align:center;margin-bottom:10px;">
+              <span id="result-badge" class="pill"></span>
+              <h2 id="result-title" style="margin:6px 0 2px;font-size:20px;"></h2>
+              <div id="result-sub" style="font-size:12px;color:var(--muted);"></div>
+            </div>
+            <div id="result-rows"></div>
+            <button type="button" id="btn-next-round" class="btn btn-primary" style="width:100%;margin-top:8px;" onclick="nextRoundAction()">Next Round</button>
+          </div>
+        </div>
+      </section>
+
+      <div id="phase-hint" style="text-align:center;font-size:12px;font-weight:600;color:var(--muted);"></div>
+
+      <!-- Quick Bluff Reactions -->
+      <div class="reaction-bar" aria-label="Quick reactions">
+        <button type="button" class="reaction-btn" onclick="sendReaction('😅')" title="Sweating">😅</button>
+        <button type="button" class="reaction-btn" onclick="sendReaction('🤔')" title="Doubt">🤔</button>
+        <button type="button" class="reaction-btn" onclick="sendReaction('😂')" title="Laugh">😂</button>
+        <button type="button" class="reaction-btn" onclick="sendReaction('🤫')" title="Quiet">🤫</button>
+      </div>
+    </main>
+
+    <!-- FINAL SCOREBOARD VIEW -->
+    <main id="view-final" class="hidden stack" style="flex:1;justify-content:space-between;">
+      <div style="text-align:center;padding-top:8px;">
+        <div class="pill" style="background:var(--raja-bg);color:var(--raja);border:1px solid #DFC88E;">11 Rounds Complete</div>
+        <h2 style="margin:8px 0 4px;font-size:28px;">Final Scoreboard</h2>
+        <p id="final-winner" style="margin:0;font-size:13px;color:var(--muted);"></p>
+      </div>
+
+      <div>
+        <div id="final-awards" class="award-grid"></div>
+        <div id="final-list"></div>
+      </div>
+
+      <div class="stack">
+        <button type="button" class="btn btn-primary" onclick="playAgain()">Play Again (11 Rounds)</button>
+        <button type="button" class="btn" onclick="openModal('scoreboard')">Round-by-Round Table</button>
+        <button type="button" class="btn btn-danger" onclick="confirmExitGame()">Exit to Menu</button>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODALS -->
+  <div id="modal-backdrop" class="backdrop hidden" onclick="closeModalOnBackdrop(event)">
+    <div id="modal-instructions" class="modal hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:18px;">How to Play</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <p style="font-size:13px;line-height:1.5;margin:0 0 10px;">Play <strong>11 rounds</strong> with 4 folded paper <em>parchi</em> slips. A different player throws the slips every round.</p>
+      <div class="row-2" style="margin-bottom:10px;font-size:12px;">
+        <div class="pts-chip" style="background:var(--raja-bg);color:var(--raja);"><strong>Raja (राजा)</strong><span>1000</span></div>
+        <div class="pts-chip" style="background:var(--mantri-bg);color:var(--mantri);"><strong>Mantri (मंत्री)</strong><span>0500</span></div>
+        <div class="pts-chip" style="background:var(--sipahi-bg);color:var(--sipahi);"><strong>Sipahi (सिपाही)</strong><span>0300</span></div>
+        <div class="pts-chip" style="background:var(--chor-bg);color:var(--chor);"><strong>Chor (चोर)</strong><span>0000</span></div>
+      </div>
+      <ol style="margin:0;padding-left:18px;font-size:12px;line-height:1.6;">
+        <li>Everyone picks 1 folded slip to see their role.</li>
+        <li>Raja asks <em>"Raja ka mantri kaun?"</em> → Mantri says <em>"Main"</em> → Raja says <em>"Chor sipahi ka pata lagao"</em>.</li>
+        <li>Mantri has up to <strong>20 seconds</strong> to read the suspects' faces and tap who is the <strong>Chor</strong>.</li>
+        <li><strong>Wrong guess:</strong> Mantri gets <strong>0000</strong> and Chor gets <strong>0500</strong>.</li>
+      </ol>
+    </div>
+
+    <div id="modal-settings" class="modal hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h3 style="margin:0;font-size:18px;">Audio Settings</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div class="stack">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:700;">Ambient Tabla Loop</div><div style="font-size:11px;color:var(--muted);">Soft procedural rhythm</div></div>
+          <button type="button" id="btn-music" class="btn btn-sm" onclick="toggleMusic()">Off</button>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div><div style="font-size:13px;font-weight:700;">Sound Effects</div><div style="font-size:11px;color:var(--muted);">Paper toss, unfold & chimes</div></div>
+          <button type="button" id="btn-sfx" class="btn btn-sm btn-primary" onclick="toggleSFX()">On</button>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px;">
+            <span>Volume</span><span id="vol-label">70%</span>
+          </div>
+          <input type="range" min="0" max="100" value="70" oninput="setVolume(this.value)" style="width:100%;" />
+        </div>
+      </div>
+    </div>
+
+    <div id="modal-scoreboard" class="modal hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <h3 style="margin:0;font-size:18px;">Scoreboard</h3>
+        <button type="button" class="btn btn-sm" onclick="closeModal()">✕</button>
+      </div>
+      <div id="scoreboard-body"></div>
+    </div>
+
+    <div id="modal-exit" class="modal hidden" style="text-align:center;">
+      <h3 style="margin:0 0 6px;font-size:19px;">Leave Current Match?</h3>
+      <p style="margin:0 0 14px;font-size:12px;color:var(--muted);">All round progress, timers, and room listeners will be cleared.</p>
+      <div class="row-2">
+        <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+        <button type="button" class="btn btn-danger" onclick="confirmExitGame()">Exit Game</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    (function () {
+      const TOTAL_ROUNDS = 11;
+      const BOT_NAMES = ["Bot Aarav", "Bot Diya", "Bot Kabir", "Bot Meera"];
+      const ROLES = {
+        RAJA:   { key: "RAJA",   label: "Raja",   pts: 1000, color: "#B58727", bg: "#F8EED6", border: "#DFC88E" },
+        MANTRI: { key: "MANTRI", label: "Mantri", pts: 500,  color: "#215D63", bg: "#E0EFF0", border: "#B7D5D8" },
+        SIPAHI: { key: "SIPAHI", label: "Sipahi", pts: 300,  color: "#345041", bg: "#E4ECE7", border: "#BFD1C7" },
+        CHOR:   { key: "CHOR",   label: "Chor",   pts: 0,    color: "#A53F30", bg: "#F7E4E1", border: "#E3B8B2" }
+      };
+
+      /* Web Audio Engine */
+      const AudioEngine = {
+        ctx: null,
+        sfxOn: true,
+        musicOn: false,
+        volume: 0.7,
+        timer: null,
+        beat: 0,
+        ensure() {
+          try {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            if (!this.ctx) this.ctx = new AC();
+            if (this.ctx.state === "suspended") this.ctx.resume();
+            return this.ctx;
+          } catch (_) { return null; }
+        },
+        noise(dur, hpFreq, gainAmt) {
+          if (!this.sfxOn) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const buf = ctx.createBuffer(1, Math.floor(ctx.sampleRate * dur), ctx.sampleRate);
+          const ch = buf.getChannelData(0);
+          for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * (1 - i / ch.length);
+          const src = ctx.createBufferSource();
+          src.buffer = buf;
+          const hp = ctx.createBiquadFilter();
+          hp.type = "highpass";
+          hp.frequency.value = hpFreq;
+          const g = ctx.createGain();
+          g.gain.setValueAtTime(gainAmt * this.volume, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          src.connect(hp); hp.connect(g); g.connect(ctx.destination);
+          src.start(now);
+        },
+        tone(freq, dur, type = "sine", gainAmt = 0.12) {
+          if (!this.sfxOn) return;
+          const ctx = this.ensure();
+          if (!ctx) return;
+          const now = ctx.currentTime;
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(gainAmt * this.volume, now + 0.02);
+          g.gain.exponentialRampToValueAtTime(0.001, now + dur);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(now); osc.stop(now + dur + 0.02);
+        },
+        playToss() { this.noise(0.26, 700, 0.22); },
+        playUnfold() { this.noise(0.11, 1900, 0.16); },
+        playChime(f = 523) { this.tone(f, 0.35, "sine", 0.12); },
+        playResult(ok) {
+          const notes = ok ? [523, 659, 784] : [392, 311, 262];
+          notes.forEach((n, i) => setTimeout(() => this.tone(n, 0.28, "triangle", 0.11), i * 110));
+        },
+        startMusic() {
+          this.stopMusic();
+          if (!this.musicOn) return;
+          const seq = [110, 290, 220, 290, 118, 220, 290, 220];
+          this.timer = setInterval(() => {
+            if (!this.musicOn) return;
+            const ctx = this.ensure();
+            if (!ctx) return;
+            const f = seq[this.beat++ % seq.length];
+            const now = ctx.currentTime;
+            const osc = ctx.createOscillator();
+            const g = ctx.createGain();
+            osc.type = f < 160 ? "sine" : "triangle";
+            osc.frequency.setValueAtTime(f, now);
+            osc.frequency.exponentialRampToValueAtTime(f * 0.85, now + 0.18);
+            g.gain.setValueAtTime(0.06 * this.volume, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.24);
+            osc.connect(g); g.connect(ctx.destination);
+            osc.start(now); osc.stop(now + 0.25);
+          }, 420);
+        },
+        stopMusic() {
+          if (this.timer) { clearInterval(this.timer); this.timer = null; }
+        }
+      };
+
+      /* State */
+      let myId = "local_" + Math.random().toString(36).slice(2, 8);
+      let state = null;
+      let isOnline = false;
+      let aiTimer = null;
+      let guessInterval = null;
+      let guessLeft = 20;
+      let currentSpeech = "";
+      let peer = null;
+      let hostConn = null;
+      let guestConns = [];
+      let isRoomHost = false;
+      let activeEmotes = {}; // { [seat]: { emoji, timer } }
+      let lastAlertPhase = "";
+
+      function vibrateTurn() {
+        try { if (navigator.vibrate) navigator.vibrate(90); } catch (_) {}
+      }
+
+      /* PeerJS (WebRTC) Room Networking — works directly on GitHub Pages with zero backend */
+      function cleanupPeer() {
+        if (hostConn) {
+          try { hostConn.close(); } catch (_) {}
+          hostConn = null;
+        }
+        if (guestConns.length) {
+          guestConns.forEach((c) => { try { c.close(); } catch (_) {} });
+          guestConns = [];
+        }
+        if (peer) {
+          try { peer.destroy(); } catch (_) {}
+          peer = null;
+        }
+        isRoomHost = false;
+      }
+
+      function peerIdForCode(code) {
+        return "rmcs-parchi-" + String(code).trim().toUpperCase();
+      }
+
+      function broadcastState() {
+        if (!isOnline || !isRoomHost || !state) return;
+        guestConns.forEach((c) => {
+          if (c && c.open) {
+            try { c.send({ type: "STATE", state }); } catch (_) {}
+          }
+        });
+      }
+
+      function sendActionToHost(action, payload) {
+        if (!isOnline || isRoomHost || !hostConn || !hostConn.open) return;
+        try { hostConn.send({ type: "ACTION", action, payload }); } catch (_) {}
+      }
+
+      /* Utilities */
+      const fmt = (n) => String(Math.max(0, Number(n) || 0)).padStart(4, "0");
+      function toast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.remove("hidden");
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => el.classList.add("hidden"), 2200);
+      }
+      function shuffle(arr) {
+        const a = arr.slice();
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      }
+      function showView(name) {
+        ["home", "lobby", "game", "final"].forEach((v) => {
+          document.getElementById("view-" + v).classList.toggle("hidden", v !== name);
+        });
+        document.getElementById("btn-header-exit").classList.toggle("hidden", name !== "game" && name !== "lobby");
+      }
+      function getPlayerName() {
+        const v = (document.getElementById("input-name").value || "").trim();
+        return v || "Player";
+      }
+      function isHost() {
+        return !isOnline || isRoomHost || (state && state.hostId === myId);
+      }
+      function getMySeat() {
+        if (!state) return 0;
+        const me = state.players.find((p) => p.id === myId);
+        return me ? me.seat : 0;
+      }
+
+      /* Face Avatar SVG */
+      function renderFace(player, expr, size) {
+        const palette = ["#F2C9A0", "#E5B488", "#D8A175", "#C88E63"];
+        const skin = palette[(player.seat || 0) % palette.length];
+        const sweat = expr === "nervous"
+          ? `<path class="sweat-drop" d="M51 22 C51 22 54 27 54 29.5 A3 3 0 0 1 48 29.5 C48 27 51 22 51 22 Z" fill="#5CA8E6"/>`
+          : "";
+        let mouth = `<path d="M25 41 Q32 45 39 41" stroke="#3B2B23" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        if (expr === "nervous") mouth = `<path d="M24 42 Q28 39 32 42 Q36 45 40 42" stroke="#3B2B23" stroke-width="2.2" fill="none" stroke-linecap="round"/>`;
+        if (expr === "smirk") mouth = `<path d="M26 42 Q35 44 41 38" stroke="#3B2B23" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+        const browL = expr === "nervous" ? "M19 25 L28 22" : "M19 23 L28 23";
+        const browR = expr === "nervous" ? "M36 22 L45 25" : "M36 23 L45 23";
+        return `
+          <svg width="${size}" height="${size}" viewBox="0 0 64 64" aria-hidden="true" style="border-radius:999px;border:2px solid rgba(29,28,26,0.16);background:#FAF8F4;">
+            <circle cx="32" cy="34" r="20" fill="${skin}"/>
+            <path d="M13 30 C13 14 51 14 51 30 C46 21 18 21 13 30 Z" fill="#25211D"/>
+            <path d="${browL}" stroke="#25211D" stroke-width="2.2" stroke-linecap="round"/>
+            <path d="${browR}" stroke="#25211D" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="25" cy="31" r="2.6" fill="#1D1C1A"/>
+            <circle cx="39" cy="31" r="2.6" fill="#1D1C1A"/>
+            ${mouth}
+            ${sweat}
+          </svg>
+        `;
+      }
+
+      /* State Sync */
+      function syncState() {
+        if (!state) return;
+        if (state.status === "lobby") {
+          showView("lobby");
+          renderLobby();
+        } else if (state.status === "finished") {
+          stopGuessTimer();
+          clearTimeout(aiTimer);
+          showView("final");
+          renderFinal();
+        } else {
+          showView("game");
+          renderGame();
+          runBotAutomation();
+        }
+
+        if (isOnline && isRoomHost) {
+          broadcastState();
+        }
+      }
+
+      function makeRoom(code, online) {
+        isOnline = online;
+        state = {
+          code,
+          hostId: myId,
+          status: "lobby",
+          round: 1,
+          throwerSeat: 0,
+          phase: "WAIT_THROW",
+          chits: [],
+          guessedSeat: null,
+          suspectExpressions: {},
+          lastRoundResult: null,
+          history: [],
+          players: [
+            { id: myId, name: getPlayerName(), seat: 0, isBot: false, score: 0, role: null, picked: false }
+          ]
+        };
+      }
+
+      function fillBots() {
+        for (let s = state.players.length; s < 4; s++) {
+          state.players.push({
+            id: "bot_" + s,
+            name: BOT_NAMES[s % BOT_NAMES.length],
+            seat: s,
+            isBot: true,
+            score: 0,
+            role: null,
+            picked: false
+          });
+        }
+      }
+
+      function resetRound(roundNum, throwerSeat) {
+        stopGuessTimer();
+        state.round = roundNum;
+        state.throwerSeat = throwerSeat;
+        state.phase = "WAIT_THROW";
+        state.chits = [];
+        state.guessedSeat = null;
+        state.suspectExpressions = {};
+        state.lastRoundResult = null;
+        state.players.forEach((p) => { p.role = null; p.picked = false; });
+      }
+
+      /* Entry Actions */
+      window.startQuickPlay = function () {
+        cleanupPeer();
+        AudioEngine.ensure();
+        AudioEngine.playChime(587);
+        makeRoom("SOLO", false);
+        fillBots();
+        state.status = "playing";
+        resetRound(1, 0);
+        syncState();
+      };
+
+      window.toggleJoinBox = function () {
+        document.getElementById("join-box").classList.toggle("hidden");
+      };
+
+      window.createOnlineRoom = function () {
+        cleanupPeer();
+        AudioEngine.ensure();
+        const code = String(Math.floor(1000 + Math.random() * 9000));
+        if (typeof Peer === "undefined") {
+          makeRoom(code, false);
+          toast("Offline mode: Local room created");
+          syncState();
+          return;
+        }
+        makeRoom(code, true);
+        isRoomHost = true;
+        toast("Opening room " + code + "...");
+        syncState();
+
+        peer = new Peer(peerIdForCode(code));
+        peer.on("open", () => {
+          toast("Room " + code + " ready! Share code with family.");
+        });
+        peer.on("connection", (conn) => {
+          guestConns.push(conn);
+          conn.on("data", (msg) => {
+            if (!msg || !state) return;
+            if (msg.type === "JOIN") {
+              if (state.players.length >= 4) {
+                conn.send({ type: "ERROR", message: "Room is full (4 players max)." });
+                return;
+              }
+              const exists = state.players.find((p) => p.id === msg.playerId);
+              if (!exists) {
+                const usedSeats = new Set(state.players.map((p) => p.seat));
+                const freeSeat = [0, 1, 2, 3].find((s) => !usedSeats.has(s));
+                state.players.push({
+                  id: msg.playerId,
+                  name: msg.name || "Player",
+                  seat: freeSeat,
+                  isBot: false,
+                  score: 0,
+                  role: null,
+                  picked: false
+                });
+                toast((msg.name || "Player") + " joined!");
+              }
+              syncState();
+            } else if (msg.type === "ACTION") {
+              const p = msg.payload || {};
+              if (msg.action === "THROW") window.throwCards();
+              else if (msg.action === "PICK") window.pickChit(p.idx, p.seat);
+              else if (msg.action === "DIALOGUE") window.advanceDialogue();
+              else if (msg.action === "GUESS") window.guessChor(p.suspectSeat);
+              else if (msg.action === "NEXT") window.nextRoundAction();
+              else if (msg.action === "PLAY_AGAIN") window.playAgain();
+              else if (msg.action === "EMOTE") showEmote(p.seat, p.emoji, true);
+            }
+          });
+          conn.on("close", () => {
+            guestConns = guestConns.filter((c) => c !== conn);
+          });
+        });
+        peer.on("error", () => {
+          toast("Connection issue. Check internet & retry.");
+        });
+      };
+
+      window.joinOnlineRoom = function () {
+        const code = (document.getElementById("input-code").value || "").trim().toUpperCase();
+        const joinNameInput = (document.getElementById("input-join-name").value || "").trim();
+        const playerName = joinNameInput || getPlayerName();
+        const status = document.getElementById("join-status");
+        if (code.length < 4) { status.textContent = "Enter a 4-digit room code."; return; }
+        if (!joinNameInput && !(document.getElementById("input-name").value || "").trim()) {
+          status.textContent = "Please enter your name first.";
+          return;
+        }
+        if (typeof Peer === "undefined") {
+          status.textContent = "PeerJS failed to load. Check your internet connection.";
+          return;
+        }
+        cleanupPeer();
+        status.textContent = "Connecting to room " + code + "...";
+        isOnline = true;
+        isRoomHost = false;
+
+        peer = new Peer();
+        peer.on("open", () => {
+          const conn = peer.connect(peerIdForCode(code), { reliable: true });
+          hostConn = conn;
+          const timeout = setTimeout(() => {
+            if (!state) {
+              status.textContent = "Room " + code + " not found. Make sure Host keeps the lobby open.";
+            }
+          }, 7000);
+
+          conn.on("open", () => {
+            clearTimeout(timeout);
+            status.textContent = "Connected! Joining lobby...";
+            conn.send({ type: "JOIN", playerId: myId, name: playerName });
+          });
+          conn.on("data", (msg) => {
+            if (!msg) return;
+            if (msg.type === "ERROR") {
+              status.textContent = msg.message || "Could not join room.";
+              cleanupPeer();
+              return;
+            }
+            if (msg.type === "STATE" && msg.state) {
+              state = msg.state;
+              syncState();
+            } else if (msg.type === "EMOTE") {
+              showEmote(msg.seat, msg.emoji, false);
+            }
+          });
+          conn.on("close", () => {
+            toast("Disconnected from host");
+          });
+        });
+        peer.on("error", () => {
+          status.textContent = "Room " + code + " not found or host offline.";
+        });
+      };
+
+      window.copyRoomCode = function () {
+        if (!state?.code) return;
+        const ta = document.createElement("textarea");
+        ta.value = state.code;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        toast("Copied code: " + state.code);
+      };
+
+      window.shareInviteLink = function () {
+        if (!state?.code) return;
+        const base = window.location.origin + window.location.pathname;
+        const url = `${base}?code=${encodeURIComponent(state.code)}`;
+        const text = `Join my Raja Mantri Chor Sipahi game! Room Code: ${state.code}`;
+        if (navigator.share) {
+          navigator.share({ title: "Raja Mantri Chor Sipahi", text, url }).catch(() => {});
+          return;
+        }
+        const ta = document.createElement("textarea");
+        ta.value = `${text}\n${url}`;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); } catch (_) {}
+        document.body.removeChild(ta);
+        toast("Invite link copied!");
+      };
+
+      function showEmote(seat, emoji, shouldBroadcast) {
+        if (activeEmotes[seat] && activeEmotes[seat].timer) {
+          clearTimeout(activeEmotes[seat].timer);
+        }
+        activeEmotes[seat] = {
+          emoji,
+          timer: setTimeout(() => {
+            delete activeEmotes[seat];
+            if (state && state.status === "playing") renderGame();
+          }, 2600)
+        };
+        if (state && state.status === "playing") renderGame();
+        if (shouldBroadcast && isOnline && isRoomHost) {
+          guestConns.forEach((c) => {
+            if (c && c.open) {
+              try { c.send({ type: "EMOTE", seat, emoji }); } catch (_) {}
+            }
+          });
+        }
+      }
+
+      window.sendReaction = function (emoji) {
+        if (!state || state.status !== "playing") return;
+        const mySeat = getMySeat();
+        AudioEngine.playChime(620);
+        if (isOnline && !isRoomHost) {
+          sendActionToHost("EMOTE", { seat: mySeat, emoji });
+          showEmote(mySeat, emoji, false);
+        } else {
+          showEmote(mySeat, emoji, true);
+        }
+      };
+
+      window.hostStartGame = function () {
+        if (!state || !isHost()) return;
+        fillBots();
+        state.status = "playing";
+        resetRound(1, 0);
+        AudioEngine.playChime(659);
+        syncState();
+      };
+
+      /* Gameplay Actions */
+      window.throwCards = function () {
+        if (!state || state.phase !== "WAIT_THROW") return;
+        if (isOnline && !isRoomHost) { sendActionToHost("THROW"); return; }
+        AudioEngine.playToss();
+        const roles = shuffle(["RAJA", "MANTRI", "SIPAHI", "CHOR"]);
+        state.chits = roles.map((role) => ({ role, pickedBySeat: null }));
+        state.phase = "PICKING";
+        syncState();
+      };
+
+      window.pickChit = function (idx, seatOverride) {
+        if (!state || state.phase !== "PICKING") return;
+        const seat = seatOverride !== undefined ? seatOverride : getMySeat();
+        if (isOnline && !isRoomHost) { sendActionToHost("PICK", { idx, seat }); return; }
+        const p = state.players.find((pl) => pl.seat === seat);
+        const chit = state.chits[idx];
+        if (!p || !chit || p.picked || chit.pickedBySeat !== null) return;
+        AudioEngine.playUnfold();
+        chit.pickedBySeat = seat;
+        p.role = chit.role;
+        p.picked = true;
+
+        if (state.players.every((pl) => pl.picked)) {
+          const chor = state.players.find((pl) => pl.role === "CHOR");
+          const sipahi = state.players.find((pl) => pl.role === "SIPAHI");
+          if (chor) state.suspectExpressions[chor.seat] = Math.random() < 0.65 ? "nervous" : "smirk";
+          if (sipahi) state.suspectExpressions[sipahi.seat] = Math.random() < 0.72 ? "confident" : "nervous";
+          state.phase = "DIALOGUE_RAJA";
+          AudioEngine.playChime(523);
+        }
+        syncState();
+      };
+
+      window.advanceDialogue = function () {
+        if (!state) return;
+        if (isOnline && !isRoomHost) { sendActionToHost("DIALOGUE"); return; }
+        if (state.phase === "DIALOGUE_RAJA") { state.phase = "DIALOGUE_MANTRI"; AudioEngine.playChime(659); }
+        else if (state.phase === "DIALOGUE_MANTRI") { state.phase = "DIALOGUE_ORDER"; AudioEngine.playChime(587); }
+        else if (state.phase === "DIALOGUE_ORDER") { state.phase = "GUESSING"; AudioEngine.playChime(494); }
+        syncState();
+      };
+
+      window.guessChor = function (suspectSeat) {
+        if (!state || state.phase !== "GUESSING") return;
+        if (isOnline && !isRoomHost) { sendActionToHost("GUESS", { suspectSeat }); return; }
+        stopGuessTimer();
+        const suspect = state.players.find((p) => p.seat === suspectSeat);
+        if (!suspect || (suspect.role !== "CHOR" && suspect.role !== "SIPAHI")) return;
+
+        const ok = suspect.role === "CHOR";
+        state.guessedSeat = suspectSeat;
+        const ptsMap = {};
+        state.players.forEach((p) => {
+          let pts = 0;
+          if (p.role === "RAJA") pts = 1000;
+          else if (p.role === "SIPAHI") pts = 300;
+          else if (p.role === "MANTRI") pts = ok ? 500 : 0;
+          else if (p.role === "CHOR") pts = ok ? 0 : 500;
+          p.score += pts;
+          ptsMap[p.seat] = pts;
+        });
+
+        const mantri = state.players.find((p) => p.role === "MANTRI");
+        state.lastRoundResult = {
+          correct: ok,
+          mantriName: mantri ? mantri.name : "Mantri",
+          mantriSeat: mantri ? mantri.seat : null,
+          chorSeat: state.players.find((p) => p.role === "CHOR")?.seat ?? null,
+          suspectName: suspect.name,
+          points: ptsMap
+        };
+        state.history.push({
+          round: state.round,
+          points: ptsMap,
+          correct: ok,
+          mantriSeat: state.lastRoundResult.mantriSeat,
+          chorSeat: state.lastRoundResult.chorSeat
+        });
+        state.phase = "RESULT";
+        AudioEngine.playResult(ok);
+        syncState();
+      };
+
+      window.nextRoundAction = function () {
+        if (!state || state.phase !== "RESULT") return;
+        if (isOnline && !isRoomHost) { sendActionToHost("NEXT"); return; }
+        stopGuessTimer();
+        clearTimeout(aiTimer);
+        document.getElementById("round-overlay").classList.add("hidden");
+        closeModal();
+
+        if (state.round >= TOTAL_ROUNDS) {
+          state.status = "finished";
+          syncState();
+          return;
+        }
+        resetRound(state.round + 1, (state.throwerSeat + 1) % 4);
+        AudioEngine.playUnfold();
+        syncState();
+      };
+
+      window.playAgain = function () {
+        if (!state) return;
+        if (isOnline && !isRoomHost) { sendActionToHost("PLAY_AGAIN"); return; }
+        stopGuessTimer();
+        clearTimeout(aiTimer);
+        state.players.forEach((p) => { p.score = 0; p.role = null; p.picked = false; });
+        state.history = [];
+        state.status = "playing";
+        resetRound(1, 0);
+        syncState();
+      };
+
+      /* Exit & Cleanup */
+      window.requestExitGame = function () {
+        if (!state || state.status === "finished") { confirmExitGame(); return; }
+        openModal("exit");
+      };
+
+      window.handleHomeClick = function () {
+        if (state && (state.status === "playing" || state.status === "lobby")) requestExitGame();
+        else confirmExitGame();
+      };
+
+      window.confirmExitGame = function () {
+        clearTimeout(aiTimer);
+        aiTimer = null;
+        stopGuessTimer();
+        closeModal();
+        document.getElementById("round-overlay").classList.add("hidden");
+        cleanupPeer();
+        state = null;
+        isOnline = false;
+        currentSpeech = "";
+        try { if ("speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (_) {}
+        showView("home");
+        toast("Returned to menu");
+      };
+
+      /* 20s Guess Timer */
+      function stopGuessTimer() {
+        if (guessInterval) { clearInterval(guessInterval); guessInterval = null; }
+        document.getElementById("timer-box").classList.add("hidden");
+      }
+
+      function startGuessTimer() {
+        const box = document.getElementById("timer-box");
+        const label = document.getElementById("timer-label");
+        const text = document.getElementById("timer-text");
+        const bar = document.getElementById("timer-bar");
+        if (guessInterval) return;
+
+        guessLeft = 20;
+        const mantri = state.players.find((p) => p.role === "MANTRI");
+        const myTurn = mantri && mantri.seat === getMySeat();
+        label.textContent = myTurn ? "Your Guess Timer" : (mantri ? mantri.name + " guessing..." : "Guess Timer");
+        text.textContent = "20s";
+        bar.style.width = "100%";
+        bar.style.background = "var(--mantri)";
+        box.classList.remove("hidden");
+
+        guessInterval = setInterval(() => {
+          if (!state || state.phase !== "GUESSING") { stopGuessTimer(); return; }
+          guessLeft = Math.max(0, guessLeft - 1);
+          text.textContent = guessLeft + "s";
+          bar.style.width = (guessLeft / 20) * 100 + "%";
+          bar.style.background = guessLeft <= 5 ? "var(--chor)" : "var(--mantri)";
+          if (guessLeft === 0) {
+            stopGuessTimer();
+            if (isHost() || myTurn) {
+              const suspects = state.players.filter((p) => p.role === "CHOR" || p.role === "SIPAHI");
+              if (suspects.length) {
+                toast("Time up! Auto-guessing...");
+                guessChor(suspects[Math.floor(Math.random() * suspects.length)].seat);
+              }
+            }
+          }
+        }, 1000);
+      }
+
+      /* Readable AI Automation */
+      function runBotAutomation() {
+        clearTimeout(aiTimer);
+        if (!state || state.status !== "playing") return;
+
+        if (state.phase === "GUESSING") startGuessTimer();
+        else stopGuessTimer();
+
+        if (!isHost()) return;
+
+        if (state.phase === "WAIT_THROW") {
+          const thrower = state.players.find((p) => p.seat === state.throwerSeat);
+          if (thrower && thrower.isBot) aiTimer = setTimeout(() => throwCards(), 1800);
+        } else if (state.phase === "PICKING") {
+          const bot = state.players.find((p) => p.isBot && !p.picked);
+          const free = state.chits.map((c, i) => (c.pickedBySeat === null ? i : -1)).filter((i) => i >= 0);
+          if (bot && free.length) {
+            aiTimer = setTimeout(() => pickChit(free[Math.floor(Math.random() * free.length)], bot.seat), 1200 + Math.random() * 500);
+          }
+        } else if (state.phase === "DIALOGUE_RAJA" || state.phase === "DIALOGUE_ORDER") {
+          const raja = state.players.find((p) => p.role === "RAJA");
+          if (raja && raja.isBot) aiTimer = setTimeout(() => advanceDialogue(), 3300);
+        } else if (state.phase === "DIALOGUE_MANTRI") {
+          const mantri = state.players.find((p) => p.role === "MANTRI");
+          if (mantri && mantri.isBot) aiTimer = setTimeout(() => advanceDialogue(), 3100);
+        } else if (state.phase === "GUESSING") {
+          const mantri = state.players.find((p) => p.role === "MANTRI");
+          if (mantri && mantri.isBot) {
+            const delay = 5000 + Math.floor(Math.random() * 2000); // 5-7s study
+            aiTimer = setTimeout(() => {
+              if (!state || state.phase !== "GUESSING") return;
+              const suspects = state.players.filter((p) => p.role === "CHOR" || p.role === "SIPAHI");
+              const nervous = suspects.find((s) => state.suspectExpressions[s.seat] === "nervous");
+              const pick = (nervous && Math.random() < 0.65) ? nervous : suspects[Math.floor(Math.random() * suspects.length)];
+              guessChor(pick.seat);
+            }, delay);
+          }
+        }
+      }
+
+      /* Rendering */
+      function renderLobby() {
+        document.getElementById("lobby-code").textContent = state.code;
+        document.getElementById("lobby-mode").textContent = isOnline ? "Online" : "Local";
+        const grid = document.getElementById("lobby-seats");
+        grid.innerHTML = "";
+        for (let s = 0; s < 4; s++) {
+          const p = state.players.find((pl) => pl.seat === s);
+          grid.innerHTML += p
+            ? `<div class="card" style="padding:10px;text-align:center;">${renderFace(p, "neutral", 40)}<div style="font-size:12px;font-weight:800;margin-top:4px;">${p.name}</div><div style="font-size:10px;color:var(--muted);">${p.isBot ? "AI Bot" : (p.id === state.hostId ? "Host" : "Player")}</div></div>`
+            : `<div style="border:1px dashed var(--border);border-radius:16px;padding:14px;text-align:center;color:var(--muted);font-size:11px;">Seat ${s + 1}<br/>Auto AI</div>`;
+        }
+        document.getElementById("btn-start-room").classList.toggle("hidden", !isHost());
+        document.getElementById("lobby-wait").classList.toggle("hidden", isHost());
+      }
+
+      function renderSeat(elId, player) {
+        const el = document.getElementById(elId);
+        if (!player) { el.innerHTML = ""; return; }
+        const mySeat = getMySeat();
+        const isMe = player.seat === mySeat;
+        const me = state.players.find((p) => p.seat === mySeat);
+        const isSuspect = state.phase === "GUESSING" && (player.role === "CHOR" || player.role === "SIPAHI");
+        const canGuess = isSuspect && me && me.role === "MANTRI";
+        const isSpeaking =
+          (player.role === "RAJA" && (state.phase === "DIALOGUE_RAJA" || state.phase === "DIALOGUE_ORDER")) ||
+          (player.role === "MANTRI" && state.phase === "DIALOGUE_MANTRI");
+
+        const reveal =
+          state.phase === "RESULT" ||
+          (isMe && player.picked) ||
+          (player.role === "RAJA" && ["DIALOGUE_RAJA", "DIALOGUE_MANTRI", "DIALOGUE_ORDER", "GUESSING"].includes(state.phase)) ||
+          (player.role === "MANTRI" && ["DIALOGUE_MANTRI", "DIALOGUE_ORDER", "GUESSING"].includes(state.phase));
+
+        let expr = "neutral";
+        if (state.phase === "GUESSING" && isSuspect) expr = state.suspectExpressions[player.seat] || "neutral";
+        else if (state.phase === "RESULT") expr = player.role === "CHOR" ? (state.lastRoundResult?.correct ? "nervous" : "smirk") : "neutral";
+
+        const roleObj = reveal && player.role ? ROLES[player.role] : null;
+        const badge = roleObj
+          ? `<span class="role-tag" style="background:${roleObj.bg};color:${roleObj.color};border-color:${roleObj.border};">${roleObj.label}</span>`
+          : `<span class="role-tag" style="background:var(--surface-2);color:var(--muted);">${player.picked ? (isSuspect ? "Hidden" : "Picked") : "Wait"}</span>`;
+
+        const cls = ["seat-box", isSpeaking ? "speaking" : "", canGuess ? "suspect" : ""].filter(Boolean).join(" ");
+        const clickAttr = canGuess ? `onclick="guessChor(${player.seat})"` : "";
+        const throwTag = state.throwerSeat === player.seat ? `<span class="pill" style="font-size:9px;padding:2px 6px;margin-left:4px;">T</span>` : "";
+        const emote = activeEmotes[player.seat] ? `<span class="emote-bubble">${activeEmotes[player.seat].emoji}</span>` : "";
+
+        el.innerHTML = `
+          <div class="${cls}" ${clickAttr} style="position:relative;">
+            ${emote}
+            ${renderFace(player, expr, isMe ? 48 : 42)}
+            <div class="seat-name">${isMe ? "You" : player.name}${throwTag}</div>
+            <div class="seat-score">${fmt(player.score)}</div>
+            ${badge}
+            ${canGuess ? `<span style="font-size:9px;font-weight:800;color:var(--chor);margin-top:2px;">Tap: Chor?</span>` : ""}
+          </div>
+        `;
+      }
+
+      function renderGame() {
+        const mySeat = getMySeat();
+        const at = (off) => state.players.find((p) => p.seat === (mySeat + off) % 4);
+        const me = at(0);
+        const thrower = state.players.find((p) => p.seat === state.throwerSeat);
+        const raja = state.players.find((p) => p.role === "RAJA");
+        const mantri = state.players.find((p) => p.role === "MANTRI");
+
+        /* Gentle turn vibration alert */
+        const turnKey = `${state.round}-${state.phase}`;
+        if (turnKey !== lastAlertPhase) {
+          const isMyTurn =
+            (state.phase === "WAIT_THROW" && state.throwerSeat === mySeat) ||
+            (state.phase === "PICKING" && me && !me.picked) ||
+            (state.phase === "GUESSING" && mantri && mantri.seat === mySeat);
+          if (isMyTurn) {
+            vibrateTurn();
+            lastAlertPhase = turnKey;
+          }
+        }
+
+        document.getElementById("hud-round").textContent = `R${state.round} / ${TOTAL_ROUNDS}`;
+        document.getElementById("hud-thrower").textContent = `Throw: ${thrower && thrower.seat === mySeat ? "You" : (thrower ? thrower.name : "—")}`;
+        document.getElementById("hud-code").textContent = state.code;
+
+        renderSeat("seat-bottom", me);
+        renderSeat("seat-right", at(1));
+        renderSeat("seat-top", at(2));
+        renderSeat("seat-left", at(3));
+
+        /* Chits */
+        const chitsEl = document.getElementById("center-chits");
+        chitsEl.innerHTML = "";
+        if (state.phase === "PICKING") {
+          state.chits.forEach((c, i) => {
+            if (c.pickedBySeat !== null) {
+              chitsEl.innerHTML += `<div class="chit-taken">Taken</div>`;
+            } else {
+              const canPick = me && !me.picked;
+              chitsEl.innerHTML += `<button type="button" class="parchi chit-btn" style="animation-delay:${i * 70}ms;" ${canPick ? `onclick="pickChit(${i})"` : "disabled"}><span>पर्ची</span><small style="color:var(--muted);font-size:9px;">${canPick ? "Pick" : "..."}</small></button>`;
+            }
+          });
+        }
+
+        /* Dialogue */
+        const dlg = document.getElementById("dialogue-box");
+        const speaker = document.getElementById("dialogue-speaker");
+        const line = document.getElementById("dialogue-line");
+        const note = document.getElementById("dialogue-note");
+        if (state.phase === "DIALOGUE_RAJA" && raja) {
+          dlg.classList.remove("hidden");
+          speaker.style.color = ROLES.RAJA.color;
+          speaker.textContent = `${raja.seat === mySeat ? "You" : raja.name} (Raja)`;
+          currentSpeech = "Raja ka mantri kaun?";
+          line.textContent = `"${currentSpeech}"`;
+          note.textContent = raja.isBot ? "AI ~3.3s" : "";
+        } else if (state.phase === "DIALOGUE_MANTRI" && mantri) {
+          dlg.classList.remove("hidden");
+          speaker.style.color = ROLES.MANTRI.color;
+          speaker.textContent = `${mantri.seat === mySeat ? "You" : mantri.name} (Mantri)`;
+          currentSpeech = "Main";
+          line.textContent = `"${currentSpeech}"`;
+          note.textContent = mantri.isBot ? "AI ~3.1s" : "";
+        } else if ((state.phase === "DIALOGUE_ORDER" || state.phase === "GUESSING") && raja) {
+          dlg.classList.remove("hidden");
+          speaker.style.color = ROLES.RAJA.color;
+          speaker.textContent = `${raja.seat === mySeat ? "You" : raja.name} (Raja)`;
+          currentSpeech = "Chor sipahi ka pata lagao";
+          line.textContent = `"${currentSpeech}"`;
+          note.textContent = state.phase === "DIALOGUE_ORDER" && raja.isBot ? "AI ~3.3s" : "";
+        } else {
+          dlg.classList.add("hidden");
+        }
+
+        /* Action & Hint */
+        const act = document.getElementById("center-action");
+        const hint = document.getElementById("phase-hint");
+        act.innerHTML = "";
+        if (state.phase === "WAIT_THROW") {
+          if (state.throwerSeat === mySeat) {
+            act.innerHTML = `<button type="button" class="btn btn-primary" onclick="throwCards()">Throw 4 Parchis</button>`;
+            hint.textContent = "Your turn to throw the 4 folded slips.";
+          } else {
+            hint.textContent = `${thrower ? thrower.name : "Player"} is throwing...`;
+          }
+        } else if (state.phase === "PICKING") {
+          hint.textContent = me && me.picked ? "Waiting for others to pick..." : "Tap any folded parchi to pick your role.";
+        } else if (state.phase === "DIALOGUE_RAJA" && raja && raja.seat === mySeat) {
+          act.innerHTML = `<button type="button" class="btn btn-gold btn-sm" onclick="advanceDialogue()">Ask Mantri</button>`;
+          hint.textContent = "You are Raja.";
+        } else if (state.phase === "DIALOGUE_MANTRI" && mantri && mantri.seat === mySeat) {
+          act.innerHTML = `<button type="button" class="btn btn-accent btn-sm" onclick="advanceDialogue()">Say "Main"</button>`;
+          hint.textContent = "You are Mantri.";
+        } else if (state.phase === "DIALOGUE_ORDER" && raja && raja.seat === mySeat) {
+          act.innerHTML = `<button type="button" class="btn btn-gold btn-sm" onclick="advanceDialogue()">Order Search</button>`;
+          hint.textContent = "Tell Mantri to find Chor.";
+        } else if (state.phase === "GUESSING") {
+          hint.textContent = mantri && mantri.seat === mySeat ? "Tap the suspect face you think is Chor (max 20s)." : `${mantri ? mantri.name : "Mantri"} is studying faces...`;
+        } else {
+          hint.textContent = "";
+        }
+
+        /* Overlay */
+        const overlay = document.getElementById("round-overlay");
+        if (state.phase === "RESULT" && state.lastRoundResult) {
+          const res = state.lastRoundResult;
+          const badge = document.getElementById("result-badge");
+          badge.textContent = res.correct ? "Correct Guess" : "Wrong Guess";
+          badge.style.background = res.correct ? ROLES.SIPAHI.bg : ROLES.CHOR.bg;
+          badge.style.color = res.correct ? ROLES.SIPAHI.color : ROLES.CHOR.color;
+          document.getElementById("result-title").textContent = res.correct ? "Chor Caught!" : "Chor Escaped!";
+          document.getElementById("result-sub").textContent = `${res.mantriName} guessed ${res.suspectName}`;
+          document.getElementById("result-rows").innerHTML = state.players.map((p) => {
+            const r = ROLES[p.role];
+            return `<div class="result-row" style="background:${r.bg};border-color:${r.border};"><span>${p.seat === mySeat ? "You" : p.name} • ${r.label}</span><span>+${fmt(res.points[p.seat])}</span></div>`;
+          }).join("");
+          document.getElementById("btn-next-round").textContent = state.round >= TOTAL_ROUNDS ? "View Final Scoreboard" : `Start Round ${state.round + 1}`;
+          overlay.classList.remove("hidden");
+        } else {
+          overlay.classList.add("hidden");
+        }
+      }
+
+      function renderFinal() {
+        const sorted = state.players.slice().sort((a, b) => b.score - a.score);
+        document.getElementById("final-winner").textContent = `Winner: ${sorted[0].name} (${fmt(sorted[0].score)} pts)`;
+
+        /* Mini-awards: Sharpest Mantri & Sneakiest Chor */
+        const mantriWins = {};
+        const chorEscapes = {};
+        state.players.forEach((p) => { mantriWins[p.seat] = 0; chorEscapes[p.seat] = 0; });
+        state.history.forEach((h) => {
+          if (h.mantriSeat !== null && h.mantriSeat !== undefined && h.correct) {
+            mantriWins[h.mantriSeat] = (mantriWins[h.mantriSeat] || 0) + 1;
+          }
+          if (h.chorSeat !== null && h.chorSeat !== undefined && !h.correct) {
+            chorEscapes[h.chorSeat] = (chorEscapes[h.chorSeat] || 0) + 1;
+          }
+        });
+        const bestMantri = state.players.slice().sort((a, b) => (mantriWins[b.seat] || 0) - (mantriWins[a.seat] || 0))[0];
+        const bestChor = state.players.slice().sort((a, b) => (chorEscapes[b.seat] || 0) - (chorEscapes[a.seat] || 0))[0];
+        const awardsEl = document.getElementById("final-awards");
+        if (awardsEl && bestMantri && bestChor) {
+          awardsEl.innerHTML = `
+            <div class="award-card">
+              <strong>Sharpest Mantri</strong>
+              <span>${bestMantri.name}</span>
+              <small>${mantriWins[bestMantri.seat] || 0} caught</small>
+            </div>
+            <div class="award-card">
+              <strong>Sneakiest Chor</strong>
+              <span>${bestChor.name}</span>
+              <small>${chorEscapes[bestChor.seat] || 0} escaped</small>
+            </div>
+          `;
+        }
+
+        document.getElementById("final-list").innerHTML = sorted.map((p, i) => `
+          <div class="leader-row ${i === 0 ? "first" : ""}">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="pill" style="background:${i === 0 ? "var(--raja)" : "var(--surface-2)"};color:${i === 0 ? "#fff" : "var(--ink)"};">#${i + 1}</span>
+              ${renderFace(p, "neutral", 40)}
+              <div>
+                <div style="font-size:14px;font-weight:800;">${p.id === myId ? "You (" + p.name + ")" : p.name}</div>
+                <div style="font-size:11px;color:var(--muted);">${p.isBot ? "AI Bot" : "Human"}</div>
+              </div>
+            </div>
+            <div style="font-size:18px;font-weight:900;font-variant-numeric:tabular-nums;">${fmt(p.score)}</div>
+          </div>
+        `).join("");
+      }
+
+      window.speakCurrentDialogue = function () {
+        if (!currentSpeech) return;
+        try {
+          if ("speechSynthesis" in window) {
+            window.speechSynthesis.cancel();
+            const u = new SpeechSynthesisUtterance(currentSpeech);
+            u.lang = "hi-IN";
+            window.speechSynthesis.speak(u);
+          }
+        } catch (_) {}
+      };
+
+      /* Modals & Audio Controls */
+      window.openModal = function (name) {
+        document.getElementById("modal-backdrop").classList.remove("hidden");
+        ["instructions", "settings", "scoreboard", "exit"].forEach((m) => {
+          document.getElementById("modal-" + m).classList.toggle("hidden", m !== name);
+        });
+        if (name === "scoreboard") renderScoreboard();
+      };
+      window.closeModal = function () { document.getElementById("modal-backdrop").classList.add("hidden"); };
+      window.closeModalOnBackdrop = function (e) { if (e.target.id === "modal-backdrop") closeModal(); };
+
+      function renderScoreboard() {
+        const body = document.getElementById("scoreboard-body");
+        if (!state || !state.players.length) {
+          body.innerHTML = `<p style="color:var(--muted);text-align:center;">Start a match to see scores.</p>`;
+          return;
+        }
+        const head = state.players.map((p) => `<th class="num">${p.id === myId ? "You" : p.name.replace("Bot ", "")}</th>`).join("");
+        const rows = state.history.map((h) => `<tr><td>R${h.round}</td>${state.players.map((p) => `<td class="num">${fmt(h.points[p.seat] || 0)}</td>`).join("")}</tr>`).join("");
+        const tot = `<tr style="font-weight:800;background:var(--surface-2);"><td>Total</td>${state.players.map((p) => `<td class="num">${fmt(p.score)}</td>`).join("")}</tr>`;
+        body.innerHTML = `<table><thead><tr><th>Rnd</th>${head}</tr></thead><tbody>${rows || `<tr><td colspan="5" style="text-align:center;color:var(--muted);">No rounds finished yet.</td></tr>`}</tbody><tfoot>${tot}</tfoot></table>`;
+      }
+
+      window.toggleMusic = function () {
+        AudioEngine.musicOn = !AudioEngine.musicOn;
+        const btn = document.getElementById("btn-music");
+        btn.textContent = AudioEngine.musicOn ? "On" : "Off";
+        btn.classList.toggle("btn-primary", AudioEngine.musicOn);
+        if (AudioEngine.musicOn) AudioEngine.startMusic();
+        else AudioEngine.stopMusic();
+      };
+      window.toggleSFX = function () {
+        AudioEngine.sfxOn = !AudioEngine.sfxOn;
+        const btn = document.getElementById("btn-sfx");
+        btn.textContent = AudioEngine.sfxOn ? "On" : "Off";
+        btn.classList.toggle("btn-primary", AudioEngine.sfxOn);
+        if (AudioEngine.sfxOn) AudioEngine.playChime(523);
+      };
+      window.setVolume = function (v) {
+        AudioEngine.volume = Number(v) / 100;
+        document.getElementById("vol-label").textContent = v + "%";
+      };
+
+      /* Auto-fill Room Code from shared invite link (?code=XXXX) */
+      try {
+        const params = new URLSearchParams(window.location.search);
+        const inviteCode = (params.get("code") || "").trim().toUpperCase().slice(0, 4);
+        if (inviteCode.length === 4) {
+          document.getElementById("join-box").classList.remove("hidden");
+          document.getElementById("input-code").value = inviteCode;
+          document.getElementById("join-status").textContent = "Room code " + inviteCode + " loaded! Enter your name and tap Join.";
+        }
+      } catch (_) {}
+    })();
+  </script>
+</body>
+</html>
