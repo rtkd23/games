@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Throw Trash Here — Earth-2 Edition</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #020617;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .font-mono-z { font-family: 'JetBrains Mono', monospace; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .subpanel { display: none; }
+    .subpanel.active { display: block; }
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0f172a; }
+    ::-webkit-scrollbar-thumb { background: #334155; border-radius: 999px; }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-950 text-slate-100 pb-20 md:pb-10">
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed top-4 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-opacity duration-200 bg-slate-900 text-amber-300 border border-amber-400/50 font-mono-z text-xs font-bold px-4 py-2 rounded-xl shadow-2xl whitespace-nowrap">
+    READY
+  </div>
+
+  <!-- Mandatory Google Sign-In & Data Authentication Gate -->
+  <div id="authGate" class="fixed inset-0 z-50 bg-slate-950/98 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+    <div class="w-full max-w-md bg-slate-900 border border-slate-700 rounded-2xl p-6 shadow-2xl space-y-4">
+      <div class="text-center space-y-1">
+        <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-400/40 text-2xl mb-1">🗑️</div>
+        <h1 class="text-xl font-extrabold tracking-tight text-white">Throw Trash Here <span class="text-amber-400">Earth-2</span></h1>
+        <p class="text-xs text-slate-400">Everything discarded on Earth-1 falls through a 24-hour portal to build our civilization.</p>
+      </div>
+
+      <!-- Data & Authentication Notice -->
+      <div class="bg-slate-950/80 border border-slate-800 rounded-xl p-3 text-xs text-slate-300 space-y-1">
+        <div class="font-bold text-amber-300 flex items-center gap-1.5">
+          <span>🔒</span> Data &amp; Authentication Notice
+        </div>
+        <p class="leading-relaxed text-slate-400">
+          To authenticate your Earth-2 Citizen profile, we collect minimal data:
+          <strong class="text-slate-200">Display Name</strong>,
+          <strong class="text-slate-200">Gmail Address</strong>,
+          <strong class="text-slate-200">Auth Timestamp</strong>, and your randomly assigned
+          <strong class="text-slate-200">Earth-2 Citizen ID</strong>.
+        </p>
+        <p class="text-[11px] text-slate-500 font-mono-z">
+          Preview Mode: Stored locally in browser localStorage.
+          <!-- HOOK: Replace handleGoogleAuth() with Firebase signInWithPopup(auth, googleProvider) when hosting live. -->
+        </p>
+      </div>
+
+      <form id="authForm" class="space-y-3">
+        <div>
+          <label for="authNameInput" class="block text-xs font-semibold text-slate-300 mb-1">Display Name</label>
+          <input id="authNameInput" type="text" required placeholder="e.g. Aarav Sharma"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+        <div>
+          <label for="authEmailInput" class="block text-xs font-semibold text-slate-300 mb-1">Gmail Address</label>
+          <input id="authEmailInput" type="email" required placeholder="e.g. aarav@gmail.com"
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+        </div>
+        <label class="flex items-start gap-2.5 text-xs text-slate-300 cursor-pointer select-none pt-1">
+          <input id="authConsent" type="checkbox" required class="mt-0.5 accent-amber-400 w-4 h-4 rounded" />
+          <span>I agree to share my name and Gmail for authentication.</span>
+        </label>
+        <button type="submit"
+          class="w-full flex items-center justify-center gap-2 bg-amber-400 hover:bg-amber-300 active:scale-[0.99] text-slate-950 font-bold text-sm py-3 rounded-xl transition shadow-lg">
+          <span class="w-5 h-5 rounded-full bg-white text-blue-600 font-black text-xs flex items-center justify-center">G</span>
+          Continue with Google
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Sticky Header -->
+  <header class="sticky top-0 z-30 bg-slate-950/90 backdrop-blur-md border-b border-slate-800 px-3 py-2.5">
+    <div class="max-w-3xl mx-auto flex items-center justify-between gap-2 flex-wrap">
+      <div>
+        <div class="flex items-center gap-2">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-white">🗑️ THROW TRASH HERE</span>
+          <span class="text-[10px] font-mono-z font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">EARTH-2</span>
+        </div>
+        <div class="text-[11px] font-mono-z text-slate-400">
+          Portal Cycle: <span id="portalCountdown" class="text-sky-300 font-bold">24:00:00</span>
+          <span class="mx-1 text-slate-600">•</span>
+          <span id="hdrCitizenName" class="text-slate-200">Citizen</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div class="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1 text-xs font-mono-z font-bold flex items-center gap-2">
+          <span id="hdrBalance" class="text-emerald-400">T₹0</span>
+          <span class="text-slate-600">|</span>
+          <span id="hdrClass" class="text-amber-300 text-[10px] uppercase">Worker</span>
+        </div>
+        <button id="hdrSignOutBtn" class="bg-slate-900 hover:bg-rose-950/60 border border-slate-700 hover:border-rose-500/50 text-slate-300 hover:text-rose-300 text-xs font-semibold px-2.5 py-1.5 rounded-xl transition">
+          Sign Out
+        </button>
+      </div>
+    </div>
+
+    <!-- Desktop / Top Navigation -->
+    <nav class="hidden md:flex max-w-3xl mx-auto gap-2 mt-2.5">
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="feed">📰 Feed</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="market">🌍 World Market</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="earth2">🌐 Earth-2</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="chat">💬 Open Chat</button>
+      <button class="nav-btn flex-1 text-xs font-bold py-2 rounded-xl border transition" data-tab="vault">👤 Vault</button>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="max-w-3xl mx-auto px-3 pt-4 space-y-4">
+
+    <!-- Portal Drop Identity Banner (Shown after sign-in / re-roll) -->
+    <div id="arrivalBanner" class="hidden bg-gradient-to-r from-amber-500/15 via-slate-900 to-sky-500/15 border border-amber-400/40 rounded-2xl p-3.5 relative">
+      <button id="dismissArrivalBtn" class="absolute top-2.5 right-3 text-slate-400 hover:text-white text-sm font-bold">✕</button>
+      <div class="text-[11px] font-mono-z uppercase tracking-wider text-amber-300 font-bold mb-1">🌀 Portal Drop Complete</div>
+      <div id="arrivalBannerBody" class="text-xs text-slate-200 leading-relaxed"></div>
+    </div>
+
+    <!-- ==================== TAB 1: FEED ==================== -->
+    <section id="tab-feed" class="tab-panel active space-y-4">
+      <!-- Composer -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold text-white">Throw Into Earth-2</h2>
+          <div class="flex gap-1.5 bg-slate-950 p-1 rounded-xl border border-slate-800">
+            <button id="modeAbstractBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg transition bg-amber-400 text-slate-950">
+              Abstract Thought
+            </button>
+            <button id="modePhysicalBtn" type="button" class="text-xs font-bold px-3 py-1.5 rounded-lg transition text-slate-400 hover:text-white">
+              Physical Item
+            </button>
+          </div>
+        </div>
+
+        <form id="throwForm" class="space-y-3">
+          <!-- Physical Item Picker (hidden in abstract mode) -->
+          <div id="physicalPickerWrap" class="hidden space-y-2">
+            <label for="physicalSelect" class="block text-xs font-semibold text-slate-300">Select an item you currently own in your Vault:</label>
+            <select id="physicalSelect" class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"></select>
+            <div id="vaultEmptyNotice" class="hidden text-xs text-rose-300 bg-rose-950/50 border border-rose-500/40 rounded-xl p-2.5">
+              Vault empty — buy an item in <strong>World Market</strong> first before throwing a physical item.
+            </div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <label class="flex items-center gap-1.5 text-xs text-slate-300 cursor-pointer">
+                <input id="manualPriceToggle" type="checkbox" class="accent-amber-400" />
+                Set custom T₹ price
+              </label>
+              <input id="manualPriceInput" type="number" min="1" placeholder="Price in T₹"
+                class="hidden w-32 rounded-lg bg-slate-950 border border-slate-700 px-2.5 py-1 text-xs text-white focus:outline-none focus:border-amber-400" />
+            </div>
+          </div>
+
+          <textarea id="throwText" rows="2" placeholder="Throw an abstract thought (regrets, exam stress, 3 AM ideas)..."
+            class="w-full rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-400"></textarea>
+
+          <div class="flex items-center justify-between flex-wrap gap-2">
+            <span id="throwHint" class="text-[11px] font-mono-z text-emerald-400">Abstract thoughts post to Feed (+T₹10 reward). Not listed on World Market.</span>
+            <button id="throwSubmitBtn" type="submit"
+              class="bg-emerald-500 hover:bg-emerald-400 disabled:bg-slate-700 disabled:text-slate-400 disabled:cursor-not-allowed text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">
+              🚀 Throw to Feed
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Feed Stream -->
+      <div id="feedList" class="space-y-3"></div>
+    </section>
+
+    <!-- ==================== TAB 2: WORLD MARKET ==================== -->
+    <section id="tab-market" class="tab-panel space-y-4">
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">🌍 World Market</h2>
+            <p class="text-xs text-slate-400">Trade real physical items dropped through the portal. You cannot buy your own listings.</p>
+          </div>
+          <span id="marketCountBadge" class="text-[11px] font-mono-z px-2.5 py-1 rounded-full bg-slate-950 border border-slate-700 text-amber-300">0 listings</span>
+        </div>
+        <div class="flex gap-2 flex-wrap">
+          <input id="marketSearch" type="text" placeholder="Search items or sellers..."
+            class="flex-1 min-w-[160px] rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <select id="marketSort" class="rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400">
+            <option value="newest">Newest</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="marketGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- ==================== TAB 3: EARTH-2 (TRENDS, BROWSER, POWER, AI) ==================== -->
+    <section id="tab-earth2" class="tab-panel space-y-4">
+      <!-- Power Conflict Meter -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">⚔️ Power Conflict Meter</h2>
+            <p class="text-xs text-slate-400">Manipulated directly by Earth-1 signals, refreshed trends, and dropped headlines.</p>
+          </div>
+          <span class="text-[10px] font-mono-z px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-400/40">EARTH-1 LINKED</span>
+        </div>
+        <div class="w-full h-4 rounded-full overflow-hidden flex border border-slate-700 bg-slate-950">
+          <div id="barElites" class="bg-amber-400 h-full transition-all duration-300" style="width: 40%"></div>
+          <div id="barWorkers" class="bg-emerald-400 h-full transition-all duration-300" style="width: 35%"></div>
+          <div id="barRebels" class="bg-rose-400 h-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+        <div class="flex items-center justify-between text-xs font-mono-z flex-wrap gap-2">
+          <span class="text-amber-300">👑 Elites: <strong id="pctElites">40%</strong></span>
+          <span class="text-emerald-300">🛠️ Workers: <strong id="pctWorkers">35%</strong></span>
+          <span class="text-rose-300">🔥 Rebels: <strong id="pctRebels">25%</strong></span>
+        </div>
+      </div>
+
+      <!-- Earth-1 Browser & 3-Tier Trends -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">🌐 Earth-1 Live Trends &amp; Browser</h2>
+            <div class="text-[11px] font-mono-z text-slate-400">
+              Last updated: <span id="trendsUpdatedAt" class="text-slate-200">—</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="trendSourceBadge" class="text-[10px] font-mono-z font-bold px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-400/40">EARTH-1 BANK</span>
+            <button id="refreshTrendsBtn" type="button" class="bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-bold px-2.5 py-1.5 rounded-xl transition">
+              ↻ Refresh
+            </button>
+          </div>
+        </div>
+
+        <form id="browserForm" class="flex gap-2">
+          <input id="browserInput" type="text" placeholder="Search Earth-1 (e.g. India, AI, Cricket, Gold, Space, Economy)..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          <button type="submit" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition shrink-0">
+            Browse
+          </button>
+        </form>
+
+        <!-- Instant Answer Card -->
+        <div id="browserAnswerCard" class="hidden bg-sky-950/40 border border-sky-500/40 rounded-xl p-3 text-xs text-slate-200 space-y-2"></div>
+
+        <!-- Trend / News Cards -->
+        <div id="trendsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+      </div>
+
+      <!-- Earth-2 Trash AI Assistant -->
+      <div class="bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h2 class="text-sm font-bold text-white">🤖 Earth-2 Trash AI</h2>
+          <span class="text-[10px] font-mono-z px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">OFFLINE ASSISTANT</span>
+        </div>
+        <form id="aiForm" class="flex gap-2">
+          <input id="aiInput" type="text" placeholder="Enter any headline or item for Earth-2 interpretation &amp; T₹ value..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition shrink-0">
+            Ask AI
+          </button>
+        </form>
+        <div id="aiResultCard" class="hidden bg-slate-950 border border-slate-700 rounded-xl p-3 text-xs text-slate-200 space-y-2"></div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: OPEN CHAT ==================== -->
+    <section id="tab-chat" class="tab-panel space-y-4">
+      <div class="flex gap-2 bg-slate-900 border border-slate-800 p-1.5 rounded-2xl">
+        <button class="chat-sub-btn flex-1 text-xs font-bold py-2 rounded-xl bg-amber-400 text-slate-950 transition" data-chat="global">
+          🌍 Global Chat
+        </button>
+        <button class="chat-sub-btn flex-1 text-xs font-bold py-2 rounded-xl text-slate-400 hover:text-white transition" data-chat="dm">
+          🔒 Personal DM
+        </button>
+      </div>
+
+      <!-- Global Chat -->
+      <div id="chat-global" class="subpanel active bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div id="globalChatList" class="space-y-2 max-h-80 overflow-y-auto pr-1"></div>
+        <form id="globalChatForm" class="flex gap-2 pt-2 border-t border-slate-800">
+          <input id="globalChatInput" type="text" placeholder="Message everyone on Earth-2..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-amber-400" />
+          <button type="submit" class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">Send</button>
+        </form>
+      </div>
+
+      <!-- Personal DM -->
+      <div id="chat-dm" class="subpanel bg-slate-900 border border-slate-800 rounded-2xl p-4 space-y-3">
+        <div class="flex gap-2">
+          <input id="dmPeerInput" type="text" placeholder="Enter citizen name (e.g. REWA-99)"
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-sky-400" />
+          <button id="openDmBtn" type="button" class="bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs px-4 py-2 rounded-xl transition">Open</button>
+        </div>
+        <div id="dmQuickPeers" class="flex flex-wrap gap-1.5"></div>
+        <div id="dmHeader" class="text-[11px] font-mono-z text-slate-400">Select or type a citizen name to start a 1-on-1 DM.</div>
+        <div id="dmChatList" class="space-y-2 max-h-64 overflow-y-auto pr-1"></div>
+        <form id="dmChatForm" class="flex gap-2 pt-2 border-t border-slate-800">
+          <input id="dmChatInput" type="text" placeholder="Write a private message..."
+            class="flex-1 rounded-xl bg-slate-950 border border-slate-700 px-3 py-2 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-400" />
+          <button type="submit" class="bg-em="lore">📜 Lore &amp; Rules</button>
+      </div>
+
+      <!-- Subpanel: Live Trends, Browser, AI & Conflict -->
+      <div id="soc-conflict" class="subpanel active flex flex-col gap-3">
+        <!-- Browser & Live Trends -->
+        <div class="zine-card p-3.5">
+          <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
+            <h3 class="font-black text-sm uppercase">🌐 Earth-1 Live Trends &amp; Browser</h3>
+            <div class="flex items-center gap-1.5">
+              <span id="trendSyncBadge" class="badge badge-new">CURATED</span>
+              <button id="refreshTrendsBtn" class="zine-btn bg-white text-[10px] px-2 py-1">↻ Refresh</button>
+            </div>
+          </div>
+          <form id="trendSearchForm" class="flex gap-2 mb-3">
+            <input id="trendSearchInput" class="zine-input text-xs py-1.5" placeholder="Search Earth-1 news (e.g. India, Cricket, AI, Gold)..." />
+            <button type="submit" class="zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0">🔍 Browse</button>
+          </form>
+          <div id="browserAnswerBox" class="hidden mb-3 border-2 border-zinc-900 rounded-xl bg-sky-50 p-3 text-xs leading-relaxed"></div>
+          <div id="globalTrendsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Earth-2 Trash AI -->
+        <div class="zine-card p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="font-black text-sm uppercase">🤖 Earth-2 Trash AI</h3>
+            <span class="badge badge-epic">Explain • Predict • Value</span>
+          </div>
+          <form id="aiForm" class="flex gap-2 mb-2">
+            <input id="aiInput" class="zine-input text-xs py-1.5" placeholder="Ask about any news, trash item, or prediction..." />
+            <button type="submit" class="zine-btn bg-amber-300 text-xs px-3 py-1.5 shrink-0">✨ Ask AI</button>
+          </form>
+          <div id="aiResponseBox" class="hidden border-2 border-dashed border-zinc-900 rounded-xl bg-amber-50 p-2.5 text-xs leading-relaxed"></div>
+        </div>
+
+        <!-- Power Conflict Meter -->
+        <div class="zine-card p-3.5">
+          <div class="flex items-center justify-between flex-wrap gap-1 mb-1">
+            <h3 class="font-black text-sm uppercase">⚔️ Power Conflict (Manipulated by Earth-1)</h3>
+            <span class="badge badge-rare">Earth-1 Signal</span>
+          </div>
+          <p class="text-xs text-zinc-600 mb-2">Power on Earth-2 is manipulated from Earth-1. Every portal drop and global trend shifts who rules.</p>
+          <div class="w-full h-5 border-2 border-zinc-900 rounded-full overflow-hidden flex mb-2.5">
+            <div id="barElites" class="bg-amber-400 h-full transition-all" style="width:40%;"></div>
+            <div id="barWorkers" class="bg-emerald-400 h-full transition-all" style="width:35%;"></div>
+            <div id="barRebels" class="bg-rose-400 h-full transition-all" style="width:25%;"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono-z mb-2.5">
+            <span>👑 Elites: <strong id="pctElites">40%</strong></span>
+            <span>🛠️ Workers: <strong id="pctWorkers">35%</strong></span>
+            <span>🔥 Rebels: <strong id="pctRebels">25%</strong></span>
+          </div>
+          <button id="earth1SignalBtn" class="zine-btn bg-sky-300 hover:bg-sky-400 text-xs py-2 w-full">
+            📡 Trigger Earth-1 Manipulation Signal (Shift Power)
+          </button>
+        </div>
+      </div>
+
+      <!-- Subpanel: Hierarchy -->
+      <div id="soc-hierarchy" class="subpanel zine-card p-3.5">
+        <h3 class="font-black text-sm uppercase mb-2">🔺 Earth-2 Class Pyramid</h3>
+        <div class="flex flex-col gap-2 text-xs">
+          <div class="border-2 border-zinc-900 rounded-xl bg-amber-100 p-2.5"><strong>👑 Sky-Bin Elites</strong> (T₹50,000+) — Control the portal drops and hoard rare Earth-1 tech.</div>
+          <div class="border-2 border-zinc-900 rounded-xl bg-sky-100 p-2.5"><strong>🏛️ Scrap Ministers</strong> (T₹10,000+) — Manage Trash Markets and debate fake ideologies.</div>
+          <div class="border-2 border-zinc-900 rounded-xl bg-emerald-100 p-2.5"><strong>🛠️ Bin Artisans</strong> (T₹500+) — Repair, re-list, and trade daily Earth-1 leftovers.</div>
+          <div class="border-2 border-zinc-900 rounded-xl bg-zinc-200 p-2.5"><strong>🪨 Ash-Pit Workers</strong> (Under T₹500) — Survive on daily bonuses and chase rumors.</div>
+        </div>
+      </div>
+
+      <!-- Subpanel: Lore & Rules -->
+      <div id="soc-lore" class="subpanel zine-card p-3.5 flex flex-col gap-2 text-xs leading-relaxed">
+        <h3 class="font-black text-sm uppercase">📜 Earth-2 Lore &amp; No Constitution</h3>
+        <p>• <strong>Origin:</strong> Everything—and every citizen—on Earth-2 was thrown out from Earth-1 through the 24-hour portal.</p>
+        <p>• <strong>Power:</strong> Earth-2 power is constantly manipulated by Earth-1 trends and portal signals.</p>
+        <p>• <strong>No Birth / No Family Tree:</strong> There are no children here. Anyone can openly date anyone.</p>
+        <p>• <strong>Fake Economy:</strong> All Trash Rupees (<code>T₹</code>) are 100% fake for simulation and entertainment.</p>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHAT ==================== -->
+    <section id="tab-chat" class="tab-panel">
+      <div class="flex gap-1.5 mb-3">
+        <button class="chat-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5" data-chat="global">🌍 Global Chat</button>
+        <button class="chat-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5" data-chat="dm">🔒 Personal DM</button>
+      </div>
+
+      <!-- Global Chat -->
+      <div id="chat-global" class="subpanel active zine-card p-3.5 flex flex-col gap-2.5">
+        <div id="globalChatList" class="flex flex-col gap-2 max-h-72 overflow-y-auto pr-1"></div>
+        <div class="flex gap-1.5 flex-wrap">
+          <button type="button" class="quick-chat-btn zine-btn bg-amber-100 text-[10px] px-2 py-1" data-msg="Hey I need T₹10 for chai ☕">☕ Need T₹10</button>
+          <button type="button" class="quick-chat-btn zine-btn bg-zinc-100 text-[10px] px-2 py-1" data-msg="😂 Haha true!">😂</button>
+          <button type="button" class="quick-chat-btn zine-btn bg-emerald-100 text-[10px] px-2 py-1" data-msg="🌀 Portal dropped something wild!">🌀 Portal</button>
+        </div>
+        <form id="globalChatForm" class="flex gap-2">
+          <input id="globalChatInput" class="zine-input text-xs py-1.5" placeholder="Say something in Earth-2 Global Chat..." />
+          <button class="zine-btn bg-zinc-900 text-white text-xs px-3">Send</button>
+        </form>
+      </div>
+
+      <!-- Personal DM -->
+      <div id="chat-dm" class="subpanel zine-card p-3.5 flex flex-col gap-2.5">
+        <div class="flex gap-2">
+          <input id="dmPeerInput" class="zine-input text-xs py-1.5" placeholder="Citizen name (e.g. REWA-99)" />
+          <button id="openDmBtn" class="zine-btn bg-amber-300 text-xs px-3 shrink-0">Open DM</button>
+        </div>
+        <div id="dmHeader" class="text-[11px] font-mono-z text-zinc-600">Enter a citizen name above or click DM in Global Chat.</div>
+        <div id="dmChatList" class="flex flex-col gap-2 max-h-64 overflow-y-auto pr-1"></div>
+        <form id="dmChatForm" class="flex gap-2">
+          <input id="dmChatInput" class="zine-input text-xs py-1.5" placeholder="Write a private message..." />
+          <button class="zine-btn bg-emerald-400 text-xs px-3">Send</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: VAULT & DATING ==================== -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="flex gap-1.5 mb-3 overflow-x-auto">
+        <button class="vault-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0" data-vault="items">💰 Earn &amp; Items</button>
+        <button class="vault-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0" data-vault="profile">🪪 Profile &amp; Origin</button>
+        <button class="vault-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0" data-vault="dating">💘 Open Dating</button>
+      </div>
+
+      <!-- Vault Items -->
+      <div id="vault-items" class="subpanel active zine-card p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="text-[11px] font-mono-z text-zinc-500">Your Fake Balance</div>
+            <div id="vaultBalance" class="text-2xl font-black text-emerald-700 font-mono-z">T₹500</div>
+          </div>
+          <button id="claimBonusBtn" class="zine-btn bg-amber-300 hover:bg-amber-400 text-xs px-3 py-2">🎁 Claim +T₹100 Bonus</button>
+        </div>
+        <div class="border-t border-zinc-200 pt-2">
+          <h4 class="font-bold text-xs uppercase mb-2">Owned Physical Items</h4>
+          <div id="vaultItemsList" class="flex flex-col gap-1.5"></div>
+        </div>
+      </div>
+
+      <!-- Profile & Random Origin -->
+      <div id="vault-profile" class="subpanel zine-card p-3.5 flex flex-col gap-2.5">
+        <div class="flex items-center justify-between bg-zinc-100 rounded-xl p-2.5 border border-zinc-300">
+          <div>
+            <div id="profileAuthStatus" class="text-xs font-bold">Not signed in with Google</div>
+            <div id="profileAuthEmail" class="text-[10px] font-mono-z text-zinc-500">Sign in required</div>
+          </div>
+          <button id="profileGoogleBtn" class="zine-btn bg-white text-[11px] px-2.5 py-1">
+            <span id="profileAuthBtnLabel">Sign in with Google</span>
+          </button>
+        </div>
+        <input id="profileNameInput" class="zine-input text-xs" placeholder="Unique Citizen Name" />
+        <div class="border-2 border-zinc-900 rounded-xl bg-amber-50 p-2.5 text-xs flex flex-col gap-1">
+          <div><strong>Assigned Personality:</strongtext-[10px] px-2 py-1">↻ Refresh</button>
+            </div>
+          </div>
+          <form id="trendSearchForm" class="flex gap-2 mb-3">
+            <input id="trendSearchInput" class="zine-input text-xs py-1.5" placeholder="Search Earth-1 news (e.g. India, Cricket, AI, Gold)..." />
+            <button type="submit" class="zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0">🔍 Browse</button>
+          </form>
+          <div id="browserAnswerBox" class="hidden mb-3 border-2 border-zinc-900 rounded-xl bg-sky-50 p-3 text-xs leading-relaxed"></div>
+          <div id="globalTrendsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- Earth-2 Trash AI -->
+        <div class="zine-card p-3.5">
+          <div class="flex items-center justify-between mb-1.5">
+            <h3 class="font-black text-sm uppercase">🤖 Earth-2 Trash AI</h3>
+            <span class="badge badge-epic">Explain • Predict • Value</span>
+          </div>
+          <form id="aiForm" class="flex gap-2 mb-2">
+            <input id="aiInput" class="zine-input text-xs py-1.5" placeholder="Ask about any news, trash item, or prediction..." />
+            <button type="submit" class="zine-btn bg-amber-300 text-xs px-3 py-1.5 shrink-0">✨ Ask AI</button>
+          </form>
+          <div id="aiResponseBox" class="hidden border-2 border-dashed border-zinc-900 rounded-xl bg-amber-50 p-2.5 text-xs leading-relaxed"></div>
+        </div>
+
+        <!-- Power Conflict Meter -->
+        <div class="zine-card p-3.5">
+          <h3 class="font-black text-sm uppercase mb-1">⚔️ Power Conflict Meter</h3>
+          <p class="text-xs text-zinc-600 mb-2">Rich vs. Poor vs. Rebels—push your faction to shift Earth-2 power.</p>
+          <div class="w-full h-5 border-2 border-zinc-900 rounded-full overflow-hidden flex mb-2.5">
+            <div id="barElites" class="bg-amber-400 h-full transition-all" style="width:40%;"></div>
+            <div id="barWorkers" class="bg-emerald-400 h-full transition-all" style="width:35%;"></div>
+            <div id="barRebels" class="bg-rose-400 h-full transition-all" style="width:25%;"></div>
+          </div>
+          <div class="flex flex-wrap gap-2 text-xs font-mono-z mb-2.5">
+            <span>👑 Elites: <strong id="pctElites">40%</strong></span>
+            <span>🛠️ Workers: <strong id="pctWorkers">35%</strong></span>
+            <span>🔥 Rebels: <strong id="pctRebels">25%</strong></span>
+          </div>
+          <div class="grid grid-cols-3 gap-2">
+            <button class="conflict-btn zine-btn bg-amber-300 text-[11px] py-1.5" data-faction="elites">Back Elites</button>
+            <button class="conflict-btn zine-btn bg-emerald-300 text-[11px] py-1.5" data-faction="workers">Back Workers</button>
+            <button class="conflict-btn zine-btn bg-rose-300 text-[11px] py-1.5" data-faction="rebels">Back Rebels</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Subpanel: Hierarchy -->
+      <div id="soc-hierarchy" class="subpanel">
+        <div class="zine-card p-3.5 flex flex-col gap-2">
+          <h3 class="font-black text-sm uppercase mb-1">🔺 Earth-2 Class Pyramid</h3>
+          <div class="p-2.5 rounded-xl border-2 border-zinc-900 bg-amber-100 text-xs">
+            <strong>👑 Sky-Bin Elites (T₹50,000+)</strong> — Own rare Earth-1 drops, run the portal auctions, decide what is "holy trash."
+          </div>
+          <div class="p-2.5 rounded-xl border-2 border-zinc-900 bg-blue-100 text-xs">
+            <strong>🏛️ Scrap Ministers (T₹10,000+)</strong> — Collect fake taxes, run Trash Courts, invent rituals without any constitution.
+          </div>
+          <div class="p-2.5 rounded-xl border-2 border-zinc-900 bg-emerald-100 text-xs">
+            <strong>🛠️ Bin Artisans (T₹500+)</strong> — Repair broken gadgets, trade memes, raise families in mid-tier dump sectors.
+          </div>
+          <div class="p-2.5 rounded-xl border-2 border-zinc-900 bg-zinc-200 text-xs">
+            <strong>⛏️ Ash-Pit Workers (&lt;T₹500)</strong> — Dig through daily portal drops and push for rebellion against hoarding.
+          </div>
+        </div>
+      </div>
+
+      <!-- Subpanel: Lore -->
+      <div id="soc-lore" class="subpanel">
+        <div class="zine-card p-3.5 flex flex-col gap-2 text-xs leading-relaxed">
+          <h3 class="font-black text-sm uppercase">📜 Earth-2 Rules (No Constitution)</h3>
+          <p><strong>1. Origin:</strong> Everything—and even the citizens—were thrown from Earth-1 through the 24-hour portal.</p>
+          <p><strong>2. Economy:</strong> 100% fake <strong>Trash Rupees (T₹)</strong>. Zero real money, zero risk, pure social play.</p>
+          <p><strong>3. Society:</strong> Trash Gods, ideologies, families, leaders, celebrities, science, and art—all built from leftovers.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 4: CHAT ==================== -->
+    <section id="tab-chat" class="tab-panel">
+      <div class="flex gap-1.5 mb-3">
+        <button class="chat-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5" data-chat="global">🌍 Global Chat</button>
+        <button class="chat-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5" data-chat="dm">🔒 Personal DM</button>
+      </div>
+
+      <!-- Global Chat -->
+      <div id="chat-global" class="subpanel active zine-card p-3.5">
+        <div id="globalChatList" class="h-64 overflow-y-auto flex flex-col gap-2 mb-3 pr-1"></div>
+        <div class="flex gap-1.5 mb-2 flex-wrap">
+          <button class="quick-chat-btn zine-btn bg-amber-100 text-[10px] px-2 py-1" data-msg="Hey I need T₹10 for chai ☕">Ask T₹10</button>
+          <button class="quick-chat-btn zine-btn bg-zinc-100 text-[10px] px-2 py-1" data-msg="What dropped in the portal today? 🌀">Portal?</button>
+          <button class="quick-chat-btn zine-btn bg-rose-100 text-[10px] px-2 py-1" data-msg="😂🗑️🔥">😂🗑️🔥</button>
+        </div>
+        <form id="globalChatForm" class="flex gap-2">
+          <input id="globalChatInput" class="zine-input text-xs py-2" placeholder="Say something in Earth-2 Global Chat..." />
+          <button type="submit" class="zine-btn bg-zinc-900 text-white text-xs px-4 shrink-0">Send</button>
+        </form>
+      </div>
+
+      <!-- Personal DM -->
+      <div id="chat-dm" class="subpanel zine-card p-3.5">
+        <div class="flex gap-2 mb-2.5">
+          <input id="dmPeerInput" class="zine-input text-xs py-1.5" placeholder="Enter citizen name to DM (e.g. REWA-99)..." />
+          <button id="openDmBtn" class="zine-btn bg-amber-300 text-xs px-3 shrink-0">Open DM</button>
+        </div>
+        <div id="dmHeader" class="text-[11px] font-mono-z font-bold text-zinc-600 mb-2">Select a citizen or click DM in Global Chat.</div>
+        <div id="dmChatList" class="h-56 overflow-y-auto flex flex-col gap-2 mb-3 pr-1 bg-zinc-50 border border-zinc-300 rounded-xl p-2"></div>
+        <form id="dmChatForm" class="flex gap-2">
+          <input id="dmChatInput" class="zine-input text-xs py-2" placeholder="Write a private message..." />
+          <button type="submit" class="zine-btn bg-emerald-400 text-zinc-950 text-xs px-4 shrink-0">Send DM</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 5: VAULT & FAMILY ==================== -->
+    <section id="tab-vault" class="tab-panel">
+      <div class="flex gap-1.5 mb-3 overflow-x-auto">
+        <button class="vault-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0" data-vault="items">💰 Earn &amp; Items</button>
+        <button class="vault-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0" data-vault="profile">🪪 Profile &amp; Personality</button>
+        <button class="vault-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0" data-vault="family">👨‍👩‍👧 Family Tree</button>
+      </div>
+
+      <!-- Vault Items -->
+      <div id="vault-items" class="subpanel active zine-card p-3.5 flex flex-col gap-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <div class="text-xs text-zinc-500 font-mono-z">FAKE BALANCE</div>
+            <div id="vaultBalance" class="text-2xl font-black text-emerald-700">T₹500</div>
+          </div>
+          <button id="claimBonusBtn" class="zine-btn bg-amber-300 hover:bg-amber-400 text-xs px-3 py-2">🎁 Claim Free +T₹100</button>
+        </div>
+        <h4 class="font-bold text-xs uppercase border-b border-zinc-300 pb-1">Your Owned Items</h4>
+        <div id="vaultItemsList" class="flex flex-col gap-2"></div>
+      </div>
+
+      <!-- Profile & Personality -->
+      <div id="vault-profile" class="subpanel zine-card p-3.5 flex flex-col gap-2.5">
+        <h3 class="font-black text-sm uppercase">🪪 Earth-2 Citizen Profile</h3>
+        <div class="border-2 border-dashed border-zinc-900 rounded-xl bg-sky-50 p-2.5 flex items-center justify-between gap-2 flex-wrap">
+          <div class="text-xs">
+            <div class="font-bold" id="profileAuthStatus">Not signed in with Google</div>
+            <div class="text-[10px] font-mono-z text-zinc-600" id="profileAuthEmail">Guest Citizen (Local Device)</div>
+          </div>
+          <button type="button" id="profileGoogleBtn" class="zine-btn bg-white hover:bg-zinc-100 text-xs px-3 py-1.5 flex items-center gap-1.5">
+            <span class="font-black text-blue-600">G</span> <span id="profileAuthBtnLabel">Sign in with Google</span>
+          </button>
+        </div>
+        <input id="profileNameInput" class="zine-input text-xs" placeholder="Unique Citizen Name" />
+        <select id="profilePersonality" class="zine-input text-xs">
+          <option value="The Bin Trader">The Bin Trader</option>
+          <option value="The Hoarder">The Hoarder</option>
+          <option value="The Scrap Philosopher">The Scrap Philosopher</option>
+          <option value="The No-Rule Rebel">The No-Rule Rebel</option>
+        </select>
+        <select id="profileIdeology" class="zine-input text-xs">
+          <option value="Portalism">Portalism</option>
+          <option value="Scrap Socialism">Scrap Socialism</option>
+          <option value="Hoard Capitalism">Hoard Capitalism</option>
+          <option value="Zero-Rule Nihilism">Zero-Rule Nihilism</option>
+        </select>
+        <button type="button" id="saveProfileBtn" class="zine-btn bg-emerald-400 text-xs py-2">Save Citizen Profile</button>
+      </div>
+
+      <!-- Family Tree -->
+      <div id="vault-family" class="subpanel zine-card p-3.5 flex flex-col gap-3">
+        <h3 class="font-black text-sm uppercase">👨‍👩‍👧 Earth-2 Family Tree</h3>
+        <form id="familyForm" class="flex gap-2 flex-wrap">
+          <input id="famNameInput" class="zine-input text-xs flex-1 min-w-[120px]" placeholder="Member Name" />
+          <select id="famRelationInput" class="zine-input text-xs w-32">
+            <option value="Spouse">Spouse</option>
+            <option value="Child">Child</option>
+            <option value="Parent">Parent</option>
+            <option value="Sibling">Sibling</option>
+            <option value="Clan Elder">Clan Elder</option>
+          </select>
+          <button type="submit" class="zine-btn bg-emerald-400 text-xs px-3 py-1.5">Add</button>
+        </form>
+        <div class="flex gap-2">
+          <button id="marryBtn" class="zine-btn bg-pink-200 text-xs px-3 py-1.5 flex-1">💍 Marry (Announce)</button>
+          <button id="birthBtn" class="zine-btn bg-sky-200 text-xs px-3 py-1.5 flex-1">👶 Give Birth (Announce)</button>
+        </div>
+        <div id="familyList" class="flex flex-col gap-1.5"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Mandatory Google Sign-In Gate Modal -->
+  <div id="googleModal" class="fixed inset-0 z-50 bg-[#f6f1e6]/95 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="zine-card w-full max-w-sm p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h3 class="font-black text-base uppercase flex items-center gap-2">
+          <span class="w-7 h-7 rounded-full border-2 border-zinc-900 bg-white flex items-center justify-center text-blue-600 font-black">G</span>
+          Sign in Required
+        </h3>
+        <button id="closeGoogleModalBtn" class="zine-btn bg-zinc-100 text-xs px-2 py-0.5 hidden">✕</button>
+      </div>
+      <p class="text-xs text-zinc-600 leading-relaxed">
+        Every citizen on <strong>Earth-2</strong> must sign in with a Google account to enter the Feed, World Market, Chat, and Family Tree.
+        <em>(Local test mode active — connect Firebase Auth keys later for live OAuth.)</em>
+      </p>
+      <form id="googleMockForm" class="flex flex-col gap-2">
+        <input id="googleNameInput" class="zine-input text-xs" placeholder="Google Display Name (e.g. Rahul Sharma)" required />
+        <input id="googleEmailInput" type="email" class="zine-input text-xs" placeholder="Gmail Address (e.g. rahul@gmail.com)" required />
+        <button type="submit" class="zine-btn bg-blue-500 hover:bg-blue-600 text-white text-xs py-2.5 uppercase tracking-wide">Continue with Google</button>
+      </form>
+      <button id="googleSignOutBtn" class="zine-btn bg-rose-100 text-rose-700 text-xs py-1.5 hidden">Sign Out</button>
+    </div>
+  </div>
+
+  <script>
+    const LS_KEY = "tth_earth2_clean_v1";
+
+    const DEFAULT_TRENDS = [
+      { id: "tr1", emoji: "🤖", tag: "#AI_Hype", title: "AI Agents Debate Who Owns the Internet", heat: "HOT", price: 1200, note: "Earth-1 tech hype leaking into Earth-2." },
+      { id: "tr2", emoji: "🏏", tag: "#MatchFever", title: "Late-Night Cricket Thriller Breaks Sleep Schedules", heat: "HOT", price: 650, note: "Broken remotes and chai cups flying through the portal." },
+      { id: "tr3", emoji: "💸", tag: "#Inflation", title: "Chai & Samosa Prices Spark Street Debates", heat: "RISING", price: 450, note: "Coins feel lighter on both Earth-1 and Earth-2." },
+      { id: "tr4", emoji: "🚀", tag: "#MarsRace", title: "New Moon & Mars Colony Promises Delayed Again", heat: "RISING", price: 25000, note: "Unfulfilled space deeds drop as Legendary trash." }
+    ];
+
+    const OFFICIAL_MARKET = [
+      { id: "m1", name: "Bent Paperclip", emoji: "📎", price: 1, rarity: "Common", stock: "Unlimited", source: "official" },
+      { id: "m2", name: "Cutting Chai Cup", emoji: "☕", price: 10, rarity: "Common", stock: "Unlimited", source: "official" },
+      { id: "m3", name: "Broken Umbrella", emoji: "☂️", price: 120, rarity: "Uncommon", stock: "12 left", source: "official" },
+      { id: "m4", name: "Second-Hand Bicycle", emoji: "🚲", price: 2400, rarity: "Rare", stock: "5 left", source: "official" },
+      { id: "m5", name: "Grounded Aeroplane", emoji: "✈️", price: 85000, rarity: "Epic", stock: "2 left", source: "official" },
+      { id: "m6", name: "Moon Plot Deed (Fake)", emoji: "🌙", price: 500000, rarity: "Legendary", stock: "1 left", source: "official" }
+    ];
+
+    const defaultState = {
+      balance: 500,
+      nickname: "CITIZEN-" + Math.floor(100 + Math.random() * 899),
+      authUser: null,
+      personality: "The Bin Trader",
+      ideology: "Portalism",
+      throwType: "abstract",
+      conflict: { elites: 40, workers: 35, rebels: 25 },
+      posts: [
+        {
+          id: "p1",
+          author: "INDORE-1",
+          type: "abstract",
+          text: "Throwing away my 3 AM overthinking. Welcome to Earth-2 where there is no constitution!",
+          value: 40,
+          itemName: "3 AM Overthinking",
+          itemEmoji: "🧠",
+          rarity: "Common",
+          likes: 3,
+          comments: [{ author: "REWA-99", text: "Same here bro 😂" }],
+          createdAt: Date.now() - 3600000
+        }
+      ],
+      userMarketItems: [],
+      ownedItems: [{ id: "o1", name: "Empty Plastic Bottle", emoji: "🧴", price: 5, rarity: "Common" }],
+      globalChat: [
+        { id: "c1", author: "REWA-99", text: "Anyone online from Indore? Portal opens soon!", ts: Date.now() - 1200000 },
+        { id: "c2", author: "INDORE-1", text: "Yes! Hey I need T₹10 for chai ☕", ts: Date.now() - 600000 }
+      ],
+      dms: {},
+      family: [{ name: "Elder Scrap", relation: "Clan Elder" }],
+      nextPortalMs: Date.now() + 24 * 60 * 60 * 1000
+    };
+
+    let state = loadState();
+    let liveTrends = [...DEFAULT_TRENDS];
+    let marketSrcFilter = "all";
+    let activeDmPeer = "";
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(LS_KEY);
+        if (!raw) return structuredClone(defaultState);
+        return { ...structuredClone(defaultState), ...JSON.parse(raw) };
+      } catch (e) {
+        return structuredClone(defaultState);
+      }
+    }
+
+    function saveState() {
+      try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+
+    function fmtTR(n) {
+      return "T₹" + Number(n || 0).toLocaleString("en-IN");
+    }
+
+    let toastTimer = null;
+    function toast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("opacity-0");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add("opacity-0"), 2200);
+    }
+
+    function estimateValue(text, type) {
+      const t = (text || "").toLowerCase();
+      let price = type === "physical" ? 80 : 35;
+      let emoji = type === "physical" ? "📦" : "💭";
+      let rarity = "Common";
+
+      if (/aeroplane|airplane|plane|jet|helicopter/.test(t)) {
+        price = 85000; emoji = "✈️"; rarity = "Epic";
+      } else if (/moon|mars|rocket|satellite|planet|earth/.test(t)) {
+        price = 250000; emoji = "🚀"; rarity = "Legendary";
+      } else if (/gold|diamond|car|tesla|iphone|house|mansion/.test(t)) {
+        price = 18000; emoji = "💎"; rarity = "Rare";
+      } else if (/bike|bicycle|laptop|phone|tv|watch/.test(t)) {
+        price = 3200; emoji = "🚲"; rarity = "Rare";
+      } else if (/ai|crypto|news|viral|trend|india|cricket/.test(t)) {
+        price = 950; emoji = "🌐"; rarity = "Uncommon";
+      } else if (/chai|tea|samosa|coffee|cup|pen|paperclip/.test(t)) {
+        price = 15; emoji = "☕"; rarity = "Common";
+      } else if (/love|heart|regret|stress|exam|overthink|sleep/.test(t)) {
+        price = 120; emoji = "🧠"; rarity = "Uncommon";
+      } else if (t.length > 40) {
+        price += 60; rarity = "Uncommon";
+      }
+      return { price, emoji, rarity };
+    }
+
+    function getRarityClass(rarity) {
+      const r = String(rarity || "common").toLowerCase();
+      if (r === "legendary") return "badge-legend";
+      if (r === "epic") return "badge-epic";
+      if (r === "rare") return "badge-rare";
+      if (r === "uncommon") return "badge-uncommon";
+      return "badge-common";
+    }
+
+    function getClassLabel(bal) {
+      if (bal >= 50000) return "Sky-Bin Elite";
+      if (bal >= 10000) return "Scrap Minister";
+      if (bal >= 500) return "Bin Artisan";
+      return "Ash-Pit Worker";
+    }
+
+    function updateHeader() {
+      document.getElementById("hdrBalance").textContent = fmtTR(state.balance);
+      document.getElementById("vaultBalance").textContent = fmtTR(state.balance);
+      document.getElementById("hdrClass").textContent = getClassLabel(state.balance);
+
+      const authLbl = document.getElementById("hdrAuthLabel");
+      const pStatus = document.getElementById("profileAuthStatus");
+      const pEmail = document.getElementById("profileAuthEmail");
+      const pBtnLbl = document.getElementById("profileAuthBtnLabel");
+      const signOutBtn = document.getElementById("googleSignOutBtn");
+
+      if (state.authUser) {
+        authLbl.textContent = state.authUser.name.split(" ")[0];
+        pStatus.textContent = `Signed in as ${state.authUser.name}`;
+        pEmail.textContent = state.authUser.email;
+        pBtnLbl.textContent = "Switch Account";
+        signOutBtn.classList.remove("hidden");
+      } else {
+        authLbl.textContent = "Sign in";
+        pStatus.textContent = "Not signed in with Google";
+        pEmail.textContent = "Sign in required";
+        pBtnLbl.textContent = "Sign in with Google";
+        signOutBtn.classList.add("hidden");
+      }
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll(".tab-panel").forEach((p) => p.classList.remove("active"));
+      const target = document.getElementById("tab-" + tab);
+      if (target) target.classList.add("active");
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.className = b.dataset.tab === tab
+          ? "tab-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0"
+          : "tab-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0";
+      });
+      if (tab === "feed") renderFeed();
+      if (tab === "market") renderMarket();
+      if (tab === "society") renderSociety();
+      if (tab === "chat") { renderGlobalChat(); renderDmChat(); }
+      if (tab === "vault") { renderVault(); renderFamily(); }
+    }
+
+    function renderFeed() {
+      const box = document.getElementById("feedList");
+      box.innerHTML = state.posts.map((p) => `
+        <article class="zine-card p-3.5 flex flex-col gap-2">
+          <div class="flex items-center justify-between gap-2 flex-wrap">
+            <div class="flex items-center gap-2">
+              <span class="text-lg">${p.itemEmoji || "🗑️"}</span>
+              <strong class="text-xs font-mono-z">${esc(p.author)}</strong>
+              <span class="badge ${getRarityClass(p.rarity)}">${esc(p.rarity || "Common")}</span>
+            </div>
+            <span class="font-mono-z text-xs font-bold text-emerald-700">${fmtTR(p.value || 10)}</span>
+          </div>
+          <p class="text-sm leading-snug">${esc(p.text)}</p>
+          <div class="flex items-center gap-2 flex-wrap pt-1 border-t border-zinc-200">
+            <button class="like-btn zine-btn bg-amber-100 text-[11px] px-2 py-1" data-id="${p.id}">👍 Same (${p.likes || 0})</button>
+            <button class="tip-btn zine-btn bg-emerald-100 text-[11px] px-2 py-1" data-id="${p.id}">💸 Tip T₹10</button>
+          </div>
+          <div class="flex flex-col gap-1 mt-1">
+            ${(p.comments || []).map((c) => `<div class="text-xs bg-zinc-100 rounded-lg px-2.5 py-1"><strong>${esc(c.author)}:</strong> ${esc(c.text)}</div>`).join("")}
+            <form class="comment-form flex gap-1.5 mt-1" data-id="${p.id}">
+              <input class="zine-input text-xs py-1" placeholder="Write a comment..." />
+              <button class="zine-btn bg-zinc-900 text-white text-[11px] px-2.5">Post</button>
+            </form>
+          </div>
+        </article>
+      `).join("");
+
+      box.querySelectorAll(".like-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const p = state.posts.find((x) => x.id === b.dataset.id);
+          if (p) { p.likes = (p.likes || 0) + 1; saveState(); renderFeed(); }
+        });
+      });
+      box.querySelectorAll(".tip-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          if (state.balance < 10) return toast("Not enough T₹! Claim free bonus in Vault.");
+          state.balance -= 10;
+          saveState(); updateHeader(); toast("Sent fake T₹10 tip!");
+        });
+      });
+      box.querySelectorAll(".comment-form").forEach((f) => {
+        f.addEventListener("submit", (e) => {
+          e.preventDefault();
+          const inp = f.querySelector("input");
+          const txt = inp.value.trim();
+          if (!txt) return;
+          const p = state.posts.find((x) => x.id === f.dataset.id);
+          if (p) {
+            p.comments = p.comments || [];
+            p.comments.push({ author: state.nickname, text: txt });
+            saveState(); renderFeed();
+          }
+        });
+      });
+    }
+
+    function renderMarket() {
+      const grid = document.getElementById("marketGrid");
+      const q = (document.getElementById("marketSearch").value || "").toLowerCase();
+      const sort = document.getElementById("marketSort").value;
+      let items = [...state.userMarketItems, ...OFFICIAL_MARKET];
+      if (marketSrcFilter === "user") items = items.filter((i) => i.source === "user");
+      if (marketSrcFilter === "official") items = items.filter((i) => i.source !== "user");
+      if (q) items = items.filter((i) => i.name.toLowerCase().includes(q));
+      if (sort === "price-asc") items.sort((a, b) => a.price - b.price);
+      if (sort === "price-desc") items.sort((a, b) => b.price - a.price);
+
+      grid.innerHTML = items.length ? items.map((i) => `
+        <div class="zine-card p-3 flex flex-col justify-between gap-2">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-2xl">${i.emoji || "🗑️"}</span>
+              <span class="badge ${i.source === "user" ? "badge-new" : getRarityClass(i.rarity)}">
+                ${i.source === "user" ? "USER THROWN" : esc(i.rarity)}
+              </span>
+            </div>
+            <h4 class="font-extrabold text-sm mt-1.5">${esc(i.name)}</h4>
+            <div class="text-[11px] font-mono-z text-zinc-500">Stock: ${esc(i.stock || "1 left")}</div>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-zinc-200">
+            <span class="font-mono-z font-black text-emerald-700">${fmtTR(i.price)}</span>
+            <button class="buy-btn zine-btn bg-amber-300 hover:bg-amber-400 text-xs px-3 py-1" data-id="${i.id}">Buy</button>
+          </div>
+        </div>
+      `).join("") : `<div class="zine-card p-6 text-center text-xs font-mono-z text-zinc-500 col-span-full">No matching items found.</div>`;
+
+      grid.querySelectorAll(".buy-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const item = [...state.userMarketItems, ...OFFICIAL_MARKET].find((x) => x.id === b.dataset.id);
+          if (!item) return;
+          if (state.balance < item.price) return toast(`Need ${fmtTR(item.price)}! Claim bonus in Vault.`);
+          state.balance -= item.price;
+          state.ownedItems.unshift({ id: "o_" + Date.now(), name: item.name, emoji: item.emoji, price: item.price, rarity: item.rarity });
+          saveState(); updateHeader(); toast(`Bought ${item.name}!`);
+        });
+      });
+    }
+
+    function renderSociety() {
+      const tg = document.getElementById("globalTrendsGrid");
+      tg.innerHTML = liveTrends.map((t) => `
+        <div class="border-2 border-zinc-900 rounded-xl bg-amber-50/40 p-2.5 flex flex-col gap-1.5">
+          <div class="flex justify-between items-center">
+            <strong class="text-xs">${t.emoji} ${esc(t.tag)}</strong>
+            <span class="badge badge-new">${esc(t.heat)}</span>
+          </div>
+          <div class="text-xs font-bold leading-snug">${esc(t.title)}</div>
+          <div class="flex flex-wrap gap-1 pt-1">
+            <button class="drop-trend-btn zine-btn bg-amber-300 text-[10px] px-2 py-0.5" data-id="${t.id}">🌀 Drop (${fmtTR(t.price)})</button>
+            <button class="react-trend-btn zine-btn bg-white text-[10px] px-1.5 py-0.5" data-mode="question" data-id="${t.id}">❓</button>
+            <button class="react-trend-btn zine-btn bg-white text-[10px] px-1.5 py-0.5" data-mode="predict" data-id="${t.id}">🔮</button>
+            <button class="react-trend-btn zine-btn bg-white text-[10px] px-1.5 py-0.5" data-mode="interpret" data-id="${t.id}">🧠</button>
+          </div>
+        </div>
+      `).join("");
+
+      tg.querySelectorAll(".drop-trend-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const t = liveTrends.find((x) => x.id === b.dataset.id);
+          if (!t) return;
+          state.userMarketItems.unshift({ id: "u_" + Date.now(), name: t.title.slice(0, 36), emoji: t.emoji, price: t.price, rarity: "Rare", stock: "1 left", source: "user" });
+          state.posts.unshift({ id: "p_" + Date.now(), author: "PORTAL", text: `🌀 Earth-1 Trend dropped: "${t.title}"`, value: t.price, itemEmoji: t.emoji, rarity: "Rare", likes: 0, comments: [] });
+          saveState(); switchTab("market"); toast(`Dropped ${t.tag} into World Market!`);
+        });
+      });
+
+      tg.querySelectorAll(".react-trend-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const t = liveTrends.find((x) => x.id === b.dataset.id);
+          if (!t) return;
+          const map = {
+            question: `❓ QUESTION on "${t.title}": Why is Earth-1 obsessed with this?`,
+            predict: `🔮 PREDICTION on "${t.title}": This turns into Earth-2 trash worth ${fmtTR(t.price)} soon!`,
+            interpret: `🧠 INTERPRETATION on "${t.title}": Classic Earth-1 hype cycle.`
+          };
+          state.balance += 10;
+          state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, text: map[b.dataset.mode], value: t.price, itemEmoji: t.emoji, rarity: "Uncommon", likes: 0, comments: [] });
+          saveState(); updateHeader(); switchTab("feed"); toast("Posted to Feed (+T₹10)!");
+        });
+      });
+
+      const c = state.conflict;
+      const total = c.elites + c.workers + c.rebels || 1;
+      const pe = Math.round((c.elites / total) * 100);
+      const pw = Math.round((c.workers / total) * 100);
+      const pr = Math.max(0, 100 - pe - pw);
+      document.getElementById("barElites").style.width = pe + "%";
+      document.getElementById("barWorkers").style.width = pw + "%";
+      document.getElementById("barRebels").style.width = pr + "%";
+      document.getElementById("pctElites").textContent = pe + "%";
+      document.getElementById("pctWorkers").textContent = pw + "%";
+      document.getElementById("pctRebels").textContent = pr + "%";
+    }
+
+    function renderGlobalChat() {
+      const box = document.getElementById("globalChatList");
+      box.innerHTML = state.globalChat.map((m) => `
+        <div class="bg-zinc-100 border border-zinc-300 rounded-xl px-2.5 py-1.5 text-xs flex items-start justify-between gap-2">
+          <div><strong class="font-mono-z text-[11px]">${esc(m.author)}:</strong> ${esc(m.text)}</div>
+          ${m.author !== state.nickname ? `<button class="dm-jump-btn text-[10px] font-bold text-blue-600 underline shrink-0" data-peer="${esc(m.author)}">DM</button>` : ""}
+        </div>
+      `).join("");
+      box.scrollTop = box.scrollHeight;
+      box.querySelectorAll(".dm-jump-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          activeDmPeer = b.dataset.peer;
+          document.getElementById("dmPeerInput").value = activeDmPeer;
+          document.querySelector('[data-chat="dm"]').click();
+          renderDmChat();
+        });
+      });
+    }
+
+    function renderDmChat() {
+      const hdr = document.getElementById("dmHeader");
+      const box = document.getElementById("dmChatList");
+      if (!activeDmPeer) {
+        hdr.textContent = "Enter a citizen name above or click DM in Global Chat.";
+        box.innerHTML = `<div class="text-xs text-zinc-400 text-center py-6">No DM selected.</div>`;
+        return;
+      }
+      hdr.textContent = `Private DM with: ${activeDmPeer}`;
+      const list = state.dms[activeDmPeer] || [];
+      box.innerHTML = list.length ? list.map((m) => `
+        <div class="text-xs px-2.5 py-1.5 rounded-xl border border-zinc-300 ${m.author === state.nickname ? "bg-emerald-100 self-end" : "bg-white self-start"}">
+          <strong>${esc(m.author)}:</strong> ${esc(m.text)}
+        </div>
+      `).join("") : `<div class="text-xs text-zinc-400 text-center py-6">Say hi to ${esc(activeDmPeer)}!</div>`;
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function renderVault() {
+      const list = document.getElementById("vaultItemsList");
+      list.innerHTML = state.ownedItems.length ? state.ownedItems.map((it) => `
+        <div class="border-2 border-zinc-900 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+          <div><strong>${it.emoji || "🗑️"} ${esc(it.name)}</strong> <span class="text-zinc-500">(${fmtTR(it.price)})</span></div>
+          <button class="sell-btn zine-btn bg-amber-200 text-[10px] px-2 py-1" data-id="${it.id}">Sell</button>
+        </div>
+      `).join("") : `<div class="text-xs text-zinc-500">You don't own any items yet.</div>`;
+
+      list.querySelectorAll(".sell-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          const idx = state.ownedItems.findIndex((x) => x.id === b.dataset.id);
+          if (idx === -1) return;
+          const [it] = state.ownedItems.splice(idx, 1);
+          state.balance += it.price || 10;
+          saveState(); updateHeader(); renderVault(); toast(`Sold ${it.name} for ${fmtTR(it.price)}!`);
+        });
+      });
+
+      document.getElementById("profileNameInput").value = state.nickname;
+      document.getElementById("profilePersonality").value = state.personality;
+      document.getElementById("profileIdeology").value = state.ideology;
+    }
+
+    function renderFamily() {
+      const box = document.getElementById("familyList");
+      box.innerHTML = state.family.map((f) => `
+        <div class="border border-zinc-300 bg-zinc-50 rounded-xl px-3 py-2 text-xs flex justify-between">
+          <strong>${esc(f.name)}</strong>
+          <span class="badge badge-common">${esc(f.relation)}</span>
+        </div>
+      `).join("");
+    }
+
+    async function fetchLiveTrends(q = "") {
+      const badge = document.getElementById("trendSyncBadge");
+      const ansBox = document.getElementById("browserAnswerBox");
+      badge.textContent = "UPDATING...";
+
+      if (q) {
+        ansBox.classList.remove("hidden");
+        ansBox.innerHTML = `<div class="font-mono-z text-[11px] text-zinc-600">Searching Earth-1 for <strong>"${esc(q)}"</strong>...</div>`;
+        try {
+          const wikiRes = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(q)}`);
+          if (wikiRes.ok) {
+            const w = await wikiRes.json();
+            if (w.extract) {
+              const est = estimateValue(w.title || q, "abstract");
+              ansBox.innerHTML = `
+                <div class="flex items-start justify-between gap-2 mb-1">
+                  <strong class="text-xs uppercase font-black">🌐 Earth-1 Answer: ${esc(w.title || q)}</strong>
+                  <span class="badge badge-rare">WIKI</span>
+                </div>
+                <p class="text-xs text-zinc-800 mb-2">${esc(w.extract)}</p>
+                <div class="flex flex-wrap gap-1.5">
+                  <button id="dropAnsBtn" class="zine-btn bg-amber-300 text-[10px] px-2.5 py-1">🌀 Drop as Trash (${fmtTR(est.price)})</button>
+                  <button id="postAnsBtn" class="zine-btn bg-white text-[10px] px-2.5 py-1">📢 Share to Feed (+T₹10)</button>
+                </div>
+              `;
+              document.getElementById("dropAnsBtn").onclick = () => {
+                state.userMarketItems.unshift({ id: "u_" + Date.now(), name: (w.title || q).slice(0, 34), emoji: est.emoji, price: est.price, rarity: est.rarity, stock: "1 left", source: "user" });
+                state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, text: `🌐 From Earth-1 Browser — "${w.title || q}": ${w.extract.slice(0, 140)}...`, value: est.price, itemEmoji: est.emoji, rarity: est.rarity, likes: 0, comments: [] });
+                saveState(); switchTab("market"); toast(`Dropped ${w.title || q} into Market!`);
+              };
+              document.getElementById("postAnsBtn").onclick = () => {
+                state.balance += 10;
+                state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, text: `🔍 Searched "${q}" on Earth-1 Browser: ${w.extract.slice(0, 160)}...`, value: est.price, itemEmoji: "🌐", rarity: "Uncommon", likes: 0, comments: [] });
+                saveState(); updateHeader(); switchTab("feed"); toast("Shared answer to Feed (+T₹10)!");
+              };
+            } else {
+              throw new Error("no extract");
+            }
+          } else {
+            throw new Error("wiki miss");
+          }
+        } catch (err) {
+          const est = estimateValue(q, "abstract");
+          ansBox.innerHTML = `
+            <div class="font-bold text-xs mb-1">🌐 Earth-1 Signal: "${esc(q)}"</div>
+            <p class="text-xs text-zinc-700">Live encyclopedia answer wasn't available right now, so Earth-2 estimates <strong>"${esc(q)}"</strong> as <strong>${est.rarity}</strong> trash worth about <strong>${fmtTR(est.price)}</strong>.</p>
+          `;
+        }
+      } else {
+        ansBox.classList.add("hidden");
+      }
+
+      try {
+        const rss = q
+          ? `https://news.google.com/rss/search?q=${encodeURIComponent(q)}&hl=en-IN&gl=IN&ceid=IN:en`
+          : `https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en`;
+        const res = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(rss)}`);
+        if (!res.ok) throw new Error("fail");
+        const data = await res.json();
+        const items = (data.items || []).slice(0, 4);
+        if (!items.length) throw new Error("empty");
+        liveTrends = items.map((it, idx) => {
+          const title = String(it.title || "").replace(/\s+-\s+[^-]+$/, "").trim();
+          const est = estimateValue(title, "abstract");
+          return { id: "live_" + idx, emoji: est.emoji, tag: "#" + (q || title.split(" ")[0] || "NEWS").replace(/[^a-zA-Z0-9]/g, "").slice(0, 10), title, heat: "LIVE", price: est.price, note: "Live Earth-1 news" };
+        });
+        badge.textContent = "LIVE FEED";
+      } catch (e) {
+        liveTrends = q ? [{ id: "loc_" + Date.now(), emoji: "🔍", tag: "#" + q.slice(0, 10), title: `Earth-1 Signal: ${q}`, heat: "LOCAL", price: estimateValue(q, "abstract").price, note: "Offline fallback" }, ...DEFAULT_TRENDS.slice(0, 3)] : [...DEFAULT_TRENDS];
+        badge.textContent = "CURATED";
+      }
+      renderSociety();
+    }
+
+    // Event bindings
+    document.querySelectorAll(".tab-btn").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
+    document.querySelectorAll(".soc-tab-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#tab-society .subpanel").forEach((p) => p.classList.remove("active"));
+        document.getElementById("soc-" + b.dataset.soc).classList.add("active");
+        document.querySelectorAll(".soc-tab-btn").forEach((x) => {
+          x.className = x === b ? "soc-tab-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0" : "soc-tab-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0";
+        });
+      });
+    });
+    document.querySelectorAll(".chat-sub-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#tab-chat .subpanel").forEach((p) => p.classList.remove("active"));
+        document.getElementById("chat-" + b.dataset.chat).classList.add("active");
+        document.querySelectorAll(".chat-sub-btn").forEach((x) => {
+          x.className = x === b ? "chat-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5" : "chat-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5";
+        });
+      });
+    });
+    document.querySelectorAll(".vault-sub-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll("#tab-vault .subpanel").forEach((p) => p.classList.remove("active"));
+        document.getElementById("vault-" + b.dataset.vault).classList.add("active");
+        document.querySelectorAll(".vault-sub-btn").forEach((x) => {
+          x.className = x === b ? "vault-sub-btn zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5 shrink-0" : "vault-sub-btn zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5 shrink-0";
+        });
+      });
+    });
+
+    document.getElementById("typeAbstractBtn").addEventListener("click", () => {
+      state.throwType = "abstract";
+      document.getElementById("typeAbstractBtn").className = "zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5";
+      document.getElementById("typePhysicalBtn").className = "zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5";
+    });
+    document.getElementById("typePhysicalBtn").addEventListener("click", () => {
+      state.throwType = "physical";
+      document.getElementById("typePhysicalBtn").className = "zine-btn bg-zinc-900 text-white text-xs px-3 py-1.5";
+      document.getElementById("typeAbstractBtn").className = "zine-btn bg-white text-zinc-900 text-xs px-3 py-1.5";
+    });
+
+    const manualToggle = document.getElementById("manualPriceToggle");
+    const manualInp = document.getElementById("manualPriceInput");
+    manualToggle.addEventListener("change", () => manualInp.classList.toggle("hidden", !manualToggle.checked));
+
+    document.getElementById("throwInput").addEventListener("input", (e) => {
+      const est = estimateValue(e.target.value, state.throwType);
+      document.getElementById("liveValPreview").innerHTML = `Will list on World Market for: <strong>${fmtTR(est.price)}</strong> • ${est.rarity}`;
+    });
+
+    document.getElementById("throwForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const text = document.getElementById("throwInput").value.trim();
+      if (!text) return toast("Write something to throw first!");
+      const est = estimateValue(text, state.throwType);
+      const custom = manualToggle.checked ? Math.max(1, Number(manualInp.value) || est.price) : est.price;
+      const itemName = text.slice(0, 32);
+
+      state.balance += 10;
+      state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, type: state.throwType, text, value: custom, itemName, itemEmoji: est.emoji, rarity: est.rarity, likes: 0, comments: [], createdAt: Date.now() });
+      state.userMarketItems.unshift({ id: "u_" + Date.now(), name: itemName, emoji: est.emoji, price: custom, rarity: est.rarity, stock: "1 left", source: "user" });
+      document.getElementById("throwInput").value = "";
+      manualInp.value = "";
+      saveState(); updateHeader(); renderFeed(); toast(`Thrown & Listed on World Market (+T₹10)!`);
+    });
+
+    document.querySelectorAll(".mkt-src-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        marketSrcFilter = b.dataset.src;
+        document.querySelectorAll(".mkt-src-btn").forEach((x) => {
+          x.className = x === b ? "mkt-src-btn zine-btn bg-zinc-900 text-white text-[11px] px-2.5 py-1" : "mkt-src-btn zine-btn bg-white text-zinc-900 text-[11px] px-2.5 py-1";
+        });
+        renderMarket();
+      });
+    });
+    document.getElementById("marketSearch").addEventListener("input", renderMarket);
+    document.getElementById("marketSort").addEventListener("change", renderMarket);
+
+    document.getElementById("openPortalBtn").addEventListener("click", () => {
+      const drops = [
+        { name: "Broken Satellite Dish", emoji: "📡", price: 6500, rarity: "Rare" },
+        { name: "Old Love Letter", emoji: "💌", price: 220, rarity: "Uncommon" },
+        { name: "Earth-1 Newspaper", emoji: "📰", price: 25, rarity: "Common" }
+      ];
+      const d = drops[Math.floor(Math.random() * drops.length)];
+      state.userMarketItems.unshift({ id: "u_" + Date.now(), ...d, stock: "1 left", source: "user" });
+      state.posts.unshift({ id: "p_" + Date.now(), author: "PORTAL-24H", text: `🌀 Portal opened! Dropped "${d.name}" from Earth-1.`, value: d.price, itemEmoji: d.emoji, rarity: d.rarity, likes: 0, comments: [] });
+      state.nextPortalMs = Date.now() + 24 * 60 * 60 * 1000;
+      saveState(); renderFeed(); toast(`Portal dropped ${d.name}!`);
+    });
+
+    document.querySelectorAll(".conflict-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.conflict[b.dataset.faction] = (state.conflict[b.dataset.faction] || 0) + 5;
+        saveState(); renderSociety(); toast(`Backed ${b.dataset.faction.toUpperCase()}!`);
+      });
+    });
+
+    document.getElementById("refreshTrendsBtn").addEventListener("click", () => fetchLiveTrends(""));
+    document.getElementById("trendSearchForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      fetchLiveTrends(document.getElementById("trendSearchInput").value.trim());
+    });
+
+    document.getElementById("aiForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const q = document.getElementById("aiInput").value.trim();
+      if (!q) return;
+      const est = estimateValue(q, "abstract");
+      const box = document.getElementById("aiResponseBox");
+      box.classList.remove("hidden");
+      box.innerHTML = `<strong>🤖 Earth-2 Trash AI:</strong><br/>Simple take on <em>"${esc(q)}"</em>: On Earth-1 people call it news or value, but on Earth-2 it will eventually land in the 24h portal as <strong>${est.rarity}</strong> trash worth about <strong>${fmtTR(est.price)}</strong>.`;
+    });
+
+    document.getElementById("globalChatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const inp = document.getElementById("globalChatInput");
+      if (!inp.value.trim()) return;
+      state.globalChat.push({ id: "c_" + Date.now(), author: state.nickname, text: inp.value.trim(), ts: Date.now() });
+      inp.value = "";
+      saveState(); renderGlobalChat();
+    });
+    document.querySelectorAll(".quick-chat-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        state.globalChat.push({ id: "c_" + Date.now(), author: state.nickname, text: b.dataset.msg, ts: Date.now() });
+        saveState(); renderGlobalChat();
+      });
+    });
+
+    document.getElementById("openDmBtn").addEventListener("click", () => {
+      const p = document.getElementById("dmPeerInput").value.trim().toUpperCase();
+      if (!p) return toast("Enter a citizen name!");
+      activeDmPeer = p;
+      renderDmChat();
+    });
+    document.getElementById("dmChatForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      if (!activeDmPeer) return toast("Open a DM first!");
+      const inp = document.getElementById("dmChatInput");
+      if (!inp.value.trim()) return;
+      state.dms[activeDmPeer] = state.dms[activeDmPeer] || [];
+      state.dms[activeDmPeer].push({ author: state.nickname, text: inp.value.trim(), ts: Date.now() });
+      inp.value = "";
+      saveState(); renderDmChat();
+    });
+
+    document.getElementById("claimBonusBtn").addEventListener("click", () => {
+      state.balance += 100;
+      saveState(); updateHeader(); toast("Claimed +T₹100!");
+    });
+
+    // Google Login Modal handlers (Mandatory Gate — single clean block)
+    const googleModal = document.getElementById("googleModal");
+    function openGoogleModal(forceLock = false) {
+      googleModal.classList.remove("hidden");
+      googleModal.classList.add("flex");
+      const closeBtn = document.getElementById("closeGoogleModalBtn");
+      if (forceLock || !state.authUser) {
+        closeBtn.classList.add("hidden");
+        document.body.classList.add("overflow-hidden");
+      } else {
+        closeBtn.classList.remove("hidden");
+        document.body.classList.remove("overflow-hidden");
+      }
+      if (state.authUser) {
+        document.getElementById("googleNameInput").value = state.authUser.name || "";
+        document.getElementById("googleEmailInput").value = state.authUser.email || "";
+      }
+    }
+    function closeGoogleModal() {
+      if (!state.authUser) {
+        return toast("Google Sign-In is required to enter Earth-2!");
+      }
+      googleModal.classList.add("hidden");
+      googleModal.classList.remove("flex");
+      document.body.classList.remove("overflow-hidden");
+    }
+    document.getElementById("hdrGoogleBtn").addEventListener("click", () => openGoogleModal(false));
+    document.getElementById("profileGoogleBtn").addEventListener("click", () => openGoogleModal(false));
+    document.getElementById("closeGoogleModalBtn").addEventListener("click", closeGoogleModal);
+    document.getElementById("googleMockForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("googleNameInput").value.trim();
+      const email = document.getElementById("googleEmailInput").value.trim();
+      if (!name || !email) return;
+      state.authUser = { name, email, signedInAt: Date.now() };
+      if (!state.nickname || state.nickname.startsWith("CITIZEN-")) {
+        state.nickname = name.toUpperCase().replace(/\s+/g, "_").slice(0, 18);
+      }
+      saveState();
+      updateHeader();
+      renderVault();
+      closeGoogleModal();
+      toast(`Welcome, ${name}!`);
+    });
+    document.getElementById("googleSignOutBtn").addEventListener("click", () => {
+      state.authUser = null;
+      saveState();
+      updateHeader();
+      openGoogleModal(true);
+      toast("Signed out — sign in required.");
+    });
+    document.getElementById("saveProfileBtn").addEventListener("click", () => {
+      const n = document.getElementById("profileNameInput").value.trim();
+      if (n) state.nickname = n.toUpperCase().slice(0, 20);
+      state.personality = document.getElementById("profilePersonality").value;
+      state.ideology = document.getElementById("profileIdeology").value;
+      saveState();
+      updateHeader();
+      toast("Citizen profile saved!");
+    });
+    document.getElementById("familyForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const n = document.getElementById("famNameInput").value.trim();
+      if (!n) return;
+      state.family.push({ name: n, relation: document.getElementById("famRelationInput").value });
+      document.getElementById("famNameInput").value = "";
+      saveState(); renderFamily(); toast("Family member added!");
+    });
+    document.getElementById("marryBtn").addEventListener("click", () => {
+      state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, text: `💍 MARRIAGE ANNOUNCEMENT: ${state.nickname} just got married on Earth-2!`, value: 1000, itemEmoji: "💍", rarity: "Rare", likes: 0, comments: [] });
+      saveState(); switchTab("feed"); toast("Marriage announced in Feed!");
+    });
+    document.getElementById("birthBtn").addEventListener("click", () => {
+      state.family.push({ name: "Baby Scrap " + (state.family.length + 1), relation: "Child" });
+      state.posts.unshift({ id: "p_" + Date.now(), author: state.nickname, text: `👶 NEW CITIZEN BORN: ${state.nickname} welcomed a new child in Earth-2!`, value: 1500, itemEmoji: "👶", rarity: "Rare", likes: 0, comments: [] });
+      saveState(); renderFamily(); switchTab("feed"); toast("Birth announced in Feed!");
+    });
+
+    setInterval(() => {
+      const rem = Math.max(0, state.nextPortalMs - Date.now());
+      const h = String(Math.floor(rem / 3600000)).padStart(2, "0");
+      const m = String(Math.floor((rem % 3600000) / 60000)).padStart(2, "0");
+      const s = String(Math.floor((rem % 60000) / 1000)).padStart(2, "0");
+      document.getElementById("portalCountdown").textContent = `${h}:${m}:${s}`;
+    }, 1000);
+
+    window.onload = () => {
+      updateHeader();
+      renderFeed();
+      renderMarket();
+      renderSociety();
+      renderGlobalChat();
+      renderDmChat();
+      renderVault();
+      renderFamily();
+      fetchLiveTrends("");
+      if (!state.authUser) {
+        openGoogleModal(true);
+      }
+    };
+  </script>
+</body>
+</html>
