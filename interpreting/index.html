@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>interpreting u — explore possibilities, never one single answer</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Space Grotesk', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            bg: '#F6F7F4',
+            surface: '#FFFFFF',
+            surfaceAlt: '#EEF1EC',
+            ink: '#1F2421',
+            muted: '#5C6660',
+            line: '#D9DFD8',
+            accent: '#2F6F5E',
+            accentHover: '#24584A',
+            accentSoft: '#E3F0EC',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #F6F7F4;
+      --surface: #FFFFFF;
+      --surface-alt: #EEF1EC;
+      --text: #1F2421;
+      --text-muted: #5C6660;
+      --border: #D9DFD8;
+      --accent: #2F6F5E;
+      --accent-soft: #E3F0EC;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      background-image:
+        radial-gradient(circle at 8% 10%, rgba(47, 111, 94, 0.05), transparent 38%),
+        radial-gradient(circle at 92% 14%, rgba(217, 223, 216, 0.45), transparent 34%);
+      background-attachment: fixed;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 10px rgba(31, 36, 33, 0.03);
+    }
+
+    .panel {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+
+    /* Clean light-theme range slider */
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 9999px;
+      background: #D9DFD8;
+      outline: none;
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #2F6F5E;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(31, 36, 33, 0.25);
+      transition: transform 0.15s ease;
+    }
+    input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+    input[type="range"]::-moz-range-thumb {
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #2F6F5E;
+      border: 2px solid #FFFFFF;
+      cursor: pointer;
+      box-shadow: 0 1px 4px rgba(31, 36, 33, 0.25);
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeUp 0.24s ease-out forwards;
+    }
+
+    /* Subtle scrollbars */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: var(--surface-alt); }
+    ::-webkit-scrollbar-thumb { background: #C3CBC1; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A5B0A3; }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #FFFFFF !important; color: #1F2421 !important; }
+      .card, .panel { box-shadow: none !important; border: 1px solid #CBD5E1 !important; }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-accentSoft selection:text-accent">
+
+  <!-- Toast Notification Container (No alert() or confirm()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Top Header Bar -->
+  <header class="no-print sticky top-0 z-30 bg-surface/95 backdrop-blur-md border-b border-line">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="goHome()" class="flex items-center gap-2.5 text-left group focus:outline-none min-w-0">
+        <div class="w-9 h-9 shrink-0 rounded-xl bg-accent flex items-center justify-center shadow-sm group-hover:bg-accentHover transition">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21m-5.5-3.5L13 13l-4.5 2.5L11 11l4.5-2.5z"></path>
+          </svg>
+        </div>
+        <div class="truncate">
+          <div class="font-display font-bold text-lg tracking-tight text-ink leading-tight">
+            interpreting <span class="text-accent">u</span>
+          </div>
+          <p class="hidden sm:block text-[11px] text-muted leading-none">explore possibilities, never one single answer</p>
+        </div>
+      </button>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2 shrink-0">
+        <!-- Support Button -->
+        <button onclick="openDonateModal()" class="px-3 py-2 rounded-xl bg-accentSoft text-accent hover:bg-[#d3e7e0] border border-[#b7d6cc] transition text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path>
+          </svg>
+          <span class="hidden sm:inline">Support</span>
+        </button>
+
+        <!-- Chronicles / Archive Button -->
+        <button onclick="openArchiveModal()" class="px-3 py-2 rounded-xl bg-surface hover:bg-surfaceAlt text-ink border border-line transition text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+          </svg>
+          <span class="hidden md:inline">Chronicles</span>
+          <span id="archive-count" class="px-1.5 py-0.5 text-[11px] rounded-full bg-accentSoft text-accent font-semibold">0</span>
+        </button>
+
+        <!-- Google Sign-In Button -->
+        <button id="google-login-btn" class="px-3 py-2 rounded-xl bg-surface hover:bg-surfaceAlt text-ink border border-line transition text-xs sm:text-sm font-medium flex items-center gap-1.5">
+          <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24">
+            <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+            <path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+            <path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+            <path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+          </svg>
+          <span id="google-btn-text" class="hidden sm:inline">Sign in with Google</span>
+          <span id="google-btn-short" class="sm:hidden">Sign in</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Birth-to-Death Interactive Timeline Bar -->
+    <div class="border-t border-line bg-surfaceAlt/60">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 overflow-x-auto">
+        <div id="timeline-bar" class="flex items-center gap-2 min-w-max">
+          <!-- Rendered by JS -->
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
+
+    <!-- Left Sidebar: 6 Universal Human Aspects -->
+    <aside class="lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
+      <div class="card rounded-2xl p-5">
+        <div class="flex items-center justify-between mb-4">
+          <div>
+            <h2 class="font-display font-semibold text-base text-ink">Human Aspects</h2>
+            <p class="text-xs text-muted">Your current life balance</p>
+          </div>
+          <span id="current-chapter-badge" class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-accentSoft text-accent border border-[#b7d6cc]">
+            Early Adulthood
+          </span>
+        </div>
+
+        <div id="meters-container" class="space-y-3.5">
+          <!-- Rendered by JS -->
+        </div>
+
+        <div class="mt-5 pt-4 border-t border-line flex items-center justify-between text-xs text-muted">
+          <span>Choices Logged</span>
+          <span id="sidebar-decisions-count" class="text-ink font-semibold">0 decisions</span>
+        </div>
+      </div>
+
+      <!-- Philosophy & Privacy Note -->
+      <div class="panel rounded-2xl p-4 text-xs leading-relaxed text-muted space-y-2">
+        <div class="flex items-center gap-1.5 text-ink font-semibold font-display">
+          <svg class="w-4 h-4 text-accent" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+          </svg>
+          How interpreting u works
+        </div>
+        <p>Life rarely offers one universally "right" answer. This interpreter maps your <strong class="text-ink">situation</strong>, explores <strong class="text-ink">multiple possibilities</strong>, and names the <strong class="text-ink">trade-off</strong> so you choose calmly.</p>
+        <div class="pt-1 flex items-center justify-between text-[11px]">
+          <span id="account-status" class="text-accent font-medium">Local & Private</span>
+          <button onclick="openResetModal()" class="text-rose-600 hover:text-rose-700 underline underline-offset-2 font-medium">Reset Life</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Stage -->
+    <section id="main-stage" class="lg:col-span-8 xl:col-span-9">
+      <!-- Dynamic Content Rendered by JS -->
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="no-print border-t border-line bg-surface/60 mt-8">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-muted">
+      <span><strong class="text-ink font-display">interpreting u</strong> — Free, ad-free, privacy-first life decision companion.</span>
+      <button onclick="openDonateModal()" class="text-accent hover:underline font-medium">Support via Ko-fi or UPI →</button>
+    </div>
+  </footer>
+
+  <!-- Modal: Chronicles (Life Archive) -->
+  <div id="archive-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="card w-full max-w-4xl max-h-[88vh] rounded-3xl shadow-2xl flex flex-col overflow-hidden animate-in">
+      <div class="p-5 sm:p-6 border-b border-line flex flex-wrap items-center justify-between gap-3 bg-surface">
+        <div>
+          <h2 class="font-display text-xl font-bold text-ink flex items-center gap-2">
+            Chronicles <span class="text-xs font-medium px-2 py-0.5 rounded-full bg-accentSoft text-accent">Life Archive</span>
+          </h2>
+          <p class="text-xs text-muted mt-0.5">Saved privately in your browser. Update "Predict vs. Reality" anytime.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 no-print">
+          <button onclick="exportArchive()" class="px-3 py-1.5 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-xs font-medium border border-line transition">Export JSON</button>
+          <label class="px-3 py-1.5 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-xs font-medium border border-line transition cursor-pointer">
+            Import JSON
+            <input type="file" accept="application/json" class="hidden" onchange="importArchive(event)" />
+          </label>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-xs font-medium border border-line transition">Print</button>
+          <button onclick="closeModal('archive-modal')" class="p-2 rounded-xl hover:bg-surfaceAlt text-muted hover:text-ink transition" title="Close">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="archive-body" class="p-5 sm:p-6 overflow-y-auto space-y-4 flex-1 bg-bg">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Support / Donate (Ko-fi + Google Pay UPI) -->
+  <div id="donate-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="card w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden animate-in">
+      <div class="p-6 border-b border-line flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-accentSoft text-accent flex items-center justify-center">
+            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" clip-rule="evenodd"></path></svg>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-lg text-ink">Support interpreting u</h2>
+            <p class="text-xs text-muted">Zero ads · Zero tracking · Privacy-first</p>
+          </div>
+        </div>
+        <button onclick="closeModal('donate-modal')" class="p-2 rounded-xl hover:bg-surfaceAlt text-muted hover:text-ink transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"></path></svg>
+        </button>
+      </div>
+
+      <div class="p-6 space-y-5 text-sm text-muted leading-relaxed">
+        <p>Life decisions deserve a calm, honest space. <strong class="text-ink">interpreting u</strong> never sells your data, never shows ads, and stores your entire chronicle privately on your own device.</p>
+
+        <!-- Transparent Upkeep Goal -->
+        <div class="panel rounded-2xl p-4 space-y-2">
+          <div class="flex justify-between text-xs">
+            <span class="text-muted font-medium">Modest community upkeep goal</span>
+            <span class="text-accent font-semibold">Domain & Hosting</span>
+          </div>
+          <div class="h-2.5 rounded-full bg-white border border-line overflow-hidden">
+            <div class="h-full w-3/5 rounded-full bg-accent"></div>
+          </div>
+          <p class="text-[11px] text-muted">If this tool brought you clarity today, a small voluntary tip helps keep it free for everyone.</p>
+        </div>
+
+        <!-- Ko-fi & Google Pay / UPI Buttons -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <a href="https://ko-fi.com/peepalped" target="_blank" rel="noopener noreferrer"
+             class="py-2.5 px-4 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition flex items-center justify-center gap-2 shadow-sm">
+            Support on Ko-fi
+          </a>
+          <a href="upi://pay?pa=YOUR_UPI_ID@okaxis&pn=Ritik%20Dwivedi&cu=INR&tn=Support%20interpreting%20u"
+             class="py-2.5 px-4 rounded-xl bg-surface hover:bg-surfaceAlt text-ink font-semibold text-sm border border-line transition flex items-center justify-center gap-2">
+            Google Pay / UPI
+          </a>
+        </div>
+
+        <!-- Copyable UPI ID + QR Slot for Desktop -->
+        <div class="panel rounded-2xl p-4 flex flex-col sm:flex-row items-center gap-4">
+          <div class="shrink-0 w-28 h-28 rounded-xl bg-white border border-line flex items-center justify-center overflow-hidden p-1.5">
+            <img src="upi-qr.png" alt="UPI QR Code" class="w-full h-full object-contain rounded-lg"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="hidden w-full h-full flex-col items-center justify-center text-center text-[10px] text-muted leading-tight px-1">
+              <span class="font-semibold text-ink mb-0.5">QR Slot</span>
+              <span>Upload <code class="text-[9px]">upi-qr.png</code> to repo</span>
+            </div>
+          </div>
+          <div class="space-y-2 text-center sm:text-left min-w-0 flex-1">
+            <div class="text-xs font-semibold text-ink">Using a laptop or desktop?</div>
+            <p class="text-[11px] text-muted">Scan the QR with any UPI app or copy the UPI ID below:</p>
+            <div class="flex items-center gap-2 bg-white border border-line rounded-xl px-3 py-2">
+              <code id="upi-id-text" class="text-xs font-mono text-ink truncate flex-1">ritikdwivedi2371-3@okhdfcbank</code>
+              <button onclick="copyUpiId()" class="shrink-0 text-[11px] font-semibold text-accent hover:underline">Copy</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Reset Life Confirmation -->
+  <div id="reset-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 bg-ink/40 backdrop-blur-sm">
+    <div class="card w-full max-w-md rounded-3xl p-6 shadow-2xl animate-in space-y-4">
+      <h3 class="font-display font-bold text-lg text-ink">Start a fresh journey?</h3>
+      <p class="text-sm text-muted">This will reset your 6 Human Aspect meters back to baseline and clear all recorded decisions from this browser's Chronicles. Consider exporting JSON first if you want a backup.</p>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal('reset-modal')" class="px-4 py-2 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-sm font-medium border border-line">Cancel</button>
+        <button onclick="confirmResetLife()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-sm font-semibold">Reset Everything</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Core Application Logic -->
+  <script>
+    // =========================================================
+    // 1. DATA: 6 Universal Human Aspects & 7 Life Chapters
+    // =========================================================
+    const ASPECTS = [
+      { key: 'resources', label: 'Resources', desc: 'Money & safety net', bar: 'bg-[#2F6F5E]' },
+      { key: 'energy', label: 'Energy', desc: 'Time & health', bar: 'bg-[#3D8B74]' },
+      { key: 'bonds', label: 'Bonds', desc: 'Family & community', bar: 'bg-[#C26D53]' },
+      { key: 'growth', label: 'Growth', desc: 'Skills & learning', bar: 'bg-[#4B6B8A]' },
+      { key: 'freedom', label: 'Freedom', desc: 'Autonomy & peace', bar: 'bg-[#5B87A6]' },
+      { key: 'reversibility', label: 'Reversibility', desc: 'Room to undo', bar: 'bg-[#7A6F9B]' }
+    ];
+
+    const CHAPTERS = [
+      {
+        id: 'childhood',
+        title: 'Childhood',
+        ages: '0–12',
+        tagline: 'Curiosity, early habits, and your first small leaps.',
+        scenarios: [
+          {
+            id: 'ch-1',
+            title: 'The After-School Fork',
+            question: 'You have one free afternoon each week. Where do you invest your early curiosity?',
+            options: [
+              {
+                label: 'Join the Team Sport',
+                best: 'Lifelong love of movement, teamwork, and confidence.',
+                likely: 'Active afternoons, mild tiredness, a steady group of friends.',
+                worst: 'Feeling pressured or losing fun when competition gets intense.',
+                tradeoff: 'Builds energy and bonds at the cost of quiet solo freedom.',
+                microStep: 'Attend one open trial practice this week before committing for the term.',
+                delta: { resources: 0, energy: 8, bonds: 10, growth: 4, freedom: -4, reversibility: 6 }
+              },
+              {
+                label: 'Learn Music, Art, or Coding',
+                best: 'Discover a creative outlet that stays with you for decades.',
+                likely: 'Slow steady skill-building with occasional impatience.',
+                worst: 'Losing interest after a few weeks and quitting early.',
+                tradeoff: 'Deepens inner growth and freedom at the cost of immediate group play.',
+                microStep: 'Try one 30-minute beginner project or lesson at home.',
+                delta: { resources: -2, energy: 2, bonds: 0, growth: 12, freedom: 8, reversibility: 8 }
+              }
+            ]
+          },
+          {
+            id: 'ch-2',
+            title: 'A New Group of Friends',
+            question: 'You can stick with your comfortable small circle or introduce yourself to a new group with shared interests.',
+            options: [
+              {
+                label: 'Stay with Familiar Friends',
+                best: 'Deep loyalty and zero social awkwardness.',
+                likely: 'Warm, predictable days that feel safe and easy.',
+                worst: 'Outgrowing shared habits without realizing it.',
+                tradeoff: 'Protects comfort and bonds at the cost of fresh perspective.',
+                microStep: 'Ask your current friends to try one new weekend activity together.',
+                delta: { resources: 0, energy: 4, bonds: 8, growth: 0, freedom: 2, reversibility: 6 }
+              },
+              {
+                label: 'Branch Out & Meet New People',
+                best: 'New friendships that widen your confidence and worldview.',
+                likely: 'A slightly shy first day followed by gradual comfort.',
+                worst: 'Feeling left out temporarily until you find your fit.',
+                tradeoff: 'Expands growth and social horizon at the cost of short-term comfort.',
+                microStep: 'Say hello to one person who shares your favorite hobby.',
+                delta: { resources: 0, energy: -2, bonds: 10, growth: 8, freedom: 6, reversibility: 6 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'adolescence',
+        title: 'Adolescence',
+        ages: '13–17',
+        tagline: 'Identity, direction, and learning what actually matters to you.',
+        scenarios: [
+          {
+            id: 'ad-1',
+            title: 'The Academic Stream Choice',
+            question: 'Do you pick the practical stream expected by family, or the subject you genuinely enjoy?',
+            options: [
+              {
+                label: 'Take the Practical / Safe Stream',
+                best: 'Smooth family harmony and predictable early career options.',
+                likely: 'Solid credentials paired with occasional "what if?" moments.',
+                worst: 'Low motivation and switching directions later at higher cost.',
+                tradeoff: 'Higher resources and family peace at the cost of personal freedom.',
+                microStep: 'Interview one adult working in that field about their average Tuesday.',
+                delta: { resources: 10, energy: 0, bonds: 8, growth: 4, freedom: -8, reversibility: 4 }
+              },
+              {
+                label: 'Follow Your Own Curiosity',
+                best: 'High natural drive leads to standout skills and fulfillment.',
+                likely: 'More self-directed effort and honest talks with family.',
+                worst: 'Uncertain early income path and temporary friction at home.',
+                tradeoff: 'Higher freedom and growth at the cost of short-term certainty.',
+                microStep: 'Build one small sample project in your chosen interest to show commitment.',
+                delta: { resources: -6, energy: 4, bonds: -4, growth: 12, freedom: 12, reversibility: 2 }
+              }
+            ]
+          },
+          {
+            id: 'ad-2',
+            title: 'Focus on Grades vs. Real-World Skills',
+            question: 'With limited evening hours, should you push strictly for top exam scores or invest time in practical skills?',
+            options: [
+              {
+                label: 'Prioritize Exam Scores',
+                best: 'Opens doors to competitive colleges and scholarships.',
+                likely: 'Structured routine and strong academic safety net.',
+                worst: 'Fatigue and entering adulthood with little hands-on experience.',
+                tradeoff: 'Stronger formal credentials at the cost of free creative energy.',
+                microStep: 'Block one protected hour on Sundays strictly for rest.',
+                delta: { resources: 6, energy: -4, bonds: 2, growth: 8, freedom: -4, reversibility: 6 }
+              },
+              {
+                label: 'Balance with Practical Projects',
+                best: 'Early confidence, portfolio work, and clear self-knowledge.',
+                likely: 'Good-enough grades plus memorable real-world skills.',
+                worst: 'Slightly lower exam margins if time management slips.',
+                tradeoff: 'Higher autonomy and practical growth at the cost of peak test scores.',
+                microStep: 'Pick one tiny skill goal you can finish in 30 days alongside school.',
+                delta: { resources: 2, energy: 2, bonds: 4, growth: 12, freedom: 8, reversibility: 4 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'early-adulthood',
+        title: 'Early Adulthood',
+        ages: '18–25',
+        tagline: 'Independence, exploration, and smart reversible experiments.',
+        scenarios: [
+          {
+            id: 'ea-1',
+            title: 'Relocate or Stay Near Home?',
+            question: 'A promising opportunity calls you to a new city, away from family and familiar routines.',
+            options: [
+              {
+                label: 'Move to the New City',
+                best: 'Rapid independence, bigger network, and career momentum.',
+                likely: 'Higher living costs, quiet first months, strong personal growth.',
+                worst: 'Burning through savings and wanting to move back within a year.',
+                tradeoff: 'Higher growth and freedom at the cost of nearby bonds and savings.',
+                microStep: 'Calculate a realistic 6-month living budget before signing anything.',
+                delta: { resources: -4, energy: -2, bonds: -8, growth: 14, freedom: 10, reversibility: -2 }
+              },
+              {
+                label: 'Stay Local & Build Savings',
+                best: 'Strong financial cushion and deep community roots.',
+                likely: 'Comfortable rhythm with slower exposure to new industries.',
+                worst: 'Wondering later if you stayed inside your comfort zone too long.',
+                tradeoff: 'Higher resources and bonds at the cost of faster novelty.',
+                microStep: 'Apply to remote opportunities to test wider markets without moving.',
+                delta: { resources: 12, energy: 4, bonds: 10, growth: -2, freedom: -4, reversibility: 8 }
+              }
+            ]
+          },
+          {
+            id: 'ea-2',
+            title: 'First Job Pay vs. Mentorship',
+            question: 'You have two offers: higher immediate salary, or slightly lower pay with a great mentor.',
+            options: [
+              {
+                label: 'Take the Higher Salary',
+                best: 'Faster debt payoff, savings cushion, and breathing room.',
+                likely: 'Comfortable budget; learning depends on your own initiative.',
+                worst: 'Stalling skill growth in a repetitive environment.',
+                tradeoff: 'Higher immediate resources at the cost of guided learning speed.',
+                microStep: 'Negotiate a clear 6-month learning or role-review milestone.',
+                delta: { resources: 14, energy: 2, bonds: 0, growth: 2, freedom: 4, reversibility: 4 }
+              },
+              {
+                label: 'Choose the Great Mentor',
+                best: 'Steep learning curve that compounds your future earning power.',
+                likely: 'Tighter budget for 1–2 years paired with rapid confidence.',
+                worst: 'Mentor leaves the company and you stay underpaid.',
+                tradeoff: 'Higher long-term growth at the cost of short-term cash.',
+                microStep: 'Ask the mentor how often you will actually work together each week.',
+                delta: { resources: -4, energy: 0, bonds: 6, growth: 14, freedom: 2, reversibility: 4 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'building-years',
+        title: 'Building Years',
+        ages: '26–39',
+        tagline: 'Depth, shared responsibility, and compounding choices.',
+        scenarios: [
+          {
+            id: 'by-1',
+            title: 'Steady Career vs. Independent Leap',
+            question: 'You have solid skills—do you stay in a reliable role or start your own venture?',
+            options: [
+              {
+                label: 'Launch Your Own Venture',
+                best: 'Full autonomy, meaningful ownership, and uncapped upside.',
+                likely: 'Long hours, uneven income, and unmatched personal growth.',
+                worst: 'Draining savings and bringing financial stress home.',
+                tradeoff: 'Higher freedom and growth at the cost of stability and energy.',
+                microStep: 'Test your idea with 3 paying customers on the side before quitting.',
+                delta: { resources: -10, energy: -8, bonds: -4, growth: 15, freedom: 14, reversibility: -8 }
+              },
+              {
+                label: 'Grow Inside Your Company',
+                best: 'Predictable salary, benefits, and steady leadership path.',
+                likely: 'More meetings, reliable savings, balanced family rhythm.',
+                worst: 'Golden handcuffs making any future pivot feel harder.',
+                tradeoff: 'Higher resources and predictability at the cost of creative freedom.',
+                microStep: 'Carve out one internal project that lets you lead from scratch.',
+                delta: { resources: 12, energy: 2, bonds: 4, growth: 4, freedom: -6, reversibility: 4 }
+              }
+            ]
+          },
+          {
+            id: 'by-2',
+            title: 'Buy a Home vs. Stay Flexible',
+            question: 'Do you lock in a long-term mortgage for roots, or keep renting for mobility?',
+            options: [
+              {
+                label: 'Buy a Home',
+                best: 'Stability, emotional roots, and long-term equity building.',
+                likely: 'Fixed payments plus ongoing maintenance responsibilities.',
+                worst: 'Feeling tied down if a better career or family move appears.',
+                tradeoff: 'Stronger long-term roots at the cost of short-term flexibility.',
+                microStep: 'Run your worst-case monthly budget assuming a 20% income dip.',
+                delta: { resources: -6, energy: -2, bonds: 10, growth: 2, freedom: -8, reversibility: -10 }
+              },
+              {
+                label: 'Rent & Invest the Difference',
+                best: 'High liquidity, freedom to relocate, and diversified savings.',
+                likely: 'Simple living with occasional rent renewals to manage.',
+                worst: 'Spending the surplus instead of actually investing it.',
+                tradeoff: 'Higher freedom and reversibility at the cost of permanent roots.',
+                microStep: 'Automate a monthly transfer of your down-payment savings today.',
+                delta: { resources: 8, energy: 4, bonds: 0, growth: 2, freedom: 10, reversibility: 10 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'midlife',
+        title: 'Midlife',
+        ages: '40–54',
+        tagline: 'Meaning, vitality, and redefining what enough looks like.',
+        scenarios: [
+          {
+            id: 'ml-1',
+            title: 'Rebalancing the Pace',
+            question: 'Responsibilities peak while your body asks for gentler care. What shifts first?',
+            options: [
+              {
+                label: 'Downshift to Protect Health',
+                best: 'Renewed vitality, calmer days, and deeper family presence.',
+                likely: 'Modest lifestyle trim in exchange for real breathing room.',
+                worst: 'Feeling briefly disconnected from the fast lane.',
+                tradeoff: 'Higher energy and peace at the cost of maximum income.',
+                microStep: 'Protect 45 minutes of daily walking or rest on your calendar.',
+                delta: { resources: -6, energy: 14, bonds: 8, growth: 2, freedom: 10, reversibility: 4 }
+              },
+              {
+                label: 'Push for One Final Peak',
+                best: 'Strong retirement cushion and expanded financial security.',
+                likely: 'Full calendar, solid savings, less spontaneous time.',
+                worst: 'Health setbacks or missing important family moments.',
+                tradeoff: 'Higher resources at the cost of energy and present freedom.',
+                microStep: 'Set a clear end date for this high-intensity sprint.',
+                delta: { resources: 14, energy: -10, bonds: -4, growth: 4, freedom: -6, reversibility: -2 }
+              }
+            ]
+          },
+          {
+            id: 'ml-2',
+            title: 'The Mid-Career Reinvention',
+            question: 'You are good at what you do, but curious about a completely different chapter.',
+            options: [
+              {
+                label: 'Pivot to a Second Act',
+                best: 'Fresh energy and meaningful work for the next 20 years.',
+                likely: 'Humbling beginner phase paired with renewed curiosity.',
+                worst: 'Taking longer than expected to rebuild income.',
+                tradeoff: 'Higher growth and meaning at the cost of familiar mastery.',
+                microStep: 'Spend 3 hours a week shadowing or volunteering in the new field.',
+                delta: { resources: -6, energy: 6, bonds: 2, growth: 14, freedom: 10, reversibility: 2 }
+              },
+              {
+                label: 'Stay & Mentor from Within',
+                best: 'Respect, steady income, and fulfillment from lifting others.',
+                likely: 'Comfortable mastery while exploring hobbies outside work.',
+                worst: 'Lingering itch to see what else you could have built.',
+                tradeoff: 'Preserves financial strength while trading away a bold fresh start.',
+                microStep: 'Offer to mentor one younger colleague starting this month.',
+                delta: { resources: 8, energy: 4, bonds: 10, growth: 4, freedom: 2, reversibility: 6 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'wisdom-years',
+        title: 'Wisdom Years',
+        ages: '55–74',
+        tagline: 'Generosity, presence, and harvesting the value of time.',
+        scenarios: [
+          {
+            id: 'wy-1',
+            title: 'How to Spend Your Freedom',
+            question: 'Work obligations loosen. Where do you pour your most precious hours?',
+            options: [
+              {
+                label: 'Mentor & Serve Community',
+                best: 'Deep purpose and warm intergenerational friendships.',
+                likely: 'Structured weeks, joyful contribution, steady vitality.',
+                worst: 'Overcommitting your schedule when you wanted quiet.',
+                tradeoff: 'Higher bonds and purpose at the cost of unscheduled leisure.',
+                microStep: 'Join one local group or mentorship call once this month.',
+                delta: { resources: 0, energy: 4, bonds: 14, growth: 8, freedom: 2, reversibility: 6 }
+              },
+              {
+                label: 'Travel & Slow Quiet Living',
+                best: 'Unforgettable memories and restorative calm.',
+                likely: 'Peaceful mornings, travel costs, unhurried days.',
+                worst: 'Occasional restlessness without a weekly anchor.',
+                tradeoff: 'Higher freedom and energy at the cost of some savings.',
+                microStep: 'Plan one slow, meaningful trip to a place you have always loved.',
+                delta: { resources: -6, energy: 8, bonds: 2, growth: 4, freedom: 14, reversibility: 6 }
+              }
+            ]
+          },
+          {
+            id: 'wy-2',
+            title: 'Downsizing & Simplifying',
+            question: 'Should you keep the large family home or move to a simpler, lighter space?',
+            options: [
+              {
+                label: 'Keep the Family Home',
+                best: 'Holds decades of memories and space for big gatherings.',
+                likely: 'Higher upkeep costs and familiar neighborhood comfort.',
+                worst: 'Maintenance feeling heavier each year.',
+                tradeoff: 'Preserves nostalgic roots at the cost of energy and cash.',
+                microStep: 'Declutter one single room this weekend to feel lighter.',
+                delta: { resources: -6, energy: -4, bonds: 10, growth: 0, freedom: 0, reversibility: 2 }
+              },
+              {
+                label: 'Move Somewhere Simpler',
+                best: 'Lower bills, easier living, and unlocked cash for life.',
+                likely: 'Bittersweet move followed by calm daily relief.',
+                worst: 'Missing the old neighborhood during the first season.',
+                tradeoff: 'Higher energy, freedom, and resources at the cost of old walls.',
+                microStep: 'List 5 non-negotiables you want in a simpler home.',
+                delta: { resources: 12, energy: 10, bonds: 2, growth: 2, freedom: 12, reversibility: 0 }
+              }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'legacy',
+        title: 'Legacy & Reflection',
+        ages: '75+',
+        tagline: 'Peace, stories passed on, and closing the circle with gratitude.',
+        scenarios: [
+          {
+            id: 'lg-1',
+            title: 'What You Leave Behind',
+            question: 'Looking back across your journey, what gift matters most to shape right now?',
+            options: [
+              {
+                label: 'Record Your Stories & Letters',
+                best: 'Loved ones feel known, guided, and connected for generations.',
+                likely: 'Warm, emotional afternoons revisiting a full life.',
+                worst: 'Wishing you had started recording memories even sooner.',
+                tradeoff: 'Deepens bonds and legacy with zero material risk.',
+                microStep: 'Write or record one short voice note about a lesson you learned.',
+                delta: { resources: 0, energy: 4, bonds: 16, growth: 4, freedom: 10, reversibility: 10 }
+              },
+              {
+                label: 'Simplify & Savor Every Day',
+                best: 'Pure presence, light living, and gratitude for the ordinary.',
+                likely: 'Quiet comfort surrounded only by what truly matters.',
+                worst: 'Fewer written records left for younger generations.',
+                tradeoff: 'Higher calm and presence at the cost of formal archives.',
+                microStep: 'Invite someone you love for tea or a slow conversation today.',
+                delta: { resources: 4, energy: 8, bonds: 4, growth: 0, freedom: 16, reversibility: 10 }
+              }
+            ]
+          },
+          {
+            id: 'lg-2',
+            title: 'Forgiveness & Unfinished Loops',
+            question: 'Is there an old misunderstanding or unspoken thank-you worth releasing now?',
+            options: [
+              {
+                label: 'Reach Out with Kindness',
+                best: 'Unexpected healing and a lighter heart.',
+                likely: 'A gentle, honest conversation that closes an old loop.',
+                worst: 'A brief silence if the other person is not ready.',
+                tradeoff: 'Trades a moment of vulnerability for lasting peace.',
+                microStep: 'Draft one honest, kind sentence you would be glad you sent.',
+                delta: { resources: 0, energy: 6, bonds: 14, growth: 6, freedom: 14, reversibility: 8 }
+              },
+              {
+                label: 'Let It Go Quietly in Private',
+                best: 'Instant internal release without reopening old stress.',
+                likely: 'Steady calm and acceptance of what has passed.',
+                worst: 'Never knowing if the other person felt the same.',
+                tradeoff: 'Protects quiet energy at the cost of a shared reconciliation.',
+                microStep: 'Write the thought on paper and set it aside with peace.',
+                delta: { resources: 0, energy: 8, bonds: 2, growth: 4, freedom: 12, reversibility: 10 }
+              }
+            ]
+          }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'interpreting_u_chronicles_v2';
+
+    function createDefaultState() {
+      return {
+        currentChapterId: 'early-adulthood',
+        meters: {
+          resources: 55,
+          energy: 65,
+          bonds: 60,
+          growth: 55,
+          freedom: 58,
+          reversibility: 62
+        },
+        archive: []
+      };
+    }
+
+    let state = loadState();
+    let engine = null;
+    let previewDelta = null;
+
+    // =========================================================
+    // 2. LOCAL STORAGE & UTILITIES
+    // =========================================================
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return { ...createDefaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        console.warn('Failed to load state', e);
+      }
+      return createDefaultState();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Failed to save state', e);
+      }
+    }
+
+    function clamp(val, min = 0, max = 100) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-accentSoft border-[#b7d6cc] text-accent',
+        info: 'bg-white border-line text-ink',
+        warn: 'bg-amber-50 border-amber-200 text-amber-800'
+      };
+      toast.className = `pointer-events-auto px-4 py-2.5 rounded-xl border text-xs font-medium shadow-lg animate-in ${styles[type] || styles.info}`;
+      toast.textContent = message;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 260);
+      }, 2800);
+    }
+
+    function copyUpiId() {
+      const text = document.getElementById('upi-id-text').textContent.trim();
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`Copied UPI ID: ${text}`, 'success');
+      } catch (e) {
+        showToast('Could not copy automatically—select and copy manually.', 'warn');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function getChapter(id) {
+      return CHAPTERS.find(c => c.id === id) || CHAPTERS[0];
+    }
+
+    // =========================================================
+    // 3. RENDER: TIMELINE, METERS & CHAPTER HOME
+    // =========================================================
+    function renderTimeline() {
+      const bar = document.getElementById('timeline-bar');
+      bar.innerHTML = CHAPTERS.map((ch, idx) => {
+        const isActive = ch.id === state.currentChapterId;
+        const count = state.archive.filter(a => a.chapterId === ch.id).length;
+        return `
+          <button onclick="selectChapter('${ch.id}')" class="flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-medium transition border ${
+            isActive
+              ? 'bg-accent text-white border-accent shadow-sm'
+              : 'bg-white border-line text-muted hover:text-ink hover:border-[#b7d6cc]'
+          }">
+            <span class="w-5 h-5 rounded-full flex items-center justify-center text-[10px] font-bold ${
+              isActive ? 'bg-white/20 text-white' : (count > 0 ? 'bg-accentSoft text-accent' : 'bg-surfaceAlt text-muted')
+            }">${idx + 1}</span>
+            <span>${ch.title}</span>
+            <span class="text-[10px] ${isActive ? 'text-white/80' : 'text-muted/75'}">${ch.ages}</span>
+            ${count > 0 && !isActive ? `<span class="w-1.5 h-1.5 rounded-full bg-accent" title="${count} logged"></span>` : ''}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderMeters() {
+      const container = document.getElementById('meters-container');
+      container.innerHTML = ASPECTS.map(a => {
+        const val = state.meters[a.key] ?? 50;
+        const delta = previewDelta ? (previewDelta[a.key] || 0) : 0;
+        const deltaBadge = delta !== 0
+          ? `<span class="text-[11px] font-semibold ${delta > 0 ? 'text-accent' : 'text-rose-600'}">${delta > 0 ? '+' : ''}${delta}</span>`
+          : '';
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-medium text-ink">${a.label}</span>
+                <span class="text-[10px] text-muted hidden sm:inline">${a.desc}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                ${deltaBadge}
+                <span class="font-mono font-semibold text-ink">${val}</span>
+              </div>
+            </div>
+            <div class="h-2 rounded-full bg-surfaceAlt overflow-hidden border border-line/60">
+              <div class="h-full rounded-full transition-all duration-300 ${a.bar}" style="width: ${val}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      const ch = getChapter(state.currentChapterId);
+      document.getElementById('current-chapter-badge').textContent = `${ch.title} · ${ch.ages}`;
+      document.getElementById('archive-count').textContent = state.archive.length;
+      document.getElementById('sidebar-decisions-count').textContent = `${state.archive.length} decision${state.archive.length === 1 ? '' : 's'}`;
+    }
+
+    function selectChapter(id) {
+      state.currentChapterId = id;
+      saveState();
+      engine = null;
+      previewDelta = null;
+      renderAll();
+    }
+
+    function goHome() {
+      engine = null;
+      previewDelta = null;
+      renderAll();
+    }
+
+    function renderStage() {
+      const stage = document.getElementById('main-stage');
+      if (!engine) renderChapterHome(stage);
+      else renderDecisionEngine(stage);
+    }
+
+    function renderChapterHome(stage) {
+      const ch = getChapter(state.currentChapterId);
+      const loggedHere = state.archive.filter(a => a.chapterId === ch.id);
+
+      stage.innerHTML = `
+        <div class="space-y-6 animate-in">
+          <!-- Hero Chapter Card -->
+          <div class="card rounded-3xl p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center justify-between gap-5">
+            <div class="space-y-2 max-w-2xl">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accentSoft text-accent text-xs font-semibold">
+                Chapter ${CHAPTERS.findIndex(c => c.id === ch.id) + 1} of 7 · Ages ${ch.ages}
+              </div>
+              <h1 class="font-display text-2xl sm:text-3xl font-bold text-ink tracking-tight">${ch.title}</h1>
+              <p class="text-muted text-sm sm:text-base">${ch.tagline}</p>
+            </div>
+            <button onclick="openCustomDecision()" class="shrink-0 px-5 py-3 rounded-2xl bg-accent hover:bg-accentHover text-white font-semibold text-sm shadow-sm transition flex items-center justify-center gap-2">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"></path></svg>
+              + Custom Decision
+            </button>
+          </div>
+
+          <!-- Curated Scenarios Grid -->
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="font-display font-semibold text-ink text-sm uppercase tracking-wider">Curated Life Scenarios</h2>
+              <span class="text-xs text-muted">Explore options & possibilities</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${ch.scenarios.map(sc => `
+                <div class="card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-accent/50 transition group">
+                  <div class="space-y-2">
+                    <span class="text-[11px] uppercase tracking-wider font-semibold text-accent">${ch.title} Crossroads</span>
+                    <h3 class="font-display text-lg font-bold text-ink group-hover:text-accent transition">${escapeHtml(sc.title)}</h3>
+                    <p class="text-sm text-muted leading-relaxed">${escapeHtml(sc.question)}</p>
+                  </div>
+                  <div class="flex items-center justify-between pt-3 border-t border-line">
+                    <span class="text-xs text-muted">${sc.options.length + 1} paths (incl. Option 0)</span>
+                    <button onclick="startScenario('${sc.id}')" class="px-4 py-2 rounded-xl bg-accentSoft hover:bg-accent text-accent hover:text-white text-xs font-semibold transition">
+                      Enter Interpreter →
+                    </button>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Logged Decisions in this Chapter -->
+          ${loggedHere.length > 0 ? `
+            <div class="space-y-3">
+              <h2 class="font-display font-semibold text-ink text-sm uppercase tracking-wider">Your Logged Paths in ${ch.title}</h2>
+              <div class="space-y-2.5">
+                ${loggedHere.map(rec => `
+                  <div class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                      <div class="text-xs text-accent font-semibold">Chosen: ${escapeHtml(rec.chosenLabel)}</div>
+                      <div class="text-sm font-semibold text-ink">${escapeHtml(rec.question)}</div>
+                      <div class="text-xs text-muted mt-0.5">${escapeHtml(rec.tradeoff)}</div>
+                    </div>
+                    <button onclick="openArchiveModal()" class="shrink-0 text-xs text-accent hover:underline font-medium">View in Chronicles</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          ` : ''}
+        </div>
+      `;
+    }
+
+    // =========================================================
+    // 4. 4-STAGE GUIDED DECISION ENGINE
+    // =========================================================
+    function startScenario(scenarioId) {
+      const ch = getChapter(state.currentChapterId);
+      const sc = ch.scenarios.find(s => s.id === scenarioId);
+      if (!sc) return;
+
+      engine = {
+        step: 1,
+        isCustom: false,
+        chapterId: ch.id,
+        question: sc.question,
+        situation: { safetyNet: 55, reversibility: 55, dependents: 30, urgency: 45 },
+        gutCheck: 0,
+        options: [
+          {
+            label: 'Option 0: Pause / Do Nothing for 3 Months',
+            best: 'Avoids a rushed commitment while you gather real facts.',
+            likely: 'Routine stays steady while perspective settles.',
+            worst: 'A time-sensitive window narrows or closes.',
+            tradeoff: 'Protects current stability and reversibility at the cost of immediate momentum.',
+            microStep: 'Set a calendar reminder 90 days from now to revisit this question.',
+            delta: { resources: 2, energy: 3, bonds: 0, growth: -2, freedom: 2, reversibility: 8 }
+          },
+          ...sc.options.map(o => ({ ...o, delta: { ...o.delta } }))
+        ]
+      };
+      previewDelta = null;
+      renderAll();
+    }
+
+    function openCustomDecision() {
+      engine = {
+        step: 1,
+        isCustom: true,
+        chapterId: state.currentChapterId,
+        question: '',
+        situation: { safetyNet: 50, reversibility: 50, dependents: 30, urgency: 50 },
+        gutCheck: 0,
+        options: [
+          {
+            label: 'Option 0: Pause / Do Nothing for 3 Months',
+            best: 'Buys calm breathing room without spending resources.',
+            likely: 'Things stay roughly the same while you observe.',
+            worst: 'Delay adds subtle stress or misses a short opening.',
+            tradeoff: 'Preserves short-term safety and reversibility at the cost of action.',
+            microStep: 'Write down the one piece of missing info that would make this easier.',
+            delta: { resources: 2, energy: 2, bonds: 0, growth: -1, freedom: 2, reversibility: 8 }
+          },
+          {
+            label: '',
+            best: '',
+            likely: '',
+            worst: '',
+            tradeoff: 'Pursues a new direction while accepting unfamiliar trade-offs.',
+            microStep: 'Run one small, low-risk test of this path in the next 7 days.',
+            delta: { resources: -2, energy: 0, bonds: 2, growth: 8, freedom: 6, reversibility: 0 }
+          },
+          {
+            label: '',
+            best: '',
+            likely: '',
+            worst: '',
+            tradeoff: 'Balances steady progress with measured risk.',
+            microStep: 'Talk with one trusted person who has walked a similar path.',
+            delta: { resources: 6, energy: 2, bonds: 4, growth: 3, freedom: 0, reversibility: 4 }
+          }
+        ]
+      };
+      previewDelta = null;
+      renderAll();
+    }
+
+    function renderDecisionEngine(stage) {
+      const steps = [
+        { num: 1, label: 'Frame' },
+        { num: 2, label: 'Situation' },
+        { num: 3, label: 'Possibilities' },
+        { num: 4, label: 'Verdict' }
+      ];
+
+      stage.innerHTML = `
+        <div class="card rounded-3xl p-5 sm:p-7 space-y-6 animate-in">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-line pb-5">
+            <div class="flex items-center gap-3">
+              <button onclick="goHome()" class="p-2 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink transition" title="Back to chapter">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"></path></svg>
+              </button>
+              <div>
+                <span class="text-[11px] uppercase tracking-wider font-semibold text-accent">4-Stage Decision Engine</span>
+                <h2 class="font-display text-lg sm:text-xl font-bold text-ink">${engine.isCustom ? 'Custom Life Dilemma' : 'Life Scenario Interpreter'}</h2>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 overflow-x-auto">
+              ${steps.map(s => `
+                <button onclick="jumpStep(${s.num})" class="px-3 py-1.5 rounded-xl text-xs font-medium transition border ${
+                  engine.step === s.num
+                    ? 'bg-accent text-white border-accent font-semibold'
+                    : engine.step > s.num
+                      ? 'bg-accentSoft text-accent border-[#b7d6cc]'
+                      : 'bg-surfaceAlt text-muted border-line'
+                }">
+                  ${s.num}. ${s.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div>
+            ${engine.step === 1 ? renderStep1() : ''}
+            ${engine.step === 2 ? renderStep2() : ''}
+            ${engine.step === 3 ? renderStep3() : ''}
+            ${engine.step === 4 ? renderStep4() : ''}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep1() {
+      return `
+        <div class="space-y-5">
+          <div>
+            <label class="block text-xs font-semibold uppercase tracking-wider text-muted mb-2">Stage 1: Frame Your Dilemma</label>
+            <textarea rows="2" oninput="engine.question = this.value" placeholder="e.g., Should I leave my current job to pursue independent work?" class="w-full rounded-2xl bg-bg border border-line focus:border-accent focus:outline-none p-3.5 text-sm text-ink placeholder-muted/70">${escapeHtml(engine.question)}</textarea>
+          </div>
+
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <label class="text-xs font-semibold uppercase tracking-wider text-muted">Available Options (Option 0 is always included)</label>
+              ${engine.options.length < 4 ? `<button onclick="addOption()" class="text-xs text-accent hover:underline font-semibold">+ Add Option</button>` : ''}
+            </div>
+
+            <div class="space-y-2.5">
+              ${engine.options.map((opt, idx) => `
+                <div class="flex items-center gap-2">
+                  <span class="shrink-0 w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold ${idx === 0 ? 'bg-surfaceAlt text-muted border border-line' : 'bg-accentSoft text-accent'}">${idx}</span>
+                  <input type="text" value="${escapeHtml(opt.label)}" ${idx === 0 ? 'readonly' : ''} oninput="engine.options[${idx}].label = this.value" placeholder="Describe Option ${idx}..." class="flex-1 rounded-xl bg-bg border border-line focus:border-accent focus:outline-none px-3.5 py-2.5 text-sm text-ink ${idx === 0 ? 'opacity-80 cursor-not-allowed' : ''}" />
+                  ${idx > 2 ? `<button onclick="removeOption(${idx})" class="p-2 text-rose-600 hover:text-rose-700 font-bold" title="Remove">×</button>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-3">
+            <button onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition">
+              Next: Map Situation →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep2() {
+      const sliders = [
+        { key: 'safetyNet', title: 'Safety Net', low: 'Tight (0–2 mos)', high: 'Strong (1+ yr)' },
+        { key: 'reversibility', title: 'Reversibility', low: 'One-way door', high: 'Easy to undo' },
+        { key: 'dependents', title: 'Dependents', low: 'Just me', high: 'Heavy shared duty' },
+        { key: 'urgency', title: 'Urgency', low: 'No rush', high: 'Act soon' }
+      ];
+
+      return `
+        <div class="space-y-6">
+          <p class="text-sm text-muted">Adjust these sliders to reflect your <strong class="text-ink">real-world constraints</strong> right now. They shape the weighted fit comparison in Stage 4.</p>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            ${sliders.map(s => `
+              <div class="panel rounded-2xl p-4 space-y-3">
+                <div class="flex items-center justify-between">
+                  <span class="text-sm font-semibold text-ink">${s.title}</span>
+                  <span id="val-${s.key}" class="text-xs font-mono px-2 py-0.5 rounded-full bg-accentSoft text-accent font-semibold">${engine.situation[s.key]}%</span>
+                </div>
+                <input type="range" min="0" max="100" value="${engine.situation[s.key]}" oninput="updateSituation('${s.key}', this.value)" />
+                <div class="flex justify-between text-[11px] text-muted">
+                  <span>${s.low}</span>
+                  <span>${s.high}</span>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-3">
+            <button onclick="jumpStep(1)" class="px-4 py-2.5 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-sm font-medium border border-line">← Back</button>
+            <button onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition">
+              Next: Evaluate Possibilities →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep3() {
+      return `
+        <div class="space-y-5">
+          <p class="text-sm text-muted">Hover any option card to <strong class="text-accent">preview its impact</strong> on your 6 Human Aspect meters. Edit Best, Most Likely, or Worst Case (Pre-mortem) freely.</p>
+
+          <div class="grid grid-cols-1 gap-4">
+            ${engine.options.map((opt, idx) => `
+              <div onmouseenter="setPreviewDelta(${idx})" onmouseleave="clearPreviewDelta()" class="panel rounded-2xl p-5 space-y-3 hover:border-accent/60 transition">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <h3 class="font-display font-bold text-base text-ink">${escapeHtml(opt.label || `Option ${idx}`)}</h3>
+                  <div class="flex flex-wrap gap-1.5">
+                    ${Object.entries(opt.delta).filter(([,v]) => v !== 0).map(([k, v]) => `
+                      <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full ${v > 0 ? 'bg-accentSoft text-accent' : 'bg-rose-50 text-rose-700'}">${k} ${v > 0 ? '+' : ''}${v}</span>
+                    `).join('')}
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+                  <div class="bg-white border border-line rounded-xl p-3 space-y-1">
+                    <span class="font-semibold text-accent uppercase tracking-wider text-[10px]">Best Case</span>
+                    <textarea rows="2" oninput="engine.options[${idx}].best = this.value" placeholder="What realistically goes right?" class="w-full bg-transparent text-ink placeholder-muted/60 focus:outline-none resize-none">${escapeHtml(opt.best)}</textarea>
+                  </div>
+                  <div class="bg-white border border-line rounded-xl p-3 space-y-1">
+                    <span class="font-semibold text-slate-600 uppercase tracking-wider text-[10px]">Most Likely Case</span>
+                    <textarea rows="2" oninput="engine.options[${idx}].likely = this.value" placeholder="An average day 6 months later..." class="w-full bg-transparent text-ink placeholder-muted/60 focus:outline-none resize-none">${escapeHtml(opt.likely)}</textarea>
+                  </div>
+                  <div class="bg-white border border-rose-200 rounded-xl p-3 space-y-1">
+                    <span class="font-semibold text-rose-700 uppercase tracking-wider text-[10px]">Worst Case (Pre-mortem)</span>
+                    <textarea rows="2" oninput="engine.options[${idx}].worst = this.value" placeholder="What breaks first?" class="w-full bg-transparent text-ink placeholder-muted/60 focus:outline-none resize-none">${escapeHtml(opt.worst)}</textarea>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="flex items-center justify-between pt-3">
+            <button onclick="jumpStep(2)" class="px-4 py-2.5 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-sm font-medium border border-line">← Back</button>
+            <button onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-sm transition">
+              Next: Verdict & Trade-Off Map →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function computeFitScore(opt) {
+      const s = engine.situation;
+      const d = opt.delta || {};
+      // Simple transparent weighted fit score based on current constraints (0–100)
+      let score = 58;
+      score += (d.growth || 0) * 1.1;
+      score += (d.freedom || 0) * 1.0;
+      score += (d.energy || 0) * 0.9;
+      score += (d.resources || 0) * (s.safetyNet < 40 ? 1.8 : 0.9);
+      score += (d.bonds || 0) * (s.dependents > 55 ? 1.7 : 0.8);
+      score += (d.reversibility || 0) * (s.reversibility < 45 ? 1.5 : 0.7);
+      return clamp(Math.round(score), 15, 96);
+    }
+
+    function renderStep4() {
+      const sit = engine.situation;
+      const cautionNote = (sit.safetyNet < 35 && sit.dependents > 60)
+        ? 'Your current situation shows a tighter safety net with higher shared responsibility. Phased, reversible steps may reduce stress.'
+        : (sit.reversibility > 65)
+          ? 'This looks like a mostly reversible "two-way door." You can test a path lightly before committing permanently.'
+          : 'There is no single forced answer—compare the trade-offs below and commit to the path you can stand behind.';
+
+      const scored = engine.options.map((opt, idx) => ({
+        opt,
+        idx,
+        score: computeFitScore(opt)
+      }));
+
+      return `
+        <div class="space-y-6">
+          <!-- Verdict Summary Banner -->
+          <div class="rounded-2xl bg-accentSoft border border-[#b7d6cc] p-5 space-y-1.5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-accent">Verdict & Trade-Off Map</div>
+            <p class="text-base font-display font-bold text-ink">${escapeHtml(engine.question)}</p>
+            <p class="text-xs text-muted leading-relaxed">${cautionNote}</p>
+          </div>
+
+          <!-- Weighted Score Comparison Bars -->
+          <div class="panel rounded-2xl p-4 space-y-3">
+            <div class="text-xs font-semibold uppercase tracking-wider text-muted">Weighted Fit Comparison (Based on your Stage 2 sliders)</div>
+            ${scored.map(item => `
+              <div class="space-y-1">
+                <div class="flex justify-between text-xs">
+                  <span class="font-medium text-ink truncate pr-2">${escapeHtml(item.opt.label || `Option ${item.idx}`)}</span>
+                  <span class="font-mono font-semibold text-accent">${item.score}% fit</span>
+                </div>
+                <div class="h-2 rounded-full bg-white border border-line overflow-hidden">
+                  <div class="h-full rounded-full bg-accent transition-all duration-500" style="width: ${item.score}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Side-by-side Options -->
+          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            ${scored.map(({ opt, idx }) => `
+              <div onmouseenter="setPreviewDelta(${idx})" onmouseleave="clearPreviewDelta()" class="card rounded-2xl p-5 flex flex-col justify-between gap-4 hover:border-accent transition">
+                <div class="space-y-3">
+                  <div class="flex items-start justify-between gap-2">
+                    <h3 class="font-display font-bold text-base text-ink">${escapeHtml(opt.label || `Option ${idx}`)}</h3>
+                    <span class="shrink-0 text-[10px] px-2 py-0.5 rounded-full bg-surfaceAlt text-muted font-medium">${idx === 0 ? 'Pause' : `Path ${idx}`}</span>
+                  </div>
+
+                  <div class="p-3 rounded-xl bg-accentSoft/70 border border-[#c6dfd7] text-xs text-ink leading-relaxed">
+                    <span class="font-semibold text-accent block mb-0.5">Core Trade-Off</span>
+                    ${escapeHtml(opt.tradeoff || 'Balances new possibilities against current comfort.')}
+                  </div>
+
+                  <div class="space-y-1.5 text-xs text-muted">
+                    <div><span class="text-accent font-semibold">Best:</span> ${escapeHtml(opt.best || '—')}</div>
+                    <div><span class="text-ink font-semibold">Likely:</span> ${escapeHtml(opt.likely || '—')}</div>
+                    <div><span class="text-rose-700 font-semibold">Risk:</span> ${escapeHtml(opt.worst || '—')}</div>
+                    <div class="pt-1 border-t border-line/70"><span class="text-ink font-semibold">7-Day Micro-Step:</span> ${escapeHtml(opt.microStep || 'Test one small piece of this path this week.')}</div>
+                  </div>
+                </div>
+
+                <button onclick="commitChoice(${idx})" class="w-full py-2.5 px-4 rounded-xl bg-accent hover:bg-accentHover text-white font-semibold text-xs transition shadow-sm">
+                  Commit to Chronicles
+                </button>
+              </div>
+            `).join('')}
+          </div>
+
+          <!-- Optional Gut Check Slider -->
+          <div class="panel rounded-2xl p-4 space-y-2">
+            <div class="flex items-center justify-between text-xs">
+              <span class="font-semibold text-ink">Optional Gut Check: Ignoring the math, which side feels lighter?</span>
+              <span id="gut-label" class="text-accent font-semibold">Balanced</span>
+            </div>
+            <input type="range" min="-50" max="50" value="${engine.gutCheck}" oninput="updateGutCheck(this.value)" />
+            <div class="flex justify-between text-[11px] text-muted">
+              <span>Feels lighter to pause</span>
+              <span>Feels lighter to act</span>
+            </div>
+          </div>
+
+          <!-- Calm Inline Donation Prompt -->
+          <div class="card rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+            <span class="text-muted"><strong class="text-ink">interpreting u</strong> is free, ad-free, and private. If this brought clarity today:</span>
+            <div class="flex items-center gap-2 shrink-0">
+              <a href="https://ko-fi.com/peepalped" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-accent text-white font-semibold hover:bg-accentHover transition">Ko-fi</a>
+              <a href="upi://pay?pa=YOUR_UPI_ID@okaxis&pn=Ritik%20Dwivedi&cu=INR&tn=Support%20interpreting%20u" class="px-3 py-1.5 rounded-xl bg-surfaceAlt text-ink font-semibold border border-line hover:bg-[#e1e6df] transition">UPI</a>
+            </div>
+          </div>
+
+          <div class="flex justify-start">
+            <button onclick="jumpStep(3)" class="px-4 py-2 rounded-xl bg-surfaceAlt hover:bg-[#e1e6df] text-ink text-xs font-medium border border-line">← Refine Possibilities</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // Engine Handlers
+    function addOption() {
+      if (engine.options.length >= 4) return;
+      engine.options.push({
+        label: '',
+        best: '',
+        likely: '',
+        worst: '',
+        tradeoff: 'Offers an alternative balance of safety and growth.',
+        microStep: 'Test one small reversible step this week.',
+        delta: { resources: 0, energy: 2, bonds: 2, growth: 4, freedom: 4, reversibility: 2 }
+      });
+      renderStage();
+    }
+
+    function removeOption(idx) {
+      engine.options.splice(idx, 1);
+      renderStage();
+    }
+
+    function updateSituation(key, val) {
+      engine.situation[key] = Number(val);
+      const el = document.getElementById(`val-${key}`);
+      if (el) el.textContent = `${val}%`;
+    }
+
+    function updateGutCheck(val) {
+      engine.gutCheck = Number(val);
+      const label = document.getElementById('gut-label');
+      if (!label) return;
+      if (val < -15) label.textContent = 'Feels lighter to pause';
+      else if (val > 15) label.textContent = 'Feels lighter to act';
+      else label.textContent = 'Balanced / Neutral';
+    }
+
+    function setPreviewDelta(idx) {
+      if (!engine || !engine.options[idx]) return;
+      previewDelta = engine.options[idx].delta;
+      renderMeters();
+    }
+
+    function clearPreviewDelta() {
+      previewDelta = null;
+      renderMeters();
+    }
+
+    function nextStep() {
+      if (engine.step === 1 && !engine.question.trim()) {
+        showToast('Write a brief question first to continue.', 'warn');
+        return;
+      }
+      engine.step = Math.min(4, engine.step + 1);
+      previewDelta = null;
+      renderAll();
+    }
+
+    function jumpStep(num) {
+      if (num > 1 && !engine.question.trim()) {
+        showToast('Write a brief question first.', 'warn');
+        return;
+      }
+      engine.step = num;
+      previewDelta = null;
+      renderAll();
+    }
+
+    function commitChoice(idx) {
+      const chosen = engine.options[idx];
+      const notTaken = engine.options.filter((_, i) => i !== idx).map(o => o.label || 'Unnamed option');
+      const ch = getChapter(engine.chapterId);
+
+      ASPECTS.forEach(a => {
+        const d = (chosen.delta && chosen.delta[a.key]) ? chosen.delta[a.key] : 0;
+        state.meters[a.key] = clamp((state.meters[a.key] ?? 50) + d);
+      });
+
+      state.archive.unshift({
+        id: Date.now().toString(),
+        date: new Date().toLocaleDateString(undefined, { year: 'numeric', month: 'short', day: 'numeric' }),
+        chapterId: ch.id,
+        chapterTitle: ch.title,
+        question: engine.question,
+        chosenLabel: chosen.label || `Option ${idx}`,
+        notTaken,
+        tradeoff: chosen.tradeoff || 'Balanced new possibilities against current stability.',
+        microStep: chosen.microStep || '',
+        realityNote: ''
+      });
+
+      saveState();
+      engine = null;
+      previewDelta = null;
+      showToast(`Committed to your ${ch.title} Chronicles.`, 'success');
+      renderAll();
+    }
+
+    // =========================================================
+    // 5. CHRONICLES ARCHIVE & MODALS
+    // =========================================================
+    function openArchiveModal() {
+      const body = document.getElementById('archive-body');
+      if (state.archive.length === 0) {
+        body.innerHTML = `
+          <div class="text-center py-12 space-y-2 text-muted">
+            <p class="font-display text-lg text-ink font-semibold">Your Chronicles are empty</p>
+            <p class="text-xs max-w-sm mx-auto">Pick a chapter scenario or add a custom dilemma to begin recording your journey.</p>
+          </div>
+        `;
+      } else {
+        body.innerHTML = state.archive.map(rec => `
+          <div class="card rounded-2xl p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-accentSoft text-accent">${escapeHtml(rec.chapterTitle)}</span>
+                <span class="text-[11px] text-muted">${escapeHtml(rec.date)}</span>
+              </div>
+              <button onclick="deleteArchiveItem('${rec.id}')" class="no-print text-xs text-rose-600 hover:underline font-medium">Remove</button>
+            </div>
+            <div>
+              <h4 class="font-display font-bold text-ink">${escapeHtml(rec.question)}</h4>
+              <p class="text-xs text-accent font-semibold mt-1">Chosen Path: ${escapeHtml(rec.chosenLabel)}</p>
+              <p class="text-xs text-muted mt-0.5">Not Taken: ${escapeHtml((rec.notTaken || []).join(' · ') || '—')}</p>
+              <p class="text-xs text-ink/90 mt-1"><span class="font-semibold">Trade-Off:</span> ${escapeHtml(rec.tradeoff)}</p>
+            </div>
+            <div class="pt-2 border-t border-line">
+              <label class="block text-[10px] uppercase tracking-wider font-semibold text-muted mb-1">Predict vs. Reality (Editable reflection)</label>
+              <textarea rows="2" oninput="updateRealityNote('${rec.id}', this.value)" placeholder="Check back later: how did this choice actually turn out?" class="w-full rounded-xl bg-bg border border-line focus:border-accent focus:outline-none p-2.5 text-xs text-ink placeholder-muted/60">${escapeHtml(rec.realityNote)}</textarea>
+            </div>
+          </div>
+        `).join('');
+      }
+      openModal('archive-modal');
+    }
+
+    function updateRealityNote(id, val) {
+      const rec = state.archive.find(r => r.id === id);
+      if (rec) {
+        rec.realityNote = val;
+        saveState();
+      }
+    }
+
+    function deleteArchiveItem(id) {
+      state.archive = state.archive.filter(r => r.id !== id);
+      saveState();
+      openArchiveModal();
+      renderMeters();
+      renderTimeline();
+      showToast('Removed from Chronicles.', 'info');
+    }
+
+    function exportArchive() {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `interpreting-u-chronicles-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Chronicles exported as JSON.', 'success');
+    }
+
+    function importArchive(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (imported && imported.meters && Array.isArray(imported.archive)) {
+            state = imported;
+            saveState();
+            renderAll();
+            openArchiveModal();
+            showToast('Chronicles imported successfully!', 'success');
+          } else {
+            showToast('Invalid JSON archive format.', 'warn');
+          }
+        } catch (err) {
+          showToast('Could not read JSON file.', 'warn');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function openDonateModal() { openModal('donate-modal'); }
+    function openResetModal() { openModal('reset-modal'); }
+
+    function confirmResetLife() {
+      state = createDefaultState();
+      saveState();
+      engine = null;
+      previewDelta = null;
+      closeModal('reset-modal');
+      renderAll();
+      showToast('Fresh life journey started.', 'info');
+    }
+
+    function openModal(id) {
+      const el = document.getElementById(id);
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function renderAll() {
+      renderTimeline();
+      renderMeters();
+      renderStage();
+    }
+
+    window.addEventListener('DOMContentLoaded', renderAll);
+  </script>
+
+  <!-- Firebase Auth v10.14.1 Modular SDK (Graceful Fallback Before Keys Are Pasted) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged }
+      from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+
+    // Paste your real Firebase Web App config below when ready:
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isConfigured = firebaseConfig.apiKey && !firebaseConfig.apiKey.includes("YOUR_API_KEY");
+    const btn = document.getElementById("google-login-btn");
+    const btnText = document.getElementById("google-btn-text");
+    const btnShort = document.getElementById("google-btn-short");
+    const statusLabel = document.getElementById("account-status");
+
+    if (!isConfigured) {
+      btn.addEventListener("click", () => {
+        showToast("Google Sign-In is ready—paste your Firebase config keys into index.html to activate it.", "warn");
+      });
+    } else {
+      try {
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const provider = new GoogleAuthProvider();
+
+        btn.addEventListener("click", () => {
+          if (auth.currentUser) {
+            signOut(auth).then(() => showToast("Signed out.", "info"));
+          } else {
+            signInWithPopup(auth, provider).catch((err) => {
+              console.warn(err);
+              showToast("Sign-in cancelled or domain not authorized yet.", "warn");
+            });
+          }
+        });
+
+        onAuthStateChanged(auth, (user) => {
+          if (user) {
+            const firstName = (user.displayName || "Account").split(" ")[0];
+            btnText.textContent = `Sign out (${firstName})`;
+            btnShort.textContent = "Out";
+            statusLabel.textContent = `Signed in as ${firstName}`;
+          } else {
+            btnText.textContent = "Sign in with Google";
+            btnShort.textContent = "Sign in";
+            statusLabel.textContent = "Local & Private";
+          }
+        });
+      } catch (e) {
+        console.warn("Firebase init error:", e);
+      }
+    }
+  </script>
+</body>
+</html>
