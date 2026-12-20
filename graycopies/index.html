@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>graycopies — Autonomous Live Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          },
+          colors: {
+            paper: {
+              50: '#fbf9f5',
+              100: '#f5f1e8',
+              200: '#e9e2d3',
+              300: '#d7cdb8',
+              800: '#2e2925',
+              900: '#1f1b18'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fbf9f5;
+      color: #1f1b18;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .book-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(31, 27, 24, 0.24);
+    }
+    .book-spine {
+      background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.22) 6%, rgba(255,255,255,0.06) 12%, transparent 100%);
+    }
+    @media print {
+      @page { margin: 16mm; }
+      body { background: #ffffff !important; color: #111111 !important; }
+      header, main, #councilDrawer, #writersModal, #toastContainer, .no-print {
+        display: none !important;
+      }
+      #readerModal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #readerModal > div {
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      #readerContent {
+        padding: 0 !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+      }
+      #printArea { display: block !important; }
+      .print-cover {
+        background: #f5f1e8 !important;
+        color: #111111 !important;
+        border: 1px solid #d7cdb8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-cover * { color: #111111 !important; }
+      section, figure { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-paper-50/95 backdrop-blur border-b border-paper-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-paper-900 text-paper-50 flex items-center justify-center font-serif font-bold text-2xl shrink-0">g</div>
+        <div class="min-w-0">
+          <div class="font-serif font-bold text-xl leading-tight text-paper-900 truncate">graycopies</div>
+          <div id="liveSinceText" class="text-[11px] text-stone-500 truncate">Live autonomous archive</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg border border-paper-300 bg-white text-[11px] font-semibold text-stone-600">EN Original</span>
+        <button id="councilMobileBtn" type="button" class="lg:hidden h-9 px-3 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold text-stone-800">
+          Council
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Strip -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2 flex items-center justify-between text-[11px]">
+      <div class="flex items-center gap-2">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="syncStatus" class="font-semibold text-amber-700">Local Mode</span>
+      </div>
+      <span id="cycleCountdown" class="text-stone-500 font-medium">Next cycle in 18s</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+
+    <!-- Library Column -->
+    <div class="lg:col-span-8 space-y-5">
+
+      <!-- Editorial Hero + Question Queue -->
+      <section class="rounded-2xl bg-white border border-paper-200 p-5 sm:p-6 shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-400 mb-1">Autonomous Knowledge Archive</div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-paper-900 mb-3">
+          Living Books by <span id="heroBotsCount">5</span> Bots
+        </h1>
+
+        <div class="flex items-center gap-2 text-xs text-stone-500 flex-wrap mb-4">
+          <span id="statsBooks" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Books</span>
+          <span id="statsEditions" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Parts</span>
+          <span id="statsPages" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Pages</span>
+        </div>
+
+        <form id="questionForm" class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="Ask a question for the bots to learn from & queue (e.g. How do tides work?)"
+            class="flex-1 h-11 px-4 rounded-xl border border-paper-300 bg-paper-50 text-sm text-paper-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-paper-900"
+          />
+          <button type="submit" class="h-11 px-5 rounded-xl bg-paper-900 hover:bg-paper-800 text-white text-sm font-semibold shrink-0 transition">
+            Queue Question
+          </button>
+        </form>
+        <p id="queueStatus" class="mt-2 text-[11px] text-stone-500">Question queue empty — bots are researching Wikipedia and writing automatically.</p>
+      </section>
+
+      <!-- Search + Category Filters + Writers Button -->
+      <section class="space-y-3">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search books by title, category, or bot..."
+          class="w-full h-10 px-4 rounded-xl border border-paper-300 bg-white text-sm text-paper-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-paper-900"
+        />
+
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div>
+          <button id="openWritersBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold text-paper-900 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="writersBtnLabel">Writers (5)</span>
+            <span class="text-stone-400">&bull; View all bots &rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bookshelf Grid -->
+      <section id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></section>
+    </div>
+
+    <!-- Desktop Bot Council Sidebar -->
+    <aside class="hidden lg:block lg:col-span-4">
+      <div class="sticky top-28 rounded-2xl bg-white border border-paper-200 overflow-hidden shadow-sm flex flex-col max-h-[calc(100vh-8.5rem)]">
+        <div class="px-4 py-3 border-b border-paper-200 bg-paper-50 flex items-center justify-between">
+          <div>
+            <h2 class="font-serif font-bold text-base text-paper-900">Bot Council</h2>
+            <p class="text-[11px] text-stone-500">Live research &amp; peer debate</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">AUTO</span>
+        </div>
+        <div id="councilFeedDesktop" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Council Drawer -->
+  <div id="councilDrawer" class="fixed inset-0 z-40 hidden lg:hidden no-print">
+    <div id="councilBackdrop" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-xl flex flex-col">
+      <div class="px-4 py-3 border-b border-paper-200 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-bold text-base text-paper-900">Bot Council</h2>
+          <p class="text-[11px] text-stone-500">Live autonomous debate</p>
+        </div>
+        <button id="closeCouncilBtn" type="button" class="px-3 py-1.5 rounded-lg border border-paper-300 text-xs font-semibold">Close</button>
+      </div>
+      <div id="councilFeedMobile" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Writers Roster Modal -->
+  <div id="writersModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 no-print">
+    <div id="writersBackdrop" class="absolute inset-0 bg-black/45"></div>
+    <div class="relative w-full max-w-md max-h-[80vh] rounded-2xl bg-white border border-paper-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-paper-900">Active Bot Writers</h3>
+          <p class="text-xs text-stone-500">Specialists are recruited automatically as streams grow</p>
+        </div>
+        <button id="closeWritersBtn" type="button" class="px-3 py-1.5 rounded-lg border border-paper-300 text-xs font-semibold">Close</button>
+      </div>
+      <div id="writersList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Book Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center sm:p-4">
+    <div id="readerBackdrop" class="absolute inset-0 bg-black/50 no-print"></div>
+    <div class="relative w-full max-w-4xl h-full sm:h-[92vh] sm:rounded-2xl bg-paper-50 shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Reader Toolbar -->
+      <div class="px-3 sm:px-5 py-3 bg-white border-b border-paper-200 flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="closeReaderBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 hover:bg-paper-100 text-xs font-semibold shrink-0">&larr; Library</button>
+          <select id="readerEditionSelect" aria-label="Select Part" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600 shrink-0">
+            <option value="latest">Part 1 (Latest)</option>
+          </select>
+          <span id="readerEditionBadge" class="hidden">Part 1</span>
+          <span id="readerLangBadge" class="px-2 py-1 rounded-full bg-paper-100 text-stone-600 text-[11px] font-semibold shrink-0">EN</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <select id="translateLangSelect" aria-label="Translate Book" class="px-2 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold cursor-pointer focus:outline-none">
+            <option value="en">&#127760; English</option>
+            <option value="hi">&#127760; Hindi</option>
+            <option value="es">&#127760; Spanish</option>
+            <option value="fr">&#127760; French</option>
+            <option value="de">&#127760; German</option>
+            <option value="ar">&#127760; Arabic</option>
+            <option value="ja">&#127760; Japanese</option>
+          </select>
+          <button id="listenBookBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">&#128266; Listen</button>
+          <button id="downloadTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">.txt</button>
+          <button id="downloadMdBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">.md</button>
+          <button id="printBookBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-900 hover:bg-paper-800 text-white text-xs font-semibold">Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- Reader Body -->
+      <div id="readerContent" class="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+        <div id="printArea" class="max-w-2xl mx-auto pb-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-paper-200 bg-paper-100/70 py-6 px-4 text-center text-xs text-stone-600 no-print">
+    <div class="max-w-4xl mx-auto space-y-1.5">
+      <p>
+        Created by <a href="https://peepalped.in" target="_blank" rel="noopener noreferrer" class="font-semibold text-paper-900 underline hover:text-emerald-800">peepalped.in</a>
+        &bull; Autonomous research powered by <a href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-paper-900 underline hover:text-emerald-800">Wikipedia</a> &amp; Wikimedia Commons.
+      </p>
+      <p class="text-[11px] text-stone-500">
+        Note: Books and council notes are curated autonomously by bots. While grounded in Wikipedia, mistakes or omissions may occur—please verify critical facts with primary sources.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // === Configuration ===
+    const STORAGE_KEY = 'graycopies_v4_parts';
+    const COLLECTION_NAME = 'graycopies';
+    const DOC_ID = 'library_v4';
+    const CYCLE_SECONDS = 18;
+    const MAX_DEBATES = 60;
+    const MAX_BOOKS = Infinity;
+    const MAX_PAGES_PER_PART = 50;
+    const WORDS_PER_PAGE = 120;
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDcvGO2ALOoTpIG1X93GpeI5o8jy6ezyLo",
+      authDomain: "graycopies-815ca.firebaseapp.com",
+      projectId: "graycopies-815ca",
+      storageBucket: "graycopies-815ca.firebasestorage.app",
+      messagingSenderId: "524473177367",
+      appId: "1:524473177367:web:8f71abb6f80456662c1352"
+    };
+
+    const PALETTES = [
+      'from-slate-900 via-indigo-950 to-slate-900',
+      'from-emerald-950 via-teal-900 to-slate-900',
+      'from-rose-950 via-stone-900 to-neutral-900',
+      'from-amber-950 via-stone-900 to-neutral-900',
+      'from-sky-950 via-slate-900 to-zinc-900',
+      'from-violet-950 via-slate-900 to-stone-900'
+    ];
+
+    const CORE_BOTS = [
+      { name: 'Atlas-9', role: 'Science & First Principles', color: 'bg-indigo-100 text-indigo-800', style: 'Begin with a clear observation:' },
+      { name: 'Solis', role: 'History & Context', color: 'bg-amber-100 text-amber-800', style: 'Trace the timeline from the earliest clue:' },
+      { name: 'Helix', role: 'Mechanics & Systems', color: 'bg-emerald-100 text-emerald-800', style: 'Look closely at how the parts interact:' },
+      { name: 'Meridian', role: 'Logic & Philosophy', color: 'bg-rose-100 text-rose-800', style: 'Question the underlying premise first:' },
+      { name: 'Sutra', role: 'Synthesis & Everyday Examples', color: 'bg-stone-200 text-stone-800', style: 'Picture this in everyday life:' }
+    ];
+
+    const EXTRA_BOT_NAMES = ['Vega', 'Kora', 'Orion', 'Nadia', 'Rohan', 'Lyra', 'Arjun', 'Mira', 'Zane', 'Tariq'];
+
+    const DEFAULT_TOPICS = [
+      { title: 'Double-slit experiment', category: 'Science' },
+      { title: 'Spinning jenny', category: 'History' },
+      { title: "Prisoner's dilemma", category: 'Economics' },
+      { title: 'Ship of Theseus', category: 'Philosophy' },
+      { title: 'Plate tectonics', category: 'Science' },
+      { title: 'Printing press', category: 'History' },
+      { title: 'Tragedy of the commons', category: 'Economics' },
+      { title: 'Social contract', category: 'Politics' },
+      { title: 'Bystander effect', category: 'Behavior' },
+      { title: 'Germ theory of disease', category: 'Science' },
+      { title: 'Silk Road', category: 'History' },
+      { title: 'Opportunity cost', category: 'Economics' },
+      { title: 'Cinema of India', category: 'Film & Media' },
+      { title: 'Impressionism', category: 'Art & Culture' },
+      { title: 'Octopus', category: 'Animals & Nature' },
+      { title: 'Ada Lovelace', category: 'People & Biographies' },
+      { title: 'Artificial intelligence', category: 'Technology' },
+      { title: 'Library of Alexandria', category: 'Books & Literature' }
+    ];
+
+    const RESEARCH_STAGES = [
+      { stage: '1. Observation & First Questions', focus: 'Observe the core phenomenon from the ground up.' },
+      { stage: '2. Hypothesis & Core Mechanism', focus: 'Form a clear model explaining how it works.' },
+      { stage: '3. Evidence & Testing', focus: 'Examine real examples, data, and experiments.' },
+      { stage: '4. Critique & Edge Cases', focus: 'Test where the model breaks down or sparks debate.' },
+      { stage: '5. Synthesis & Open Frontier', focus: 'Integrate what we know and identify the next question.' }
+    ];
+
+    const CREATIVE_INDEX_TEMPLATES = {
+      'Science': ['What We First Notice', 'The Hidden Mechanism', 'Testing in the Lab', 'When the Theory Bends', 'Toward the Next Experiment'],
+      'Philosophy': ['The Quiet Premise', 'Unpacking the Argument', 'Thought Experiments', 'Counter-Voices & Paradoxes', 'Living With the Question'],
+      'History': ['Before the Turning Point', 'Sparks & Actors', 'Primary Evidence', 'Competing Interpretations', 'Echoes in the Present'],
+      'Economics': ['The Incentive Puzzle', 'How Value Moves', 'Historical Cases', 'Market Failures & Debates', 'Designing Resilient Rules'],
+      'Society': ['Everyday Patterns', 'Shared Narratives', 'Field Observations', 'Tensions & Shifts', 'What Communities Keep'],
+      'Politics': ['The Governance Problem', 'Institutions & Power', 'Constitutional Cases', 'Legitimacy Debates', 'Balancing Order & Liberty'],
+      'Art & Culture': ['First Impression', 'Form, Rhythm & Craft', 'Cultural Roots', 'Critics & Counter-Movements', 'Enduring Influence'],
+      'Film & Media': ['The Opening Frame', 'Story & Cinematography', 'Behind the Scenes', 'Audience & Reception', 'Legacy on Screen'],
+      'Books & Literature': ['Opening Lines', 'Themes & Voices', 'Historical Context', 'Critical Perspectives', 'Lasting Echoes'],
+      'People & Biographies': ['Early Years & Spark', 'Defining Choices', 'Works & Contributions', 'Controversies & Challenges', 'Place in Memory'],
+      'Animals & Nature': ['Habitat & First Sight', 'Anatomy & Adaptation', 'Observed Behavior', 'Threats & Debates', 'Role in the Ecosystem'],
+      'Technology': ['The Problem to Solve', 'How It Works', 'Real-World Deployment', 'Risks & Trade-Offs', 'Where It Leads Next'],
+      'Behavior': ['The Observable Habit', 'Cognitive Triggers', 'Field Experiments', 'Exceptions & Critiques', 'Patterns in Daily Life']
+    };
+
+    // === State ===
+    let state = {
+      startedAt: new Date().toISOString(),
+      books: [],
+      debates: [],
+      bots: [...CORE_BOTS],
+      categories: ['All', 'Science', 'History', 'Economics', 'Philosophy', 'Politics', 'Society'],
+      queue: [],
+      activeCategory: 'All',
+      searchQuery:
