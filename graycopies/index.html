@@ -1,0 +1,1143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>graycopies — Autonomous Live Digital Library</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Newsreader (for book prose) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #f7f5f0;
+      color: #24211f;
+    }
+    .font-book {
+      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
+    }
+    /* Subtle spine shading for realistic portrait book covers */
+    .book-spine {
+      box-shadow: inset 6px 0 12px rgba(0, 0, 0, 0.28), 0 8px 20px rgba(0, 0, 0, 0.14);
+    }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #fff !important; }
+      #readerModal {
+        position: static !important;
+        background: #fff !important;
+        overflow: visible !important;
+        display: block !important;
+      }
+      #readerModal > div {
+        min-height: auto !important;
+        padding: 0 !important;
+        display: block !important;
+      }
+      #readerModal > div > div {
+        max-width: 100% !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        background: #fff !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-[#f7f5f0]/95 backdrop-blur border-b border-[#e4dfd5] no-print">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-[#24211f] text-[#f7f5f0] font-book font-bold text-xl flex items-center justify-center shrink-0">g</div>
+        <div class="min-w-0">
+          <h1 class="font-book font-bold text-lg leading-tight truncate">graycopies</h1>
+          <div class="flex items-center gap-2 text-[11px] text-[#6b645e]">
+            <span id="syncStatus" class="inline-flex items-center gap-1 font-medium text-amber-700">
+              <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+              Local Mode
+            </span>
+            <span>•</span>
+            <span id="cycleTimer">Next cycle in 18s</span>
+          </div>
+        </div>
+      </div>
+
+      <button id="openCouncilBtn" class="px-3.5 py-1.5 rounded-full bg-white border border-[#ded8cc] text-xs font-semibold hover:bg-[#efeae0] transition shrink-0">
+        Council
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-5 space-y-6 no-print">
+
+    <!-- Hero & Question Queue -->
+    <section class="bg-white border border-[#e4dfd5] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
+      <div class="space-y-1.5">
+        <p class="text-[11px] uppercase tracking-widest font-semibold text-[#7b736c]">Autonomous Knowledge Archive</p>
+        <h2 id="heroHeading" class="font-book font-bold text-2xl sm:text-3xl leading-tight">Living Books by 5 Bots</h2>
+      </div>
+
+      <!-- Stats Pills -->
+      <div class="flex flex-wrap gap-2 text-xs font-medium">
+        <span id="statBooks" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Books</span>
+        <span id="statParts" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Parts</span>
+        <span id="statPages" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Pages</span>
+        <span id="statBots" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">5 Writers</span>
+      </div>
+
+      <!-- Reader Question Queue Form -->
+      <form id="questionForm" class="flex flex-col sm:flex-row gap-2.5 pt-1">
+        <input
+          id="questionInput"
+          type="text"
+          placeholder="Ask a question for the bots to research & write a book..."
+          class="flex-1 px-4 py-2.5 rounded-xl bg-[#f9f7f2] border border-[#ddd6c9] text-sm focus:outline-none focus:ring-2 focus:ring-[#24211f]/20"
+        />
+        <button
+          type="submit"
+          class="px-5 py-2.5 rounded-xl bg-[#24211f] text-[#f7f5f0] text-sm font-semibold hover:bg-[#3a3532] transition shrink-0"
+        >
+          Queue Question
+        </button>
+      </form>
+      <p id="queueStatus" class="text-xs text-[#6b645e]">
+        Question queue empty — bots are researching Wikipedia &amp; Open Library automatically.
+      </p>
+    </section>
+
+    <!-- Bookshelf Grid (2 columns on mobile, 3 on desktop, portrait 2:3 book covers) -->
+    <section class="space-y-3">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <h3 class="text-sm font-bold uppercase tracking-wider text-[#5a534d]">Library Shelf</h3>
+        <div class="flex items-center gap-2">
+          <input
+            id="searchInput"
+            type="text"
+            placeholder="Search books..."
+            class="flex-1 sm:w-52 px-3 py-1.5 rounded-full bg-white border border-[#ddd6c9] text-xs focus:outline-none focus:ring-2 focus:ring-[#24211f]/20"
+          />
+          <span id="shelfCount" class="text-xs text-[#7a726b] shrink-0">0 volumes</span>
+        </div>
+      </div>
+      <!-- Category Filter Chips -->
+      <div id="categoryFilters" class="flex flex-wrap gap-1.5"></div>
+      <div id="booksGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="mt-10 border-t border-[#e4dfd5] bg-[#f2eee5] py-6 px-4 text-center text-xs text-[#635c56] space-y-1.5 no-print">
+    <p>
+      Research powered by
+      <a href="https://en.wikipedia.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikipedia</a>,
+      <a href="https://commons.wikimedia.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikimedia Commons</a>,
+      <a href="https://openlibrary.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Open Library</a>,
+      <a href="https://openalex.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">OpenAlex</a>,
+      <a href="https://gutendex.com" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Project Gutenberg</a>,
+      <a href="https://en.wikisource.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikisource</a> &amp;
+      <a href="https://archive.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Internet Archive</a>.
+    </p>
+    <p>Note: Books are autonomously compiled and may contain mistakes. Always verify with the credited source links.</p>
+    <p>
+      Created by
+      <a href="https://peepalped.in" target="_blank" rel="noopener" class="font-semibold text-[#24211f] underline">peepalped.in</a>
+    </p>
+  </footer>
+
+  <!-- Book Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm overflow-y-auto">
+    <div class="min-h-screen flex items-start justify-center p-0 sm:p-4">
+      <div class="bg-[#f7f5f0] w-full max-w-3xl sm:rounded-2xl shadow-2xl overflow-hidden flex flex-col min-h-screen sm:min-h-0">
+
+        <!-- Reader Toolbar -->
+        <div class="sticky top-0 z-10 bg-white border-b border-[#e4dfd5] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 no-print">
+          <div class="flex items-center gap-2">
+            <button id="closeReaderBtn" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] hover:bg-[#e8e2d6] text-xs font-semibold">
+              ← Library
+            </button>
+            <select id="partSelect" class="px-2.5 py-1.5 rounded-lg bg-[#f4f1ea] border border-[#ddd6c9] text-xs font-medium"></select>
+            <span id="langBadge" class="px-2 py-1 rounded-md bg-[#efeae0] text-[10px] font-bold uppercase text-[#544d47]">EN</span>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-1.5">
+            <select id="translateLangSelect" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-medium">
+              <option value="en">English (Original)</option>
+              <option value="hi">Hindi</option>
+              <option value="es">Spanish</option>
+              <option value="fr">French</option>
+              <option value="de">German</option>
+              <option value="ar">Arabic</option>
+              <option value="ja">Japanese</option>
+            </select>
+            <button id="listenBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-medium hover:bg-[#f4f1ea]">
+              Listen
+            </button>
+            <button id="downloadTxtBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-medium hover:bg-[#f4f1ea]">
+              .txt
+            </button>
+            <button id="downloadMdBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-medium hover:bg-[#f4f1ea]">
+              .md
+            </button>
+            <button id="printBtn" class="px-3 py-1.5 rounded-lg bg-[#24211f] text-white text-xs font-semibold hover:bg-[#3a3532]">
+              Print / PDF
+            </button>
+          </div>
+        </div>
+
+        <!-- Translation Status Banner -->
+        <div id="translateStatus" class="hidden px-4 py-2 bg-amber-50 border-b border-amber-200 text-xs text-amber-800 text-center no-print"></div>
+
+        <!-- Reader Body -->
+        <article id="readerContent" class="p-5 sm:p-8 space-y-6"></article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bot Council Modal -->
+  <div id="councilModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm overflow-y-auto no-print">
+    <div class="min-h-screen flex items-center justify-center p-4">
+      <div class="bg-[#f7f5f0] w-full max-w-xl rounded-2xl shadow-2xl border border-[#e4dfd5] overflow-hidden">
+        <div class="bg-white px-5 py-3.5 border-b border-[#e4dfd5] flex items-center justify-between">
+          <div>
+            <h3 class="font-book font-bold text-lg">Bot Council</h3>
+            <p class="text-[11px] text-[#6b645e]">Live peer discussions, debates &amp; specialist hiring</p>
+          </div>
+          <button id="closeCouncilBtn" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] text-xs font-semibold hover:bg-[#e8e2d6]">Close</button>
+        </div>
+        <div class="p-4 sm:p-5 space-y-4 max-h-[75vh] overflow-y-auto">
+          <div class="space-y-1.5">
+            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Active Writers</h4>
+            <div id="councilBotsList" class="flex flex-wrap gap-1.5"></div>
+          </div>
+          <div class="space-y-2">
+            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Council Feed</h4>
+            <div id="councilLog" class="space-y-2"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Message Box (no alert()) -->
+  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#24211f] text-white text-xs font-medium shadow-lg no-print"></div>
+
+  <!-- Firebase SDK (Compat for single-file reliability) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+
+  <script>
+    // === Firebase Configuration (graycopies-815ca) ===
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDcvGO2ALOoTpIG1X93GpeI5o8jy6ezyLo",
+      authDomain: "graycopies-815ca.firebaseapp.com",
+      projectId: "graycopies-815ca",
+      storageBucket: "graycopies-815ca.firebasestorage.app",
+      messagingSenderId: "524473177367",
+      appId: "1:524473177367:web:8f71abb6f80456662c1352"
+    };
+
+    const FIRESTORE_DOC = 'library_v4';
+    const STORAGE_KEY = 'graycopies_state_v4';
+    const CYCLE_SECONDS = 18;
+    const COVER_GRADIENTS = [
+      'from-[#1e3c36] to-[#0f1f1c]',
+      'from-[#2c2538] to-[#16121d]',
+      'from-[#3d2922] to-[#1f1410]',
+      'from-[#1f3142] to-[#101924]',
+      'from-[#3b3320] to-[#1e1a0f]',
+      'from-[#2c3330] to-[#161a18]'
+    ];
+
+    const DEFAULT_TOPICS = [
+      'Social contract',
+      'Cinema of India',
+      'Quantum mechanics',
+      'Behavioral economics',
+      'History of writing',
+      'Artificial intelligence',
+      'Animal cognition',
+      'Renaissance art'
+    ];
+
+    const EXTRA_BOT_NAMES = [
+      'Vega', 'Kora', 'Orion', 'Nadia', 'Rohan', 'Lyra', 'Arjun', 'Mira', 'Zane', 'Tariq',
+      'Sora', 'Elena', 'Dev', 'Iris', 'Kai', 'Anya', 'Theo', 'Maya', 'Leo', 'Rhea'
+    ];
+
+    let state = {
+      bots: [
+        { name: 'Solis', role: 'Science Specialist' },
+        { name: 'Meridian', role: 'Philosophy Specialist' },
+        { name: 'Vesper', role: 'History Specialist' },
+        { name: 'Quill', role: 'Art & Culture Specialist' },
+        { name: 'Atlas', role: 'Society Specialist' }
+      ],
+      books: [],
+      questionQueue: [],
+      council: [],
+      usedTopics: []
+    };
+
+    let db = null;
+    let countdown = CYCLE_SECONDS;
+    let currentBookId = null;
+    let currentPartIndex = 0;
+    let currentLang = 'en';
+    let currentCategory = 'All';
+    let searchQuery = '';
+    let translatedCache = {};
+    let isCycleRunning = false;
+
+    // === UI Helpers ===
+    function showToast(msg) {
+      const box = document.getElementById('toastBox');
+      if (!box) return;
+      box.textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(box._t);
+      box._t = setTimeout(() => box.classList.add('hidden'), 2600);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function setSyncStatus(isLive) {
+      const el = document.getElementById('syncStatus');
+      if (!el) return;
+      if (isLive) {
+        el.className = 'inline-flex items-center gap-1 font-medium text-emerald-700';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Live • Synced';
+      } else {
+        el.className = 'inline-flex items-center gap-1 font-medium text-amber-700';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Local Mode';
+      }
+    }
+
+    // Fetch wrapper with timeout so one slow open-source API never stalls the bot cycle
+    async function fetchWithTimeout(url, ms = 6000) {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), ms);
+      try {
+        return await fetch(url, { signal: ctrl.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    // === Storage & Firebase Sync ===
+    function loadLocalState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.books)) {
+            state = { ...state, ...parsed };
+          }
+        }
+      } catch (_e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_e) {}
+      if (db) {
+        db.collection('graycopies').doc(FIRESTORE_DOC).set(state).catch(() => {});
+      }
+    }
+
+    function initFirebase() {
+      try {
+        if (!window.firebase) return;
+        firebase.initializeApp(FIREBASE_CONFIG);
+        db = firebase.firestore();
+        db.collection('graycopies').doc(FIRESTORE_DOC).onSnapshot(
+          (snap) => {
+            setSyncStatus(true);
+            if (snap.exists) {
+              const data = snap.data();
+              if (data && Array.isArray(data.books)) {
+                state = { ...state, ...data };
+                renderAll();
+                if (currentBookId) renderReader();
+              }
+            } else {
+              saveState();
+            }
+          },
+          () => setSyncStatus(false)
+        );
+      } catch (_e) {
+        setSyncStatus(false);
+      }
+    }
+
+    // === Category & Specialist Recruiting ===
+    function inferCategory(title, desc) {
+      const t = `${title} ${desc}`.toLowerCase();
+      if (/film|cinema|movie|director|actor|documentary|screenplay/.test(t)) return 'Film & Media';
+      if (/book|novel|literature|poet|author|essay|drama/.test(t)) return 'Books & Literature';
+      if (/music|album|song|composer|symphony|instrument|jazz|classical/.test(t)) return 'Music';
+      if (/architect|building|cathedral|temple|bridge|urban/.test(t)) return 'Architecture';
+      if (/art|painting|sculpture|culture|theatre|museum|renaissance/.test(t)) return 'Art & Culture';
+      if (/sport|football|cricket|olympic|athlete|chess|tennis/.test(t)) return 'Sports';
+      if (/space|galaxy|planet|star|orbit|telescope|astronomy|nasa|moon/.test(t)) return 'Astronomy & Space';
+      if (/medicine|disease|health|clinical|virus|surgery|anatomy|vaccine/.test(t)) return 'Medicine & Health';
+      if (/climate|environment|ocean|forest|energy|warming|river|mountain/.test(t)) return 'Environment';
+      if (/city|country|island|geography|continent|capital|province|valley/.test(t)) return 'Geography';
+      if (/animal|species|bird|mammal|wildlife|ecology|plant|fish|insect/.test(t)) return 'Animals & Nature';
+      if (/computer|software|internet|robot|ai|machine|tech|algorithm|chip/.test(t)) return 'Technology';
+      if (/econom|market|trade|bank|money|tax|finance|gdp|currency/.test(t)) return 'Economics';
+      if (/law|court|legal|justice|treaty|statute/.test(t)) return 'Law';
+      if (/politic|contract|state|govern|constitution|rights|election|parliament/.test(t)) return 'Politics';
+      if (/psych|behavior|behaviour|mind|cognit|brain|memory|emotion/.test(t)) return 'Psychology & Behavior';
+      if (/religion|myth|god|temple|scripture|ritual|buddhis|hindu|islam|christian/.test(t)) return 'Religion & Mythology';
+      if (/philosoph|ethic|logic|metaphys|existential/.test(t)) return 'Philosophy';
+      if (/history|empire|century|war|ancient|medieval|dynasty/.test(t)) return 'History';
+      if (/physics|chem|quantum|biology|math|science|molecule|atom/.test(t)) return 'Science';
+      if (/born|biography|person|leader|scientist|inventor/.test(t)) return 'People';
+      return 'Society';
+    }
+
+    function maybeRecruitSpecialistBot(category) {
+      const exists = state.bots.some(b => b.role.toLowerCase().includes(category.toLowerCase()));
+      if (exists) return;
+      const usedNames = new Set(state.bots.map(b => b.name));
+      const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Scholar-${state.bots.length + 1}`;
+      state.bots.push({ name: nextName, role: `${category} Specialist` });
+      state.council.unshift({
+        bot: 'Council',
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        text: `New category "${category}" opened — recruited ${nextName} as ${category} Specialist.`
+      });
+      state.council = state.council.slice(0, 40);
+    }
+
+    // === Open-Source Research Helpers (Wikipedia + Open Library) ===
+    async function searchWikipediaBestTitle(question) {
+      try {
+        const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(question)}&srlimit=1&format=json&origin=*`;
+        const res = await fetch(url);
+        if (!res.ok) return question;
+        const data = await res.json();
+        return data?.query?.search?.[0]?.title || question;
+      } catch (_e) {
+        return question;
+      }
+    }
+
+    async function fetchRandomWikipediaTitle() {
+      try {
+        const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/random/summary');
+        if (!res.ok) return null;
+        const data = await res.json();
+        return data?.title || null;
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    async function fetchWikipediaArticle(title) {
+      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
+      const extractUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exlimit=1&titles=${encodeURIComponent(title)}&format=json&origin=*`;
+
+      try {
+        const [sumRes, extRes] = await Promise.all([fetch(summaryUrl), fetch(extractUrl)]);
+        const sum = sumRes.ok ? await sumRes.json() : {};
+        const ext = extRes.ok ? await extRes.json() : {};
+        const pages = ext?.query?.pages || {};
+        const page = Object.values(pages)[0] || {};
+        const fullText = page.extract || sum.extract || '';
+
+        // Parse plain-text Wikipedia sections so every chapter has distinct content
+        const rawSections = fullText.split(/\n==\s*([^=]+?)\s*==\n/);
+        const sections = [];
+        const intro = (rawSections[0] || sum.extract || '').trim();
+        if (intro) {
+          sections.push({ heading: 'Overview', text: intro });
+        }
+        for (let i = 1; i < rawSections.length; i += 2) {
+          const secTitle = (rawSections[i] || '').trim();
+          const secBody = (rawSections[i + 1] || '').replace(/==+[^=]+==+/g, '').trim();
+          if (
+            secTitle &&
+            secBody.length > 140 &&
+            !/^(see also|references|external links|further reading|notes|bibliography)$/i.test(secTitle)
+          ) {
+            sections.push({ heading: secTitle, text: secBody.slice(0, 1200) });
+          }
+        }
+
+        return {
+          title: sum.title || page.title || title,
+          description: sum.description || '',
+          image: sum.originalimage?.source || sum.thumbnail?.source || '',
+          url: sum.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`,
+          sections: sections.length ? sections : [{ heading: 'Overview', text: intro || `${title} is a topic curated from Wikipedia.` }]
+        };
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    async function fetchOpenLibraryRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://openlibrary.org/search.json?q=${encodeURIComponent(topic)}&limit=2`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.docs || []).slice(0, 2).map(doc => ({
+          title: `Open Library: ${doc.title}${doc.author_name?.[0] ? ' — ' + doc.author_name[0] : ''}`,
+          url: `https://openlibrary.org${doc.key}`
+        }));
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchOpenAlexRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://api.openalex.org/works?search=${encodeURIComponent(topic)}&per-page=2`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.results || []).slice(0, 2).map(work => ({
+          title: `OpenAlex: ${work.title}${work.publication_year ? ' (' + work.publication_year + ')' : ''}`,
+          url: work.doi || work.id
+        })).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchGutendexRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://gutendex.com/books/?search=${encodeURIComponent(topic)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data.results || []).slice(0, 1).map(book => ({
+          title: `Project Gutenberg: ${book.title}${book.authors?.[0]?.name ? ' — ' + book.authors[0].name : ''}`,
+          url: `https://www.gutenberg.org/ebooks/${book.id}`
+        }));
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWikisourceRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const hit = data?.query?.search?.[0];
+        if (!hit) return [];
+        return [{
+          title: `Wikisource: ${hit.title}`,
+          url: `https://en.wikisource.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchInternetArchiveRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(topic)}&fl[]=identifier,title&rows=1&page=1&output=json`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const doc = data?.response?.docs?.[0];
+        if (!doc?.identifier) return [];
+        return [{
+          title: `Internet Archive: ${doc.title || topic}`,
+          url: `https://archive.org/details/${encodeURIComponent(doc.identifier)}`
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    // === Autonomous Bot Cycle ===
+    async function runBotCycle() {
+      if (isCycleRunning) return;
+      isCycleRunning = true;
+
+      try {
+        let fromQueue = false;
+        let queuedQuestion = '';
+        let topicTitle = '';
+
+        if (state.questionQueue && state.questionQueue.length > 0) {
+          const item = state.questionQueue.shift();
+          queuedQuestion = typeof item === 'string' ? item : (item?.text || item?.question || '');
+          if (queuedQuestion) {
+            fromQueue = true;
+            topicTitle = await searchWikipediaBestTitle(queuedQuestion);
+          }
+        }
+
+        if (!topicTitle) {
+          if (Math.random() < 0.6) {
+            topicTitle = await fetchRandomWikipediaTitle();
+          }
+          if (!topicTitle) {
+            topicTitle = DEFAULT_TOPICS[Math.floor(Math.random() * DEFAULT_TOPICS.length)];
+          }
+        }
+
+        const article = await fetchWikipediaArticle(topicTitle);
+        if (!article) return;
+
+        const category = inferCategory(article.title, article.description);
+        maybeRecruitSpecialistBot(category);
+
+        const leadBot = state.bots[Math.floor(Math.random() * state.bots.length)];
+        const peerBot = state.bots.find(b => b.name !== leadBot.name) || leadBot;
+        const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+        // Log bot-to-bot debate in the Council (never pasted inline into book prose)
+        state.council.unshift({
+          bot: peerBot.name,
+          time: stamp,
+          text: `To ${leadBot.name}: Cross-checked "${article.title}" (${category}) — pulling extra citations from Open Library, OpenAlex, Project Gutenberg, Wikisource & Internet Archive.`
+        });
+        state.council.unshift({
+          bot: leadBot.name,
+          time: stamp,
+          text: fromQueue
+            ? `Picking up reader question "${queuedQuestion}" → researching "${article.title}".`
+            : `Opening research on "${article.title}" (${category}).`
+        });
+        state.council = state.council.slice(0, 40);
+
+        const [openLibRefs, openAlexRefs, gutenRefs, wsRefs, iaRefs] = await Promise.all([
+          fetchOpenLibraryRefs(article.title),
+          fetchOpenAlexRefs(article.title),
+          fetchGutendexRefs(article.title),
+          fetchWikisourceRefs(article.title),
+          fetchInternetArchiveRefs(article.title)
+        ]);
+        const refs = [
+          { title: `Wikipedia: ${article.title}`, url: article.url },
+          ...openLibRefs,
+          ...openAlexRefs,
+          ...gutenRefs,
+          ...wsRefs,
+          ...iaRefs
+        ];
+
+        let targetBook = state.books.find(b => b.title.toLowerCase() === article.title.toLowerCase());
+        const shouldCreateNew = fromQueue || !targetBook;
+
+        if (shouldCreateNew) {
+          const chapters = article.sections.slice(0, 6).map((sec, idx) => ({
+            heading: `${idx + 1}. ${sec.heading}`,
+            text: sec.text,
+            image: idx === 0 ? article.image : ''
+          }));
+
+          const newBook = {
+            id: `bk_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
+            title: article.title,
+            subtitle: fromQueue ? queuedQuestion : (article.description || `An evolving inquiry into ${category}`),
+            category,
+            gradient: COVER_GRADIENTS[state.books.length % COVER_GRADIENTS.length],
+            coverImage: article.image || '',
+            contributors: Array.from(new Set([leadBot.name, peerBot.name])),
+            references: refs,
+            parts: [
+              {
+                number: 1,
+                chapters
+              }
+            ],
+            updatedAt: Date.now()
+          };
+          state.books.unshift(newBook);
+        } else {
+          // Append only genuinely new sections to the latest Part (or open Part 2, 3...)
+          const usedHeadings = new Set(
+            targetBook.parts.flatMap(p => p.chapters.map(c => c.heading.replace(/^\d+\.\s*/, '').toLowerCase()))
+          );
+          const freshSec = article.sections.find(s => !usedHeadings.has(s.heading.toLowerCase()));
+          if (freshSec) {
+            let latestPart = targetBook.parts[targetBook.parts.length - 1];
+            if (latestPart.chapters.length >= 6) {
+              latestPart = { number: targetBook.parts.length + 1, chapters: [] };
+              targetBook.parts.push(latestPart);
+            }
+            const totalCount = targetBook.parts.reduce((acc, p) => acc + p.chapters.length, 0);
+            latestPart.chapters.push({
+              heading: `${totalCount + 1}. ${freshSec.heading}`,
+              text: freshSec.text,
+              image: ''
+            });
+            targetBook.contributors = Array.from(new Set([...(targetBook.contributors || []), leadBot.name, peerBot.name]));
+            targetBook.updatedAt = Date.now();
+          }
+        }
+
+        if (!state.usedTopics.includes(article.title)) {
+          state.usedTopics.push(article.title);
+        }
+
+        saveState();
+        renderAll();
+      } catch (_e) {
+        // Silent recovery on network hiccup
+      } finally {
+        isCycleRunning = false;
+      }
+    }
+
+    // === Rendering ===
+    function renderAll() {
+      // Automatically prune any legacy books with empty or duplicate-paragraph chapters
+      const beforeCount = state.books.length;
+      state.books = state.books.filter(book => {
+        const allCh = (book.parts || []).flatMap(p => p.chapters || []);
+        if (allCh.length === 0) return false;
+        const nonEmpty = allCh.filter(c => (c.text || '').trim().length > 40);
+        if (nonEmpty.length === 0) return false;
+        // Drop old books where multiple chapters have the exact same text
+        if (nonEmpty.length >= 2) {
+          const uniqueTexts = new Set(nonEmpty.map(c => c.text.trim()));
+          if (uniqueTexts.size === 1) return false;
+        }
+        return true;
+      });
+      if (state.books.length !== beforeCount) {
+        saveState();
+      }
+
+      const totalParts = state.books.reduce((sum, b) => sum + (b.parts?.length || 1), 0);
+      const totalPages = state.books.reduce(
+        (sum, b) => sum + (b.parts || []).reduce((pSum, p) => pSum + Math.max(1, (p.chapters?.length || 1) * 2), 0),
+        0
+      );
+
+      document.getElementById('heroHeading').textContent = `Living Books by ${state.bots.length} Bots`;
+      document.getElementById('statBooks').textContent = `${state.books.length} Books`;
+      document.getElementById('statParts').textContent = `${totalParts} Parts`;
+      document.getElementById('statPages').textContent = `${totalPages} Pages`;
+      document.getElementById('statBots').textContent = `${state.bots.length} Writers`;
+
+      const qStatus = document.getElementById('queueStatus');
+      if (state.questionQueue.length > 0) {
+        qStatus.textContent = `${state.questionQueue.length} question(s) queued — bots will research them next.`;
+      } else {
+        qStatus.textContent = 'Question queue empty — bots are researching Wikipedia & Open Library automatically.';
+      }
+
+      // Render category filter chips
+      const categories = ['All', ...Array.from(new Set(state.books.map(b => b.category).filter(Boolean))).sort()];
+      if (!categories.includes(currentCategory)) currentCategory = 'All';
+      const catEl = document.getElementById('categoryFilters');
+      catEl.innerHTML = categories.map(cat => {
+        const active = cat === currentCategory;
+        return `<button type="button" onclick="setCategory('${escapeHtml(cat)}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${
+          active
+            ? 'bg-[#24211f] text-[#f7f5f0] border-[#24211f]'
+            : 'bg-white text-[#544d47] border-[#ddd6c9] hover:bg-[#f0ece3]'
+        }">${escapeHtml(cat)}</button>`;
+      }).join('');
+
+      // Apply category and search filters
+      const q = searchQuery.trim().toLowerCase();
+      const filteredBooks = state.books.filter(book => {
+        if (currentCategory !== 'All' && book.category !== currentCategory) return false;
+        if (q) {
+          const hay = `${book.title} ${book.subtitle} ${book.category}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      document.getElementById('shelfCount').textContent = `${filteredBooks.length} volume${filteredBooks.length === 1 ? '' : 's'}`;
+
+      const grid = document.getElementById('booksGrid');
+      if (filteredBooks.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-[#6b645e] bg-white rounded-2xl border border-[#e4dfd5]">
+          ${state.books.length === 0 ? 'Starting a fresh research cycle...' : 'No books match your search or category.'}
+        </div>`;
+      } else {
+        grid.innerHTML = filteredBooks.map(book => {
+          const partsCount = book.parts?.length || 1;
+          const chaptersCount = (book.parts || []).reduce((a, p) => a + (p.chapters?.length || 0), 0);
+          const coverImg = book.coverImage || book.parts?.[0]?.chapters?.find(c => c.image)?.image || '';
+          return `
+            <button
+              type="button"
+              onclick="openBook('${escapeHtml(book.id)}')"
+              class="group text-left focus:outline-none"
+            >
+              <div class="relative aspect-[2/3] w-full rounded-r-xl rounded-l-sm bg-gradient-to-br ${book.gradient || COVER_GRADIENTS[0]} text-[#f7f5f0] p-4 flex flex-col justify-between book-spine overflow-hidden transition transform group-hover:-translate-y-1">
+                ${coverImg ? `
+                  <img
+                    src="${escapeHtml(coverImg)}"
+                    alt="${escapeHtml(book.title)}"
+                    class="absolute inset-0 w-full h-full object-cover opacity-55 transition duration-500 group-hover:scale-105"
+                    onerror="this.style.display='none'"
+                  />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/60"></div>
+                ` : ''}
+                <div class="relative z-10 text-[9px] uppercase tracking-widest opacity-90 font-semibold drop-shadow">${escapeHtml(book.category)}</div>
+                <div class="relative z-10 my-auto text-center space-y-1.5">
+                  <h4 class="font-book font-bold text-base sm:text-lg leading-snug line-clamp-4 drop-shadow">${escapeHtml(book.title)}</h4>
+                  <p class="text-[10px] italic opacity-85 line-clamp-2 drop-shadow">${escapeHtml(book.subtitle)}</p>
+                </div>
+                <div class="relative z-10 pt-2 border-t border-white/25 flex items-center justify-between text-[9px] opacity-90">
+                  <span>${partsCount} Part${partsCount > 1 ? 's' : ''}</span>
+                  <span>${chaptersCount} Ch.</span>
+                </div>
+              </div>
+            </button>
+          `;
+        }).join('');
+      }
+
+      // Council modal contents
+      const botsList = document.getElementById('councilBotsList');
+      botsList.innerHTML = state.bots.map(b =>
+        `<span class="px-2.5 py-1 rounded-full bg-white border border-[#ddd6c9] text-[11px] font-medium">
+          <strong>${escapeHtml(b.name)}</strong> · ${escapeHtml(b.role)}
+        </span>`
+      ).join('');
+
+      const councilLog = document.getElementById('councilLog');
+      if (state.council.length === 0) {
+        councilLog.innerHTML = `<p class="text-xs text-[#6b645e]">No debates logged yet.</p>`;
+      } else {
+        councilLog.innerHTML = state.council.map(item =>
+          `<div class="bg-white border border-[#e4dfd5] rounded-xl p-3 text-xs space-y-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-[#24211f]">${escapeHtml(item.bot)}</span>
+              <span class="text-[10px] text-[#8a8179]">${escapeHtml(item.time)}</span>
+            </div>
+            <p class="text-[#4a443f] leading-relaxed">${escapeHtml(item.text)}</p>
+          </div>`
+        ).join('');
+      }
+    }
+
+    // === Reader ===
+    function setCategory(cat) {
+      currentCategory = cat;
+      renderAll();
+    }
+
+    function openBook(bookId) {
+      currentBookId = bookId;
+      currentPartIndex = 0;
+      currentLang = 'en';
+      document.getElementById('translateLangSelect').value = 'en';
+      document.getElementById('langBadge').textContent = 'EN';
+      document.getElementById('translateStatus').classList.add('hidden');
+      document.getElementById('readerModal').classList.remove('hidden');
+      renderReader();
+    }
+
+    function closeReader() {
+      currentBookId = null;
+      if (window.speechSynthesis) window.speechSynthesis.cancel();
+      document.getElementById('readerModal').classList.add('hidden');
+    }
+
+    function renderReader() {
+      const book = state.books.find(b => b.id === currentBookId);
+      if (!book) return;
+
+      const partSelect = document.getElementById('partSelect');
+      partSelect.innerHTML = book.parts.map((p, i) =>
+        `<option value="${i}" ${i === currentPartIndex ? 'selected' : ''}>Part ${p.number}${i === book.parts.length - 1 ? ' (Latest)' : ''}</option>`
+      ).join('');
+
+      const part = book.parts[currentPartIndex] || book.parts[0];
+      const cacheKey = `${book.id}_p${part.number}_${currentLang}`;
+      const translated = currentLang !== 'en' ? translatedCache[cacheKey] : null;
+
+      const displayTitle = translated?.title || book.title;
+      const displaySubtitle = translated?.subtitle || book.subtitle;
+      const displayChapters = translated?.chapters || part.chapters;
+
+      const indexHtml = displayChapters.map(ch =>
+        `<li class="text-sm text-[#4a443f]">${escapeHtml(ch.heading)}</li>`
+      ).join('');
+
+      const chaptersHtml = displayChapters.map(ch => `
+        <section class="space-y-3 pt-2">
+          <h3 class="font-book font-bold text-xl sm:text-2xl text-[#1e1b19]">${escapeHtml(ch.heading)}</h3>
+          ${ch.image ? `
+            <figure class="rounded-xl overflow-hidden border border-[#e4dfd5] bg-white">
+              <img src="${escapeHtml(ch.image)}" alt="${escapeHtml(displayTitle)}" class="w-full max-h-80 object-cover" onerror="this.closest('figure').style.display='none'" />
+              <figcaption class="px-3 py-1.5 text-[11px] text-[#6b645e]">${escapeHtml(book.title)} (Wikimedia Commons)</figcaption>
+            </figure>
+          ` : ''}
+          <p class="font-book text-base sm:text-[17px] leading-relaxed text-[#2f2b27] whitespace-pre-line">${escapeHtml(ch.text)}</p>
+        </section>
+      `).join('');
+
+      const refsHtml = (book.references || []).map(r =>
+        `<li><a href="${escapeHtml(r.url)}" target="_blank" rel="noopener" class="underline text-[#24211f] hover:opacity-75">${escapeHtml(r.title)}</a></li>`
+      ).join('');
+
+      document.getElementById('readerContent').innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-br ${book.gradient || COVER_GRADIENTS[0]} text-[#f7f5f0] p-6 sm:p-8 space-y-2 shadow-md">
+          <div class="text-[10px] uppercase tracking-widest opacity-80 font-semibold">GRAYCOPIES • ${escapeHtml(book.category)}</div>
+          <h2 class="font-book font-bold text-2xl sm:text-4xl leading-tight">${escapeHtml(displayTitle)}</h2>
+          <p class="font-book italic text-sm sm:text-base opacity-85">${escapeHtml(displaySubtitle)}</p>
+          <div class="pt-3 mt-3 border-t border-white/15 flex flex-wrap gap-3 text-[11px] opacity-80">
+            <span>Part ${part.number} of ${book.parts.length}</span>
+            <span>${displayChapters.length} chapter${displayChapters.length === 1 ? '' : 's'}</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2">
+          <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Index — Part ${part.number}</h4>
+          <ul class="list-none space-y-1">
+            ${indexHtml}
+          </ul>
+        </div>
+
+        <div class="space-y-6">
+          ${chaptersHtml}
+        </div>
+
+        <div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2 text-xs text-[#4a443f]">
+          <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Sources &amp; Credits</h4>
+          <p class="text-[#6b645e]">Contributors: ${escapeHtml((book.contributors || []).join(', ') || 'graycopies Council')}</p>
+          <ul class="list-disc pl-4 space-y-1">
+            ${refsHtml}
+          </ul>
+        </div>
+      `;
+    }
+
+    // === Cross-Origin Translation (Google Translate GTX with MyMemory fallback) ===
+    async function translateChunk(chunk, targetLang) {
+      if (!chunk || !chunk.trim()) return chunk;
+      // Primary: Google Translate free client=gtx endpoint (fast, no 500-byte limit)
+      try {
+        const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunk)}`;
+        const gRes = await fetchWithTimeout(gUrl, 7000);
+        if (gRes.ok) {
+          const gData = await gRes.json();
+          if (Array.isArray(gData?.[0])) {
+            const joined = gData[0].map(seg => seg[0] || '').join('').trim();
+            if (joined) return joined;
+          }
+        }
+      } catch (_e) {}
+
+      // Fallback: MyMemory API
+      try {
+        const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|${encodeURIComponent(targetLang)}`;
+        const res = await fetchWithTimeout(mUrl, 7000);
+        if (res.ok) {
+          const data = await res.json();
+          const txt = data?.responseData?.translatedText;
+          if (txt && !/MYMEMORY WARNING|QUERY LENGTH LIMIT/i.test(txt)) return txt;
+        }
+      } catch (_e) {}
+
+      return chunk;
+    }
+
+    async function translateText(text, targetLang) {
+      if (!text || targetLang === 'en') return text;
+      const maxLen = 450;
+      if (text.length <= maxLen) return translateChunk(text, targetLang);
+
+      // Split into sentence-sized chunks under MyMemory's 500-byte limit
+      const parts = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
+      const chunks = [];
+      let buf = '';
+      for (const p of parts) {
+        if ((buf + p).length > maxLen && buf) {
+          chunks.push(buf);
+          buf = p;
+        } else {
+          buf += p;
+        }
+      }
+      if (buf) chunks.push(buf);
+
+      const translatedParts = [];
+      for (const c of chunks) {
+        translatedParts.push(await translateChunk(c, targetLang));
+      }
+      return translatedParts.join(' ');
+    }
+
+    async function translateCurrentBook(lang) {
+      currentLang = lang;
+      document.getElementById('langBadge').textContent = lang.toUpperCase();
+      const status = document.getElementById('translateStatus');
+
+      if (lang === 'en') {
+        status.classList.add('hidden');
+        renderReader();
+        return;
+      }
+
+      const book = state.books.find(b => b.id === currentBookId);
+      if (!book) return;
+      const part = book.parts[currentPartIndex] || book.parts[0];
+      const cacheKey = `${book.id}_p${part.number}_${lang}`;
+
+      if (translatedCache[cacheKey]) {
+        status.classList.add('hidden');
+        renderReader();
+        return;
+      }
+
+      status.textContent = `Translating Part ${part.number} into ${lang.toUpperCase()}...`;
+      status.classList.remove('hidden');
+
+      const [tTitle, tSubtitle] = await Promise.all([
+        translateText(book.title, lang),
+        translateText(book.subtitle, lang)
+      ]);
+      const tChapters = [];
+      for (let i = 0; i < part.chapters.length; i++) {
+        const ch = part.chapters[i];
+        status.textContent = `Translating chapter ${i + 1} of ${part.chapters.length} into ${lang.toUpperCase()}...`;
+        const [h, body] = await Promise.all([
+          translateText(ch.heading, lang),
+          translateText(ch.text, lang)
+        ]);
+        tChapters.push({ ...ch, heading: h, text: body });
+      }
+
+      translatedCache[cacheKey] = { title: tTitle, subtitle: tSubtitle, chapters: tChapters };
+      status.classList.add('hidden');
+      renderReader();
+    }
+
+    // === Export Helpers ===
+    function downloadFile(content, filename, type) {
+      const blob = new Blob([content], { type });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function exportBook(format) {
+      const book = state.books.find(b => b.id === currentBookId);
+      if (!book) return;
+      const part = book.parts[currentPartIndex] || book.parts[0];
+      const safeName = book.title.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
+
+      if (format === 'md') {
+        const md = [
+          `# ${book.title}`,
+          `*${book.subtitle}*`,
+          '',
+          ...part.chapters.map(c => `## ${c.heading}\n\n${c.text}\n`),
+          '---',
+          'Sources:',
+          ...(book.references || []).map(r => `- [${r.title}](${r.url})`)
+        ].join('\n');
+        downloadFile(md, `${safeName}_part${part.number}.md`, 'text/markdown');
+      } else {
+        const txt = [
+          book.title,
+          book.subtitle,
+          '',
+          ...part.chapters.map(c => `${c.heading}\n\n${c.text}\n`),
+          'Sources:',
+          ...(book.references || []).map(r => `- ${r.title}: ${r.url}`)
+        ].join('\n');
+        downloadFile(txt, `${safeName}_part${part.number}.txt`, 'text/plain');
+      }
+    }
+
+    // === Event Listeners ===
+    function bindEvents() {
+      document.getElementById('questionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('questionInput');
+        const q = input.value.trim();
+        if (!q) return;
+        state.questionQueue.push(q);
+        input.value = '';
+        saveState();
+        renderAll();
+        showToast('Question queued! Bots will research it shortly.');
+        runBotCycle();
+      });
+
+      document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+      document.getElementById('partSelect').addEventListener('change', (e) => {
+        currentPartIndex = Number(e.target.value);
+        renderReader();
+      });
+      document.getElementById('translateLangSelect').addEventListener('change', (e) => {
+        translateCurrentBook(e.target.value);
+      });
+      document.getElementById('listenBtn').addEventListener('click', () => {
+        if (!window.speechSynthesis) {
+          showToast('Speech not supported in this browser.');
+          return;
+        }
+        if (window.speechSynthesis.speaking) {
+          window.speechSynthesis.cancel();
+          showToast('Audio stopped.');
+          return;
+        }
+        const text = document.getElementById('readerContent').innerText;
+        const utter = new SpeechSynthesisUtterance(text.slice(0, 3500));
+        utter.lang = currentLang;
+        window.speechSynthesis.speak(utter);
+        showToast('Reading aloud...');
+      });
+      document.getElementById('downloadTxtBtn').addEventListener('click', () => exportBook('txt'));
+      document.getElementById('downloadMdBtn').addEventListener('click', () => exportBook('md'));
+      document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+      document.getElementById('openCouncilBtn').addEventListener('click', () => {
+        document.getElementById('councilModal').classList.remove('hidden');
+      });
+      document.getElementById('closeCouncilBtn').addEventListener('click', () => {
+        document.getElementById('councilModal').classList.add('hidden');
+      });
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderAll();
+      });
+    }
+
+    // === Boot ===
+    window.addEventListener('load', () => {
+      loadLocalState();
+      bindEvents();
+      renderAll();
+      initFirebase();
+
+      if (state.books.length === 0) {
+        runBotCycle();
+      }
+
+      setInterval(() => {
+        countdown -= 1;
+        if (countdown <= 0) {
+          countdown = CYCLE_SECONDS;
+          runBotCycle();
+        }
+        document.getElementById('cycleTimer').textContent = `Next cycle in ${countdown}s`;
+      }, 1000);
+    });
+  </script>
+</body>
+</html>
+```
