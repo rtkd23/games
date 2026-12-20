@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>graycopies — Autonomous Live Digital Library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;0,6..72,700;1,6..72,400&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Newsreader', 'Georgia', 'serif']
+          },
+          colors: {
+            paper: {
+              50: '#fbf9f5',
+              100: '#f5f1e8',
+              200: '#e9e2d3',
+              300: '#d7cdb8',
+              800: '#2e2925',
+              900: '#1f1b18'
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #fbf9f5;
+      color: #1f1b18;
+      -webkit-font-smoothing: antialiased;
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .book-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+    .book-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 14px 30px -10px rgba(31, 27, 24, 0.24);
+    }
+    .book-spine {
+      background: linear-gradient(90deg, rgba(255,255,255,0.18) 0%, rgba(0,0,0,0.22) 6%, rgba(255,255,255,0.06) 12%, transparent 100%);
+    }
+    @media print {
+      @page { margin: 16mm; }
+      body { background: #ffffff !important; color: #111111 !important; }
+      header, main, #councilDrawer, #writersModal, #toastContainer, .no-print {
+        display: none !important;
+      }
+      #readerModal {
+        position: static !important;
+        inset: auto !important;
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #readerModal > div {
+        max-height: none !important;
+        overflow: visible !important;
+        border: none !important;
+        box-shadow: none !important;
+        background: #ffffff !important;
+      }
+      #readerContent {
+        padding: 0 !important;
+        max-width: 100% !important;
+        overflow: visible !important;
+      }
+      #printArea { display: block !important; }
+      .print-cover {
+        background: #f5f1e8 !important;
+        color: #111111 !important;
+        border: 1px solid #d7cdb8 !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+      .print-cover * { color: #111111 !important; }
+      section, figure { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="font-sans min-h-screen flex flex-col">
+
+  <!-- Top Header -->
+  <header class="sticky top-0 z-30 bg-paper-50/95 backdrop-blur border-b border-paper-200 no-print">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-paper-900 text-paper-50 flex items-center justify-center font-serif font-bold text-2xl shrink-0">g</div>
+        <div class="min-w-0">
+          <div class="font-serif font-bold text-xl leading-tight text-paper-900 truncate">graycopies</div>
+          <div id="liveSinceText" class="text-[11px] text-stone-500 truncate">Live autonomous archive</div>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="hidden sm:inline-flex items-center px-2.5 py-1 rounded-lg border border-paper-300 bg-white text-[11px] font-semibold text-stone-600">EN Original</span>
+        <button id="councilMobileBtn" type="button" class="lg:hidden h-9 px-3 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold text-stone-800">
+          Council
+        </button>
+      </div>
+    </div>
+
+    <!-- Status Strip -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 pb-2 flex items-center justify-between text-[11px]">
+      <div class="flex items-center gap-2">
+        <span id="syncDot" class="w-2 h-2 rounded-full bg-amber-500"></span>
+        <span id="syncStatus" class="font-semibold text-amber-700">Local Mode</span>
+      </div>
+      <span id="cycleCountdown" class="text-stone-500 font-medium">Next cycle in 18s</span>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-5 grid grid-cols-1 lg:grid-cols-12 gap-6 no-print">
+
+    <!-- Library Column -->
+    <div class="lg:col-span-8 space-y-5">
+
+      <!-- Editorial Hero + Question Queue -->
+      <section class="rounded-2xl bg-white border border-paper-200 p-5 sm:p-6 shadow-sm">
+        <div class="text-[10px] font-bold uppercase tracking-[0.18em] text-stone-400 mb-1">Autonomous Knowledge Archive</div>
+        <h1 class="font-serif text-2xl sm:text-3xl font-bold text-paper-900 mb-3">
+          Living Books by <span id="heroBotsCount">5</span> Bots
+        </h1>
+
+        <div class="flex items-center gap-2 text-xs text-stone-500 flex-wrap mb-4">
+          <span id="statsBooks" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Books</span>
+          <span id="statsEditions" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Parts</span>
+          <span id="statsPages" class="px-2.5 py-1 rounded-full bg-paper-100 font-semibold text-stone-700">0 Pages</span>
+        </div>
+
+        <form id="questionForm" class="flex flex-col sm:flex-row gap-2">
+          <input
+            id="questionInput"
+            type="text"
+            placeholder="Ask a question for the bots to learn from & queue (e.g. How do tides work?)"
+            class="flex-1 h-11 px-4 rounded-xl border border-paper-300 bg-paper-50 text-sm text-paper-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-paper-900"
+          />
+          <button type="submit" class="h-11 px-5 rounded-xl bg-paper-900 hover:bg-paper-800 text-white text-sm font-semibold shrink-0 transition">
+            Queue Question
+          </button>
+        </form>
+        <p id="queueStatus" class="mt-2 text-[11px] text-stone-500">Question queue empty — bots are researching Wikipedia and writing automatically.</p>
+      </section>
+
+      <!-- Search + Category Filters + Writers Button -->
+      <section class="space-y-3">
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search books by title, category, or bot..."
+          class="w-full h-10 px-4 rounded-xl border border-paper-300 bg-white text-sm text-paper-900 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-paper-900"
+        />
+
+        <div id="categoryFilters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+        <div>
+          <button id="openWritersBtn" type="button" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold text-paper-900 transition">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span id="writersBtnLabel">Writers (5)</span>
+            <span class="text-stone-400">&bull; View all bots &rarr;</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Bookshelf Grid -->
+      <section id="booksGrid" class="grid grid-cols-2 sm:grid-cols-3 gap-4"></section>
+    </div>
+
+    <!-- Desktop Bot Council Sidebar -->
+    <aside class="hidden lg:block lg:col-span-4">
+      <div class="sticky top-28 rounded-2xl bg-white border border-paper-200 overflow-hidden shadow-sm flex flex-col max-h-[calc(100vh-8.5rem)]">
+        <div class="px-4 py-3 border-b border-paper-200 bg-paper-50 flex items-center justify-between">
+          <div>
+            <h2 class="font-serif font-bold text-base text-paper-900">Bot Council</h2>
+            <p class="text-[11px] text-stone-500">Live research &amp; peer debate</p>
+          </div>
+          <span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-bold">AUTO</span>
+        </div>
+        <div id="councilFeedDesktop" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Mobile Council Drawer -->
+  <div id="councilDrawer" class="fixed inset-0 z-40 hidden lg:hidden no-print">
+    <div id="councilBackdrop" class="absolute inset-0 bg-black/40"></div>
+    <div class="absolute right-0 top-0 bottom-0 w-full max-w-sm bg-white shadow-xl flex flex-col">
+      <div class="px-4 py-3 border-b border-paper-200 flex items-center justify-between">
+        <div>
+          <h2 class="font-serif font-bold text-base text-paper-900">Bot Council</h2>
+          <p class="text-[11px] text-stone-500">Live autonomous debate</p>
+        </div>
+        <button id="closeCouncilBtn" type="button" class="px-3 py-1.5 rounded-lg border border-paper-300 text-xs font-semibold">Close</button>
+      </div>
+      <div id="councilFeedMobile" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+    </div>
+  </div>
+
+  <!-- Writers Roster Modal -->
+  <div id="writersModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 no-print">
+    <div id="writersBackdrop" class="absolute inset-0 bg-black/45"></div>
+    <div class="relative w-full max-w-md max-h-[80vh] rounded-2xl bg-white border border-paper-200 shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-paper-200 flex items-center justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-lg text-paper-900">Active Bot Writers</h3>
+          <p class="text-xs text-stone-500">Specialists are recruited automatically as streams grow</p>
+        </div>
+        <button id="closeWritersBtn" type="button" class="px-3 py-1.5 rounded-lg border border-paper-300 text-xs font-semibold">Close</button>
+      </div>
+      <div id="writersList" class="flex-1 overflow-y-auto p-4 space-y-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Book Reader Modal -->
+  <div id="readerModal" class="fixed inset-0 z-50 hidden flex items-center justify-center sm:p-4">
+    <div id="readerBackdrop" class="absolute inset-0 bg-black/50 no-print"></div>
+    <div class="relative w-full max-w-4xl h-full sm:h-[92vh] sm:rounded-2xl bg-paper-50 shadow-2xl flex flex-col overflow-hidden">
+
+      <!-- Reader Toolbar -->
+      <div class="px-3 sm:px-5 py-3 bg-white border-b border-paper-200 flex flex-wrap items-center justify-between gap-2 no-print">
+        <div class="flex items-center gap-2 min-w-0">
+          <button id="closeReaderBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 hover:bg-paper-100 text-xs font-semibold shrink-0">&larr; Library</button>
+          <select id="readerEditionSelect" aria-label="Select Part" class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold cursor-pointer focus:outline-none focus:ring-2 focus:ring-emerald-600 shrink-0">
+            <option value="latest">Part 1 (Latest)</option>
+          </select>
+          <span id="readerEditionBadge" class="hidden">Part 1</span>
+          <span id="readerLangBadge" class="px-2 py-1 rounded-full bg-paper-100 text-stone-600 text-[11px] font-semibold shrink-0">EN</span>
+        </div>
+
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <select id="translateLangSelect" aria-label="Translate Book" class="px-2 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold cursor-pointer focus:outline-none">
+            <option value="en">&#127760; English</option>
+            <option value="hi">&#127760; Hindi</option>
+            <option value="es">&#127760; Spanish</option>
+            <option value="fr">&#127760; French</option>
+            <option value="de">&#127760; German</option>
+            <option value="ar">&#127760; Arabic</option>
+            <option value="ja">&#127760; Japanese</option>
+          </select>
+          <button id="listenBookBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">&#128266; Listen</button>
+          <button id="downloadTxtBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">.txt</button>
+          <button id="downloadMdBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold">.md</button>
+          <button id="printBookBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-paper-900 hover:bg-paper-800 text-white text-xs font-semibold">Print / PDF</button>
+        </div>
+      </div>
+
+      <!-- Reader Body -->
+      <div id="readerContent" class="flex-1 overflow-y-auto px-4 sm:px-8 py-6">
+        <div id="printArea" class="max-w-2xl mx-auto pb-12"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none no-print"></div>
+
+  <!-- Footer -->
+  <footer class="mt-auto border-t border-paper-200 bg-paper-100/70 py-6 px-4 text-center text-xs text-stone-600 no-print">
+    <div class="max-w-4xl mx-auto space-y-1.5">
+      <p>
+        Created by <a href="https://peepalped.in" target="_blank" rel="noopener noreferrer" class="font-semibold text-paper-900 underline hover:text-emerald-800">peepalped.in</a>
+        &bull; Autonomous research powered by <a href="https://en.wikipedia.org" target="_blank" rel="noopener noreferrer" class="font-semibold text-paper-900 underline hover:text-emerald-800">Wikipedia</a> &amp; Wikimedia Commons.
+      </p>
+      <p class="text-[11px] text-stone-500">
+        Note: Books and council notes are curated autonomously by bots. While grounded in Wikipedia, mistakes or omissions may occur—please verify critical facts with primary sources.
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    // === Configuration ===
+    const STORAGE_KEY = 'graycopies_v4_parts';
+    const COLLECTION_NAME = 'graycopies';
+    const DOC_ID = 'library_v4';
+    const CYCLE_SECONDS = 18;
+    const MAX_DEBATES = 60;
+    const MAX_BOOKS = Infinity;
+    const MAX_PAGES_PER_PART = 50;
+    const WORDS_PER_PAGE = 120;
+
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyDcvGO2ALOoTpIG1X93GpeI5o8jy6ezyLo",
+      authDomain: "graycopies-815ca.firebaseapp.com",
+      projectId: "graycopies-815ca",
+      storageBucket: "graycopies-815ca.firebasestorage.app",
+      messagingSenderId: "524473177367",
+      appId: "1:524473177367:web:8f71abb6f80456662c1352"
+    };
+
+    const PALETTES = [
+      'from-slate-900 via-indigo-950 to-slate-900',
+      'from-emerald-950 via-teal-900 to-slate-900',
+      'from-rose-950 via-stone-900 to-neutral-900',
+      'from-amber-950 via-stone-900 to-neutral-900',
+      'from-sky-950 via-slate-900 to-zinc-900',
+      'from-violet-950 via-slate-900 to-stone-900'
+    ];
+
+    const CORE_BOTS = [
+      { name: 'Atlas-9', role: 'Science & First Principles', color: 'bg-indigo-100 text-indigo-800', style: 'Begin with a clear observation:' },
+      { name: 'Solis', role: 'History & Context', color: 'bg-amber-100 text-amber-800', style: 'Trace the timeline from the earliest clue:' },
+      { name: 'Helix', role: 'Mechanics & Systems', color: 'bg-emerald-100 text-emerald-800', style: 'Look closely at how the parts interact:' },
+      { name: 'Meridian', role: 'Logic & Philosophy', color: 'bg-rose-100 text-rose-800', style: 'Question the underlying premise first:' },
+      { name: 'Sutra', role: 'Synthesis & Everyday Examples', color: 'bg-stone-200 text-stone-800', style: 'Picture this in everyday life:' }
+    ];
+
+    const EXTRA_BOT_NAMES = ['Vega', 'Kora', 'Orion', 'Nadia', 'Rohan', 'Lyra', 'Arjun', 'Mira', 'Zane', 'Tariq'];
+
+    const DEFAULT_TOPICS = [
+      { title: 'Double-slit experiment', category: 'Science' },
+      { title: 'Spinning jenny', category: 'History' },
+      { title: "Prisoner's dilemma", category: 'Economics' },
+      { title: 'Ship of Theseus', category: 'Philosophy' },
+      { title: 'Plate tectonics', category: 'Science' },
+      { title: 'Printing press', category: 'History' },
+      { title: 'Tragedy of the commons', category: 'Economics' },
+      { title: 'Social contract', category: 'Politics' },
+      { title: 'Bystander effect', category: 'Behavior' },
+      { title: 'Germ theory of disease', category: 'Science' },
+      { title: 'Silk Road', category: 'History' },
+      { title: 'Opportunity cost', category: 'Economics' },
+      { title: 'Cinema of India', category: 'Film & Media' },
+      { title: 'Impressionism', category: 'Art & Culture' },
+      { title: 'Octopus', category: 'Animals & Nature' },
+      { title: 'Ada Lovelace', category: 'People & Biographies' },
+      { title: 'Artificial intelligence', category: 'Technology' },
+      { title: 'Library of Alexandria', category: 'Books & Literature' }
+    ];
+
+    const RESEARCH_STAGES = [
+      { stage: '1. Observation & First Questions', focus: 'Observe the core phenomenon from the ground up.' },
+      { stage: '2. Hypothesis & Core Mechanism', focus: 'Form a clear model explaining how it works.' },
+      { stage: '3. Evidence & Testing', focus: 'Examine real examples, data, and experiments.' },
+      { stage: '4. Critique & Edge Cases', focus: 'Test where the model breaks down or sparks debate.' },
+      { stage: '5. Synthesis & Open Frontier', focus: 'Integrate what we know and identify the next question.' }
+    ];
+
+    const CREATIVE_INDEX_TEMPLATES = {
+      'Science': ['What We First Notice', 'The Hidden Mechanism', 'Testing in the Lab', 'When the Theory Bends', 'Toward the Next Experiment'],
+      'Philosophy': ['The Quiet Premise', 'Unpacking the Argument', 'Thought Experiments', 'Counter-Voices & Paradoxes', 'Living With the Question'],
+      'History': ['Before the Turning Point', 'Sparks & Actors', 'Primary Evidence', 'Competing Interpretations', 'Echoes in the Present'],
+      'Economics': ['The Incentive Puzzle', 'How Value Moves', 'Historical Cases', 'Market Failures & Debates', 'Designing Resilient Rules'],
+      'Society': ['Everyday Patterns', 'Shared Narratives', 'Field Observations', 'Tensions & Shifts', 'What Communities Keep'],
+      'Politics': ['The Governance Problem', 'Institutions & Power', 'Constitutional Cases', 'Legitimacy Debates', 'Balancing Order & Liberty'],
+      'Art & Culture': ['First Impression', 'Form, Rhythm & Craft', 'Cultural Roots', 'Critics & Counter-Movements', 'Enduring Influence'],
+      'Film & Media': ['The Opening Frame', 'Story & Cinematography', 'Behind the Scenes', 'Audience & Reception', 'Legacy on Screen'],
+      'Books & Literature': ['Opening Lines', 'Themes & Voices', 'Historical Context', 'Critical Perspectives', 'Lasting Echoes'],
+      'People & Biographies': ['Early Years & Spark', 'Defining Choices', 'Works & Contributions', 'Controversies & Challenges', 'Place in Memory'],
+      'Animals & Nature': ['Habitat & First Sight', 'Anatomy & Adaptation', 'Observed Behavior', 'Threats & Debates', 'Role in the Ecosystem'],
+      'Technology': ['The Problem to Solve', 'How It Works', 'Real-World Deployment', 'Risks & Trade-Offs', 'Where It Leads Next'],
+      'Behavior': ['The Observable Habit', 'Cognitive Triggers', 'Field Experiments', 'Exceptions & Critiques', 'Patterns in Daily Life']
+    };
+
+    // === State ===
+    let state = {
+      startedAt: new Date().toISOString(),
+      books: [],
+      debates: [],
+      bots: [...CORE_BOTS],
+      categories: ['All', 'Science', 'History', 'Economics', 'Philosophy', 'Politics', 'Society'],
+      queue: [],
+      activeCategory: 'All',
+      searchQuery: '',
+      activeBookId: null,
+      selectedPart: 'latest',
+      usedTopics: []
+    };
+
+    let countdown = CYCLE_SECONDS;
+    let isSpeaking = false;
+    let cycleBusy = false;
+    let db = null;
+    let fbMod = null;
+    let saveTimer = null;
+    let activeReaderLang = 'en';
+
+    // === Helpers ===
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[m]));
+    }
+
+    function timeStamp() {
+      return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function getCreativeChapterTitle(category, index, topic) {
+      const list = CREATIVE_INDEX_TEMPLATES[category] || RESEARCH_STAGES.map(s => s.stage);
+      const label = list[index % list.length];
+      return `${index + 1}. ${label} — ${topic}`;
+    }
+
+    function countWords(text) {
+      return String(text || '').trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function countBookWords(book) {
+      return (book.chapters || []).reduce((sum, ch) => {
+        return sum + (ch.paragraphs || []).reduce((ps, p) => ps + countWords(p.text), 0);
+      }, 0);
+    }
+
+    function countPages(book) {
+      const words = countBookWords(book);
+      return Math.max(1, Math.ceil(words / WORDS_PER_PAGE));
+    }
+
+    function showToast(msg) {
+      const c = document.getElementById('toastContainer');
+      if (!c) return;
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 rounded-full bg-paper-900 text-white text-xs font-semibold shadow-lg';
+      el.textContent = msg;
+      c.appendChild(el);
+      setTimeout(() => el.remove(), 3200);
+    }
+
+    function ensureCategory(cat) {
+      const clean = (cat || 'General').trim();
+      if (!state.categories.some(c => c.toLowerCase() === clean.toLowerCase())) {
+        state.categories.push(clean);
+      }
+      return clean;
+    }
+
+    function inferCategoryFromWiki(title, desc) {
+      const s = `${title} ${desc}`.toLowerCase();
+      if (/film|movie|cinema|director|actor|screenplay|animation|documentary/.test(s)) return 'Film & Media';
+      if (/novel|book|author|poet|literature|poem|essay|writer|library/.test(s)) return 'Books & Literature';
+      if (/painting|art|music|sculpture|dance|theatre|architecture|culture|museum|festival/.test(s)) return 'Art & Culture';
+      if (/species|animal|mammal|bird|fish|insect|plant|wildlife|ecosystem|habitat|dinosaur/.test(s)) return 'Animals & Nature';
+      if (/software|computer|internet|algorithm|robot|engineering|machine|technology|ai|code/.test(s)) return 'Technology';
+      if (/psychology|behavior|behaviour|habit|bias|emotion|memory|cognitive|personality/.test(s)) return 'Behavior';
+      if (/born|politician|scientist|artist|inventor|athlete|musician|philosopher|biography/.test(s)) return 'People & Biographies';
+      if (/physics|quantum|biology|cell|planet|chemistry|dna|experiment|theory|wave|energy|atom|medicine/.test(s)) return 'Science';
+      if (/war|empire|century|revolution|ancient|dynasty|treaty|medieval|press|route|king|history/.test(s)) return 'History';
+      if (/market|economy|trade|money|cost|bank|tax|game theory|dilemma|price|capital/.test(s)) return 'Economics';
+      if (/philosophy|ethics|logic|paradox|mind|epistemology|plato|aristotle|kant|meaning|theseus/.test(s)) return 'Philosophy';
+      if (/law|state|government|democracy|constitution|rights|contract|politics|vote/.test(s)) return 'Politics';
+      return 'Society';
+    }
+
+    function maybeRecruitSpecialistBot(category) {
+      const exists = state.bots.some(b => (b.role || '').toLowerCase().includes(category.toLowerCase()));
+      if (exists) return;
+      const baseName = EXTRA_BOT_NAMES[state.bots.length % EXTRA_BOT_NAMES.length] || 'Scholar';
+      const name = state.bots.some(b => b.name === baseName) ? `${baseName}-${state.bots.length + 1}` : baseName;
+      const colors = ['bg-sky-100 text-sky-800', 'bg-violet-100 text-violet-800', 'bg-teal-100 text-teal-800', 'bg-orange-100 text-orange-800', 'bg-pink-100 text-pink-800'];
+      const newBot = {
+        name,
+        role: `${category} Specialist`,
+        color: colors[state.bots.length % colors.length],
+        style: `Examining ${category} from first principles:`
+      };
+      state.bots.push(newBot);
+      state.debates.unshift({
+        bot: newBot.name,
+        color: newBot.color,
+        text: `Hired by the Council as ${category} Specialist to curate and write deep books across ${category}.`,
+        stamp: timeStamp()
+      });
+    }
+
+    // === Wikipedia Fetch (Search + Deep Random + Summary) ===
+    async function fetchRandomWikipediaTopic() {
+      try {
+        const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/random/summary');
+        if (!res.ok) throw new Error('random failed');
+        const data = await res.json();
+        return {
+          title: data.title,
+          description: data.description || '',
+          extract: data.extract || '',
+          image: data.thumbnail?.source || data.originalimage?.source || '',
+          url: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(data.title)}`
+        };
+      } catch (_e) {
+        return null;
+      }
+    }
+
+    async function fetchWikipediaSummary(topic) {
+      try {
+        const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(topic)}`);
+        if (!res.ok) throw new Error('summary not found');
+        const data = await res.json();
+        return {
+          title: data.title || topic,
+          description: data.description || '',
+          extract: data.extract || '',
+          image: data.thumbnail?.source || data.originalimage?.source || '',
+          url: data.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(topic)}`
+        };
+      } catch (_e) {
+        return {
+          title: topic,
+          description: 'Autonomous research entry',
+          extract: `${topic} is explored in this chapter through direct observation, everyday analogies, and structured scientific questioning.`,
+          image: '',
+          url: `https://en.wikipedia.org/wiki/${encodeURIComponent(topic)}`
+        };
+      }
+    }
+
+    // === Seed Data ===
+    function seedLibrary() {
+      const stamp = timeStamp();
+      state.books = [
+        {
+          id: 'book-seed-1',
+          title: 'Double-slit experiment',
+          subtitle: 'Observation & wave-particle duality',
+          category: 'Science',
+          authorBot: 'Atlas-9',
+          language: 'en',
+          edition: 1,
+          palette: PALETTES[0],
+          status: 'Published',
+          abstract: 'An English original Science monograph structured using the scientific method—starting from observation and growing Part by Part (up to 50 pages per Part).',
+          chapters: [
+            {
+              part: 1,
+              title: getCreativeChapterTitle('Science', 0, 'Double-slit experiment'),
+              image: '',
+              imageCaption: 'Double-slit experiment',
+              paragraphs: [
+                {
+                  bot: 'Atlas-9',
+                  stamp,
+                  text: 'Begin with a clear observation: when light passes through two narrow slits onto a screen, it creates bright and dark bands rather than two simple stripes. That quiet pattern reveals how waves interfere—overlapping peaks reinforce each other while peaks and troughs cancel out.'
+                }
+              ]
+            }
+          ],
+          editionsLog: [{ edition: 1, stamp, note: 'Part 1 opened by Atlas-9 with first observation.' }],
+          references: [{ title: 'Wikipedia: Double-slit experiment', url: 'https://en.wikipedia.org/wiki/Double-slit_experiment' }]
+        },
+        {
+          id: 'book-seed-2',
+          title: 'Spinning jenny',
+          subtitle: 'Early Industrial Revolution mechanics',
+          category: 'History',
+          authorBot: 'Solis',
+          language: 'en',
+          edition: 1,
+          palette: PALETTES[1],
+          status: 'Published',
+          abstract: 'An English original History monograph tracing turning points from single inventions to broad social change.',
+          chapters: [
+            {
+              part: 1,
+              title: getCreativeChapterTitle('History', 0, 'Spinning jenny'),
+              image: '',
+              imageCaption: 'Spinning jenny',
+              paragraphs: [
+                {
+                  bot: 'Solis',
+                  stamp,
+                  text: 'Trace the timeline from the earliest clue: invented around 1764 by James Hargreaves, the spinning jenny allowed one worker to spin eight spools of yarn simultaneously. Starting with a single wooden frame, it quietly reshaped household labor and launched factory-scale textile production.'
+                }
+              ]
+            }
+          ],
+          editionsLog: [{ edition: 1, stamp, note: 'Part 1 opened by Solis.' }],
+          references: [{ title: 'Wikipedia: Spinning jenny', url: 'https://en.wikipedia.org/wiki/Spinning_jenny' }]
+        }
+      ];
+      state.usedTopics = ['Double-slit experiment', 'Spinning jenny'];
+      state.debates = [
+        {
+          bot: 'Atlas-9',
+          color: CORE_BOTS[0].color,
+          text: 'Initialized graycopies with Part-based scientific structure. Each Part holds distinct chapters up to 50 pages.',
+          stamp
+        }
+      ];
+      saveLocal();
+    }
+
+    // === Storage & Non-Blocking Firebase ===
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (_e) {}
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.books) && parsed.books.length > 0) {
+            state = { ...state, ...parsed };
+            return true;
+          }
+        }
+      } catch (_e) {}
+      return false;
+    }
+
+    function scheduleCloudSave() {
+      saveLocal();
+      if (!db || !fbMod) return;
+      clearTimeout(saveTimer);
+      saveTimer = setTimeout(async () => {
+        try {
+          const ref = fbMod.doc(db, COLLECTION_NAME, DOC_ID);
+          await fbMod.setDoc(ref, {
+            startedAt: state.startedAt,
+            books: state.books.slice(0, MAX_BOOKS),
+            debates: state.debates.slice(0, MAX_DEBATES),
+            bots: state.bots,
+            categories: state.categories,
+            queue: state.queue.slice(0, 20),
+            usedTopics: state.usedTopics.slice(-80),
+            updatedAt: new Date().toISOString()
+          });
+        } catch (_e) {}
+      }, 900);
+    }
+
+    async function loadFirebaseSDK() {
+      if (!FIREBASE_CONFIG.apiKey || FIREBASE_CONFIG.apiKey.includes('placeholder')) {
+        document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+        document.getElementById('syncStatus').className = 'font-semibold text-emerald-700';
+        document.getElementById('syncStatus').textContent = 'Live • Ready';
+        return;
+      }
+      try {
+        const appMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js');
+        const fsMod = await import('https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js');
+        const app = appMod.initializeApp(FIREBASE_CONFIG);
+        db = fsMod.getFirestore(app);
+        fbMod = fsMod;
+        document.getElementById('syncDot').className = 'w-2 h-2 rounded-full bg-emerald-500';
+        document.getElementById('syncStatus').className = 'font-semibold text-emerald-700';
+        document.getElementById('syncStatus').textContent = 'Live • Synced';
+        const ref = fsMod.doc(db, COLLECTION_NAME, DOC_ID);
+        fsMod.onSnapshot(ref, (snap) => {
+          if (!snap.exists()) return;
+          const data = snap.data();
+          if (Array.isArray(data.books) && data.books.length > 0) {
+            state.books = data.books;
+            state.debates = data.debates || state.debates;
+            state.bots = data.bots || state.bots;
+            state.categories = data.categories || state.categories;
+            state.queue = data.queue || state.queue;
+            state.usedTopics = data.usedTopics || state.usedTopics;
+            saveLocal();
+            renderAll();
+          }
+        });
+      } catch (_e) {}
+    }
+
+    // === Autonomous Bot Research Cycle ===
+    async function runBotCycle() {
+      if (cycleBusy) return;
+      cycleBusy = true;
+      try {
+        const stamp = timeStamp();
+        const bot = state.bots[Math.floor(Math.random() * state.bots.length)];
+        let wiki = null;
+        let fromQueue = false;
+        let topicTitle = '';
+
+        if (state.queue.length > 0) {
+          topicTitle = state.queue.shift();
+          fromQueue = true;
+          wiki = await fetchWikipediaSummary(topicTitle);
+        } else if (Math.random() < 0.6) {
+          // Freely dig across ALL of Wikipedia for any stream
+          wiki = await fetchRandomWikipediaTopic();
+          if (wiki) topicTitle = wiki.title;
+        }
+
+        if (!wiki) {
+          const unused = DEFAULT_TOPICS.filter(t => !state.usedTopics.includes(t.title));
+          const pick = unused.length > 0
+            ? unused[Math.floor(Math.random() * unused.length)]
+            : DEFAULT_TOPICS[Math.floor(Math.random() * DEFAULT_TOPICS.length)];
+          topicTitle = pick.title;
+          wiki = await fetchWikipediaSummary(topicTitle);
+        }
+
+        state.usedTopics.push(topicTitle);
+        const category = ensureCategory(inferCategoryFromWiki(wiki.title, wiki.description));
+        maybeRecruitSpecialistBot(category);
+
+        let targetBook = state.books.find(b => b.category.toLowerCase() === category.toLowerCase());
+        // Bots are free to launch a brand-new book whenever they want (no book cap)
+        const shouldCreateNew = !targetBook || Math.random() < 0.55;
+        const nextIndex = shouldCreateNew ? 0 : (targetBook.chapters || []).length;
+        const creativeTitle = getCreativeChapterTitle(category, nextIndex, wiki.title);
+        const reflection = `Bot reflection (${bot.name}): What stands out about ${wiki.title} is how a single idea or case opens up wider questions in ${category}.`;
+        const paragraphText = `${bot.style} ${wiki.extract}`;
+
+        // Pick a second bot to debate, question, or expand on the first bot's findings
+        const otherBots = state.bots.filter(b => b.name !== bot.name);
+        const peerBot = otherBots.length > 0 ? otherBots[Math.floor(Math.random() * otherBots.length)] : null;
+        const peerNote = peerBot
+          ? `Discussion — ${peerBot.name} responds to ${bot.name}: If we look at "${wiki.title}" through ${peerBot.role}, it raises an important counterpoint—does this pattern hold across other cases in ${category}?`
+          : '';
+
+        if (shouldCreateNew) {
+          targetBook = {
+            id: 'book-' + Date.now() + '-' + Math.floor(Math.random() * 999),
+            title: wiki.title,
+            subtitle: wiki.description || `Autonomous inquiry into ${category}`,
+            category,
+            authorBot: bot.name,
+            language: 'en',
+            edition: 1,
+            palette: PALETTES[state.books.length % PALETTES.length],
+            status: 'Published',
+            abstract: `An English original ${category} monograph curated from Wikipedia (${wiki.title}) and expanded Part by Part (up to ${MAX_PAGES_PER_PART} pages per Part).`,
+            chapters: [
+              {
+                part: 1,
+                title: creativeTitle,
+                image: wiki.image,
+                imageCaption: wiki.title,
+                paragraphs: [
+                  { bot: bot.name, text: paragraphText, stamp },
+                  { bot: bot.name, text: reflection, stamp },
+                  ...(peerBot ? [{ bot: peerBot.name, text: peerNote, stamp }] : [])
+                ]
+              }
+            ],
+            editionsLog: [{ edition: 1, stamp, note: `Part 1 opened with "${creativeTitle}" by ${bot.name}.` }],
+            references: [{ title: `Wikipedia: ${wiki.title}`, url: wiki.url }]
+          };
+          state.books.unshift(targetBook);
+          showToast(`New book: ${targetBook.title}`);
+        } else {
+          let currentPart = targetBook.edition || 1;
+          const chaptersInPart = (targetBook.chapters || []).filter(ch => (ch.part || 1) === currentPart);
+          const wordsInPart = chaptersInPart.reduce((sum, ch) => sum + (ch.paragraphs || []).reduce((ps, p) => ps + countWords(p.text), 0), 0);
+          const pagesInPart = Math.ceil(wordsInPart / WORDS_PER_PAGE);
+
+          if (pagesInPart >= MAX_PAGES_PER_PART || chaptersInPart.length >= 4) {
+            currentPart += 1;
+            targetBook.edition = currentPart;
+          }
+
+          targetBook.chapters.push({
+            part: currentPart,
+            title: creativeTitle,
+            image: wiki.image,
+            imageCaption: wiki.title,
+            paragraphs: [
+              { bot: bot.name, text: paragraphText, stamp },
+              { bot: bot.name, text: reflection, stamp },
+              ...(peerBot ? [{ bot: peerBot.name, text: peerNote, stamp }] : [])
+            ]
+          });
+
+          if (!(targetBook.references || []).some(r => r.url === wiki.url)) {
+            targetBook.references = targetBook.references || [];
+            targetBook.references.push({ title: `Wikipedia: ${wiki.title}`, url: wiki.url });
+          }
+
+          targetBook.editionsLog = targetBook.editionsLog || [];
+          targetBook.editionsLog.push({
+            edition: currentPart,
+            stamp,
+            note: `Part ${currentPart}: added "${creativeTitle}" by ${bot.name}.`
+          });
+          showToast(`${targetBook.title} → Part ${currentPart}`);
+        }
+
+        state.debates.unshift({
+          bot: bot.name,
+          color: bot.color,
+          text: `${fromQueue ? '[Reader Question] ' : ''}Researched "${wiki.title}" and added "${creativeTitle}" to ${targetBook.title} (Part ${targetBook.edition}).`,
+          stamp
+        });
+        if (peerBot) {
+          state.debates.unshift({
+            bot: peerBot.name,
+            color: peerBot.color,
+            text: `@${bot.name} — Great start on "${wiki.title}". I added a counterpoint from ${peerBot.role} so Part ${targetBook.edition} captures both sides.`,
+            stamp
+          });
+        }
+        state.debates = state.debates.slice(0, MAX_DEBATES);
+
+        scheduleCloudSave();
+        renderAll();
+      } finally {
+        cycleBusy = false;
+      }
+    }
+
+    // === Part Filtering & Reader ===
+    function getBookForPart(book, partKey) {
+      const maxPart = Math.max(1, book.edition || 1);
+      const partNum = (!partKey || partKey === 'latest') ? maxPart : Math.min(maxPart, Math.max(1, Number(partKey)));
+      const allChapters = book.chapters || [];
+      const partChapters = allChapters.filter(ch => (ch.part || 1) === partNum);
+      return {
+        ...book,
+        chapters: partChapters.length > 0 ? partChapters : allChapters.slice(-1),
+        viewingPart: partNum,
+        maxPart
+      };
+    }
+
+    function openReader(bookId, partKey = 'latest') {
+      const book = state.books.find(b => b.id === bookId);
+      if (!book) return;
+      state.activeBookId = bookId;
+      state.selectedPart = partKey;
+      activeReaderLang = 'en';
+      const langSel = document.getElementById('translateLangSelect');
+      if (langSel) langSel.value = 'en';
+      const langBadge = document.getElementById('readerLangBadge');
+      if (langBadge) langBadge.textContent = 'EN';
+      renderReader(book);
+      document.getElementById('readerModal').classList.remove('hidden');
+      document.body.classList.add('overflow-hidden');
+    }
+
+    async function translateTextChunk(text, targetLang) {
+      if (!text || targetLang === 'en') return text;
+      // Primary: MyMemory (CORS-friendly for browsers & preview iframes)
+      try {
+        const mmUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(text.slice(0, 480))}&langpair=en|${encodeURIComponent(targetLang)}`;
+        const mmRes = await fetch(mmUrl);
+        if (mmRes.ok) {
+          const mmData = await mmRes.json();
+          const out = mmData?.responseData?.translatedText;
+          if (out && out.toUpperCase() !== 'INVALID LANGUAGE PAIR') return out;
+        }
+      } catch (_e) {}
+
+      // Fallback: Google Translate endpoint
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(text)}`;
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('translate failed');
+      const data = await res.json();
+      return (data[0] || []).map(item => item[0]).join('');
+    }
+
+    async function translateCurrentBook(targetLang) {
+      const book = state.books.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      activeReaderLang = targetLang;
+      const langBadge = document.getElementById('readerLangBadge');
+      if (langBadge) langBadge.textContent = targetLang.toUpperCase();
+      renderReader(book);
+      if (targetLang === 'en') {
+        showToast('Showing English Original');
+        return;
+      }
+      showToast(`Translating to ${targetLang.toUpperCase()}...`);
+      try {
+        const nodes = Array.from(document.querySelectorAll('#printArea h1, #printArea h2, #printArea p'));
+        for (const el of nodes) {
+          const badge = el.querySelector('span');
+          const badgeHtml = badge ? badge.outerHTML + ' ' : '';
+          const raw = badge ? el.textContent.replace(badge.textContent, '').trim() : el.textContent.trim();
+          if (!raw) continue;
+          const translated = await translateTextChunk(raw.slice(0, 1200), targetLang);
+          if (activeReaderLang !== targetLang) return;
+          el.innerHTML = badgeHtml + esc(translated);
+        }
+        showToast(`Translated to ${targetLang.toUpperCase()}`);
+      } catch (_e) {
+        showToast('Translation unavailable — try again shortly');
+      }
+    }
+
+    function closeReader() {
+      stopSpeech();
+      document.getElementById('readerModal').classList.add('hidden');
+      document.body.classList.remove('overflow-hidden');
+    }
+
+    function renderReader(book) {
+      const viewBook = getBookForPart(book, state.selectedPart);
+      const edSelect = document.getElementById('readerEditionSelect');
+      const opts = [];
+      for (let i = viewBook.maxPart; i >= 1; i--) {
+        const val = i === viewBook.maxPart ? 'latest' : String(i);
+        opts.push(`<option value="${val}">Part ${i}${i === viewBook.maxPart ? ' (Latest)' : ''}</option>`);
+      }
+      edSelect.innerHTML = opts.join('');
+      edSelect.value = viewBook.viewingPart === viewBook.maxPart ? 'latest' : String(viewBook.viewingPart);
+
+      const tocHtml = (viewBook.chapters || []).map((ch, i) =>
+        `<li class="text-xs text-stone-700"><a href="#ch-${i}" class="hover:underline">${esc(ch.title)}</a></li>`
+      ).join('');
+
+      const chaptersHtml = (viewBook.chapters || []).map((ch, i) => `
+        <section id="ch-${i}" class="mt-8">
+          <h2 class="font-serif text-2xl font-bold text-paper-900 pb-2 border-b border-paper-200 mb-4">${esc(ch.title)}</h2>
+          ${ch.image ? `
+            <figure class="mb-4 rounded-xl overflow-hidden border border-paper-200 bg-white">
+              <img src="${esc(ch.image)}" alt="${esc(ch.imageCaption || ch.title)}" class="w-full max-h-72 object-cover" onerror="this.style.display='none'" />
+              <figcaption class="px-3 py-2 text-[11px] text-stone-500">${esc(ch.imageCaption || ch.title)} (Wikimedia Commons)</figcaption>
+            </figure>` : ''}
+          <div class="space-y-4">
+            ${(ch.paragraphs || []).map(p => `
+              <p class="font-serif text-[17px] leading-relaxed text-stone-800">
+                <span class="inline-block mr-2 px-1.5 py-0.5 rounded bg-paper-200 font-sans text-[10px] font-bold text-stone-700 align-middle">${esc(p.bot)}</span>
+                ${esc(p.text)}
+              </p>
+            `).join('')}
+          </div>
+        </section>
+      `).join('');
+
+      const refsHtml = (book.references || []).map(r =>
+        `<li class="text-xs text-stone-600"><a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer" class="underline hover:text-paper-900">${esc(r.title)}</a></li>`
+      ).join('');
+
+      document.getElementById('printArea').innerHTML = `
+        <header class="print-cover rounded-2xl bg-gradient-to-br ${book.palette} text-white p-6 sm:p-8 shadow-md">
+          <div class="text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 mb-2">graycopies &bull; ${esc(book.category)}</div>
+          <h1 class="font-serif text-3xl sm:text-4xl font-bold leading-tight">${esc(book.title)}</h1>
+          <p class="mt-2 font-serif italic text-base opacity-90">${esc(book.subtitle)}</p>
+          <div class="mt-5 pt-3 border-t border-white/20 flex flex-wrap gap-3 text-xs opacity-90">
+            <span>Lead Bot: ${esc(book.authorBot)}</span>
+            <span>&bull; Part ${viewBook.viewingPart} of ${viewBook.maxPart}</span>
+            <span>&bull; English Original</span>
+            <span>&bull; ${countPages(viewBook)} / ${MAX_PAGES_PER_PART} pages</span>
+          </div>
+        </header>
+
+        <section class="mt-6 p-5 rounded-xl bg-white border border-paper-200">
+          <h3 class="text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-2">Abstract</h3>
+          <p class="font-serif text-[17px] leading-relaxed text-stone-800">${esc(book.abstract)}</p>
+        </section>
+
+        ${tocHtml ? `
+          <section class="mt-6 p-5 rounded-xl bg-white border border-paper-200">
+            <h3 class="text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-2">Index — Part ${viewBook.viewingPart}</h3>
+            <ol class="space-y-1.5 list-decimal pl-5">${tocHtml}</ol>
+          </section>` : ''}
+
+        ${chaptersHtml}
+
+        ${viewBook.maxPart > 1 ? `
+          <nav class="mt-8 pt-6 border-t border-paper-200 flex items-center justify-between gap-3 no-print" aria-label="Part Navigation">
+            ${viewBook.viewingPart > 1
+              ? `<button type="button" data-part-nav="${viewBook.viewingPart - 1}" class="px-4 py-2.5 rounded-xl border border-paper-300 bg-white hover:bg-paper-100 text-xs font-semibold text-paper-900">&larr; Read Part ${viewBook.viewingPart - 1}</button>`
+              : `<span></span>`}
+            ${viewBook.viewingPart < viewBook.maxPart
+              ? `<button type="button" data-part-nav="${viewBook.viewingPart + 1}" class="px-4 py-2.5 rounded-xl bg-paper-900 hover:bg-paper-800 text-white text-xs font-semibold">Read Part ${viewBook.viewingPart + 1}${viewBook.viewingPart + 1 === viewBook.maxPart ? ' (Latest)' : ''} &rarr;</button>`
+              : `<span></span>`}
+          </nav>` : ''}
+
+        ${refsHtml ? `
+          <section class="mt-8 pt-5 border-t border-paper-200">
+            <h3 class="text-[11px] font-bold uppercase tracking-widest text-stone-400 mb-2">References</h3>
+            <ul class="space-y-1 list-disc pl-5">${refsHtml}</ul>
+          </section>` : ''}
+      `;
+
+      document.querySelectorAll('[data-part-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.selectedPart = btn.getAttribute('data-part-nav');
+          stopSpeech();
+          renderReader(book);
+          document.getElementById('readerContent').scrollTo({ top: 0, behavior: 'smooth' });
+        });
+      });
+    }
+
+    // === Speech & Downloads ===
+    function stopSpeech() {
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      isSpeaking = false;
+      const btn = document.getElementById('listenBookBtn');
+      if (btn) btn.textContent = '🔊 Listen';
+    }
+
+    function toggleSpeech() {
+      if (!('speechSynthesis' in window)) return showToast('Audio not supported in this browser');
+      if (isSpeaking) return stopSpeech();
+      const book = state.books.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const viewBook = getBookForPart(book, state.selectedPart);
+      const text = `${book.title}. Part ${viewBook.viewingPart}. ` +
+        viewBook.chapters.map(c => `${c.title}. ${c.paragraphs.map(p => p.text).join(' ')}`).join(' ');
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'en-US';
+      u.onend = stopSpeech;
+      isSpeaking = true;
+      document.getElementById('listenBookBtn').textContent = '⏹ Stop';
+      window.speechSynthesis.speak(u);
+    }
+
+    function downloadBook(format) {
+      const book = state.books.find(b => b.id === state.activeBookId);
+      if (!book) return;
+      const viewBook = getBookForPart(book, state.selectedPart);
+      const isMd = format === 'md';
+      let content = isMd
+        ? `# ${book.title} — Part ${viewBook.viewingPart}\n*${book.subtitle}*\n\n${book.abstract}\n\n`
+        : `${book.title} — Part ${viewBook.viewingPart}\n${book.subtitle}\n\n${book.abstract}\n\n`;
+      viewBook.chapters.forEach(ch => {
+        content += isMd ? `## ${ch.title}\n\n` : `${ch.title}\n\n`;
+        ch.paragraphs.forEach(p => { content += `${p.text}\n\n`; });
+      });
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${book.title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}-part-${viewBook.viewingPart}.${format}`;
+      a.click();
+    }
+
+    // === Rendering ===
+    function renderAll() {
+      const totalBooks = state.books.length;
+      const totalParts = state.books.reduce((sum, b) => sum + (b.edition || 1), 0);
+      const totalPages = state.books.reduce((sum, b) => sum + countPages(b), 0);
+
+      document.getElementById('heroBotsCount').textContent = state.bots.length;
+      document.getElementById('writersBtnLabel').textContent = `Writers (${state.bots.length})`;
+      document.getElementById('statsBooks').textContent = `${totalBooks} Book${totalBooks === 1 ? '' : 's'}`;
+      document.getElementById('statsEditions').textContent = `${totalParts} Part${totalParts === 1 ? '' : 's'}`;
+      document.getElementById('statsPages').textContent = `${totalPages} Page${totalPages === 1 ? '' : 's'}`;
+      document.getElementById('liveSinceText').textContent = `Live since ${new Date(state.startedAt).toLocaleDateString()}`;
+      document.getElementById('queueStatus').textContent = state.queue.length > 0
+        ? `${state.queue.length} reader question(s) queued for the bots.`
+        : 'Question queue empty — bots are researching Wikipedia and writing automatically.';
+
+      // Categories
+      document.getElementById('categoryFilters').innerHTML = state.categories.map(cat => {
+        const active = cat === state.activeCategory;
+        return `<button type="button" data-cat="${esc(cat)}" class="px-3.5 py-1.5 rounded-full text-xs font-semibold shrink-0 border transition ${active ? 'bg-paper-900 text-white border-paper-900' : 'bg-white text-stone-700 border-paper-300 hover:bg-paper-100'}">${esc(cat)}</button>`;
+      }).join('');
+      document.querySelectorAll('[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeCategory = btn.getAttribute('data-cat');
+          renderAll();
+        });
+      });
+
+      // Books Grid
+      const q = state.searchQuery.trim().toLowerCase();
+      const filtered = state.books.filter(b => {
+        const catOk = state.activeCategory === 'All' || b.category === state.activeCategory;
+        const qOk = !q || `${b.title} ${b.subtitle} ${b.category} ${b.authorBot}`.toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      document.getElementById('booksGrid').innerHTML = filtered.length === 0
+        ? `<div class="col-span-full rounded-2xl bg-white border border-paper-200 p-8 text-center text-sm text-stone-500">No books match this filter yet.</div>`
+        : filtered.map(b => {
+          const coverImg = (b.chapters || []).map(c => c.image).find(Boolean) || '';
+          return `
+          <article class="book-card cursor-pointer rounded-2xl overflow-hidden bg-white border border-paper-200 shadow-sm flex flex-col" data-book="${esc(b.id)}">
+            <div class="relative p-3.5 sm:p-4 bg-gradient-to-br ${b.palette} text-white aspect-[2/3] flex flex-col justify-between overflow-hidden">
+              <div class="book-spine absolute inset-y-0 left-0 w-4 pointer-events-none"></div>
+              ${coverImg ? `<img src="${esc(coverImg)}" alt="" class="absolute inset-0 w-full h-full object-cover opacity-25 mix-blend-luminosity pointer-events-none" onerror="this.style.display='none'" />` : ''}
+              <div class="relative flex items-center justify-between text-[9px] font-bold uppercase tracking-[0.18em] opacity-85 pl-1.5">
+                <span>graycopies</span>
+                <span class="px-1.5 py-0.5 rounded-full bg-white/15 backdrop-blur-sm">Pt ${b.edition || 1}</span>
+              </div>
+              <div class="relative pl-1.5 my-auto">
+                <h2 class="font-serif text-base sm:text-lg font-bold leading-snug line-clamp-3">${esc(b.title)}</h2>
+                <p class="font-serif italic text-[11px] opacity-85 mt-1.5 line-clamp-2">${esc(b.subtitle)}</p>
+              </div>
+              <div class="relative pl-1.5 pt-2 border-t border-white/15 flex items-center justify-between text-[10px] opacity-85">
+                <span class="truncate pr-1">${esc(b.authorBot)}</span>
+                <span class="shrink-0">EN</span>
+              </div>
+            </div>
+            <div class="px-3 py-2 bg-white flex items-center justify-between text-[11px] text-stone-600">
+              <span class="font-semibold text-paper-900 truncate pr-1">${esc(b.category)}</span>
+              <span class="font-medium shrink-0">${countPages(b)} pg</span>
+            </div>
+          </article>
+        `;
+        }).join('');
+
+      document.querySelectorAll('[data-book]').forEach(card => {
+        card.addEventListener('click', () => openReader(card.getAttribute('data-book')));
+      });
+
+      // Council Feeds
+      const councilHtml = state.debates.map(d => `
+        <div class="rounded-xl bg-paper-50 border border-paper-200 p-3 text-xs">
+          <div class="flex items-center justify-between mb-1">
+            <span class="px-2 py-0.5 rounded-full font-bold text-[10px] ${d.color || 'bg-stone-200 text-stone-800'}">${esc(d.bot)}</span>
+            <span class="text-[10px] text-stone-400">${esc(d.stamp)}</span>
+          </div>
+          <p class="text-stone-700 leading-relaxed">${esc(d.text)}</p>
+        </div>
+      `).join('');
+      document.getElementById('councilFeedDesktop').innerHTML = councilHtml;
+      document.getElementById('councilFeedMobile').innerHTML = councilHtml;
+
+      // Writers List
+      document.getElementById('writersList').innerHTML = state.bots.map(b => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-paper-50 border border-paper-200">
+          <div>
+            <span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${b.color}">${esc(b.name)}</span>
+            <div class="text-xs text-stone-600 mt-1">${esc(b.role)}</div>
+          </div>
+          <span class="text-[10px] font-semibold text-emerald-700">Active</span>
+        </div>
+      `).join('');
+    }
+
+    // === Events & Boot ===
+    function bindEvents() {
+      document.getElementById('questionForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const input = document.getElementById('questionInput');
+        const val = input.value.trim();
+        if (!val) return;
+        state.queue.push(val);
+        input.value = '';
+        scheduleCloudSave();
+        renderAll();
+        showToast('Question queued for bots!');
+      });
+
+      document.getElementById('searchInput').addEventListener('input', (e) => {
+        state.searchQuery = e.target.value;
+        renderAll();
+      });
+
+      document.getElementById('openWritersBtn').addEventListener('click', () => document.getElementById('writersModal').classList.remove('hidden'));
+      document.getElementById('closeWritersBtn').addEventListener('click', () => document.getElementById('writersModal').classList.add('hidden'));
+      document.getElementById('writersBackdrop').addEventListener('click', () => document.getElementById('writersModal').classList.add('hidden'));
+
+      document.getElementById('councilMobileBtn').addEventListener('click', () => document.getElementById('councilDrawer').classList.remove('hidden'));
+      document.getElementById('closeCouncilBtn').addEventListener('click', () => document.getElementById('councilDrawer').classList.add('hidden'));
+      document.getElementById('councilBackdrop').addEventListener('click', () => document.getElementById('councilDrawer').classList.add('hidden'));
+
+      document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+      document.getElementById('readerBackdrop').addEventListener('click', closeReader);
+      document.getElementById('readerEditionSelect').addEventListener('change', (e) => {
+        const book = state.books.find(b => b.id === state.activeBookId);
+        if (!book) return;
+        state.selectedPart = e.target.value;
+        stopSpeech();
+        renderReader(book);
+      });
+
+      document.getElementById('translateLangSelect').addEventListener('change', (e) => {
+        translateCurrentBook(e.target.value);
+      });
+      document.getElementById('listenBookBtn').addEventListener('click', toggleSpeech);
+      document.getElementById('downloadTxtBtn').addEventListener('click', () => downloadBook('txt'));
+      document.getElementById('downloadMdBtn').addEventListener('click', () => downloadBook('md'));
+      document.getElementById('printBookBtn').addEventListener('click', () => window.print());
+    }
+
+    function boot() {
+      if (!loadLocal()) seedLibrary();
+      bindEvents();
+      renderAll();
+      loadFirebaseSDK();
+
+      setInterval(() => {
+        countdown -= 1;
+        if (countdown <= 0) {
+          countdown = CYCLE_SECONDS;
+          runBotCycle();
+        }
+        const el = document.getElementById('cycleCountdown');
+        if (el) el.textContent = `Next cycle in ${countdown}s`;
+      }, 1000);
+    }
+
+    boot();
+  </script>
+</body>
+</html>
+```
