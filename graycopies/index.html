@@ -66,9 +66,15 @@
         </div>
       </div>
 
-      <button id="openCouncilBtn" class="px-3.5 py-1.5 rounded-full bg-white border border-[#ded8cc] text-xs font-semibold hover:bg-[#efeae0] transition shrink-0">
-        Council
-      </button>
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="openTrendingBtn" class="px-3.5 py-1.5 rounded-full bg-[#24211f] text-[#f7f5f0] text-xs font-semibold hover:bg-[#3a3532] transition shrink-0 inline-flex items-center gap-1.5">
+          <span>Trending Topics</span>
+          <span id="trendingBadge" class="px-1.5 py-0.5 rounded-full bg-white/20 text-[10px] leading-none">0</span>
+        </button>
+        <button id="openCouncilBtn" class="px-3.5 py-1.5 rounded-full bg-white border border-[#ded8cc] text-xs font-semibold hover:bg-[#efeae0] transition shrink-0">
+          Council
+        </button>
+      </div>
     </div>
   </header>
 
@@ -256,6 +262,54 @@
             <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Council Feed</h4>
             <div id="councilLog" class="space-y-2"></div>
           </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Trending Topics Modal -->
+  <div id="trendingModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm overflow-y-auto no-print">
+    <div class="min-h-screen flex items-center justify-center p-3 sm:p-4">
+      <div class="bg-[#f7f5f0] w-full max-w-3xl rounded-2xl shadow-2xl border border-[#e4dfd5] overflow-hidden flex flex-col max-h-[90vh]">
+        <div class="bg-white px-5 py-3.5 border-b border-[#e4dfd5] flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="font-book font-bold text-lg">Trending Topics</h3>
+            <p id="trendingStatus" class="text-[11px] text-[#6b645e]">Fetching live global &amp; India topics...</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button id="toggleTrendingAutoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] text-xs font-semibold hover:bg-[#e8e2d6]">
+              Pause
+            </button>
+            <button id="refreshTrendingBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-semibold hover:bg-[#efeae0]">
+              Refresh
+            </button>
+            <button id="closeTrendingBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#24211f] text-[#f7f5f0] text-xs font-semibold hover:bg-[#3a3532]">
+              Close
+            </button>
+          </div>
+        </div>
+
+        <!-- Filters -->
+        <div class="bg-white/80 border-b border-[#e4dfd5] px-4 py-3 space-y-2.5">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input
+              id="trendingSearchInput"
+              type="text"
+              placeholder="Filter trending topics by keyword..."
+              class="flex-1 px-3.5 py-2 rounded-xl bg-[#f9f7f2] border border-[#ddd6c9] text-xs focus:outline-none focus:ring-2 focus:ring-[#24211f]/20"
+            />
+            <span id="trendingCount" class="self-center text-[11px] font-medium text-[#6b645e] shrink-0">0 topics</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5" id="trendingRegionFilters"></div>
+          <div class="flex flex-wrap items-center gap-1.5" id="trendingTypeFilters"></div>
+        </div>
+
+        <!-- Feed List -->
+        <div id="trendingList" class="p-4 space-y-2 overflow-y-auto flex-1"></div>
+
+        <!-- Key-required sources note -->
+        <div class="bg-[#f2eee5] border-t border-[#e4dfd5] px-4 py-2 text-[10px] text-[#6b645e]">
+          Live keyless sources: Google Trends (Global &amp; India), Wikimedia Pageviews, Bluesky, Mastodon, GDELT, Indian Express, The Hindu, India Today, PIB India &amp; USGS Earthquakes. Sources requiring private API keys (Cloudflare Radar, ACLED, data.gov.in) need a backend proxy.
         </div>
       </div>
     </div>
@@ -793,6 +847,415 @@
       } catch (_e) {
         return [];
       }
+    }
+
+    // === Live Trending Topics Engine (Global & India) ===
+    const TRENDING_REFRESH_MS = 45000;
+    let trendingItems = [];
+    let trendingRegion = 'All';
+    let trendingType = 'All';
+    let trendingSearch = '';
+    let trendingAutoEnabled = true;
+    let trendingIsLoading = false;
+    let trendingIntervalId = null;
+
+    function normalizeTopicKey(text) {
+      return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function mergeTrendingItems(incoming) {
+      const seen = new Map();
+      for (const item of [...incoming, ...trendingItems]) {
+        const key = normalizeTopicKey(item.title);
+        if (!key || key.length < 2) continue;
+        if (!seen.has(key)) {
+          seen.set(key, item);
+        }
+      }
+      trendingItems = Array.from(seen.values())
+        .sort((a, b) => (b.ts || 0) - (a.ts || 0))
+        .slice(0, 120);
+    }
+
+    function getYesterdayWikiDate() {
+      const d = new Date(Date.now() - 86400000);
+      const y = d.getUTCFullYear();
+      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
+      const day = String(d.getUTCDate()).padStart(2, '0');
+      return { y, m, day };
+    }
+
+    async function fetchRssViaProxy(feedUrl) {
+      // Try rss2json first, then allorigins XML fallback
+      try {
+        const r1 = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, 7000);
+        if (r1.ok) {
+          const data = await r1.json();
+          if (data?.status === 'ok' && Array.isArray(data.items) && data.items.length) {
+            return data.items.map(it => ({
+              title: (it.title || '').trim(),
+              link: (it.link || feedUrl).trim(),
+              meta: (it.pubDate || '').trim()
+            })).filter(it => it.title);
+          }
+        }
+      } catch (_e) {}
+
+      try {
+        const r2 = await fetchWithTimeout(`https://api.allorigins.win/raw?url=${encodeURIComponent(feedUrl)}`, 7000);
+        if (r2.ok) {
+          const xmlText = await r2.text();
+          const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+          const nodes = Array.from(doc.querySelectorAll('item, entry'));
+          return nodes.map(n => {
+            const title = (n.querySelector('title')?.textContent || '').trim();
+            const linkEl = n.querySelector('link');
+            const link = (linkEl?.getAttribute('href') || linkEl?.textContent || feedUrl).trim();
+            const traffic = n.getElementsByTagNameNS('*', 'approx_traffic')[0]?.textContent || '';
+            const pub = (n.querySelector('pubDate, updated')?.textContent || '').trim();
+            return { title, link, meta: traffic ? `${traffic} searches` : pub };
+          }).filter(it => it.title);
+        }
+      } catch (_e) {}
+
+      return [];
+    }
+
+    async function fetchGoogleTrendsRss(geo, regionLabel, sourceLabel) {
+      const items = await fetchRssViaProxy(`https://trends.google.com/trending/rss?geo=${encodeURIComponent(geo)}`);
+      const now = Date.now();
+      return items.slice(0, 10).map((it, idx) => ({
+        id: `gt_${geo}_${idx}_${it.title}`,
+        title: it.title,
+        source: sourceLabel,
+        region: regionLabel,
+        type: 'Search',
+        url: it.link,
+        meta: it.meta || `${geo} trend`,
+        ts: now - idx
+      }));
+    }
+
+    async function fetchIndianNewsRss(feedUrl, sourceLabel, regionLabel = 'India') {
+      const items = await fetchRssViaProxy(feedUrl);
+      const now = Date.now();
+      return items.slice(0, 8).map((it, idx) => ({
+        id: `rss_${sourceLabel}_${idx}_${it.title}`,
+        title: it.title,
+        source: sourceLabel,
+        region: regionLabel,
+        type: 'News',
+        url: it.link,
+        meta: it.meta,
+        ts: now - idx
+      }));
+    }
+
+    async function fetchBlueskyTrends() {
+      try {
+        const res = await fetchWithTimeout('https://public.api.bsky.app/xrpc/app.bsky.unspecced.getTrends', 6000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const now = Date.now();
+        return (data?.trends || []).slice(0, 10).map((t, idx) => ({
+          id: `bsky_${idx}_${t.topic}`,
+          title: t.displayName || t.topic,
+          source: 'Bluesky',
+          region: 'Global',
+          type: 'Social',
+          url: t.link || 'https://bsky.app',
+          meta: t.category || 'Live trend',
+          ts: now - idx
+        })).filter(it => it.title);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchMastodonTrends() {
+      try {
+        const [tagsRes, linksRes] = await Promise.all([
+          fetchWithTimeout('https://mastodon.social/api/v1/trends/tags?limit=8', 6000),
+          fetchWithTimeout('https://mastodon.social/api/v1/trends/links?limit=5', 6000)
+        ]);
+        const now = Date.now();
+        const out = [];
+        if (tagsRes.ok) {
+          const tags = await tagsRes.json();
+          (tags || []).forEach((t, idx) => {
+            out.push({
+              id: `masto_tag_${t.name}`,
+              title: `#${t.name}`,
+              source: 'Mastodon',
+              region: 'Global',
+              type: 'Social',
+              url: t.url || `https://mastodon.social/tags/${encodeURIComponent(t.name)}`,
+              meta: 'Trending hashtag',
+              ts: now - idx
+            });
+          });
+        }
+        if (linksRes.ok) {
+          const links = await linksRes.json();
+          (links || []).forEach((l, idx) => {
+            if (!l.title) return;
+            out.push({
+              id: `masto_link_${idx}_${l.title}`,
+              title: l.title,
+              source: 'Mastodon',
+              region: 'Global',
+              type: 'Social',
+              url: l.url || 'https://mastodon.social',
+              meta: l.provider_name || 'Trending link',
+              ts: now - 10 - idx
+            });
+          });
+        }
+        return out;
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWikimediaTopTrends() {
+      const { y, m, day } = getYesterdayWikiDate();
+      const skip = /^(Main_Page|Special:|Wikipedia:|Portal:|Help:|File:)/i;
+      const out = [];
+      const now = Date.now();
+      try {
+        const [globalRes, indiaRes] = await Promise.all([
+          fetchWithTimeout(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top/en.wikipedia/all-access/${y}/${m}/${day}`, 7000),
+          fetchWithTimeout(`https://wikimedia.org/api/rest_v1/metrics/pageviews/top-per-country/IN/all-access/${y}/${m}/${day}`, 7000)
+        ]);
+        if (globalRes.ok) {
+          const data = await globalRes.json();
+          const arts = (data?.items?.[0]?.articles || []).filter(a => !skip.test(a.article)).slice(0, 8);
+          arts.forEach((a, idx) => {
+            const clean = a.article.replace(/_/g, ' ');
+            out.push({
+              id: `wiki_g_${a.article}`,
+              title: clean,
+              source: 'Wikimedia',
+              region: 'Global',
+              type: 'Public Data',
+              url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
+              meta: `${Number(a.views || 0).toLocaleString()} views`,
+              ts: now - idx
+            });
+          });
+        }
+        if (indiaRes.ok) {
+          const data = await indiaRes.json();
+          const arts = (data?.items?.[0]?.articles || []).filter(a => !skip.test(a.article)).slice(0, 8);
+          arts.forEach((a, idx) => {
+            const clean = a.article.replace(/_/g, ' ');
+            out.push({
+              id: `wiki_in_${a.article}`,
+              title: clean,
+              source: 'Wikimedia (IN)',
+              region: 'India',
+              type: 'Public Data',
+              url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
+              meta: `${Number(a.views_ceil || a.views || 0).toLocaleString()} views`,
+              ts: now - idx
+            });
+          });
+        }
+      } catch (_e) {}
+      return out;
+    }
+
+    async function fetchGdeltTrends(query, regionLabel, sourceLabel) {
+      try {
+        const url = `https://api.gdeltproject.org/api/v2/doc/doc?query=${encodeURIComponent(query)}&mode=ArtList&maxrecords=6&sort=DateDesc&format=json`;
+        const res = await fetchWithTimeout(url, 7000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const now = Date.now();
+        return (data?.articles || []).slice(0, 6).map((a, idx) => ({
+          id: `gdelt_${regionLabel}_${idx}_${a.title}`,
+          title: (a.title || '').trim(),
+          source: sourceLabel,
+          region: regionLabel,
+          type: 'News',
+          url: a.url || 'https://www.gdeltproject.org',
+          meta: a.domain || a.sourcecountry || 'GDELT',
+          ts: now - idx
+        })).filter(it => it.title);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchUsgsQuakes() {
+      try {
+        const res = await fetchWithTimeout('https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/4.5_day.geojson', 6000);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const now = Date.now();
+        return (data?.features || []).slice(0, 5).map((f, idx) => ({
+          id: `usgs_${f.id}`,
+          title: f.properties?.title || 'Earthquake event',
+          source: 'USGS',
+          region: 'Global',
+          type: 'Public Data',
+          url: f.properties?.url || 'https://earthquake.usgs.gov',
+          meta: f.properties?.mag ? `M${f.properties.mag}` : 'Seismic',
+          ts: f.properties?.time || (now - idx)
+        }));
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    function addTrendingTopicToBooks(topicTitle) {
+      const clean = String(topicTitle || '').replace(/^#/, '').trim();
+      if (!clean) return;
+      state.questionQueue.push(clean);
+      saveState();
+      renderAll();
+      showToast(`Added "${clean}" to Books queue!`);
+      runBotCycle();
+    }
+
+    function setTrendingRegion(region) {
+      trendingRegion = region;
+      renderTrending();
+    }
+
+    function setTrendingType(type) {
+      trendingType = type;
+      renderTrending();
+    }
+
+    function renderTrending() {
+      const badge = document.getElementById('trendingBadge');
+      if (badge) badge.textContent = String(trendingItems.length);
+
+      const regions = ['All', 'Global', 'India'];
+      const regEl = document.getElementById('trendingRegionFilters');
+      if (regEl) {
+        regEl.innerHTML = regions.map(r => {
+          const active = r === trendingRegion;
+          return `<button type="button" onclick="setTrendingRegion('${r}')" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+            active ? 'bg-[#24211f] text-[#f7f5f0] border-[#24211f]' : 'bg-white text-[#544d47] border-[#ddd6c9] hover:bg-[#f0ece3]'
+          }">${r}</button>`;
+        }).join('');
+      }
+
+      const types = ['All', 'Search', 'News', 'Social', 'Public Data'];
+      const typeEl = document.getElementById('trendingTypeFilters');
+      if (typeEl) {
+        typeEl.innerHTML = types.map(t => {
+          const active = t === trendingType;
+          return `<button type="button" onclick="setTrendingType('${t}')" class="px-2.5 py-1 rounded-full text-[11px] font-medium border transition ${
+            active ? 'bg-[#5a534d] text-white border-[#5a534d]' : 'bg-white text-[#544d47] border-[#ddd6c9] hover:bg-[#f0ece3]'
+          }">${t}</button>`;
+        }).join('');
+      }
+
+      const q = trendingSearch.trim().toLowerCase();
+      const filtered = trendingItems.filter(it => {
+        if (trendingRegion !== 'All' && it.region !== trendingRegion) return false;
+        if (trendingType !== 'All' && it.type !== trendingType) return false;
+        if (q) {
+          const hay = `${it.title} ${it.source} ${it.region} ${it.type}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const countEl = document.getElementById('trendingCount');
+      if (countEl) countEl.textContent = `${filtered.length} topic${filtered.length === 1 ? '' : 's'}`;
+
+      const listEl = document.getElementById('trendingList');
+      if (!listEl) return;
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-10 text-xs text-[#6b645e] bg-white rounded-xl border border-[#e4dfd5]">
+          ${trendingIsLoading ? 'Loading live trending topics...' : 'No trending topics match the current filters.'}
+        </div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(it => {
+        const safeTitleAttr = escapeHtml(it.title).replace(/'/g, '&#39;');
+        return `
+          <div class="bg-white border border-[#e4dfd5] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div class="min-w-0 space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
+                <span class="px-2 py-0.5 rounded-full bg-[#f4f1ea] font-semibold text-[#453f3a]">${escapeHtml(it.region)}</span>
+                <span class="px-2 py-0.5 rounded-full bg-[#efeae0] font-medium text-[#544d47]">${escapeHtml(it.type)}</span>
+                <span class="font-semibold text-[#7a726b]">${escapeHtml(it.source)}</span>
+                ${it.meta ? `<span class="text-[#8a8179]">• ${escapeHtml(it.meta)}</span>` : ''}
+              </div>
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="block text-sm font-medium text-[#24211f] hover:underline leading-snug break-words">
+                ${escapeHtml(it.title)}
+              </a>
+            </div>
+            <button
+              type="button"
+              onclick="addTrendingTopicToBooks('${safeTitleAttr}')"
+              class="px-3 py-1.5 rounded-lg bg-[#24211f] text-[#f7f5f0] text-[11px] font-semibold hover:bg-[#3a3532] transition shrink-0 self-start sm:self-center"
+            >
+              + Add to Books
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function refreshTrendingTopics() {
+      if (trendingIsLoading) return;
+      trendingIsLoading = true;
+      const statusEl = document.getElementById('trendingStatus');
+      if (statusEl) statusEl.textContent = 'Refreshing global & India feeds...';
+      renderTrending();
+
+      try {
+        const results = await Promise.allSettled([
+          fetchGoogleTrendsRss('US', 'Global', 'Google Trends (US)'),
+          fetchGoogleTrendsRss('GB', 'Global', 'Google Trends (GB)'),
+          fetchGoogleTrendsRss('KR', 'Global', 'Google Trends (KR)'),
+          fetchGoogleTrendsRss('NL', 'Global', 'Google Trends (NL)'),
+          fetchGoogleTrendsRss('LT', 'Global', 'Google Trends (LT)'),
+          fetchGoogleTrendsRss('IN', 'India', 'Google Trends (India)'),
+          fetchBlueskyTrends(),
+          fetchMastodonTrends(),
+          fetchWikimediaTopTrends(),
+          fetchGdeltTrends('world OR global OR science', 'Global', 'GDELT'),
+          fetchGdeltTrends('India', 'India', 'GDELT (India)'),
+          fetchIndianNewsRss('https://indianexpress.com/section/trending/trending-in-india/feed/', 'Indian Express'),
+          fetchIndianNewsRss('https://www.thehindu.com/news/national/feeder/default.rss', 'The Hindu'),
+          fetchIndianNewsRss('https://www.indiatoday.in/rss/1206578', 'India Today'),
+          fetchIndianNewsRss('https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=1', 'PIB India (EN)'),
+          fetchIndianNewsRss('https://pib.gov.in/RssMain.aspx?ModId=6&Lang=2&Regid=3', 'PIB India (HI)'),
+          fetchUsgsQuakes()
+        ]);
+
+        const fresh = [];
+        for (const r of results) {
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
+            fresh.push(...r.value);
+          }
+        }
+        mergeTrendingItems(fresh);
+        if (statusEl) {
+          const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+          statusEl.textContent = `${trendingAutoEnabled ? 'Live auto-refresh (45s)' : 'Paused'} • Updated ${stamp}`;
+        }
+      } catch (_e) {
+        if (statusEl) statusEl.textContent = 'Some feeds unavailable — retrying automatically.';
+      } finally {
+        trendingIsLoading = false;
+        renderTrending();
+      }
+    }
+
+    function startTrendingLoop() {
+      if (trendingIntervalId) clearInterval(trendingIntervalId);
+      trendingIntervalId = setInterval(() => {
+        if (trendingAutoEnabled) refreshTrendingTopics();
+      }, TRENDING_REFRESH_MS);
     }
 
     // === Autonomous Bot Cycle ===
@@ -1397,6 +1860,32 @@
       document.getElementById('closeCouncilBtn').addEventListener('click', () => {
         document.getElementById('councilModal').classList.add('hidden');
       });
+
+      // Trending Topics Modal events
+      document.getElementById('openTrendingBtn').addEventListener('click', () => {
+        document.getElementById('trendingModal').classList.remove('hidden');
+        renderTrending();
+        if (trendingItems.length === 0) refreshTrendingTopics();
+      });
+      document.getElementById('closeTrendingBtn').addEventListener('click', () => {
+        document.getElementById('trendingModal').classList.add('hidden');
+      });
+      document.getElementById('refreshTrendingBtn').addEventListener('click', () => {
+        refreshTrendingTopics();
+      });
+      document.getElementById('toggleTrendingAutoBtn').addEventListener('click', (e) => {
+        trendingAutoEnabled = !trendingAutoEnabled;
+        e.currentTarget.textContent = trendingAutoEnabled ? 'Pause' : 'Resume';
+        const statusEl = document.getElementById('trendingStatus');
+        if (statusEl) {
+          statusEl.textContent = trendingAutoEnabled ? 'Live auto-refresh (45s)' : 'Auto-refresh paused';
+        }
+      });
+      document.getElementById('trendingSearchInput').addEventListener('input', (e) => {
+        trendingSearch = e.target.value;
+        renderTrending();
+      });
+
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
         visibleBooksCount = 20;
@@ -1414,6 +1903,8 @@
       bindEvents();
       renderAll();
       initFirebase();
+      refreshTrendingTopics();
+      startTrendingLoop();
 
       if (state.books.length === 0) {
         runBotCycle();
