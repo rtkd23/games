@@ -1,6 +1,9 @@
 name: Import Old Firebase Books
 
 on:
+  push:
+    paths:
+      - ".github/workflows/import-firebase.yml"
   workflow_dispatch:
 
 permissions:
