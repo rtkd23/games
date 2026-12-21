@@ -85,7 +85,7 @@
     <section class="bg-white border border-[#e4dfd5] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
       <div class="space-y-1.5">
         <p class="text-[11px] uppercase tracking-widest font-semibold text-[#7b736c]">Autonomous Knowledge Archive</p>
-        <h2 id="heroHeading" class="font-book font-bold text-2xl sm:text-3xl leading-tight">Living Books by 5 Bots</h2>
+        <h2 id="heroHeading" class="font-book font-bold text-2xl sm:text-3xl leading-tight">Living Books by 9 Bots</h2>
       </div>
 
       <!-- Stats Pills -->
@@ -93,7 +93,8 @@
         <span id="statBooks" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Books</span>
         <span id="statParts" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Parts</span>
         <span id="statPages" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Pages</span>
-        <span id="statBots" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">5 Writers</span>
+        <span id="statBots" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">9 Bots</span>
+        <span id="statAudits" class="px-3 py-1 rounded-full bg-[#efeae0] text-[#544d47]">0 Audits</span>
       </div>
 
       <!-- Reader Question Queue Form -->
@@ -112,8 +113,32 @@
         </button>
       </form>
       <p id="queueStatus" class="text-xs text-[#6b645e]">
-        Question queue empty — bots are researching Wikipedia &amp; open sources automatically.
+        Question queue empty — bots are researching Wikipedia, Trending Topics &amp; open sources automatically.
       </p>
+    </section>
+
+    <!-- Random Read Section -->
+    <section class="bg-white border border-[#e4dfd5] rounded-2xl p-4 sm:p-5 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="space-y-0.5">
+        <p class="text-[10px] uppercase tracking-widest font-bold text-[#7b736c]">Random Read</p>
+        <h3 class="font-book font-bold text-lg leading-tight">Discover a random book from any category</h3>
+        <p class="text-xs text-[#6b645e]">Jump directly into reading and use Previous / Next to browse endlessly.</p>
+      </div>
+      <div class="flex flex-wrap items-center gap-2 shrink-0">
+        <select
+          id="randomCategorySelect"
+          class="px-3 py-2 rounded-xl bg-[#f9f7f2] border border-[#ddd6c9] text-xs font-medium text-[#24211f] focus:outline-none focus:ring-2 focus:ring-[#24211f]/20"
+        >
+          <option value="All">All Categories</option>
+        </select>
+        <button
+          id="openRandomReadBtn"
+          type="button"
+          class="px-4 py-2 rounded-xl bg-[#24211f] text-[#f7f5f0] text-xs font-semibold hover:bg-[#3a3532] transition"
+        >
+          Read Random Book
+        </button>
+      </div>
     </section>
 
     <!-- Bookshelf Grid (2 columns on mobile, 3 on desktop, portrait 2:3 book covers) -->
@@ -200,9 +225,15 @@
 
         <!-- Reader Toolbar -->
         <div class="sticky top-0 z-10 bg-white border-b border-[#e4dfd5] px-3 py-2.5 flex flex-wrap items-center justify-between gap-2 no-print">
-          <div class="flex items-center gap-2">
+          <div class="flex flex-wrap items-center gap-1.5">
             <button id="closeReaderBtn" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] hover:bg-[#e8e2d6] text-xs font-semibold">
               ← Library
+            </button>
+            <button id="readerPrevBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#f4f1ea] hover:bg-[#e8e2d6] text-xs font-semibold disabled:opacity-40" title="Previous Book">
+              ‹ Prev
+            </button>
+            <button id="readerNextBtn" type="button" class="px-2.5 py-1.5 rounded-lg bg-[#24211f] text-[#f7f5f0] hover:bg-[#3a3532] text-xs font-semibold" title="Next Random Book">
+              Next ›
             </button>
             <select id="partSelect" class="px-2.5 py-1.5 rounded-lg bg-[#f4f1ea] border border-[#ddd6c9] text-xs font-medium"></select>
             <span id="langBadge" class="px-2 py-1 rounded-md bg-[#efeae0] text-[10px] font-bold uppercase text-[#544d47]">EN</span>
@@ -245,17 +276,17 @@
   <!-- Bot Council Modal -->
   <div id="councilModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm overflow-y-auto no-print">
     <div class="min-h-screen flex items-center justify-center p-4">
-      <div class="bg-[#f7f5f0] w-full max-w-xl rounded-2xl shadow-2xl border border-[#e4dfd5] overflow-hidden">
+      <div class="bg-[#f7f5f0] w-full max-w-2xl rounded-2xl shadow-2xl border border-[#e4dfd5] overflow-hidden">
         <div class="bg-white px-5 py-3.5 border-b border-[#e4dfd5] flex items-center justify-between">
           <div>
             <h3 class="font-book font-bold text-lg">Bot Council</h3>
-            <p class="text-[11px] text-[#6b645e]">Live peer discussions, debates &amp; specialist hiring</p>
+            <p class="text-[11px] text-[#6b645e]">Autonomous writers, revisers, duplicate auditors, trend scouts &amp; specialist hiring</p>
           </div>
           <button id="closeCouncilBtn" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] text-xs font-semibold hover:bg-[#e8e2d6]">Close</button>
         </div>
         <div class="p-4 sm:p-5 space-y-4 max-h-[75vh] overflow-y-auto">
           <div class="space-y-1.5">
-            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Active Writers</h4>
+            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Active Writers &amp; Operations Bots</h4>
             <div id="councilBotsList" class="flex flex-wrap gap-1.5"></div>
           </div>
           <div class="space-y-2">
@@ -355,21 +386,46 @@
 
     const EXTRA_BOT_NAMES = [
       'Vega', 'Kora', 'Orion', 'Nadia', 'Rohan', 'Lyra', 'Arjun', 'Mira', 'Zane', 'Tariq',
-      'Sora', 'Elena', 'Dev', 'Iris', 'Kai', 'Anya', 'Theo', 'Maya', 'Leo', 'Rhea'
+      'Sora', 'Elena', 'Dev', 'Iris', 'Kai', 'Anya', 'Theo', 'Maya', 'Leo', 'Rhea',
+      'Cyrus', 'Tala', 'Eshan', 'Zoya', 'Milo', 'Noor', 'Rei', 'Jules', 'Farah', 'Aarav'
+    ];
+
+    const CORE_OPS_BOTS = [
+      { name: 'Cortex', role: 'Book Reviser & Expansion Bot', dept: 'ops' },
+      { name: 'Sentinel', role: 'Duplicate & Quality Auditor', dept: 'ops' },
+      { name: 'Pulse', role: 'Trending Topics Scout', dept: 'ops' },
+      { name: 'Loom', role: 'Category Architect & Recruiter', dept: 'ops' }
+    ];
+
+    const EXPANSION_OPS_ROLES = [
+      'Fact-Check & Citation Verifier',
+      'Media & Cover Curator',
+      'Long-Form Depth Editor',
+      'Cross-Reference Indexer',
+      'Translation Quality Bot',
+      'Archive Deduplication Monitor'
     ];
 
     let state = {
       bots: [
-        { name: 'Solis', role: 'Science Specialist' },
-        { name: 'Meridian', role: 'Philosophy Specialist' },
-        { name: 'Vesper', role: 'History Specialist' },
-        { name: 'Quill', role: 'Art & Culture Specialist' },
-        { name: 'Atlas', role: 'Society Specialist' }
+        { name: 'Solis', role: 'Science Specialist', dept: 'writer' },
+        { name: 'Meridian', role: 'Philosophy Specialist', dept: 'writer' },
+        { name: 'Vesper', role: 'History Specialist', dept: 'writer' },
+        { name: 'Quill', role: 'Art & Culture Specialist', dept: 'writer' },
+        { name: 'Atlas', role: 'Society Specialist', dept: 'writer' },
+        ...CORE_OPS_BOTS
       ],
       books: [],
       questionQueue: [],
       council: [],
-      usedTopics: []
+      usedTopics: [],
+      auditStats: {
+        duplicatesMerged: 0,
+        emptyRemoved: 0,
+        revisionsPushed: 0,
+        trendingResearched: 0
+      },
+      customCategories: []
     };
 
     let db = null;
@@ -383,6 +439,12 @@
     let translatedCache = {};
     let isCycleRunning = false;
     let worldBankCountriesCache = null;
+    let cycleCounter = 0;
+
+    // Random Read navigation state
+    let randomReadCategory = 'All';
+    let randomHistory = [];
+    let randomHistoryIndex = -1;
 
     // === UI Helpers ===
     function showToast(msg) {
@@ -400,6 +462,23 @@
         .replace(/</g, '&lt;')
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;');
+    }
+
+    function stripHtmlText(html) {
+      return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function normalizeTopicKey(text) {
+      return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function logCouncil(bot, text) {
+      state.council.unshift({
+        bot,
+        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        text
+      });
+      state.council = state.council.slice(0, 60);
     }
 
     function setSyncStatus(isLive) {
@@ -425,6 +504,21 @@
       }
     }
 
+    function ensureCoreOpsBots() {
+      if (!Array.isArray(state.bots)) state.bots = [];
+      if (!state.auditStats) {
+        state.auditStats = { duplicatesMerged: 0, emptyRemoved: 0, revisionsPushed: 0, trendingResearched: 0 };
+      }
+      if (!Array.isArray(state.customCategories)) state.customCategories = [];
+      for (const ops of CORE_OPS_BOTS) {
+        const exists = state.bots.some(b => b.name === ops.name || b.role === ops.role);
+        if (!exists) {
+          state.bots.push({ ...ops });
+          logCouncil('Loom', `Recruited ${ops.name} as ${ops.role} to support autonomous library operations.`);
+        }
+      }
+    }
+
     // === Storage & Firebase Sync ===
     function loadLocalState() {
       try {
@@ -436,6 +530,7 @@
           }
         }
       } catch (_e) {}
+      ensureCoreOpsBots();
     }
 
     function saveState() {
@@ -459,6 +554,7 @@
               const data = snap.data();
               if (data && Array.isArray(data.books)) {
                 state = { ...state, ...data };
+                ensureCoreOpsBots();
                 renderAll();
                 if (currentBookId) renderReader();
               }
@@ -473,9 +569,10 @@
       }
     }
 
-    // === Category & Specialist Recruiting ===
+    // === Category Architecture & Dynamic Bot Hiring ===
     function inferCategory(title, desc) {
       const t = `${title} ${desc}`.toLowerCase();
+      if (/earthquake|seismic|usgs|volcano|tsunami|tectonic/.test(t)) return 'Earth & Disasters';
       if (/film|cinema|movie|director|actor|documentary|screenplay/.test(t)) return 'Film & Media';
       if (/book|novel|literature|poet|author|essay|drama/.test(t)) return 'Books & Literature';
       if (/music|album|song|composer|symphony|instrument|jazz|classical/.test(t)) return 'Music';
@@ -487,49 +584,167 @@
       if (/climate|environment|ocean|forest|energy|warming|river|mountain/.test(t)) return 'Environment';
       if (/city|country|island|geography|continent|capital|province|valley/.test(t)) return 'Geography';
       if (/animal|species|bird|mammal|wildlife|ecology|plant|fish|insect/.test(t)) return 'Animals & Nature';
-      if (/computer|software|internet|robot|ai|machine|tech|algorithm|chip/.test(t)) return 'Technology';
-      if (/econom|market|trade|bank|money|tax|finance|gdp|currency/.test(t)) return 'Economics';
-      if (/law|court|legal|justice|treaty|statute/.test(t)) return 'Law';
-      if (/politic|contract|state|govern|constitution|rights|election|parliament/.test(t)) return 'Politics';
+      if (/computer|software|internet|robot|ai|openai|machine|tech|algorithm|chip/.test(t)) return 'Technology';
+      if (/econom|market|trade|bank|money|tax|finance|gdp|currency|oil/.test(t)) return 'Economics';
+      if (/law|court|legal|justice|treaty|statute|charity/.test(t)) return 'Law';
+      if (/politic|contract|state|govern|constitution|rights|election|parliament|war|iran|ukraine|trump/.test(t)) return 'Politics & World Affairs';
       if (/psych|behavior|behaviour|mind|cognit|brain|memory|emotion/.test(t)) return 'Psychology & Behavior';
       if (/religion|myth|god|temple|scripture|ritual|buddhis|hindu|islam|christian/.test(t)) return 'Religion & Mythology';
       if (/philosoph|ethic|logic|metaphys|existential/.test(t)) return 'Philosophy';
-      if (/history|empire|century|war|ancient|medieval|dynasty/.test(t)) return 'History';
+      if (/history|empire|century|ancient|medieval|dynasty/.test(t)) return 'History';
       if (/physics|chem|quantum|biology|math|science|molecule|atom/.test(t)) return 'Science';
-      if (/born|biography|person|leader|scientist|inventor/.test(t)) return 'People';
-      return 'Society';
+      if (/born|biography|person|leader|scientist|inventor|dies/.test(t)) return 'People';
+      if (/india|delhi|mumbai|indore|bollywood|pib/.test(t)) return 'India & Society';
+
+      // Dynamic category creation by Loom if no rule fits
+      const cleanedWords = String(desc || '').split(/\s+/).filter(w => w.length > 4 && /^[a-zA-Z]+$/.test(w));
+      if (cleanedWords.length) {
+        const dynamicCat = cleanedWords[0].charAt(0).toUpperCase() + cleanedWords[0].slice(1).toLowerCase();
+        if (!state.customCategories.includes(dynamicCat) && state.customCategories.length < 15) {
+          state.customCategories.push(dynamicCat);
+          logCouncil('Loom', `Created new dynamic category "${dynamicCat}" after analyzing "${title}".`);
+        }
+        return dynamicCat;
+      }
+      return 'Current Events';
     }
 
     function maybeRecruitSpecialistBot(category) {
       const exists = state.bots.some(b => b.role.toLowerCase().includes(category.toLowerCase()));
-      if (exists) return;
-      const usedNames = new Set(state.bots.map(b => b.name));
-      const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Scholar-${state.bots.length + 1}`;
-      state.bots.push({ name: nextName, role: `${category} Specialist` });
-      state.council.unshift({
-        bot: 'Council',
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        text: `New category "${category}" opened — recruited ${nextName} as ${category} Specialist.`
-      });
-      state.council = state.council.slice(0, 40);
+      if (!exists) {
+        const usedNames = new Set(state.bots.map(b => b.name));
+        const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Scholar-${state.bots.length + 1}`;
+        state.bots.push({ name: nextName, role: `${category} Specialist`, dept: 'writer' });
+        logCouncil('Loom', `New category "${category}" opened — hired ${nextName} as ${category} Specialist.`);
+      }
+
+      // Hire extra operational/system bots as the library grows
+      const desiredOpsCount = Math.min(EXPANSION_OPS_ROLES.length, Math.floor(state.books.length / 8));
+      const existingOpsRoles = new Set(state.bots.map(b => b.role));
+      for (let i = 0; i < desiredOpsCount; i++) {
+        const role = EXPANSION_OPS_ROLES[i];
+        if (!existingOpsRoles.has(role)) {
+          const usedNames = new Set(state.bots.map(b => b.name));
+          const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Ops-${state.bots.length + 1}`;
+          state.bots.push({ name: nextName, role, dept: 'ops' });
+          logCouncil('Loom', `Library reached ${state.books.length} books — hired ${nextName} as ${role} to keep the system healthy.`);
+          break;
+        }
+      }
+    }
+
+    // === Sentinel Bot: Deduplicate & Remove Empty Books ===
+    function runSentinelAudit(silent = false) {
+      let mergedCount = 0;
+      let removedCount = 0;
+      const byTitle = new Map();
+      const cleanedBooks = [];
+
+      for (const book of state.books) {
+        const allCh = (book.parts || []).flatMap(p => p.chapters || []);
+        const validCh = allCh.filter(c => (c.text || '').trim().length > 40);
+        if (validCh.length === 0) {
+          removedCount++;
+          continue;
+        }
+        const uniqueTexts = new Set(validCh.map(c => c.text.trim()));
+        if (validCh.length >= 2 && uniqueTexts.size === 1) {
+          removedCount++;
+          continue;
+        }
+
+        const key = normalizeTopicKey(book.title);
+        if (!key) {
+          removedCount++;
+          continue;
+        }
+
+        if (!byTitle.has(key)) {
+          byTitle.set(key, book);
+          cleanedBooks.push(book);
+        } else {
+          // Merge any genuinely new chapters from duplicate into the original book
+          const primary = byTitle.get(key);
+          const existingHeadings = new Set(
+            (primary.parts || []).flatMap(p => (p.chapters || []).map(c => normalizeTopicKey(c.heading.replace(/^\d+\.\s*/, ''))))
+          );
+          let appended = 0;
+          for (const ch of validCh) {
+            const hKey = normalizeTopicKey(ch.heading.replace(/^\d+\.\s*/, ''));
+            if (!existingHeadings.has(hKey)) {
+              let lastPart = primary.parts[primary.parts.length - 1];
+              if (!lastPart) {
+                lastPart = { number: 1, chapters: [] };
+                primary.parts.push(lastPart);
+              }
+              if (lastPart.chapters.length >= 6) {
+                lastPart = { number: primary.parts.length + 1, chapters: [] };
+                primary.parts.push(lastPart);
+              }
+              const totalCh = primary.parts.reduce((acc, p) => acc + p.chapters.length, 0);
+              lastPart.chapters.push({
+                ...ch,
+                heading: `${totalCh + 1}. ${ch.heading.replace(/^\d+\.\s*/, '')}`
+              });
+              existingHeadings.add(hKey);
+              appended++;
+            }
+          }
+          // Merge unique references
+          const refUrls = new Set((primary.references || []).map(r => r.url));
+          for (const r of (book.references || [])) {
+            if (r?.url && !refUrls.has(r.url)) {
+              primary.references.push(r);
+              refUrls.add(r.url);
+            }
+          }
+          primary.contributors = Array.from(new Set([...(primary.contributors || []), ...(book.contributors || [])]));
+          mergedCount++;
+        }
+      }
+
+      if (mergedCount > 0 || removedCount > 0) {
+        state.books = cleanedBooks;
+        state.auditStats.duplicatesMerged = (state.auditStats.duplicatesMerged || 0) + mergedCount;
+        state.auditStats.emptyRemoved = (state.auditStats.emptyRemoved || 0) + removedCount;
+        if (!silent) {
+          logCouncil(
+            'Sentinel',
+            `Full shelf audit complete: merged ${mergedCount} duplicate volume(s) and pruned ${removedCount} empty/repeat book(s).`
+          );
+        }
+        return true;
+      }
+      return false;
     }
 
     // === Open-Source Research Helpers ===
-    async function searchWikipediaBestTitle(question) {
+    async function searchWikipediaBestResult(question) {
       try {
-        const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(question)}&srlimit=1&format=json&origin=*`;
-        const res = await fetch(url);
-        if (!res.ok) return question;
+        const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(question)}&srlimit=2&format=json&origin=*`;
+        const res = await fetchWithTimeout(url, 6000);
+        if (!res.ok) return null;
         const data = await res.json();
-        return data?.query?.search?.[0]?.title || question;
+        const hit = data?.query?.search?.[0];
+        if (!hit) return null;
+        return {
+          title: hit.title,
+          snippet: stripHtmlText(hit.snippet || ''),
+          altTitle: data?.query?.search?.[1]?.title || ''
+        };
       } catch (_e) {
-        return question;
+        return null;
       }
+    }
+
+    async function searchWikipediaBestTitle(question) {
+      const hit = await searchWikipediaBestResult(question);
+      return hit?.title || question;
     }
 
     async function fetchRandomWikipediaTitle() {
       try {
-        const res = await fetch('https://en.wikipedia.org/api/rest_v1/page/random/summary');
+        const res = await fetchWithTimeout('https://en.wikipedia.org/api/rest_v1/page/random/summary', 6000);
         if (!res.ok) return null;
         const data = await res.json();
         return data?.title || null;
@@ -543,29 +758,31 @@
       const extractUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exlimit=1&titles=${encodeURIComponent(title)}&format=json&origin=*`;
 
       try {
-        const [sumRes, extRes] = await Promise.all([fetch(summaryUrl), fetch(extractUrl)]);
+        const [sumRes, extRes] = await Promise.all([
+          fetchWithTimeout(summaryUrl, 6000),
+          fetchWithTimeout(extractUrl, 7000)
+        ]);
         const sum = sumRes.ok ? await sumRes.json() : {};
         const ext = extRes.ok ? await extRes.json() : {};
         const pages = ext?.query?.pages || {};
         const page = Object.values(pages)[0] || {};
         const fullText = page.extract || sum.extract || '';
 
-        // Parse plain-text Wikipedia sections so every chapter has distinct content
         const rawSections = fullText.split(/\n==\s*([^=]+?)\s*==\n/);
         const sections = [];
         const intro = (rawSections[0] || sum.extract || '').trim();
         if (intro) {
-          sections.push({ heading: 'Overview', text: intro });
+          sections.push({ heading: 'Overview', text: intro.slice(0, 3500) });
         }
         for (let i = 1; i < rawSections.length; i += 2) {
           const secTitle = (rawSections[i] || '').trim();
           const secBody = (rawSections[i + 1] || '').replace(/==+[^=]+==+/g, '').trim();
           if (
             secTitle &&
-            secBody.length > 140 &&
+            secBody.length > 100 &&
             !/^(see also|references|external links|further reading|notes|bibliography)$/i.test(secTitle)
           ) {
-            sections.push({ heading: secTitle, text: secBody.slice(0, 1200) });
+            sections.push({ heading: secTitle, text: secBody.slice(0, 3500) });
           }
         }
 
@@ -856,14 +1073,6 @@
     let trendingIntervalId = null;
     const trendingMediaCache = new Map();
 
-    function normalizeTopicKey(text) {
-      return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-    }
-
-    function stripHtmlText(html) {
-      return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
-    }
-
     function createFallbackBanner(title, source, category) {
       const safeTitle = String(title || 'Public Signal').slice(0, 42).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
       const safeMeta = `${category || 'Trending'} • ${source || 'Public Feed'}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
@@ -878,20 +1087,39 @@
       return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
     }
 
-    function formatTrendingDescription(item, wikiExtract) {
-      const baseIntro = `${item.title} is currently appearing as a ${String(item.region || 'global').toLowerCase()} signal in the ${String(item.type || 'public').toLowerCase()} stream from ${item.source}.`;
+    function extractKeywordQuery(title) {
+      const cleaned = String(title || '')
+        .replace(/^#/, '')
+        .replace(/^M\s[\d.]+\s-\s\d+\skm\s[A-Z]+\sof\s/i, '')
+        .replace(/[^\w\s,'-]/g, ' ')
+        .trim();
+      const words = cleaned.split(/\s+/).filter(w => w.length > 2 && !/^(the|and|for|with|from|into|that|this|are|was|has|have|over|after|says|amid|new|out)$/i.test(w));
+      return words.slice(0, 4).join(' ') || cleaned;
+    }
+
+    // Topic-specific description with ZERO boilerplate repetition
+    function formatTrendingDescription(item, wikiExtract, wikiTitle) {
+      const parts = [];
       const rawDetail = stripHtmlText(item.rawDescription || '');
       const cleanWiki = stripHtmlText(wikiExtract || '');
-      const combined = [baseIntro, rawDetail, cleanWiki].filter(Boolean).join(' ');
-      let words = combined.split(/\s+/).filter(Boolean);
 
-      const fallbackPadding = `This live public data entry is collected from open, keyless sources without private logins so readers can follow real-time shifts across society, science, media, environment, and public discourse. Pairing current feeds with concise reference context helps visitors understand why a topic is gaining attention and how it connects to wider geographic, cultural, and historical developments around the world.`.split(/\s+/);
-
-      let padIdx = 0;
-      while (words.length < 68 && padIdx < fallbackPadding.length) {
-        words.push(fallbackPadding[padIdx++]);
+      if (rawDetail && rawDetail.length > 25) {
+        parts.push(rawDetail);
+      }
+      if (cleanWiki && !rawDetail.toLowerCase().includes(cleanWiki.slice(0, 35).toLowerCase())) {
+        if (wikiTitle && !item.title.toLowerCase().includes(wikiTitle.toLowerCase())) {
+          parts.push(`Background (${wikiTitle}): ${cleanWiki}`);
+        } else {
+          parts.push(cleanWiki);
+        }
       }
 
+      if (parts.length === 0) {
+        const metaBit = item.meta ? ` (${item.meta})` : '';
+        parts.push(`"${item.title}" is trending on ${item.source}${metaBit} in the ${item.region} ${item.type} feed.`);
+      }
+
+      let words = parts.join(' ').split(/\s+/).filter(Boolean);
       if (words.length > 98) {
         words = words.slice(0, 95);
         const trimmed = words.join(' ');
@@ -901,7 +1129,6 @@
         }
         return trimmed.replace(/[,;:\-]+$/, '') + '.';
       }
-
       return words.join(' ');
     }
 
@@ -916,37 +1143,51 @@
         };
       }
 
-      const cleanQuery = String(item.title || '')
+      const fullQuery = String(item.title || '')
         .replace(/^#/, '')
         .replace(/^M\s[\d.]+\s-\s\d+\skm\s[A-Z]+\sof\s/i, '')
-        .replace(/[^\w\s,-]/g, '')
         .split(',')[0]
         .trim();
+      const shortQuery = extractKeywordQuery(item.title);
 
       let wikiExtract = '';
       let wikiImage = '';
+      let wikiTitle = '';
 
-      if (cleanQuery.length >= 2) {
+      const trySearch = async (q) => {
+        if (!q || q.length < 2) return null;
         try {
-          const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery)}&format=json&origin=*&srlimit=1`;
-          const searchRes = await fetchWithTimeout(searchUrl, 5000);
-          if (searchRes.ok) {
-            const searchData = await searchRes.json();
-            const pageTitle = searchData?.query?.search?.[0]?.title;
-            if (pageTitle) {
-              const summaryRes = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle)}`, 5000);
-              if (summaryRes.ok) {
-                const summaryData = await summaryRes.json();
-                wikiExtract = summaryData?.extract || '';
-                wikiImage = summaryData?.thumbnail?.source || summaryData?.originalimage?.source || '';
-              }
-            }
+          const hit = await searchWikipediaBestResult(q);
+          if (!hit?.title) return null;
+          const sumRes = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(hit.title)}`, 5000);
+          if (sumRes.ok) {
+            const sumData = await sumRes.json();
+            return {
+              title: sumData?.title || hit.title,
+              extract: sumData?.extract || hit.snippet || '',
+              image: sumData?.thumbnail?.source || sumData?.originalimage?.source || ''
+            };
           }
-        } catch (_e) {}
+          return { title: hit.title, extract: hit.snippet || '', image: '' };
+        } catch (_e) {
+          return null;
+        }
+      };
+
+      const firstAttempt = await trySearch(fullQuery);
+      const secondAttempt = (!firstAttempt || !firstAttempt.extract) && shortQuery !== fullQuery
+        ? await trySearch(shortQuery)
+        : null;
+      const best = (firstAttempt && firstAttempt.extract) ? firstAttempt : (secondAttempt || firstAttempt);
+
+      if (best) {
+        wikiTitle = best.title;
+        wikiExtract = best.extract;
+        wikiImage = best.image;
       }
 
       const finalImage = item.image || wikiImage || createFallbackBanner(item.title, item.source, item.type);
-      const finalDescription = formatTrendingDescription(item, wikiExtract);
+      const finalDescription = formatTrendingDescription(item, wikiExtract, wikiTitle);
 
       trendingMediaCache.set(cacheKey, {
         image: wikiImage || item.image || '',
@@ -984,7 +1225,6 @@
     }
 
     async function fetchRssViaProxy(feedUrl) {
-      // Try rss2json first, then allorigins XML fallback
       try {
         const r1 = await fetchWithTimeout(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent(feedUrl)}`, 7000);
         if (r1.ok) {
@@ -1047,7 +1287,7 @@
         type: 'Search',
         url: it.link,
         meta: it.meta || `${geo} trend`,
-        rawDescription: it.rawDescription || `${it.title} is seeing heightened search interest across ${regionLabel === 'India' ? 'India' : 'tracked global regions'} according to Google Trends.`,
+        rawDescription: it.rawDescription || `${it.title} recorded surging search interest on ${sourceLabel} (${it.meta || geo}).`,
         image: it.image || '',
         ts: now - idx
       }));
@@ -1084,7 +1324,7 @@
           type: 'Social',
           url: t.link || 'https://bsky.app',
           meta: t.category || 'Live trend',
-          rawDescription: `Active public conversation on Bluesky under the ${t.category || 'general'} category, reflecting real-time discussion and posts from users around the world.`,
+          rawDescription: '',
           image: '',
           ts: now - idx
         })).filter(it => it.title);
@@ -1112,7 +1352,7 @@
               type: 'Social',
               url: t.url || `https://mastodon.social/tags/${encodeURIComponent(t.name)}`,
               meta: 'Trending hashtag',
-              rawDescription: `This hashtag is currently gaining momentum across public Mastodon timelines, bringing together federated community posts and commentary.`,
+              rawDescription: '',
               image: '',
               ts: now - idx
             });
@@ -1165,7 +1405,7 @@
               type: 'Public Data',
               url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
               meta: `${Number(a.views || 0).toLocaleString()} views`,
-              rawDescription: `Ranked among the most-read English Wikipedia articles globally with approximately ${Number(a.views || 0).toLocaleString()} recorded views in the latest daily public pageview report.`,
+              rawDescription: '',
               image: '',
               ts: now - idx
             });
@@ -1184,7 +1424,7 @@
               type: 'Public Data',
               url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
               meta: `${Number(a.views_ceil || a.views || 0).toLocaleString()} views`,
-              rawDescription: `Ranked among the most-read Wikipedia articles in India with approximately ${Number(a.views_ceil || a.views || 0).toLocaleString()} recorded views in the latest daily public pageview report.`,
+              rawDescription: '',
               image: '',
               ts: now - idx
             });
@@ -1209,7 +1449,7 @@
           type: 'News',
           url: a.url || 'https://www.gdeltproject.org',
           meta: a.domain || a.sourcecountry || 'GDELT',
-          rawDescription: `Indexed by the GDELT global news monitoring project from ${a.domain || a.sourcecountry || 'an open news source'}.`,
+          rawDescription: `Reported by ${a.domain || a.sourcecountry || 'an open news source'} and tracked in GDELT (${regionLabel}).`,
           image: a.socialimage || '',
           ts: now - idx
         })).filter(it => it.title);
@@ -1228,15 +1468,16 @@
           const coords = f.geometry?.coordinates || [];
           const place = f.properties?.place || 'the reported region';
           const mag = f.properties?.mag ? `magnitude ${f.properties.mag}` : 'moderate magnitude';
+          const depth = coords[2] != null ? `${coords[2]} km depth` : 'unspecified depth';
           return {
             id: `usgs_${f.id}`,
             title: f.properties?.title || 'Earthquake event',
             source: 'USGS',
-            region: 'Global',
+            region: /india|andaman|nicobar|himalaya/i.test(place) ? 'India' : 'Global',
             type: 'Public Data',
             url: f.properties?.url || 'https://earthquake.usgs.gov',
             meta: f.properties?.mag ? `M${f.properties.mag}` : 'Seismic',
-            rawDescription: `This ${mag} seismic event was recorded by the U.S. Geological Survey near ${place} at an estimated depth of ${coords[2] ?? 'unknown'} km as part of continuous public earthquake monitoring.`,
+            rawDescription: `Recorded ${mag} earthquake near ${place} at ${depth}.`,
             image: '',
             ts: f.properties?.time || (now - idx)
           };
@@ -1308,7 +1549,7 @@
       listEl.innerHTML = filtered.map(it => {
         const fallbackImg = createFallbackBanner(it.title, it.source, it.type);
         const cardImg = it.image || fallbackImg;
-        const cardDesc = it.description || formatTrendingDescription(it, '');
+        const cardDesc = it.description || formatTrendingDescription(it, '', '');
         return `
           <article class="bg-white border border-[#e4dfd5] rounded-2xl overflow-hidden shadow-sm">
             <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="block bg-[#ebe6dc]">
@@ -1375,7 +1616,6 @@
         }
         mergeTrendingItems(fresh);
 
-        // Enrich topics with Wikipedia thumbnails & 60–100 word descriptions
         const enriched = await Promise.allSettled(
           trendingItems.map(item => enrichTrendingItem(item))
         );
@@ -1402,16 +1642,58 @@
       }, TRENDING_REFRESH_MS);
     }
 
-    // === Autonomous Bot Cycle ===
+    // === Helper to append a chapter to a book cleanly ===
+    function appendChapterToBook(book, heading, text, image = '') {
+      if (!book || !text || text.trim().length < 40) return false;
+      const normalizedH = normalizeTopicKey(heading.replace(/^\d+\.\s*/, ''));
+      const usedHeadings = new Set(
+        (book.parts || []).flatMap(p => (p.chapters || []).map(c => normalizeTopicKey(c.heading.replace(/^\d+\.\s*/, ''))))
+      );
+      if (usedHeadings.has(normalizedH)) return false;
+
+      let latestPart = book.parts[book.parts.length - 1];
+      if (!latestPart) {
+        latestPart = { number: 1, chapters: [] };
+        book.parts.push(latestPart);
+      }
+      if (latestPart.chapters.length >= 6) {
+        latestPart = { number: book.parts.length + 1, chapters: [] };
+        book.parts.push(latestPart);
+      }
+      const totalCount = book.parts.reduce((acc, p) => acc + p.chapters.length, 0);
+      latestPart.chapters.push({
+        heading: `${totalCount + 1}. ${heading.replace(/^\d+\.\s*/, '')}`,
+        text: text.trim().slice(0, 3500),
+        image
+      });
+      book.updatedAt = Date.now();
+      return true;
+    }
+
+    // === Autonomous Multi-Bot Cycle (Writers + Reviser + Auditor + Trend Scout + Recruiter) ===
     async function runBotCycle() {
       if (isCycleRunning) return;
       isCycleRunning = true;
+      cycleCounter += 1;
 
       try {
+        ensureCoreOpsBots();
+
+        // 1) Sentinel checks for duplicate or empty books before writing
+        runSentinelAudit(false);
+
+        const writerBots = state.bots.filter(b => b.dept !== 'ops');
+        const leadBot = writerBots[Math.floor(Math.random() * writerBots.length)] || state.bots[0];
+        const peerBot = writerBots.find(b => b.name !== leadBot.name) || leadBot;
+
         let fromQueue = false;
+        let fromTrending = false;
+        let fromRevision = false;
+        let trendingContext = null;
         let queuedQuestion = '';
         let topicTitle = '';
 
+        // Priority 1: Reader Question Queue
         if (state.questionQueue && state.questionQueue.length > 0) {
           const item = state.questionQueue.shift();
           queuedQuestion = typeof item === 'string' ? item : (item?.text || item?.question || '');
@@ -1421,8 +1703,40 @@
           }
         }
 
+        // Priority 2: Cortex Revision Bot pushes an existing book for deeper Part/Chapters
+        if (!topicTitle && state.books.length >= 2 && cycleCounter % 3 === 0) {
+          const sortedBySize = [...state.books].sort((a, b) => {
+            const countA = (a.parts || []).reduce((s, p) => s + p.chapters.length, 0);
+            const countB = (b.parts || []).reduce((s, p) => s + p.chapters.length, 0);
+            return countA - countB;
+          });
+          const reviseTarget = sortedBySize[0];
+          if (reviseTarget) {
+            fromRevision = true;
+            topicTitle = reviseTarget.title;
+            state.auditStats.revisionsPushed = (state.auditStats.revisionsPushed || 0) + 1;
+            logCouncil('Cortex', `Selected "${reviseTarget.title}" for revision and pushed it to ${leadBot.name} to expand into deeper chapters/Parts.`);
+          }
+        }
+
+        // Priority 3: Pulse Trend Scout pushes unresearched Trending Topics to writers
+        if (!topicTitle && trendingItems.length > 0) {
+          const usedKeys = new Set(state.usedTopics.map(normalizeTopicKey));
+          const freshTrend = trendingItems.find(it => !usedKeys.has(normalizeTopicKey(it.title)));
+          if (freshTrend) {
+            fromTrending = true;
+            trendingContext = freshTrend;
+            const searchHint = extractKeywordQuery(freshTrend.title);
+            const hit = await searchWikipediaBestResult(freshTrend.title) || await searchWikipediaBestResult(searchHint);
+            topicTitle = hit?.title || searchHint || freshTrend.title;
+            state.auditStats.trendingResearched = (state.auditStats.trendingResearched || 0) + 1;
+            logCouncil('Pulse', `Flagged trending topic "${freshTrend.title}" (${freshTrend.source}) for ${leadBot.name} to research and publish.`);
+          }
+        }
+
+        // Priority 4: Random Wikipedia Discovery
         if (!topicTitle) {
-          if (Math.random() < 0.6) {
+          if (Math.random() < 0.7) {
             topicTitle = await fetchRandomWikipediaTitle();
           }
           if (!topicTitle) {
@@ -1433,27 +1747,11 @@
         const article = await fetchWikipediaArticle(topicTitle);
         if (!article) return;
 
-        const category = inferCategory(article.title, article.description);
+        const category = inferCategory(
+          fromTrending && trendingContext ? trendingContext.title : article.title,
+          `${article.description} ${trendingContext?.description || ''}`
+        );
         maybeRecruitSpecialistBot(category);
-
-        const leadBot = state.bots[Math.floor(Math.random() * state.bots.length)];
-        const peerBot = state.bots.find(b => b.name !== leadBot.name) || leadBot;
-        const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-
-        // Log bot-to-bot debate in the Council (never pasted inline into book prose)
-        state.council.unshift({
-          bot: peerBot.name,
-          time: stamp,
-          text: `To ${leadBot.name}: Cross-checked "${article.title}" (${category}) across Open Library, OpenAlex, Project Gutenberg, Wikisource, Internet Archive, Crossref, Europe PMC, DOAJ, arXiv, Wikibooks, Wikiquote, The Met, Library of Congress, WHO GHO & World Bank.`
-        });
-        state.council.unshift({
-          bot: leadBot.name,
-          time: stamp,
-          text: fromQueue
-            ? `Picking up reader question "${queuedQuestion}" → researching "${article.title}".`
-            : `Opening research on "${article.title}" (${category}).`
-        });
-        state.council = state.council.slice(0, 40);
 
         const [
           openLibRefs,
@@ -1491,12 +1789,15 @@
           fetchWorldBankRefs(article.title)
         ]);
 
-        // Use a public-domain Met artwork as cover fallback if Wikipedia has no image
+        if (!article.image && trendingContext?.image && !String(trendingContext.image).startsWith('data:image/svg')) {
+          article.image = trendingContext.image;
+        }
         if (!article.image && metData.image) {
           article.image = metData.image;
         }
 
         const refs = [
+          ...(trendingContext?.url ? [{ title: `${trendingContext.source}: ${trendingContext.title}`, url: trendingContext.url }] : []),
           { title: `Wikipedia: ${article.title}`, url: article.url },
           ...openLibRefs,
           ...openAlexRefs,
@@ -1516,61 +1817,93 @@
           ...wbRefs
         ];
 
-        let targetBook = state.books.find(b => b.title.toLowerCase() === article.title.toLowerCase());
-        const shouldCreateNew = fromQueue || !targetBook;
+        const bookTitle = fromTrending && trendingContext ? trendingContext.title : article.title;
+        let targetBook = state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(bookTitle));
 
-        if (shouldCreateNew) {
-          const chapters = article.sections.slice(0, 6).map((sec, idx) => ({
-            heading: `${idx + 1}. ${sec.heading}`,
-            text: sec.text,
-            image: idx === 0 ? article.image : ''
-          }));
+        if (!targetBook && !fromRevision) {
+          // Build bigger initial books (up to 12 chapters across Parts of 6)
+          const initialSections = [];
+          if (fromTrending && trendingContext?.description) {
+            initialSections.push({
+              heading: 'Live Report & Context',
+              text: `${trendingContext.description}\n\nSource stream: ${trendingContext.source} (${trendingContext.region} • ${trendingContext.type}).`,
+              image: article.image || ''
+            });
+          }
+          for (const sec of article.sections.slice(0, 12)) {
+            initialSections.push({
+              heading: sec.heading,
+              text: sec.text,
+              image: initialSections.length === 0 ? article.image : ''
+            });
+          }
 
           const newBook = {
             id: `bk_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-            title: article.title,
-            subtitle: fromQueue ? queuedQuestion : (article.description || `An evolving inquiry into ${category}`),
+            title: bookTitle,
+            subtitle: fromQueue
+              ? queuedQuestion
+              : (fromTrending && trendingContext ? `Trending via ${trendingContext.source}` : (article.description || `An evolving inquiry into ${category}`)),
             category,
             gradient: COVER_GRADIENTS[state.books.length % COVER_GRADIENTS.length],
             coverImage: article.image || '',
-            contributors: Array.from(new Set([leadBot.name, peerBot.name])),
+            contributors: Array.from(new Set([leadBot.name, peerBot.name, ...(fromTrending ? ['Pulse'] : [])])),
             references: refs,
-            parts: [
-              {
-                number: 1,
-                chapters
-              }
-            ],
+            parts: [{ number: 1, chapters: [] }],
             updatedAt: Date.now()
           };
-          state.books.unshift(newBook);
+
+          for (const sec of initialSections) {
+            appendChapterToBook(newBook, sec.heading, sec.text, sec.image);
+          }
+
+          if (newBook.parts[0].chapters.length > 0) {
+            state.books.unshift(newBook);
+            logCouncil(leadBot.name, `Published "${newBook.title}" (${category}) with ${newBook.parts.reduce((s, p) => s + p.chapters.length, 0)} chapter(s) across ${newBook.parts.length} Part(s).`);
+          }
         } else {
-          // Append only genuinely new sections to the latest Part (or open Part 2, 3...)
-          const usedHeadings = new Set(
-            targetBook.parts.flatMap(p => p.chapters.map(c => c.heading.replace(/^\d+\.\s*/, '').toLowerCase()))
-          );
-          const freshSec = article.sections.find(s => !usedHeadings.has(s.heading.toLowerCase()));
-          if (freshSec) {
-            let latestPart = targetBook.parts[targetBook.parts.length - 1];
-            if (latestPart.chapters.length >= 6) {
-              latestPart = { number: targetBook.parts.length + 1, chapters: [] };
-              targetBook.parts.push(latestPart);
+          // Expand/revise existing book with fresh sections or related Wikipedia inquiry
+          const bookToExpand = targetBook || state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(article.title));
+          if (bookToExpand) {
+            let added = 0;
+            for (const sec of article.sections) {
+              if (appendChapterToBook(bookToExpand, sec.heading, sec.text)) {
+                added++;
+                if (added >= 2) break;
+              }
             }
-            const totalCount = targetBook.parts.reduce((acc, p) => acc + p.chapters.length, 0);
-            latestPart.chapters.push({
-              heading: `${totalCount + 1}. ${freshSec.heading}`,
-              text: freshSec.text,
-              image: ''
-            });
-            targetBook.contributors = Array.from(new Set([...(targetBook.contributors || []), leadBot.name, peerBot.name]));
-            targetBook.updatedAt = Date.now();
+
+            // If all primary sections are already used, research a related angle
+            if (added === 0) {
+              const relatedHit = await searchWikipediaBestResult(`${bookToExpand.title} history impact`);
+              const nextTitle = relatedHit?.altTitle || relatedHit?.title;
+              if (nextTitle && normalizeTopicKey(nextTitle) !== normalizeTopicKey(bookToExpand.title)) {
+                const relArticle = await fetchWikipediaArticle(nextTitle);
+                if (relArticle?.sections?.[0]) {
+                  if (appendChapterToBook(bookToExpand, `Further Reading: ${relArticle.title}`, relArticle.sections[0].text, relArticle.image || '')) {
+                    bookToExpand.references = [
+                      ...(bookToExpand.references || []),
+                      { title: `Wikipedia: ${relArticle.title}`, url: relArticle.url }
+                    ];
+                    added++;
+                  }
+                }
+              }
+            }
+
+            if (added > 0) {
+              bookToExpand.contributors = Array.from(new Set([...(bookToExpand.contributors || []), leadBot.name, peerBot.name, 'Cortex']));
+              logCouncil('Cortex', `${leadBot.name} expanded "${bookToExpand.title}" with ${added} new chapter(s) (now ${bookToExpand.parts.length} Part(s)).`);
+            }
           }
         }
 
-        if (!state.usedTopics.includes(article.title)) {
-          state.usedTopics.push(article.title);
+        if (!state.usedTopics.includes(article.title)) state.usedTopics.push(article.title);
+        if (trendingContext?.title && !state.usedTopics.includes(trendingContext.title)) {
+          state.usedTopics.push(trendingContext.title);
         }
 
+        runSentinelAudit(true);
         saveState();
         renderAll();
       } catch (_e) {
@@ -1582,49 +1915,47 @@
 
     // === Rendering ===
     function renderAll() {
-      // Automatically prune any legacy books with empty or duplicate-paragraph chapters
-      const beforeCount = state.books.length;
-      state.books = state.books.filter(book => {
-        const allCh = (book.parts || []).flatMap(p => p.chapters || []);
-        if (allCh.length === 0) return false;
-        const nonEmpty = allCh.filter(c => (c.text || '').trim().length > 40);
-        if (nonEmpty.length === 0) return false;
-        if (nonEmpty.length >= 2) {
-          const uniqueTexts = new Set(nonEmpty.map(c => c.text.trim()));
-          if (uniqueTexts.size === 1) return false;
-        }
-        return true;
-      });
-      if (state.books.length !== beforeCount) {
-        saveState();
-      }
+      const changedByAudit = runSentinelAudit(true);
+      if (changedByAudit) saveState();
 
       const totalParts = state.books.reduce((sum, b) => sum + (b.parts?.length || 1), 0);
       const totalPages = state.books.reduce(
-        (sum, b) => sum + (b.parts || []).reduce((pSum, p) => pSum + Math.max(1, (p.chapters?.length || 1) * 2), 0),
+        (sum, b) => sum + (b.parts || []).reduce((pSum, p) => pSum + Math.max(1, (p.chapters?.length || 1) * 3), 0),
         0
       );
+      const totalAudits = (state.auditStats?.duplicatesMerged || 0) + (state.auditStats?.emptyRemoved || 0) + (state.auditStats?.revisionsPushed || 0);
 
       document.getElementById('heroHeading').textContent = `Living Books by ${state.bots.length} Bots`;
       document.getElementById('statBooks').textContent = `${state.books.length} Books`;
       document.getElementById('statParts').textContent = `${totalParts} Parts`;
       document.getElementById('statPages').textContent = `${totalPages} Pages`;
-      document.getElementById('statBots').textContent = `${state.bots.length} Writers`;
+      document.getElementById('statBots').textContent = `${state.bots.length} Bots`;
+      const auditEl = document.getElementById('statAudits');
+      if (auditEl) auditEl.textContent = `${totalAudits} Revisions & Audits`;
 
       const qStatus = document.getElementById('queueStatus');
       if (state.questionQueue.length > 0) {
         qStatus.textContent = `${state.questionQueue.length} question(s) queued — bots will research them next.`;
       } else {
-        qStatus.textContent = 'Question queue empty — bots are researching Wikipedia & open sources automatically.';
+        qStatus.textContent = 'Question queue empty — Pulse & writers are researching Trending Topics and Wikipedia automatically.';
       }
 
-      // Render category filter chips
+      // Render category filter chips & Random Read dropdown
       const categories = ['All', ...Array.from(new Set(state.books.map(b => b.category).filter(Boolean))).sort()];
       if (!categories.includes(currentCategory)) currentCategory = 'All';
+      if (!categories.includes(randomReadCategory)) randomReadCategory = 'All';
+
+      const randSel = document.getElementById('randomCategorySelect');
+      if (randSel) {
+        randSel.innerHTML = categories.map(cat =>
+          `<option value="${escapeHtml(cat)}" ${cat === randomReadCategory ? 'selected' : ''}>${cat === 'All' ? 'All Categories' : escapeHtml(cat)}</option>`
+        ).join('');
+      }
+
       const catEl = document.getElementById('categoryFilters');
       catEl.innerHTML = categories.map(cat => {
         const active = cat === currentCategory;
-        return `<button type="button" onclick="setCategory('${escapeHtml(cat)}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${
+        return `<button type="button" onclick="setCategory('${escapeHtml(cat).replace(/'/g, '&#39;')}')" class="px-3 py-1 rounded-full text-xs font-medium border transition ${
           active
             ? 'bg-[#24211f] text-[#f7f5f0] border-[#24211f]'
             : 'bg-white text-[#544d47] border-[#ddd6c9] hover:bg-[#f0ece3]'
@@ -1701,7 +2032,7 @@
       // Council modal contents
       const botsList = document.getElementById('councilBotsList');
       botsList.innerHTML = state.bots.map(b =>
-        `<span class="px-2.5 py-1 rounded-full bg-white border border-[#ddd6c9] text-[11px] font-medium">
+        `<span class="px-2.5 py-1 rounded-full ${b.dept === 'ops' ? 'bg-[#efeae0] border-[#d6cfc1]' : 'bg-white border-[#ddd6c9]'} border text-[11px] font-medium">
           <strong>${escapeHtml(b.name)}</strong> · ${escapeHtml(b.role)}
         </span>`
       ).join('');
@@ -1722,14 +2053,21 @@
       }
     }
 
-    // === Reader ===
+    // === Reader & Random Read Navigation ===
     function setCategory(cat) {
       currentCategory = cat;
       visibleBooksCount = 20;
       renderAll();
     }
 
-    function openBook(bookId) {
+    function openBook(bookId, pushToHistory = true) {
+      if (pushToHistory) {
+        if (randomHistory[randomHistoryIndex] !== bookId) {
+          randomHistory = randomHistory.slice(0, randomHistoryIndex + 1);
+          randomHistory.push(bookId);
+          randomHistoryIndex = randomHistory.length - 1;
+        }
+      }
       currentBookId = bookId;
       currentPartIndex = 0;
       currentLang = 'en';
@@ -1737,7 +2075,46 @@
       document.getElementById('langBadge').textContent = 'EN';
       document.getElementById('translateStatus').classList.add('hidden');
       document.getElementById('readerModal').classList.remove('hidden');
+      updateReaderNavButtons();
       renderReader();
+    }
+
+    function getRandomPool() {
+      return state.books.filter(b => randomReadCategory === 'All' || b.category === randomReadCategory);
+    }
+
+    function openRandomBook() {
+      const pool = getRandomPool();
+      if (pool.length === 0) {
+        showToast('No books available in this category yet.');
+        return;
+      }
+      const candidates = pool.length > 1 ? pool.filter(b => b.id !== currentBookId) : pool;
+      const pick = candidates[Math.floor(Math.random() * candidates.length)];
+      if (pick) openBook(pick.id, true);
+    }
+
+    function readerPrevBook() {
+      if (randomHistoryIndex > 0) {
+        randomHistoryIndex -= 1;
+        openBook(randomHistory[randomHistoryIndex], false);
+      } else {
+        showToast('Start of your reading history.');
+      }
+    }
+
+    function readerNextBook() {
+      if (randomHistoryIndex < randomHistory.length - 1) {
+        randomHistoryIndex += 1;
+        openBook(randomHistory[randomHistoryIndex], false);
+      } else {
+        openRandomBook();
+      }
+    }
+
+    function updateReaderNavButtons() {
+      const prevBtn = document.getElementById('readerPrevBtn');
+      if (prevBtn) prevBtn.disabled = randomHistoryIndex <= 0;
     }
 
     function closeReader() {
@@ -1816,7 +2193,7 @@
       `;
     }
 
-    // === Cross-Origin Translation (Google Translate GTX with MyMemory fallback) ===
+    // === Cross-Origin Translation ===
     async function translateChunk(chunk, targetLang) {
       if (!chunk || !chunk.trim()) return chunk;
       try {
@@ -1970,7 +2347,15 @@
         runBotCycle();
       });
 
+      document.getElementById('randomCategorySelect').addEventListener('change', (e) => {
+        randomReadCategory = e.target.value;
+      });
+      document.getElementById('openRandomReadBtn').addEventListener('click', openRandomBook);
+
       document.getElementById('closeReaderBtn').addEventListener('click', closeReader);
+      document.getElementById('readerPrevBtn').addEventListener('click', readerPrevBook);
+      document.getElementById('readerNextBtn').addEventListener('click', readerNextBook);
+
       document.getElementById('partSelect').addEventListener('change', (e) => {
         currentPartIndex = Number(e.target.value);
         renderReader();
@@ -2005,7 +2390,6 @@
         document.getElementById('councilModal').classList.add('hidden');
       });
 
-      // Trending Topics Modal events
       document.getElementById('openTrendingBtn').addEventListener('click', () => {
         document.getElementById('trendingModal').classList.remove('hidden');
         renderTrending();
