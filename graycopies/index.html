@@ -58,10 +58,10 @@
           <div class="flex items-center gap-2 text-[11px] text-[#6b645e]">
             <span id="syncStatus" class="inline-flex items-center gap-1 font-medium text-amber-700">
               <span class="w-2 h-2 rounded-full bg-amber-500"></span>
-              Local Mode
+              Loading...
             </span>
             <span>•</span>
-            <span id="cycleTimer">Next cycle in 18s</span>
+            <span id="cycleTimer">Auto-bots run every 6h</span>
           </div>
         </div>
       </div>
@@ -113,7 +113,7 @@
         </button>
       </form>
       <p id="queueStatus" class="text-xs text-[#6b645e]">
-        Question queue empty — bots are researching Wikipedia, Trending Topics &amp; open sources automatically.
+        Question queue empty — bots publish new books automatically every 6 hours via GitHub Actions.
       </p>
     </section>
 
@@ -346,12 +346,12 @@
   <!-- Toast Message Box (no alert()) -->
   <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[90vw] text-center px-4 py-2 rounded-2xl bg-[#24211f] text-white text-xs font-medium shadow-lg no-print"></div>
 
-  <!-- Firebase SDK (Compat for single-file reliability) -->
+  <!-- Firebase SDK (Compat for Question Queue & Metadata) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 
   <script>
-    // === Firebase Configuration (graycopies-815ca) ===
+    // === Firebase Configuration (graycopies-815ca) — Question Queue & Metadata ONLY ===
     const FIREBASE_CONFIG = {
       apiKey: "AIzaSyDcvGO2ALOoTpIG1X93GpeI5o8jy6ezyLo",
       authDomain: "graycopies-815ca.firebaseapp.com",
@@ -361,14 +361,15 @@
       appId: "1:524473177367:web:8f71abb6f80456662c1352"
     };
 
-    // Per-book Firestore collections (removes 1 MiB single-document ceiling)
-    const LEGACY_FIRESTORE_DOC = 'library_v4';
     const META_COLLECTION = 'graycopies';
     const META_DOC = 'meta_v5';
-    const BOOKS_COLLECTION = 'graycopies_books';
     const STORAGE_KEY = 'graycopies_state_v5';
     const LEGACY_STORAGE_KEY = 'graycopies_state_v4';
-    const CYCLE_SECONDS = 18;
+
+    // === GitHub Static Book Storage (0 Firebase Reads for Books) ===
+    const GITHUB_BOOKS_PATH = './books';
+    const loadedBookCache = new Map();
+
     const COVER_GRADIENTS = [
       'from-[#1e3c36] to-[#0f1f1c]',
       'from-[#2c2538] to-[#16121d]',
@@ -378,37 +379,11 @@
       'from-[#2c3330] to-[#161a18]'
     ];
 
-    const DEFAULT_TOPICS = [
-      'Social contract',
-      'Cinema of India',
-      'Quantum mechanics',
-      'Behavioral economics',
-      'History of writing',
-      'Artificial intelligence',
-      'Animal cognition',
-      'Renaissance art'
-    ];
-
-    const EXTRA_BOT_NAMES = [
-      'Vega', 'Kora', 'Orion', 'Nadia', 'Rohan', 'Lyra', 'Arjun', 'Mira', 'Zane', 'Tariq',
-      'Sora', 'Elena', 'Dev', 'Iris', 'Kai', 'Anya', 'Theo', 'Maya', 'Leo', 'Rhea',
-      'Cyrus', 'Tala', 'Eshan', 'Zoya', 'Milo', 'Noor', 'Rei', 'Jules', 'Farah', 'Aarav'
-    ];
-
     const CORE_OPS_BOTS = [
       { name: 'Cortex', role: 'Book Reviser & Expansion Bot', dept: 'ops' },
       { name: 'Sentinel', role: 'Duplicate & Quality Auditor', dept: 'ops' },
       { name: 'Pulse', role: 'Trending Topics Scout', dept: 'ops' },
       { name: 'Loom', role: 'Category Architect & Recruiter', dept: 'ops' }
-    ];
-
-    const EXPANSION_OPS_ROLES = [
-      'Fact-Check & Citation Verifier',
-      'Media & Cover Curator',
-      'Long-Form Depth Editor',
-      'Cross-Reference Indexer',
-      'Translation Quality Bot',
-      'Archive Deduplication Monitor'
     ];
 
     const TERM_STOP_WORDS = new Set([
@@ -460,13 +435,10 @@
         revisionsPushed: 0,
         trendingResearched: 0
       },
-      customCategories: [],
-      migratedFromV4: false
+      customCategories: []
     };
 
     let db = null;
-    let isMigrating = false;
-    let countdown = CYCLE_SECONDS;
     let currentBookId = null;
     let currentPartIndex = 0;
     let currentLang = 'en';
@@ -474,9 +446,6 @@
     let searchQuery = '';
     let visibleBooksCount = 20;
     let translatedCache = {};
-    let isCycleRunning = false;
-    let worldBankCountriesCache = null;
-    let cycleCounter = 0;
 
     // Random Read navigation state
     let randomReadCategory = 'All';
@@ -509,26 +478,17 @@
       return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
     }
 
-    function logCouncil(bot, text) {
-      state.council.unshift({
-        bot,
-        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-        text
-      });
-      state.council = state.council.slice(0, 60);
-    }
-
     function setSyncStatus(mode, detail = '') {
       const el = document.getElementById('syncStatus');
       if (!el) return;
       if (mode === 'live' || mode === true) {
         el.className = 'inline-flex items-center gap-1 font-medium text-emerald-700';
-        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Live • Synced';
-        el.title = 'Connected to Firestore (per-book documents)';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>GitHub Live';
+        el.title = 'Books loaded directly from GitHub Pages (0 Firestore reads)';
       } else if (mode === 'error') {
         el.className = 'inline-flex items-center gap-1 font-medium text-red-700';
-        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span>Sync Error`;
-        el.title = detail || 'Firestore sync failed';
+        el.innerHTML = '<span class="w-2 h-2 rounded-full bg-red-500"></span>Load Error';
+        el.title = detail || 'Failed to load books from GitHub';
       } else {
         el.className = 'inline-flex items-center gap-1 font-medium text-amber-700';
         el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Local Mode';
@@ -540,11 +500,9 @@
       const code = err?.code ? ` (${err.code})` : '';
       const message = err?.message || String(err || 'Unknown Firestore error');
       console.error(`[graycopies Firestore Error] ${context}:`, err);
-      setSyncStatus('error', `${context}${code}: ${message}`);
-      showToast(`Save error in ${context}${code}: ${message.slice(0, 120)}`, 5500);
+      showToast(`Queue error in ${context}${code}: ${message.slice(0, 120)}`, 5000);
     }
 
-    // Fetch wrapper with timeout so one slow open-source API never stalls the bot cycle
     async function fetchWithTimeout(url, ms = 6000) {
       const ctrl = new AbortController();
       const timer = setTimeout(() => ctrl.abort(), ms);
@@ -565,107 +523,61 @@
       if (!Array.isArray(state.customCategories)) state.customCategories = [];
       for (const ops of CORE_OPS_BOTS) {
         const exists = state.bots.some(b => b.name === ops.name || b.role === ops.role);
-        if (!exists) {
-          state.bots.push({ ...ops });
-          logCouncil('Loom', `Recruited ${ops.name} as ${ops.role} to support autonomous library operations.`);
-        }
+        if (!exists) state.bots.push({ ...ops });
       }
     }
 
-    // Extract individual searchable words & named phrases from a headline (never repeating already used words)
-    function extractHeadlineTerms(headline) {
-      const cleaned = String(headline || '')
-        .replace(/^#/, '')
-        .replace(/[‘’“”"'`.,:;!?()\[\]{}|/\\–—]+/g, ' ')
-        .replace(/\s+/g, ' ')
-        .trim();
-
-      if (!cleaned) return [];
-
-      const rawTokens = cleaned.split(' ').filter(Boolean);
-      const terms = [];
-
-      // 1) Detect consecutive capitalized proper-noun phrases (e.g., "Rahul Gandhi")
-      let i = 0;
-      while (i < rawTokens.length) {
-        const t = rawTokens[i];
-        const next = rawTokens[i + 1];
-        if (
-          /^[A-Z][a-z]+$/.test(t) &&
-          next &&
-          /^[A-Z][a-z]+$/.test(next) &&
-          !TERM_STOP_WORDS.has(t.toLowerCase()) &&
-          !TERM_STOP_WORDS.has(next.toLowerCase())
-        ) {
-          terms.push(`${t} ${next}`);
-          i += 2;
-          continue;
-        }
-        i += 1;
+    // === GitHub Books Loader ===
+    function normalizeBook(raw, fallbackMeta = {}) {
+      const book = { ...fallbackMeta, ...raw };
+      if (!Array.isArray(book.parts) || book.parts.length === 0) {
+        const chs = Array.isArray(book.chapters) ? book.chapters : [];
+        book.parts = [{ number: 1, chapters: chs }];
       }
-
-      // 2) Extract each meaningful single word (expanding abbreviations like "pm" -> "Prime Minister")
-      for (const tok of rawTokens) {
-        if (/^\d+$/.test(tok)) continue;
-        const lower = tok.toLowerCase();
-        if (TERM_ABBREVIATIONS[lower]) {
-          terms.push(TERM_ABBREVIATIONS[lower]);
-          continue;
-        }
-        if (tok.length < 3) continue;
-        if (TERM_STOP_WORDS.has(lower)) continue;
-        terms.push(tok.charAt(0).toUpperCase() + tok.slice(1).toLowerCase());
+      if (!book.subtitle && book.summary) book.subtitle = book.summary;
+      if (!Array.isArray(book.references)) {
+        book.references = book.sourceTopic
+          ? [{
+              title: `Wikipedia: ${book.sourceTopic}`,
+              url: `https://en.wikipedia.org/wiki/${encodeURIComponent(book.sourceTopic.replace(/\s+/g, '_'))}`
+            }]
+          : [];
       }
-
-      // Deduplicate within the same headline while preserving order
-      const seen = new Set();
-      return terms.filter(term => {
-        const k = normalizeTopicKey(term);
-        if (!k || seen.has(k)) return false;
-        seen.add(k);
-        return true;
-      });
+      if (!Array.isArray(book.contributors)) {
+        book.contributors = Array.isArray(book.council)
+          ? book.council.map(c => c.bot).filter(Boolean)
+          : ['graycopies Council'];
+      }
+      return book;
     }
 
-    function refillTrendWordQueue() {
-      if (!Array.isArray(trendingItems) || trendingItems.length === 0) return;
+    async function loadBooksFromGitHub() {
+      try {
+        const res = await fetch(`${GITHUB_BOOKS_PATH}/index.json?t=${Date.now()}`);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const list = await res.json();
+        if (!Array.isArray(list)) throw new Error('index.json is not a list');
 
-      const blockedKeys = new Set([
-        ...state.usedTopics.map(normalizeTopicKey),
-        ...state.books.map(b => normalizeTopicKey(b.title)),
-        ...state.trendWordQueue.map(entry => normalizeTopicKey(entry.term))
-      ]);
-
-      let added = 0;
-      for (const item of trendingItems) {
-        const terms = extractHeadlineTerms(item.title);
-        for (const term of terms) {
-          const key = normalizeTopicKey(term);
-          if (!key || blockedKeys.has(key)) continue;
-          state.trendWordQueue.push({
-            term,
-            sourceHeadline: item.title,
-            source: item.source,
-            region: item.region,
-            type: item.type,
-            url: item.url || ''
-          });
-          blockedKeys.add(key);
-          added += 1;
-        }
-      }
-
-      // Cap queue size so metadata doc stays lightweight
-      if (state.trendWordQueue.length > 200) {
-        state.trendWordQueue = state.trendWordQueue.slice(0, 200);
-      }
-
-      if (added > 0) {
-        logCouncil('Pulse', `Extracted ${added} new unique word(s)/term(s) from Trending headlines for word-by-word book research.`);
+        state.books = list.map((meta, i) => ({
+          ...meta,
+          subtitle: meta.subtitle || meta.summary || '',
+          category: meta.category || 'Society',
+          gradient: meta.gradient || COVER_GRADIENTS[i % COVER_GRADIENTS.length],
+          partsCount: meta.partsCount || 1,
+          chaptersCount: meta.chaptersCount || (Array.isArray(meta.chapters) ? meta.chapters.length : 0),
+          parts: [{ number: 1, chapters: [] }],
+          _loadedFromGitHub: false
+        }));
+        setSyncStatus('live');
+        renderAll();
+      } catch (err) {
+        console.error('[graycopies] Failed to load GitHub index.json:', err);
+        setSyncStatus('error', 'Could not load books/index.json');
+        showToast('Could not load books/index.json from GitHub.', 4500);
       }
     }
 
-    // === Storage & Per-Book Firebase Sync ===
+    // === Lightweight Metadata Storage & Firebase Sync ===
     function buildMetaPayload() {
       return {
         bots: state.bots || [],
@@ -680,7 +592,6 @@
           trendingResearched: 0
         },
         customCategories: (state.customCategories || []).slice(0, 50),
-        migratedFromV4: Boolean(state.migratedFromV4),
         updatedAt: Date.now()
       };
     }
@@ -691,8 +602,11 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           if (parsed && typeof parsed === 'object') {
-            state = { ...state, ...parsed };
-            if (!Array.isArray(state.books)) state.books = [];
+            if (Array.isArray(parsed.bots)) state.bots = parsed.bots;
+            if (Array.isArray(parsed.questionQueue)) state.questionQueue = parsed.questionQueue;
+            if (Array.isArray(parsed.council)) state.council = parsed.council;
+            if (parsed.auditStats) state.auditStats = parsed.auditStats;
+            if (Array.isArray(parsed.customCategories)) state.customCategories = parsed.customCategories;
           }
         }
       } catch (err) {
@@ -703,10 +617,8 @@
 
     function saveLocalState() {
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (err) {
-        console.warn('[graycopies] localStorage quota reached (books remain safe in Firestore):', err);
-      }
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(buildMetaPayload()));
+      } catch (_e) {}
     }
 
     async function saveMeta() {
@@ -719,329 +631,34 @@
       }
     }
 
-    async function saveBookToFirestore(book) {
-      saveLocalState();
-      if (!db || !book || !book.id) return;
-      try {
-        await db.collection(BOOKS_COLLECTION).doc(String(book.id)).set(book);
-        setSyncStatus('live');
-      } catch (err) {
-        handleFirestoreError(`book "${book.title || book.id}"`, err);
-      }
-    }
-
-    async function deleteBooksFromFirestore(bookIds) {
-      if (!db || !Array.isArray(bookIds) || bookIds.length === 0) return;
-      try {
-        for (let i = 0; i < bookIds.length; i += 400) {
-          const batch = db.batch();
-          const slice = bookIds.slice(i, i + 400);
-          for (const id of slice) {
-            batch.delete(db.collection(BOOKS_COLLECTION).doc(String(id)));
-          }
-          await batch.commit();
-        }
-      } catch (err) {
-        handleFirestoreError('book cleanup delete', err);
-      }
-    }
-
-    async function migrateLegacyBooksIfNeeded() {
-      if (!db || isMigrating) return;
-      isMigrating = true;
-      try {
-        const metaSnap = await db.collection(META_COLLECTION).doc(META_DOC).get();
-        if (metaSnap.exists && metaSnap.data()?.migratedFromV4) {
-          state.migratedFromV4 = true;
-          return;
-        }
-
-        const existingBooksSnap = await db.collection(BOOKS_COLLECTION).limit(1).get();
-        if (!existingBooksSnap.empty) {
-          state.migratedFromV4 = true;
-          await saveMeta();
-          return;
-        }
-
-        // Load legacy single-document library_v4
-        const legacySnap = await db.collection(META_COLLECTION).doc(LEGACY_FIRESTORE_DOC).get();
-        if (!legacySnap.exists) {
-          state.migratedFromV4 = true;
-          await saveMeta();
-          return;
-        }
-
-        const legacy = legacySnap.data() || {};
-        if (Array.isArray(legacy.bots) && legacy.bots.length) state.bots = legacy.bots;
-        if (Array.isArray(legacy.questionQueue)) state.questionQueue = legacy.questionQueue;
-        if (Array.isArray(legacy.trendWordQueue)) state.trendWordQueue = legacy.trendWordQueue;
-        if (Array.isArray(legacy.council)) state.council = legacy.council;
-        if (Array.isArray(legacy.usedTopics)) state.usedTopics = legacy.usedTopics;
-        if (legacy.auditStats) state.auditStats = legacy.auditStats;
-        if (Array.isArray(legacy.customCategories)) state.customCategories = legacy.customCategories;
-        if (Array.isArray(legacy.books)) state.books = legacy.books;
-
-        ensureCoreOpsBots();
-        runSentinelAudit(true);
-
-        const toMigrate = [...state.books];
-        if (toMigrate.length > 0) {
-          showToast(`Migrating ${toMigrate.length} books to per-book storage...`, 5000);
-          for (let i = 0; i < toMigrate.length; i += 350) {
-            const batch = db.batch();
-            const chunk = toMigrate.slice(i, i + 350);
-            for (const book of chunk) {
-              if (!book.id) book.id = `bk_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
-              batch.set(db.collection(BOOKS_COLLECTION).doc(String(book.id)), book);
-            }
-            await batch.commit();
-          }
-          logCouncil('Sentinel', `Migrated ${toMigrate.length} book(s) from ${LEGACY_FIRESTORE_DOC} into individual Firestore documents.`);
-        }
-
-        state.migratedFromV4 = true;
-        await saveMeta();
-        renderAll();
-        showToast(`Migration complete — ${toMigrate.length} books synced individually!`, 4000);
-      } catch (err) {
-        handleFirestoreError('migration from library_v4', err);
-      } finally {
-        isMigrating = false;
-      }
-    }
-
     function initFirebase() {
       try {
-        if (!window.firebase) {
-          setSyncStatus('local', 'Firebase SDK failed to load');
-          return;
-        }
+        if (!window.firebase) return;
         firebase.initializeApp(FIREBASE_CONFIG);
         db = firebase.firestore();
 
-        // 1) Listen to lightweight metadata doc
+        // Listen ONLY to lightweight metadata doc (Question Queue, Council log, Bot list)
         db.collection(META_COLLECTION).doc(META_DOC).onSnapshot(
           (snap) => {
-            setSyncStatus('live');
             if (snap.exists) {
               const data = snap.data() || {};
               if (Array.isArray(data.bots)) state.bots = data.bots;
               if (Array.isArray(data.questionQueue)) state.questionQueue = data.questionQueue;
-              if (Array.isArray(data.trendWordQueue)) state.trendWordQueue = data.trendWordQueue;
               if (Array.isArray(data.council)) state.council = data.council;
-              if (Array.isArray(data.usedTopics)) state.usedTopics = data.usedTopics;
               if (data.auditStats) state.auditStats = data.auditStats;
               if (Array.isArray(data.customCategories)) state.customCategories = data.customCategories;
-              if (typeof data.migratedFromV4 === 'boolean') state.migratedFromV4 = data.migratedFromV4;
               ensureCoreOpsBots();
               renderAll();
             }
           },
           (err) => handleFirestoreError('metadata listener', err)
         );
-
-        // 2) Listen to per-book collection (no composite index required — sorted client-side)
-        db.collection(BOOKS_COLLECTION).onSnapshot(
-          (snap) => {
-            setSyncStatus('live');
-            const remoteBooks = [];
-            snap.forEach((doc) => {
-              const d = doc.data();
-              if (d && typeof d === 'object') {
-                remoteBooks.push({ ...d, id: d.id || doc.id });
-              }
-            });
-            remoteBooks.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
-            state.books = remoteBooks;
-            saveLocalState();
-            renderAll();
-            if (currentBookId) renderReader();
-          },
-          (err) => handleFirestoreError('books listener', err)
-        );
-
-        // 3) Run one-time migration from library_v4 if needed
-        migrateLegacyBooksIfNeeded();
       } catch (err) {
         handleFirestoreError('Firebase init', err);
       }
     }
 
-    // === Category Architecture & Dynamic Bot Hiring ===
-    function inferCategory(title, desc) {
-      const t = `${title} ${desc}`.toLowerCase();
-      if (/earthquake|seismic|usgs|volcano|tsunami|tectonic/.test(t)) return 'Earth & Disasters';
-      if (/film|cinema|movie|director|actor|documentary|screenplay/.test(t)) return 'Film & Media';
-      if (/book|novel|literature|poet|author|essay|drama/.test(t)) return 'Books & Literature';
-      if (/music|album|song|composer|symphony|instrument|jazz|classical/.test(t)) return 'Music';
-      if (/architect|building|cathedral|temple|bridge|urban/.test(t)) return 'Architecture';
-      if (/art|painting|sculpture|culture|theatre|museum|renaissance/.test(t)) return 'Art & Culture';
-      if (/sport|football|cricket|olympic|athlete|chess|tennis/.test(t)) return 'Sports';
-      if (/space|galaxy|planet|star|orbit|telescope|astronomy|nasa|moon/.test(t)) return 'Astronomy & Space';
-      if (/medicine|disease|health|clinical|virus|surgery|anatomy|vaccine/.test(t)) return 'Medicine & Health';
-      if (/climate|environment|ocean|forest|energy|warming|river|mountain/.test(t)) return 'Environment';
-      if (/city|country|island|geography|continent|capital|province|valley/.test(t)) return 'Geography';
-      if (/animal|species|bird|mammal|wildlife|ecology|plant|fish|insect/.test(t)) return 'Animals & Nature';
-      if (/computer|software|internet|robot|ai|openai|machine|tech|algorithm|chip/.test(t)) return 'Technology';
-      if (/econom|market|trade|bank|money|tax|finance|gdp|currency|oil/.test(t)) return 'Economics';
-      if (/law|court|legal|justice|treaty|statute|charity/.test(t)) return 'Law';
-      if (/politic|contract|state|govern|constitution|rights|election|parliament|war|iran|ukraine|trump|minister/.test(t)) return 'Politics & World Affairs';
-      if (/psych|behavior|behaviour|mind|cognit|brain|memory|emotion/.test(t)) return 'Psychology & Behavior';
-      if (/religion|myth|god|temple|scripture|ritual|buddhis|hindu|islam|christian/.test(t)) return 'Religion & Mythology';
-      if (/philosoph|ethic|logic|metaphys|existential/.test(t)) return 'Philosophy';
-      if (/history|empire|century|ancient|medieval|dynasty/.test(t)) return 'History';
-      if (/physics|chem|quantum|biology|math|science|molecule|atom/.test(t)) return 'Science';
-      if (/born|biography|person|leader|scientist|inventor|dies/.test(t)) return 'People';
-      if (/india|delhi|mumbai|indore|bollywood|pib|rajasthan/.test(t)) return 'India & Society';
-
-      // Dynamic category creation by Loom if no rule fits
-      const cleanedWords = String(desc || '').split(/\s+/).filter(w => w.length > 4 && /^[a-zA-Z]+$/.test(w));
-      if (cleanedWords.length) {
-        const dynamicCat = cleanedWords[0].charAt(0).toUpperCase() + cleanedWords[0].slice(1).toLowerCase();
-        if (!state.customCategories.includes(dynamicCat) && state.customCategories.length < 15) {
-          state.customCategories.push(dynamicCat);
-          logCouncil('Loom', `Created new dynamic category "${dynamicCat}" after analyzing "${title}".`);
-        }
-        return dynamicCat;
-      }
-      return 'Current Events';
-    }
-
-    function maybeRecruitSpecialistBot(category) {
-      const exists = state.bots.some(b => b.role.toLowerCase().includes(category.toLowerCase()));
-      if (!exists) {
-        const usedNames = new Set(state.bots.map(b => b.name));
-        const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Scholar-${state.bots.length + 1}`;
-        state.bots.push({ name: nextName, role: `${category} Specialist`, dept: 'writer' });
-        logCouncil('Loom', `New category "${category}" opened — hired ${nextName} as ${category} Specialist.`);
-      }
-
-      // Hire extra operational/system bots as the library grows
-      const desiredOpsCount = Math.min(EXPANSION_OPS_ROLES.length, Math.floor(state.books.length / 8));
-      const existingOpsRoles = new Set(state.bots.map(b => b.role));
-      for (let i = 0; i < desiredOpsCount; i++) {
-        const role = EXPANSION_OPS_ROLES[i];
-        if (!existingOpsRoles.has(role)) {
-          const usedNames = new Set(state.bots.map(b => b.name));
-          const nextName = EXTRA_BOT_NAMES.find(n => !usedNames.has(n)) || `Ops-${state.bots.length + 1}`;
-          state.bots.push({ name: nextName, role, dept: 'ops' });
-          logCouncil('Loom', `Library reached ${state.books.length} books — hired ${nextName} as ${role} to keep the system healthy.`);
-          break;
-        }
-      }
-    }
-
-    // Detect old books that were published with a raw news headline as the title
-    function isHeadlineBook(book) {
-      if (!book) return false;
-      const sub = String(book.subtitle || '').trim();
-      const title = String(book.title || '').trim();
-      const wordCount = title.split(/\s+/).filter(Boolean).length;
-      if (/^trending via\b/i.test(sub)) return true;
-      if (/[‘’“”"'`:?!]/.test(title) && wordCount >= 6) return true;
-      if (wordCount >= 9) return true;
-      return false;
-    }
-
-    // === Sentinel Bot: Deduplicate & Remove Empty / Headline Books ===
-    function runSentinelAudit(silent = false) {
-      let mergedCount = 0;
-      let removedCount = 0;
-      let headlineRemovedCount = 0;
-      const removedIds = [];
-      const updatedBooks = [];
-      const byTitle = new Map();
-      const cleanedBooks = [];
-
-      for (const book of state.books) {
-        if (isHeadlineBook(book)) {
-          headlineRemovedCount++;
-          if (book.id) removedIds.push(book.id);
-          continue;
-        }
-
-        const allCh = (book.parts || []).flatMap(p => p.chapters || []);
-        const validCh = allCh.filter(c => (c.text || '').trim().length > 40);
-        if (validCh.length === 0) {
-          removedCount++;
-          if (book.id) removedIds.push(book.id);
-          continue;
-        }
-        const uniqueTexts = new Set(validCh.map(c => c.text.trim()));
-        if (validCh.length >= 2 && uniqueTexts.size === 1) {
-          removedCount++;
-          if (book.id) removedIds.push(book.id);
-          continue;
-        }
-
-        const key = normalizeTopicKey(book.title);
-        if (!key) {
-          removedCount++;
-          if (book.id) removedIds.push(book.id);
-          continue;
-        }
-
-        if (!byTitle.has(key)) {
-          byTitle.set(key, book);
-          cleanedBooks.push(book);
-        } else {
-          // Merge any genuinely new chapters from duplicate into the original book
-          const primary = byTitle.get(key);
-          const existingHeadings = new Set(
-            (primary.parts || []).flatMap(p => (p.chapters || []).map(c => normalizeTopicKey(c.heading.replace(/^\d+\.\s*/, ''))))
-          );
-          for (const ch of validCh) {
-            const hKey = normalizeTopicKey(ch.heading.replace(/^\d+\.\s*/, ''));
-            if (!existingHeadings.has(hKey)) {
-              let lastPart = primary.parts[primary.parts.length - 1];
-              if (!lastPart) {
-                lastPart = { number: 1, chapters: [] };
-                primary.parts.push(lastPart);
-              }
-              if (lastPart.chapters.length >= 6) {
-                lastPart = { number: primary.parts.length + 1, chapters: [] };
-                primary.parts.push(lastPart);
-              }
-              const totalCh = primary.parts.reduce((acc, p) => acc + p.chapters.length, 0);
-              lastPart.chapters.push({
-                ...ch,
-                heading: `${totalCh + 1}. ${ch.heading.replace(/^\d+\.\s*/, '')}`
-              });
-              existingHeadings.add(hKey);
-            }
-          }
-          // Merge unique references
-          const refUrls = new Set((primary.references || []).map(r => r.url));
-          for (const r of (book.references || [])) {
-            if (r?.url && !refUrls.has(r.url)) {
-              primary.references.push(r);
-              refUrls.add(r.url);
-            }
-          }
-          primary.contributors = Array.from(new Set([...(primary.contributors || []), ...(book.contributors || [])]));
-          primary.updatedAt = Date.now();
-          if (!updatedBooks.includes(primary)) updatedBooks.push(primary);
-          if (book.id) removedIds.push(book.id);
-          mergedCount++;
-        }
-      }
-
-      if (mergedCount > 0 || removedCount > 0 || headlineRemovedCount > 0) {
-        state.books = cleanedBooks;
-        state.auditStats.duplicatesMerged = (state.auditStats.duplicatesMerged || 0) + mergedCount;
-        state.auditStats.emptyRemoved = (state.auditStats.emptyRemoved || 0) + removedCount + headlineRemovedCount;
-        if (!silent) {
-          logCouncil(
-            'Sentinel',
-            `Full shelf audit complete: merged ${mergedCount} duplicate volume(s), pruned ${removedCount} empty/repeat book(s), and removed ${headlineRemovedCount} old headline book(s).`
-          );
-        }
-        return { changed: true, removedIds, updatedBooks };
-      }
-      return { changed: false, removedIds: [], updatedBooks: [] };
-    }
-
-    // === Open-Source Research Helpers ===
+    // === Wikipedia Helper for Trending Descriptions ===
     async function searchWikipediaBestResult(question) {
       try {
         const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(question)}&srlimit=2&format=json&origin=*`;
@@ -1057,332 +674,6 @@
         };
       } catch (_e) {
         return null;
-      }
-    }
-
-    async function searchWikipediaBestTitle(question) {
-      const hit = await searchWikipediaBestResult(question);
-      return hit?.title || question;
-    }
-
-    async function fetchRandomWikipediaTitle() {
-      try {
-        const res = await fetchWithTimeout('https://en.wikipedia.org/api/rest_v1/page/random/summary', 6000);
-        if (!res.ok) return null;
-        const data = await res.json();
-        return data?.title || null;
-      } catch (_e) {
-        return null;
-      }
-    }
-
-    async function fetchWikipediaArticle(title) {
-      const summaryUrl = `https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title)}`;
-      const extractUrl = `https://en.wikipedia.org/w/api.php?action=query&prop=extracts&explaintext=1&exlimit=1&titles=${encodeURIComponent(title)}&format=json&origin=*`;
-
-      try {
-        const [sumRes, extRes] = await Promise.all([
-          fetchWithTimeout(summaryUrl, 6000),
-          fetchWithTimeout(extractUrl, 7000)
-        ]);
-        const sum = sumRes.ok ? await sumRes.json() : {};
-        const ext = extRes.ok ? await extRes.json() : {};
-        const pages = ext?.query?.pages || {};
-        const page = Object.values(pages)[0] || {};
-        const fullText = page.extract || sum.extract || '';
-
-        const rawSections = fullText.split(/\n==\s*([^=]+?)\s*==\n/);
-        const sections = [];
-        const intro = (rawSections[0] || sum.extract || '').trim();
-        if (intro) {
-          sections.push({ heading: 'Overview', text: intro.slice(0, 3500) });
-        }
-        for (let i = 1; i < rawSections.length; i += 2) {
-          const secTitle = (rawSections[i] || '').trim();
-          const secBody = (rawSections[i + 1] || '').replace(/==+[^=]+==+/g, '').trim();
-          if (
-            secTitle &&
-            secBody.length > 100 &&
-            !/^(see also|references|external links|further reading|notes|bibliography)$/i.test(secTitle)
-          ) {
-            sections.push({ heading: secTitle, text: secBody.slice(0, 3500) });
-          }
-        }
-
-        return {
-          title: sum.title || page.title || title,
-          description: sum.description || '',
-          image: sum.originalimage?.source || sum.thumbnail?.source || '',
-          url: sum.content_urls?.desktop?.page || `https://en.wikipedia.org/wiki/${encodeURIComponent(title)}`,
-          sections: sections.length ? sections : [{ heading: 'Overview', text: intro || `${title} is a topic curated from Wikipedia.` }]
-        };
-      } catch (_e) {
-        return null;
-      }
-    }
-
-    async function fetchOpenLibraryRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://openlibrary.org/search.json?q=${encodeURIComponent(topic)}&limit=2`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data.docs || []).slice(0, 2).map(doc => ({
-          title: `Open Library: ${doc.title}${doc.author_name?.[0] ? ' — ' + doc.author_name[0] : ''}`,
-          url: `https://openlibrary.org${doc.key}`
-        }));
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchOpenAlexRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://api.openalex.org/works?search=${encodeURIComponent(topic)}&per-page=2`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data.results || []).slice(0, 2).map(work => ({
-          title: `OpenAlex: ${work.title}${work.publication_year ? ' (' + work.publication_year + ')' : ''}`,
-          url: work.doi || work.id
-        })).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchGutendexRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://gutendex.com/books/?search=${encodeURIComponent(topic)}`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data.results || []).slice(0, 1).map(book => ({
-          title: `Project Gutenberg: ${book.title}${book.authors?.[0]?.name ? ' — ' + book.authors[0].name : ''}`,
-          url: `https://www.gutenberg.org/ebooks/${book.id}`
-        }));
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchWikisourceRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://en.wikisource.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const hit = data?.query?.search?.[0];
-        if (!hit) return [];
-        return [{
-          title: `Wikisource: ${hit.title}`,
-          url: `https://en.wikisource.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
-        }];
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchInternetArchiveRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://archive.org/advancedsearch.php?q=${encodeURIComponent(topic)}&fl[]=identifier,title&rows=1&page=1&output=json`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const doc = data?.response?.docs?.[0];
-        if (!doc?.identifier) return [];
-        return [{
-          title: `Internet Archive: ${doc.title || topic}`,
-          url: `https://archive.org/details/${encodeURIComponent(doc.identifier)}`
-        }];
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchCrossrefRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(topic)}&rows=2`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.message?.items || []).slice(0, 2).map(item => ({
-          title: `Crossref: ${item.title?.[0] || topic}${item.issued?.['date-parts']?.[0]?.[0] ? ' (' + item.issued['date-parts'][0][0] + ')' : ''}`,
-          url: item.URL || (item.DOI ? `https://doi.org/${item.DOI}` : '')
-        })).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchEuropePmcRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(topic)}&format=json&pageSize=2&resultType=core`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.resultList?.result || []).slice(0, 2).map(item => ({
-          title: `Europe PMC: ${(item.title || topic).replace(/<[^>]+>/g, '')}${item.pubYear ? ' (' + item.pubYear + ')' : ''}`,
-          url: item.pmcid
-            ? `https://pmc.ncbi.nlm.nih.gov/articles/${item.pmcid}/`
-            : (item.doi ? `https://doi.org/${item.doi}` : '')
-        })).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchDoajRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://doaj.org/api/search/articles/${encodeURIComponent(topic)}?page=1&pageSize=2`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.results || []).slice(0, 2).map(item => {
-          const b = item.bibjson || {};
-          const link = b.link?.find(l => l.url)?.url || '';
-          return {
-            title: `DOAJ: ${b.title || topic}${b.year ? ' (' + b.year + ')' : ''}`,
-            url: link
-          };
-        }).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchArxivRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(topic)}&start=0&max_results=2`);
-        if (!res.ok) return [];
-        const xmlText = await res.text();
-        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
-        return Array.from(doc.querySelectorAll('entry')).slice(0, 2).map(entry => ({
-          title: `arXiv: ${(entry.querySelector('title')?.textContent || topic).replace(/\s+/g, ' ').trim()}`,
-          url: (entry.querySelector('id')?.textContent || '').trim()
-        })).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchWikibooksRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://en.wikibooks.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const hit = data?.query?.search?.[0];
-        if (!hit) return [];
-        return [{
-          title: `Wikibooks: ${hit.title}`,
-          url: `https://en.wikibooks.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
-        }];
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchWikiquoteRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://en.wikiquote.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const hit = data?.query?.search?.[0];
-        if (!hit) return [];
-        return [{
-          title: `Wikiquote: ${hit.title}`,
-          url: `https://en.wikiquote.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
-        }];
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchDictionaryRefs(topic) {
-      const word = String(topic || '').trim().split(/\s+/)[0];
-      if (!word || !/^[a-zA-Z-]+$/.test(word)) return [];
-      try {
-        const res = await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        const entry = data?.[0];
-        const url = entry?.sourceUrls?.[0];
-        if (!url) return [];
-        return [{
-          title: `Free Dictionary: ${entry.word || word}`,
-          url
-        }];
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchMetMuseumData(topic) {
-      try {
-        const searchRes = await fetchWithTimeout(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=${encodeURIComponent(topic)}&limit=1`);
-        if (!searchRes.ok) return { refs: [], image: '' };
-        const searchData = await searchRes.json();
-        const objId = searchData?.objectIDs?.[0];
-        if (!objId) return { refs: [], image: '' };
-
-        const objRes = await fetchWithTimeout(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${objId}`);
-        if (!objRes.ok) return { refs: [], image: '' };
-        const obj = await objRes.json();
-        const refs = obj?.objectURL
-          ? [{ title: `The Met: ${obj.title || topic}`, url: obj.objectURL }]
-          : [];
-        return {
-          refs,
-          image: obj.primaryImageSmall || obj.primaryImage || ''
-        };
-      } catch (_e) {
-        return { refs: [], image: '' };
-      }
-    }
-
-    // World Government & Intergovernmental Open APIs (Keyless JSON)
-    async function fetchLocRefs(topic) {
-      try {
-        const res = await fetchWithTimeout(`https://www.loc.gov/search/?q=${encodeURIComponent(topic)}&fo=json&c=2`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.results || []).slice(0, 2).map(item => ({
-          title: `Library of Congress: ${item.title || topic}`,
-          url: item.url || item.id || ''
-        })).filter(r => r.url);
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchWhoGhoRefs(topic) {
-      const keyword = String(topic || '').trim().split(/\s+/)[0].replace(/'/g, "''");
-      if (!keyword || keyword.length < 4) return [];
-      try {
-        const filter = `contains(IndicatorName,'${keyword}')`;
-        const res = await fetchWithTimeout(`https://ghoapi.azureedge.net/api/Indicator?$filter=${encodeURIComponent(filter)}`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return (data?.value || []).slice(0, 2).map(item => ({
-          title: `WHO GHO: ${item.IndicatorName || item.IndicatorCode}`,
-          url: `https://www.who.int/data/gho/data/indicators/indicator-details/GHO/${encodeURIComponent(item.IndicatorCode)}`
-        }));
-      } catch (_e) {
-        return [];
-      }
-    }
-
-    async function fetchWorldBankRefs(topic) {
-      try {
-        if (!worldBankCountriesCache) {
-          const res = await fetchWithTimeout('https://api.worldbank.org/v2/country?format=json&per_page=300');
-          if (!res.ok) return [];
-          const data = await res.json();
-          worldBankCountriesCache = Array.isArray(data?.[1]) ? data[1] : [];
-        }
-        const t = String(topic || '').toLowerCase();
-        const match = worldBankCountriesCache.find(c =>
-          c.name && c.name.length > 3 && t.includes(c.name.toLowerCase()) && c.region?.value !== 'Aggregates'
-        );
-        if (!match) return [];
-        return [{
-          title: `World Bank: ${match.name} (${match.incomeLevel?.value || 'Country Data'})`,
-          url: `https://data.worldbank.org/country/${encodeURIComponent(match.id)}`
-        }];
-      } catch (_e) {
-        return [];
       }
     }
 
@@ -1420,15 +711,12 @@
       return words.slice(0, 4).join(' ') || cleaned;
     }
 
-    // Topic-specific description with ZERO boilerplate repetition
     function formatTrendingDescription(item, wikiExtract, wikiTitle) {
       const parts = [];
       const rawDetail = stripHtmlText(item.rawDescription || '');
       const cleanWiki = stripHtmlText(wikiExtract || '');
 
-      if (rawDetail && rawDetail.length > 25) {
-        parts.push(rawDetail);
-      }
+      if (rawDetail && rawDetail.length > 25) parts.push(rawDetail);
       if (cleanWiki && !rawDetail.toLowerCase().includes(cleanWiki.slice(0, 35).toLowerCase())) {
         if (wikiTitle && !item.title.toLowerCase().includes(wikiTitle.toLowerCase())) {
           parts.push(`Background (${wikiTitle}): ${cleanWiki}`);
@@ -1447,9 +735,7 @@
         words = words.slice(0, 95);
         const trimmed = words.join(' ');
         const lastPeriod = trimmed.lastIndexOf('.');
-        if (lastPeriod > trimmed.length * 0.65) {
-          return trimmed.slice(0, lastPeriod + 1);
-        }
+        if (lastPeriod > trimmed.length * 0.65) return trimmed.slice(0, lastPeriod + 1);
         return trimmed.replace(/[,;:\-]+$/, '') + '.';
       }
       return words.join(' ');
@@ -1541,10 +827,11 @@
 
     function getYesterdayWikiDate() {
       const d = new Date(Date.now() - 86400000);
-      const y = d.getUTCFullYear();
-      const m = String(d.getUTCMonth() + 1).padStart(2, '0');
-      const day = String(d.getUTCDate()).padStart(2, '0');
-      return { y, m, day };
+      return {
+        y: d.getUTCFullYear(),
+        m: String(d.getUTCMonth() + 1).padStart(2, '0'),
+        day: String(d.getUTCDate()).padStart(2, '0')
+      };
     }
 
     async function fetchRssViaProxy(feedUrl) {
@@ -1719,10 +1006,9 @@
           const data = await globalRes.json();
           const arts = (data?.items?.[0]?.articles || []).filter(a => !skip.test(a.article)).slice(0, 8);
           arts.forEach((a, idx) => {
-            const clean = a.article.replace(/_/g, ' ');
             out.push({
               id: `wiki_g_${a.article}`,
-              title: clean,
+              title: a.article.replace(/_/g, ' '),
               source: 'Wikimedia',
               region: 'Global',
               type: 'Public Data',
@@ -1738,10 +1024,9 @@
           const data = await indiaRes.json();
           const arts = (data?.items?.[0]?.articles || []).filter(a => !skip.test(a.article)).slice(0, 8);
           arts.forEach((a, idx) => {
-            const clean = a.article.replace(/_/g, ' ');
             out.push({
               id: `wiki_in_${a.article}`,
-              title: clean,
+              title: a.article.replace(/_/g, ' '),
               source: 'Wikimedia (IN)',
               region: 'India',
               type: 'Public Data',
@@ -1933,12 +1218,9 @@
 
         const fresh = [];
         for (const r of results) {
-          if (r.status === 'fulfilled' && Array.isArray(r.value)) {
-            fresh.push(...r.value);
-          }
+          if (r.status === 'fulfilled' && Array.isArray(r.value)) fresh.push(...r.value);
         }
         mergeTrendingItems(fresh);
-        refillTrendWordQueue();
 
         const enriched = await Promise.allSettled(
           trendingItems.map(item => enrichTrendingItem(item))
@@ -1966,301 +1248,18 @@
       }, TRENDING_REFRESH_MS);
     }
 
-    // === Helper to append a chapter to a book cleanly ===
-    function appendChapterToBook(book, heading, text, image = '') {
-      if (!book || !text || text.trim().length < 40) return false;
-      const normalizedH = normalizeTopicKey(heading.replace(/^\d+\.\s*/, ''));
-      const usedHeadings = new Set(
-        (book.parts || []).flatMap(p => (p.chapters || []).map(c => normalizeTopicKey(c.heading.replace(/^\d+\.\s*/, ''))))
-      );
-      if (usedHeadings.has(normalizedH)) return false;
-
-      let latestPart = book.parts[book.parts.length - 1];
-      if (!latestPart) {
-        latestPart = { number: 1, chapters: [] };
-        book.parts.push(latestPart);
-      }
-      if (latestPart.chapters.length >= 6) {
-        latestPart = { number: book.parts.length + 1, chapters: [] };
-        book.parts.push(latestPart);
-      }
-      const totalCount = book.parts.reduce((acc, p) => acc + p.chapters.length, 0);
-      latestPart.chapters.push({
-        heading: `${totalCount + 1}. ${heading.replace(/^\d+\.\s*/, '')}`,
-        text: text.trim().slice(0, 3500),
-        image
-      });
-      book.updatedAt = Date.now();
-      return true;
-    }
-
-    // === Autonomous Multi-Bot Cycle (Writers + Reviser + Auditor + Trend Scout + Recruiter) ===
-    async function runBotCycle() {
-      if (isCycleRunning || isMigrating) return;
-      isCycleRunning = true;
-      cycleCounter += 1;
-
-      try {
-        ensureCoreOpsBots();
-
-        // 1) Sentinel checks for duplicate, empty, or headline books before writing
-        const auditRes = runSentinelAudit(false);
-        if (auditRes.changed) {
-          if (auditRes.removedIds.length) await deleteBooksFromFirestore(auditRes.removedIds);
-          for (const b of auditRes.updatedBooks) await saveBookToFirestore(b);
-          await saveMeta();
-        }
-
-        const writerBots = state.bots.filter(b => b.dept !== 'ops');
-        const leadBot = writerBots[Math.floor(Math.random() * writerBots.length)] || state.bots[0];
-        const peerBot = writerBots.find(b => b.name !== leadBot.name) || leadBot;
-
-        let fromQueue = false;
-        let fromTrending = false;
-        let fromRevision = false;
-        let trendingTermEntry = null;
-        let queuedQuestion = '';
-        let topicTitle = '';
-
-        // Priority 1: Reader Question Queue
-        if (state.questionQueue && state.questionQueue.length > 0) {
-          const item = state.questionQueue.shift();
-          queuedQuestion = typeof item === 'string' ? item : (item?.text || item?.question || '');
-          if (queuedQuestion) {
-            fromQueue = true;
-            topicTitle = await searchWikipediaBestTitle(queuedQuestion);
-          }
-        }
-
-        // Priority 2: Cortex Revision Bot pushes an existing book for deeper Part/Chapters
-        if (!topicTitle && state.books.length >= 2 && cycleCounter % 3 === 0) {
-          const sortedBySize = state.books
-            .filter(b => !isHeadlineBook(b))
-            .sort((a, b) => {
-              const countA = (a.parts || []).reduce((s, p) => s + p.chapters.length, 0);
-              const countB = (b.parts || []).reduce((s, p) => s + p.chapters.length, 0);
-              return countA - countB;
-            });
-          const reviseTarget = sortedBySize[0];
-          if (reviseTarget) {
-            fromRevision = true;
-            topicTitle = reviseTarget.title;
-            state.auditStats.revisionsPushed = (state.auditStats.revisionsPushed || 0) + 1;
-            logCouncil('Cortex', `Selected "${reviseTarget.title}" for revision and pushed it to ${leadBot.name} to expand into deeper chapters/Parts.`);
-          }
-        }
-
-        // Priority 3: Pulse Trend Scout picks ONE unused WORD/TERM from Trending headlines
-        if (!topicTitle) {
-          if (state.trendWordQueue.length === 0) refillTrendWordQueue();
-          const usedKeys = new Set([
-            ...state.usedTopics.map(normalizeTopicKey),
-            ...state.books.map(b => normalizeTopicKey(b.title))
-          ]);
-
-          while (state.trendWordQueue.length > 0) {
-            const candidate = state.trendWordQueue.shift();
-            const key = normalizeTopicKey(candidate?.term);
-            if (!key || usedKeys.has(key)) continue;
-
-            trendingTermEntry = candidate;
-            fromTrending = true;
-            state.usedTopics.push(candidate.term);
-            const hit = await searchWikipediaBestResult(candidate.term);
-            topicTitle = hit?.title || candidate.term;
-            state.auditStats.trendingResearched = (state.auditStats.trendingResearched || 0) + 1;
-            logCouncil(
-              'Pulse',
-              `Picked term "${candidate.term}" from headline "${candidate.sourceHeadline}" (${candidate.source}) → researching "${topicTitle}" with ${leadBot.name}.`
-            );
-            break;
-          }
-        }
-
-        // Priority 4: Random Wikipedia Discovery
-        if (!topicTitle) {
-          if (Math.random() < 0.7) {
-            topicTitle = await fetchRandomWikipediaTitle();
-          }
-          if (!topicTitle) {
-            topicTitle = DEFAULT_TOPICS[Math.floor(Math.random() * DEFAULT_TOPICS.length)];
-          }
-        }
-
-        const article = await fetchWikipediaArticle(topicTitle);
-        if (!article) return;
-
-        // Always use the matched article title so title and content ALWAYS match
-        const finalBookTitle = article.title;
-        const category = inferCategory(finalBookTitle, article.description);
-        maybeRecruitSpecialistBot(category);
-
-        const [
-          openLibRefs,
-          openAlexRefs,
-          gutenRefs,
-          wsRefs,
-          iaRefs,
-          crossrefRefs,
-          europePmcRefs,
-          doajRefs,
-          arxivRefs,
-          wikibooksRefs,
-          wikiquoteRefs,
-          dictRefs,
-          metData,
-          locRefs,
-          whoRefs,
-          wbRefs
-        ] = await Promise.all([
-          fetchOpenLibraryRefs(finalBookTitle),
-          fetchOpenAlexRefs(finalBookTitle),
-          fetchGutendexRefs(finalBookTitle),
-          fetchWikisourceRefs(finalBookTitle),
-          fetchInternetArchiveRefs(finalBookTitle),
-          fetchCrossrefRefs(finalBookTitle),
-          fetchEuropePmcRefs(finalBookTitle),
-          fetchDoajRefs(finalBookTitle),
-          fetchArxivRefs(finalBookTitle),
-          fetchWikibooksRefs(finalBookTitle),
-          fetchWikiquoteRefs(finalBookTitle),
-          fetchDictionaryRefs(finalBookTitle),
-          fetchMetMuseumData(finalBookTitle),
-          fetchLocRefs(finalBookTitle),
-          fetchWhoGhoRefs(finalBookTitle),
-          fetchWorldBankRefs(finalBookTitle)
-        ]);
-
-        if (!article.image && metData.image) {
-          article.image = metData.image;
-        }
-
-        const refs = [
-          ...(trendingTermEntry?.url ? [{ title: `${trendingTermEntry.source}: ${trendingTermEntry.sourceHeadline}`, url: trendingTermEntry.url }] : []),
-          { title: `Wikipedia: ${finalBookTitle}`, url: article.url },
-          ...openLibRefs,
-          ...openAlexRefs,
-          ...gutenRefs,
-          ...wsRefs,
-          ...iaRefs,
-          ...crossrefRefs,
-          ...europePmcRefs,
-          ...doajRefs,
-          ...arxivRefs,
-          ...wikibooksRefs,
-          ...wikiquoteRefs,
-          ...dictRefs,
-          ...metData.refs,
-          ...locRefs,
-          ...whoRefs,
-          ...wbRefs
-        ];
-
-        let targetBook = state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(finalBookTitle));
-        let changedBook = null;
-
-        if (!targetBook && !fromRevision) {
-          const initialSections = article.sections.slice(0, 12).map((sec, idx) => ({
-            heading: sec.heading,
-            text: sec.text,
-            image: idx === 0 ? article.image : ''
-          }));
-
-          const newBook = {
-            id: `bk_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-            title: finalBookTitle,
-            subtitle: fromQueue
-              ? queuedQuestion
-              : (fromTrending && trendingTermEntry
-                ? (article.description || `Term "${trendingTermEntry.term}" from ${trendingTermEntry.source}`)
-                : (article.description || `An evolving inquiry into ${category}`)),
-            category,
-            gradient: COVER_GRADIENTS[state.books.length % COVER_GRADIENTS.length],
-            coverImage: article.image || '',
-            contributors: Array.from(new Set([leadBot.name, peerBot.name, ...(fromTrending ? ['Pulse'] : [])])),
-            references: refs,
-            parts: [{ number: 1, chapters: [] }],
-            updatedAt: Date.now()
-          };
-
-          for (const sec of initialSections) {
-            appendChapterToBook(newBook, sec.heading, sec.text, sec.image);
-          }
-
-          if (newBook.parts[0].chapters.length > 0) {
-            state.books.unshift(newBook);
-            changedBook = newBook;
-            logCouncil(leadBot.name, `Published "${newBook.title}" (${category}) with ${newBook.parts.reduce((s, p) => s + p.chapters.length, 0)} chapter(s) across ${newBook.parts.length} Part(s).`);
-          }
-        } else {
-          // Expand/revise existing book with fresh sections or related Wikipedia inquiry
-          const bookToExpand = targetBook || state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(finalBookTitle));
-          if (bookToExpand) {
-            let added = 0;
-            for (const sec of article.sections) {
-              if (appendChapterToBook(bookToExpand, sec.heading, sec.text)) {
-                added++;
-                if (added >= 2) break;
-              }
-            }
-
-            if (added === 0) {
-              const relatedHit = await searchWikipediaBestResult(`${bookToExpand.title} history impact`);
-              const nextTitle = relatedHit?.altTitle || relatedHit?.title;
-              if (nextTitle && normalizeTopicKey(nextTitle) !== normalizeTopicKey(bookToExpand.title)) {
-                const relArticle = await fetchWikipediaArticle(nextTitle);
-                if (relArticle?.sections?.[0]) {
-                  if (appendChapterToBook(bookToExpand, `Further Reading: ${relArticle.title}`, relArticle.sections[0].text, relArticle.image || '')) {
-                    bookToExpand.references = [
-                      ...(bookToExpand.references || []),
-                      { title: `Wikipedia: ${relArticle.title}`, url: relArticle.url }
-                    ];
-                    added++;
-                  }
-                }
-              }
-            }
-
-            if (added > 0) {
-              bookToExpand.contributors = Array.from(new Set([...(bookToExpand.contributors || []), leadBot.name, peerBot.name, 'Cortex']));
-              changedBook = bookToExpand;
-              logCouncil('Cortex', `${leadBot.name} expanded "${bookToExpand.title}" with ${added} new chapter(s) (now ${bookToExpand.parts.length} Part(s)).`);
-            }
-          }
-        }
-
-        if (!state.usedTopics.includes(finalBookTitle)) state.usedTopics.push(finalBookTitle);
-
-        const postAudit = runSentinelAudit(true);
-        if (postAudit.removedIds.length) await deleteBooksFromFirestore(postAudit.removedIds);
-        for (const b of postAudit.updatedBooks) await saveBookToFirestore(b);
-        if (changedBook && !postAudit.removedIds.includes(changedBook.id)) {
-          await saveBookToFirestore(changedBook);
-        }
-        await saveMeta();
-        renderAll();
-      } catch (err) {
-        console.error('[graycopies] Bot cycle error:', err);
-        showToast(`Cycle error: ${err?.message || 'network issue'}`);
-      } finally {
-        isCycleRunning = false;
-      }
-    }
-
     // === Rendering ===
     function renderAll() {
-      const auditRes = runSentinelAudit(true);
-      if (auditRes.changed) {
-        if (auditRes.removedIds.length) deleteBooksFromFirestore(auditRes.removedIds);
-        for (const b of auditRes.updatedBooks) saveBookToFirestore(b);
-        saveMeta();
-      }
-
-      const totalParts = state.books.reduce((sum, b) => sum + (b.parts?.length || 1), 0);
-      const totalPages = state.books.reduce(
-        (sum, b) => sum + (b.parts || []).reduce((pSum, p) => pSum + Math.max(1, (p.chapters?.length || 1) * 3), 0),
+      const totalParts = state.books.reduce(
+        (sum, b) => sum + (b._loadedFromGitHub ? (b.parts?.length || 1) : (b.partsCount || 1)),
         0
       );
+      const totalPages = state.books.reduce((sum, b) => {
+        if (b._loadedFromGitHub) {
+          return sum + (b.parts || []).reduce((pSum, p) => pSum + Math.max(1, (p.chapters?.length || 1) * 3), 0);
+        }
+        return sum + Math.max(1, (b.chaptersCount || 1) * 3);
+      }, 0);
       const totalAudits = (state.auditStats?.duplicatesMerged || 0) + (state.auditStats?.emptyRemoved || 0) + (state.auditStats?.revisionsPushed || 0);
 
       document.getElementById('heroHeading').textContent = `Living Books by ${state.bots.length} Bots`;
@@ -2273,14 +1272,11 @@
 
       const qStatus = document.getElementById('queueStatus');
       if (state.questionQueue.length > 0) {
-        qStatus.textContent = `${state.questionQueue.length} question(s) queued — bots will research them next.`;
+        qStatus.textContent = `${state.questionQueue.length} question(s) queued — saved in Firebase for your upcoming bot runs.`;
       } else {
-        qStatus.textContent = state.trendWordQueue.length > 0
-          ? `${state.trendWordQueue.length} unique headline word(s) queued — Pulse & writers are publishing one book per term.`
-          : 'Question queue empty — Pulse & writers are researching Trending Topics and Wikipedia automatically.';
+        qStatus.textContent = 'Question queue empty — bots publish new books automatically every 6 hours via GitHub Actions.';
       }
 
-      // Render category filter chips & Random Read dropdown
       const categories = ['All', ...Array.from(new Set(state.books.map(b => b.category).filter(Boolean))).sort()];
       if (!categories.includes(currentCategory)) currentCategory = 'All';
       if (!categories.includes(randomReadCategory)) randomReadCategory = 'All';
@@ -2302,7 +1298,6 @@
         }">${escapeHtml(cat)}</button>`;
       }).join('');
 
-      // Apply category and search filters
       const q = searchQuery.trim().toLowerCase();
       const filteredBooks = state.books.filter(book => {
         if (currentCategory !== 'All' && book.category !== currentCategory) return false;
@@ -2331,12 +1326,14 @@
       const grid = document.getElementById('booksGrid');
       if (filteredBooks.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-[#6b645e] bg-white rounded-2xl border border-[#e4dfd5]">
-          ${state.books.length === 0 ? 'Starting a fresh research cycle...' : 'No books match your search or category.'}
+          ${state.books.length === 0 ? 'Loading books from GitHub...' : 'No books match your search or category.'}
         </div>`;
       } else {
         grid.innerHTML = booksToShow.map(book => {
-          const partsCount = book.parts?.length || 1;
-          const chaptersCount = (book.parts || []).reduce((a, p) => a + (p.chapters?.length || 0), 0);
+          const partsCount = book._loadedFromGitHub ? (book.parts?.length || 1) : (book.partsCount || 1);
+          const chaptersCount = book._loadedFromGitHub
+            ? (book.parts || []).reduce((a, p) => a + (p.chapters?.length || 0), 0)
+            : (book.chaptersCount || 0);
           const coverImg = book.coverImage || book.parts?.[0]?.chapters?.find(c => c.image)?.image || '';
           return `
             <button
@@ -2400,7 +1397,7 @@
       renderAll();
     }
 
-    function openBook(bookId, pushToHistory = true) {
+    async function openBook(bookId, pushToHistory = true) {
       if (pushToHistory) {
         if (randomHistory[randomHistoryIndex] !== bookId) {
           randomHistory = randomHistory.slice(0, randomHistoryIndex + 1);
@@ -2408,6 +1405,31 @@
           randomHistoryIndex = randomHistory.length - 1;
         }
       }
+
+      const idx = state.books.findIndex(b => String(b.id) === String(bookId));
+      const entry = idx >= 0 ? state.books[idx] : null;
+      if (entry && entry.file && !entry._loadedFromGitHub) {
+        if (loadedBookCache.has(entry.file)) {
+          state.books[idx] = loadedBookCache.get(entry.file);
+        } else {
+          showToast('Opening book...', 1200);
+          try {
+            const res = await fetch(`${GITHUB_BOOKS_PATH}/${entry.file}`);
+            if (res.ok) {
+              const raw = await res.json();
+              const full = normalizeBook(raw, entry);
+              full._loadedFromGitHub = true;
+              loadedBookCache.set(entry.file, full);
+              state.books[idx] = full;
+            } else {
+              showToast('Could not load book file.');
+            }
+          } catch (_err) {
+            showToast('Could not load book file.');
+          }
+        }
+      }
+
       currentBookId = bookId;
       currentPartIndex = 0;
       currentLang = 'en';
@@ -2464,25 +1486,38 @@
     }
 
     function renderReader() {
-      const book = state.books.find(b => b.id === currentBookId);
+      const book = state.books.find(b => String(b.id) === String(currentBookId));
       if (!book) return;
 
+      const parts = Array.isArray(book.parts) && book.parts.length > 0
+        ? book.parts
+        : [{ number: 1, chapters: Array.isArray(book.chapters) ? book.chapters : [] }];
+
       const partSelect = document.getElementById('partSelect');
-      partSelect.innerHTML = book.parts.map((p, i) =>
-        `<option value="${i}" ${i === currentPartIndex ? 'selected' : ''}>Part ${p.number}${i === book.parts.length - 1 ? ' (Latest)' : ''}</option>`
+      partSelect.innerHTML = parts.map((p, i) =>
+        `<option value="${i}" ${i === currentPartIndex ? 'selected' : ''}>Part ${p.number || i + 1}${i === parts.length - 1 ? ' (Latest)' : ''}</option>`
       ).join('');
 
-      const part = book.parts[currentPartIndex] || book.parts[0];
-      const cacheKey = `${book.id}_p${part.number}_${currentLang}`;
+      const part = parts[currentPartIndex] || parts[0];
+      const cacheKey = `${book.id}_p${part.number || 1}_${currentLang}`;
       const translated = currentLang !== 'en' ? translatedCache[cacheKey] : null;
 
       const displayTitle = translated?.title || book.title;
-      const displaySubtitle = translated?.subtitle || book.subtitle;
-      const displayChapters = translated?.chapters || part.chapters;
+      const displaySubtitle = translated?.subtitle || book.subtitle || book.summary || '';
+      const displayChapters = translated?.chapters || part.chapters || [];
 
       const indexHtml = displayChapters.map(ch =>
         `<li class="text-sm text-[#4a443f]">${escapeHtml(ch.heading)}</li>`
       ).join('');
+
+      const councilNotesHtml = Array.isArray(book.council) && book.council.length > 0
+        ? `<div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2">
+            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Bot Council Notes</h4>
+            <ul class="space-y-1.5 text-xs text-[#4a443f]">
+              ${book.council.map(n => `<li><strong>${escapeHtml(n.bot)}:</strong> ${escapeHtml(n.note)}</li>`).join('')}
+            </ul>
+          </div>`
+        : '';
 
       const chaptersHtml = displayChapters.map(ch => `
         <section class="space-y-3 pt-2">
@@ -2507,13 +1542,15 @@
           <h2 class="font-book font-bold text-2xl sm:text-4xl leading-tight">${escapeHtml(displayTitle)}</h2>
           <p class="font-book italic text-sm sm:text-base opacity-85">${escapeHtml(displaySubtitle)}</p>
           <div class="pt-3 mt-3 border-t border-white/15 flex flex-wrap gap-3 text-[11px] opacity-80">
-            <span>Part ${part.number} of ${book.parts.length}</span>
+            <span>Part ${part.number || 1} of ${parts.length}</span>
             <span>${displayChapters.length} chapter${displayChapters.length === 1 ? '' : 's'}</span>
           </div>
         </div>
 
+        ${councilNotesHtml}
+
         <div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2">
-          <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Index — Part ${part.number}</h4>
+          <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Index — Part ${part.number || 1}</h4>
           <ul class="list-none space-y-1">
             ${indexHtml}
           </ul>
@@ -2597,10 +1634,10 @@
         return;
       }
 
-      const book = state.books.find(b => b.id === currentBookId);
+      const book = state.books.find(b => String(b.id) === String(currentBookId));
       if (!book) return;
       const part = book.parts[currentPartIndex] || book.parts[0];
-      const cacheKey = `${book.id}_p${part.number}_${lang}`;
+      const cacheKey = `${book.id}_p${part.number || 1}_${lang}`;
 
       if (translatedCache[cacheKey]) {
         status.classList.add('hidden');
@@ -2608,15 +1645,15 @@
         return;
       }
 
-      status.textContent = `Translating Part ${part.number} into ${lang.toUpperCase()}...`;
+      status.textContent = `Translating Part ${part.number || 1} into ${lang.toUpperCase()}...`;
       status.classList.remove('hidden');
 
       const [tTitle, tSubtitle] = await Promise.all([
         translateText(book.title, lang),
-        translateText(book.subtitle, lang)
+        translateText(book.subtitle || book.summary || '', lang)
       ]);
       const tChapters = [];
-      for (let i = 0; i < part.chapters.length; i++) {
+      for (let i = 0; i < (part.chapters || []).length; i++) {
         const ch = part.chapters[i];
         status.textContent = `Translating chapter ${i + 1} of ${part.chapters.length} into ${lang.toUpperCase()}...`;
         const [h, body] = await Promise.all([
@@ -2643,7 +1680,7 @@
     }
 
     function exportBook(format) {
-      const book = state.books.find(b => b.id === currentBookId);
+      const book = state.books.find(b => String(b.id) === String(currentBookId));
       if (!book) return;
       const part = book.parts[currentPartIndex] || book.parts[0];
       const safeName = book.title.replace(/[^a-z0-9]+/gi, '_').toLowerCase();
@@ -2651,24 +1688,24 @@
       if (format === 'md') {
         const md = [
           `# ${book.title}`,
-          `*${book.subtitle}*`,
+          `*${book.subtitle || book.summary || ''}*`,
           '',
-          ...part.chapters.map(c => `## ${c.heading}\n\n${c.text}\n`),
+          ...(part.chapters || []).map(c => `## ${c.heading}\n\n${c.text}\n`),
           '---',
           'Sources:',
           ...(book.references || []).map(r => `- [${r.title}](${r.url})`)
         ].join('\n');
-        downloadFile(md, `${safeName}_part${part.number}.md`, 'text/markdown');
+        downloadFile(md, `${safeName}_part${part.number || 1}.md`, 'text/markdown');
       } else {
         const txt = [
           book.title,
-          book.subtitle,
+          book.subtitle || book.summary || '',
           '',
-          ...part.chapters.map(c => `${c.heading}\n\n${c.text}\n`),
+          ...(part.chapters || []).map(c => `${c.heading}\n\n${c.text}\n`),
           'Sources:',
           ...(book.references || []).map(r => `- ${r.title}: ${r.url}`)
         ].join('\n');
-        downloadFile(txt, `${safeName}_part${part.number}.txt`, 'text/plain');
+        downloadFile(txt, `${safeName}_part${part.number || 1}.txt`, 'text/plain');
       }
     }
 
@@ -2683,8 +1720,7 @@
         input.value = '';
         saveMeta();
         renderAll();
-        showToast('Question queued! Bots will research it shortly.');
-        runBotCycle();
+        showToast('Question queued! Saved for your upcoming bot runs.');
       });
 
       document.getElementById('randomCategorySelect').addEventListener('change', (e) => {
@@ -2763,21 +1799,9 @@
       bindEvents();
       renderAll();
       initFirebase();
+      loadBooksFromGitHub();
       refreshTrendingTopics();
       startTrendingLoop();
-
-      if (state.books.length === 0) {
-        runBotCycle();
-      }
-
-      setInterval(() => {
-        countdown -= 1;
-        if (countdown <= 0) {
-          countdown = CYCLE_SECONDS;
-          runBotCycle();
-        }
-        document.getElementById('cycleTimer').textContent = `Next cycle in ${countdown}s`;
-      }, 1000);
     });
   </script>
 </body>
