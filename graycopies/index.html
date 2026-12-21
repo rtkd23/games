@@ -277,9 +277,6 @@
             <p id="trendingStatus" class="text-[11px] text-[#6b645e]">Fetching live global &amp; India topics...</p>
           </div>
           <div class="flex items-center gap-1.5">
-            <button id="toggleTrendingAutoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] text-xs font-semibold hover:bg-[#e8e2d6]">
-              Pause
-            </button>
             <button id="refreshTrendingBtn" type="button" class="px-3 py-1.5 rounded-lg bg-white border border-[#ddd6c9] text-xs font-semibold hover:bg-[#efeae0]">
               Refresh
             </button>
@@ -305,7 +302,7 @@
         </div>
 
         <!-- Feed List -->
-        <div id="trendingList" class="p-4 space-y-2 overflow-y-auto flex-1"></div>
+        <div id="trendingList" class="p-4 space-y-3 overflow-y-auto flex-1"></div>
 
         <!-- Key-required sources note -->
         <div class="bg-[#f2eee5] border-t border-[#e4dfd5] px-4 py-2 text-[10px] text-[#6b645e]">
@@ -855,12 +852,108 @@
     let trendingRegion = 'All';
     let trendingType = 'All';
     let trendingSearch = '';
-    let trendingAutoEnabled = true;
     let trendingIsLoading = false;
     let trendingIntervalId = null;
+    const trendingMediaCache = new Map();
 
     function normalizeTopicKey(text) {
       return String(text || '').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    }
+
+    function stripHtmlText(html) {
+      return String(html || '').replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function createFallbackBanner(title, source, category) {
+      const safeTitle = String(title || 'Public Signal').slice(0, 42).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeMeta = `${category || 'Trending'} • ${source || 'Public Feed'}`.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="360" viewBox="0 0 800 360">
+        <rect width="800" height="360" fill="#ebe6dc"/>
+        <circle cx="715" cy="75" r="130" fill="#ded7c8" opacity="0.75"/>
+        <circle cx="90" cy="310" r="95" fill="#e2dccf" opacity="0.8"/>
+        <text x="48" y="138" font-family="sans-serif" font-size="18" font-weight="700" fill="#5a534d" letter-spacing="2">${safeMeta.toUpperCase()}</text>
+        <text x="48" y="198" font-family="Georgia, serif" font-size="30" font-weight="700" fill="#24211f">${safeTitle}</text>
+        <line x1="48" y1="234" x2="180" y2="234" stroke="#24211f" stroke-width="3"/>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    function formatTrendingDescription(item, wikiExtract) {
+      const baseIntro = `${item.title} is currently appearing as a ${String(item.region || 'global').toLowerCase()} signal in the ${String(item.type || 'public').toLowerCase()} stream from ${item.source}.`;
+      const rawDetail = stripHtmlText(item.rawDescription || '');
+      const cleanWiki = stripHtmlText(wikiExtract || '');
+      const combined = [baseIntro, rawDetail, cleanWiki].filter(Boolean).join(' ');
+      let words = combined.split(/\s+/).filter(Boolean);
+
+      const fallbackPadding = `This live public data entry is collected from open, keyless sources without private logins so readers can follow real-time shifts across society, science, media, environment, and public discourse. Pairing current feeds with concise reference context helps visitors understand why a topic is gaining attention and how it connects to wider geographic, cultural, and historical developments around the world.`.split(/\s+/);
+
+      let padIdx = 0;
+      while (words.length < 68 && padIdx < fallbackPadding.length) {
+        words.push(fallbackPadding[padIdx++]);
+      }
+
+      if (words.length > 98) {
+        words = words.slice(0, 95);
+        const trimmed = words.join(' ');
+        const lastPeriod = trimmed.lastIndexOf('.');
+        if (lastPeriod > trimmed.length * 0.65) {
+          return trimmed.slice(0, lastPeriod + 1);
+        }
+        return trimmed.replace(/[,;:\-]+$/, '') + '.';
+      }
+
+      return words.join(' ');
+    }
+
+    async function enrichTrendingItem(item) {
+      const cacheKey = normalizeTopicKey(item.title);
+      if (trendingMediaCache.has(cacheKey)) {
+        const cached = trendingMediaCache.get(cacheKey);
+        return {
+          ...item,
+          image: item.image || cached.image || createFallbackBanner(item.title, item.source, item.type),
+          description: cached.description
+        };
+      }
+
+      const cleanQuery = String(item.title || '')
+        .replace(/^#/, '')
+        .replace(/^M\s[\d.]+\s-\s\d+\skm\s[A-Z]+\sof\s/i, '')
+        .replace(/[^\w\s,-]/g, '')
+        .split(',')[0]
+        .trim();
+
+      let wikiExtract = '';
+      let wikiImage = '';
+
+      if (cleanQuery.length >= 2) {
+        try {
+          const searchUrl = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(cleanQuery)}&format=json&origin=*&srlimit=1`;
+          const searchRes = await fetchWithTimeout(searchUrl, 5000);
+          if (searchRes.ok) {
+            const searchData = await searchRes.json();
+            const pageTitle = searchData?.query?.search?.[0]?.title;
+            if (pageTitle) {
+              const summaryRes = await fetchWithTimeout(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(pageTitle)}`, 5000);
+              if (summaryRes.ok) {
+                const summaryData = await summaryRes.json();
+                wikiExtract = summaryData?.extract || '';
+                wikiImage = summaryData?.thumbnail?.source || summaryData?.originalimage?.source || '';
+              }
+            }
+          }
+        } catch (_e) {}
+      }
+
+      const finalImage = item.image || wikiImage || createFallbackBanner(item.title, item.source, item.type);
+      const finalDescription = formatTrendingDescription(item, wikiExtract);
+
+      trendingMediaCache.set(cacheKey, {
+        image: wikiImage || item.image || '',
+        description: finalDescription
+      });
+
+      return { ...item, image: finalImage, description: finalDescription };
     }
 
     function mergeTrendingItems(incoming) {
@@ -870,6 +963,11 @@
         if (!key || key.length < 2) continue;
         if (!seen.has(key)) {
           seen.set(key, item);
+        } else {
+          const existing = seen.get(key);
+          if (!existing.image && item.image) existing.image = item.image;
+          if (!existing.description && item.description) existing.description = item.description;
+          if (!existing.rawDescription && item.rawDescription) existing.rawDescription = item.rawDescription;
         }
       }
       trendingItems = Array.from(seen.values())
@@ -892,11 +990,17 @@
         if (r1.ok) {
           const data = await r1.json();
           if (data?.status === 'ok' && Array.isArray(data.items) && data.items.length) {
-            return data.items.map(it => ({
-              title: (it.title || '').trim(),
-              link: (it.link || feedUrl).trim(),
-              meta: (it.pubDate || '').trim()
-            })).filter(it => it.title);
+            return data.items.map(it => {
+              const descHtml = it.description || it.content || '';
+              const imgMatch = descHtml.match(/<img[^>]+src=["']([^"']+)["']/i);
+              return {
+                title: (it.title || '').trim(),
+                link: (it.link || feedUrl).trim(),
+                meta: (it.pubDate || '').trim(),
+                rawDescription: stripHtmlText(descHtml),
+                image: (it.thumbnail || it.enclosure?.link || (imgMatch ? imgMatch[1] : '') || '').trim()
+              };
+            }).filter(it => it.title);
           }
         }
       } catch (_e) {}
@@ -913,7 +1017,18 @@
             const link = (linkEl?.getAttribute('href') || linkEl?.textContent || feedUrl).trim();
             const traffic = n.getElementsByTagNameNS('*', 'approx_traffic')[0]?.textContent || '';
             const pub = (n.querySelector('pubDate, updated')?.textContent || '').trim();
-            return { title, link, meta: traffic ? `${traffic} searches` : pub };
+            const descText = n.querySelector('description, summary, content')?.textContent || '';
+            const mediaNode = n.getElementsByTagNameNS('*', 'content')[0] || n.getElementsByTagNameNS('*', 'thumbnail')[0] || n.querySelector('enclosure');
+            const picNode = n.getElementsByTagNameNS('*', 'picture')[0];
+            const imgMatch = descText.match(/<img[^>]+src=["']([^"']+)["']/i);
+            const image = (mediaNode?.getAttribute('url') || picNode?.textContent || (imgMatch ? imgMatch[1] : '') || '').trim();
+            return {
+              title,
+              link,
+              meta: traffic ? `${traffic} searches` : pub,
+              rawDescription: stripHtmlText(descText),
+              image
+            };
           }).filter(it => it.title);
         }
       } catch (_e) {}
@@ -932,6 +1047,8 @@
         type: 'Search',
         url: it.link,
         meta: it.meta || `${geo} trend`,
+        rawDescription: it.rawDescription || `${it.title} is seeing heightened search interest across ${regionLabel === 'India' ? 'India' : 'tracked global regions'} according to Google Trends.`,
+        image: it.image || '',
         ts: now - idx
       }));
     }
@@ -947,6 +1064,8 @@
         type: 'News',
         url: it.link,
         meta: it.meta,
+        rawDescription: it.rawDescription || '',
+        image: it.image || '',
         ts: now - idx
       }));
     }
@@ -965,6 +1084,8 @@
           type: 'Social',
           url: t.link || 'https://bsky.app',
           meta: t.category || 'Live trend',
+          rawDescription: `Active public conversation on Bluesky under the ${t.category || 'general'} category, reflecting real-time discussion and posts from users around the world.`,
+          image: '',
           ts: now - idx
         })).filter(it => it.title);
       } catch (_e) {
@@ -991,6 +1112,8 @@
               type: 'Social',
               url: t.url || `https://mastodon.social/tags/${encodeURIComponent(t.name)}`,
               meta: 'Trending hashtag',
+              rawDescription: `This hashtag is currently gaining momentum across public Mastodon timelines, bringing together federated community posts and commentary.`,
+              image: '',
               ts: now - idx
             });
           });
@@ -1007,6 +1130,8 @@
               type: 'Social',
               url: l.url || 'https://mastodon.social',
               meta: l.provider_name || 'Trending link',
+              rawDescription: stripHtmlText(l.description || ''),
+              image: l.image || '',
               ts: now - 10 - idx
             });
           });
@@ -1040,6 +1165,8 @@
               type: 'Public Data',
               url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
               meta: `${Number(a.views || 0).toLocaleString()} views`,
+              rawDescription: `Ranked among the most-read English Wikipedia articles globally with approximately ${Number(a.views || 0).toLocaleString()} recorded views in the latest daily public pageview report.`,
+              image: '',
               ts: now - idx
             });
           });
@@ -1057,6 +1184,8 @@
               type: 'Public Data',
               url: `https://en.wikipedia.org/wiki/${encodeURIComponent(a.article)}`,
               meta: `${Number(a.views_ceil || a.views || 0).toLocaleString()} views`,
+              rawDescription: `Ranked among the most-read Wikipedia articles in India with approximately ${Number(a.views_ceil || a.views || 0).toLocaleString()} recorded views in the latest daily public pageview report.`,
+              image: '',
               ts: now - idx
             });
           });
@@ -1080,6 +1209,8 @@
           type: 'News',
           url: a.url || 'https://www.gdeltproject.org',
           meta: a.domain || a.sourcecountry || 'GDELT',
+          rawDescription: `Indexed by the GDELT global news monitoring project from ${a.domain || a.sourcecountry || 'an open news source'}.`,
+          image: a.socialimage || '',
           ts: now - idx
         })).filter(it => it.title);
       } catch (_e) {
@@ -1093,29 +1224,26 @@
         if (!res.ok) return [];
         const data = await res.json();
         const now = Date.now();
-        return (data?.features || []).slice(0, 5).map((f, idx) => ({
-          id: `usgs_${f.id}`,
-          title: f.properties?.title || 'Earthquake event',
-          source: 'USGS',
-          region: 'Global',
-          type: 'Public Data',
-          url: f.properties?.url || 'https://earthquake.usgs.gov',
-          meta: f.properties?.mag ? `M${f.properties.mag}` : 'Seismic',
-          ts: f.properties?.time || (now - idx)
-        }));
+        return (data?.features || []).slice(0, 5).map((f, idx) => {
+          const coords = f.geometry?.coordinates || [];
+          const place = f.properties?.place || 'the reported region';
+          const mag = f.properties?.mag ? `magnitude ${f.properties.mag}` : 'moderate magnitude';
+          return {
+            id: `usgs_${f.id}`,
+            title: f.properties?.title || 'Earthquake event',
+            source: 'USGS',
+            region: 'Global',
+            type: 'Public Data',
+            url: f.properties?.url || 'https://earthquake.usgs.gov',
+            meta: f.properties?.mag ? `M${f.properties.mag}` : 'Seismic',
+            rawDescription: `This ${mag} seismic event was recorded by the U.S. Geological Survey near ${place} at an estimated depth of ${coords[2] ?? 'unknown'} km as part of continuous public earthquake monitoring.`,
+            image: '',
+            ts: f.properties?.time || (now - idx)
+          };
+        });
       } catch (_e) {
         return [];
       }
-    }
-
-    function addTrendingTopicToBooks(topicTitle) {
-      const clean = String(topicTitle || '').replace(/^#/, '').trim();
-      if (!clean) return;
-      state.questionQueue.push(clean);
-      saveState();
-      renderAll();
-      showToast(`Added "${clean}" to Books queue!`);
-      runBotCycle();
     }
 
     function setTrendingRegion(region) {
@@ -1159,7 +1287,7 @@
         if (trendingRegion !== 'All' && it.region !== trendingRegion) return false;
         if (trendingType !== 'All' && it.type !== trendingType) return false;
         if (q) {
-          const hay = `${it.title} ${it.source} ${it.region} ${it.type}`.toLowerCase();
+          const hay = `${it.title} ${it.description || ''} ${it.source} ${it.region} ${it.type}`.toLowerCase();
           if (!hay.includes(q)) return false;
         }
         return true;
@@ -1178,28 +1306,35 @@
       }
 
       listEl.innerHTML = filtered.map(it => {
-        const safeTitleAttr = escapeHtml(it.title).replace(/'/g, '&#39;');
+        const fallbackImg = createFallbackBanner(it.title, it.source, it.type);
+        const cardImg = it.image || fallbackImg;
+        const cardDesc = it.description || formatTrendingDescription(it, '');
         return `
-          <div class="bg-white border border-[#e4dfd5] rounded-xl p-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
-            <div class="min-w-0 space-y-1">
+          <article class="bg-white border border-[#e4dfd5] rounded-2xl overflow-hidden shadow-sm">
+            <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="block bg-[#ebe6dc]">
+              <img
+                src="${escapeHtml(cardImg)}"
+                alt="${escapeHtml(it.title)}"
+                loading="lazy"
+                class="w-full h-44 object-cover"
+                onerror="this.onerror=null;this.src='${fallbackImg}';"
+              />
+            </a>
+            <div class="p-4 space-y-2">
               <div class="flex flex-wrap items-center gap-1.5 text-[10px]">
                 <span class="px-2 py-0.5 rounded-full bg-[#f4f1ea] font-semibold text-[#453f3a]">${escapeHtml(it.region)}</span>
                 <span class="px-2 py-0.5 rounded-full bg-[#efeae0] font-medium text-[#544d47]">${escapeHtml(it.type)}</span>
                 <span class="font-semibold text-[#7a726b]">${escapeHtml(it.source)}</span>
                 ${it.meta ? `<span class="text-[#8a8179]">• ${escapeHtml(it.meta)}</span>` : ''}
               </div>
-              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="block text-sm font-medium text-[#24211f] hover:underline leading-snug break-words">
+              <a href="${escapeHtml(it.url)}" target="_blank" rel="noopener" class="block text-base font-semibold text-[#24211f] hover:underline leading-snug break-words">
                 ${escapeHtml(it.title)}
               </a>
+              <p class="text-xs text-[#4a443f] leading-relaxed">
+                ${escapeHtml(cardDesc)}
+              </p>
             </div>
-            <button
-              type="button"
-              onclick="addTrendingTopicToBooks('${safeTitleAttr}')"
-              class="px-3 py-1.5 rounded-lg bg-[#24211f] text-[#f7f5f0] text-[11px] font-semibold hover:bg-[#3a3532] transition shrink-0 self-start sm:self-center"
-            >
-              + Add to Books
-            </button>
-          </div>
+          </article>
         `;
       }).join('');
     }
@@ -1239,9 +1374,18 @@
           }
         }
         mergeTrendingItems(fresh);
+
+        // Enrich topics with Wikipedia thumbnails & 60–100 word descriptions
+        const enriched = await Promise.allSettled(
+          trendingItems.map(item => enrichTrendingItem(item))
+        );
+        trendingItems = enriched.map((res, idx) =>
+          res.status === 'fulfilled' ? res.value : trendingItems[idx]
+        );
+
         if (statusEl) {
           const stamp = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' });
-          statusEl.textContent = `${trendingAutoEnabled ? 'Live auto-refresh (45s)' : 'Paused'} • Updated ${stamp}`;
+          statusEl.textContent = `Updated ${stamp}`;
         }
       } catch (_e) {
         if (statusEl) statusEl.textContent = 'Some feeds unavailable — retrying automatically.';
@@ -1254,7 +1398,7 @@
     function startTrendingLoop() {
       if (trendingIntervalId) clearInterval(trendingIntervalId);
       trendingIntervalId = setInterval(() => {
-        if (trendingAutoEnabled) refreshTrendingTopics();
+        refreshTrendingTopics();
       }, TRENDING_REFRESH_MS);
     }
 
@@ -1872,14 +2016,6 @@
       });
       document.getElementById('refreshTrendingBtn').addEventListener('click', () => {
         refreshTrendingTopics();
-      });
-      document.getElementById('toggleTrendingAutoBtn').addEventListener('click', (e) => {
-        trendingAutoEnabled = !trendingAutoEnabled;
-        e.currentTarget.textContent = trendingAutoEnabled ? 'Pause' : 'Resume';
-        const statusEl = document.getElementById('trendingStatus');
-        if (statusEl) {
-          statusEl.textContent = trendingAutoEnabled ? 'Live auto-refresh (45s)' : 'Auto-refresh paused';
-        }
       });
       document.getElementById('trendingSearchInput').addEventListener('input', (e) => {
         trendingSearch = e.target.value;
