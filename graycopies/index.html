@@ -106,7 +106,7 @@
         </button>
       </form>
       <p id="queueStatus" class="text-xs text-[#6b645e]">
-        Question queue empty — bots are researching Wikipedia &amp; Open Library automatically.
+        Question queue empty — bots are researching Wikipedia &amp; open sources automatically.
       </p>
     </section>
 
@@ -148,8 +148,20 @@
       <a href="https://openlibrary.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Open Library</a>,
       <a href="https://openalex.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">OpenAlex</a>,
       <a href="https://gutendex.com" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Project Gutenberg</a>,
-      <a href="https://en.wikisource.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikisource</a> &amp;
-      <a href="https://archive.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Internet Archive</a>.
+      <a href="https://en.wikisource.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikisource</a>,
+      <a href="https://archive.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Internet Archive</a>,
+      <a href="https://www.crossref.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Crossref</a>,
+      <a href="https://europepmc.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Europe PMC</a>,
+      <a href="https://doaj.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">DOAJ</a>,
+      <a href="https://arxiv.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">arXiv</a>,
+      <a href="https://en.wikibooks.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikibooks</a>,
+      <a href="https://en.wikiquote.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Wikiquote</a>,
+      <a href="https://dictionaryapi.dev" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Free Dictionary</a>,
+      <a href="https://www.metmuseum.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">The Met Collection</a>,
+      <a href="https://www.loc.gov" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">Library of Congress</a>,
+      <a href="https://www.who.int/data/gho" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">WHO GHO</a> &amp;
+      <a href="https://data.worldbank.org" target="_blank" rel="noopener" class="underline font-medium text-[#24211f]">World Bank Open Data</a>.
+      Thank you to arXiv for use of its open access interoperability.
     </p>
     <p>Note: Books are autonomously compiled and may contain mistakes. Always verify with the credited source links.</p>
     <p>
@@ -319,6 +331,7 @@
     let visibleBooksCount = 20;
     let translatedCache = {};
     let isCycleRunning = false;
+    let worldBankCountriesCache = null;
 
     // === UI Helpers ===
     function showToast(msg) {
@@ -450,7 +463,7 @@
       state.council = state.council.slice(0, 40);
     }
 
-    // === Open-Source Research Helpers (Wikipedia + Open Library) ===
+    // === Open-Source Research Helpers ===
     async function searchWikipediaBestTitle(question) {
       try {
         const url = `https://en.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(question)}&srlimit=1&format=json&origin=*`;
@@ -591,6 +604,197 @@
       }
     }
 
+    async function fetchCrossrefRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://api.crossref.org/works?query.bibliographic=${encodeURIComponent(topic)}&rows=2`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.message?.items || []).slice(0, 2).map(item => ({
+          title: `Crossref: ${item.title?.[0] || topic}${item.issued?.['date-parts']?.[0]?.[0] ? ' (' + item.issued['date-parts'][0][0] + ')' : ''}`,
+          url: item.URL || (item.DOI ? `https://doi.org/${item.DOI}` : '')
+        })).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchEuropePmcRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://www.ebi.ac.uk/europepmc/webservices/rest/search?query=${encodeURIComponent(topic)}&format=json&pageSize=2&resultType=core`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.resultList?.result || []).slice(0, 2).map(item => ({
+          title: `Europe PMC: ${(item.title || topic).replace(/<[^>]+>/g, '')}${item.pubYear ? ' (' + item.pubYear + ')' : ''}`,
+          url: item.pmcid
+            ? `https://pmc.ncbi.nlm.nih.gov/articles/${item.pmcid}/`
+            : (item.doi ? `https://doi.org/${item.doi}` : '')
+        })).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchDoajRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://doaj.org/api/search/articles/${encodeURIComponent(topic)}?page=1&pageSize=2`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.results || []).slice(0, 2).map(item => {
+          const b = item.bibjson || {};
+          const link = b.link?.find(l => l.url)?.url || '';
+          return {
+            title: `DOAJ: ${b.title || topic}${b.year ? ' (' + b.year + ')' : ''}`,
+            url: link
+          };
+        }).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchArxivRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://export.arxiv.org/api/query?search_query=all:${encodeURIComponent(topic)}&start=0&max_results=2`);
+        if (!res.ok) return [];
+        const xmlText = await res.text();
+        const doc = new DOMParser().parseFromString(xmlText, 'application/xml');
+        return Array.from(doc.querySelectorAll('entry')).slice(0, 2).map(entry => ({
+          title: `arXiv: ${(entry.querySelector('title')?.textContent || topic).replace(/\s+/g, ' ').trim()}`,
+          url: (entry.querySelector('id')?.textContent || '').trim()
+        })).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWikibooksRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://en.wikibooks.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const hit = data?.query?.search?.[0];
+        if (!hit) return [];
+        return [{
+          title: `Wikibooks: ${hit.title}`,
+          url: `https://en.wikibooks.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWikiquoteRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://en.wikiquote.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(topic)}&srlimit=1&format=json&origin=*`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const hit = data?.query?.search?.[0];
+        if (!hit) return [];
+        return [{
+          title: `Wikiquote: ${hit.title}`,
+          url: `https://en.wikiquote.org/wiki/${encodeURIComponent(hit.title.replace(/\s+/g, '_'))}`
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchDictionaryRefs(topic) {
+      const word = String(topic || '').trim().split(/\s+/)[0];
+      if (!word || !/^[a-zA-Z-]+$/.test(word)) return [];
+      try {
+        const res = await fetchWithTimeout(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        const entry = data?.[0];
+        const url = entry?.sourceUrls?.[0];
+        if (!url) return [];
+        return [{
+          title: `Free Dictionary: ${entry.word || word}`,
+          url
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchMetMuseumData(topic) {
+      try {
+        const searchRes = await fetchWithTimeout(`https://collectionapi.metmuseum.org/public/collection/v1.1/search?hasImages=true&q=${encodeURIComponent(topic)}&limit=1`);
+        if (!searchRes.ok) return { refs: [], image: '' };
+        const searchData = await searchRes.json();
+        const objId = searchData?.objectIDs?.[0];
+        if (!objId) return { refs: [], image: '' };
+
+        const objRes = await fetchWithTimeout(`https://collectionapi.metmuseum.org/public/collection/v1/objects/${objId}`);
+        if (!objRes.ok) return { refs: [], image: '' };
+        const obj = await objRes.json();
+        const refs = obj?.objectURL
+          ? [{ title: `The Met: ${obj.title || topic}`, url: obj.objectURL }]
+          : [];
+        return {
+          refs,
+          image: obj.primaryImageSmall || obj.primaryImage || ''
+        };
+      } catch (_e) {
+        return { refs: [], image: '' };
+      }
+    }
+
+    // World Government & Intergovernmental Open APIs (Keyless JSON)
+    async function fetchLocRefs(topic) {
+      try {
+        const res = await fetchWithTimeout(`https://www.loc.gov/search/?q=${encodeURIComponent(topic)}&fo=json&c=2`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.results || []).slice(0, 2).map(item => ({
+          title: `Library of Congress: ${item.title || topic}`,
+          url: item.url || item.id || ''
+        })).filter(r => r.url);
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWhoGhoRefs(topic) {
+      const keyword = String(topic || '').trim().split(/\s+/)[0].replace(/'/g, "''");
+      if (!keyword || keyword.length < 4) return [];
+      try {
+        const filter = `contains(IndicatorName,'${keyword}')`;
+        const res = await fetchWithTimeout(`https://ghoapi.azureedge.net/api/Indicator?$filter=${encodeURIComponent(filter)}`);
+        if (!res.ok) return [];
+        const data = await res.json();
+        return (data?.value || []).slice(0, 2).map(item => ({
+          title: `WHO GHO: ${item.IndicatorName || item.IndicatorCode}`,
+          url: `https://www.who.int/data/gho/data/indicators/indicator-details/GHO/${encodeURIComponent(item.IndicatorCode)}`
+        }));
+      } catch (_e) {
+        return [];
+      }
+    }
+
+    async function fetchWorldBankRefs(topic) {
+      try {
+        if (!worldBankCountriesCache) {
+          const res = await fetchWithTimeout('https://api.worldbank.org/v2/country?format=json&per_page=300');
+          if (!res.ok) return [];
+          const data = await res.json();
+          worldBankCountriesCache = Array.isArray(data?.[1]) ? data[1] : [];
+        }
+        const t = String(topic || '').toLowerCase();
+        const match = worldBankCountriesCache.find(c =>
+          c.name && c.name.length > 3 && t.includes(c.name.toLowerCase()) && c.region?.value !== 'Aggregates'
+        );
+        if (!match) return [];
+        return [{
+          title: `World Bank: ${match.name} (${match.incomeLevel?.value || 'Country Data'})`,
+          url: `https://data.worldbank.org/country/${encodeURIComponent(match.id)}`
+        }];
+      } catch (_e) {
+        return [];
+      }
+    }
+
     // === Autonomous Bot Cycle ===
     async function runBotCycle() {
       if (isCycleRunning) return;
@@ -633,7 +837,7 @@
         state.council.unshift({
           bot: peerBot.name,
           time: stamp,
-          text: `To ${leadBot.name}: Cross-checked "${article.title}" (${category}) — pulling extra citations from Open Library, OpenAlex, Project Gutenberg, Wikisource & Internet Archive.`
+          text: `To ${leadBot.name}: Cross-checked "${article.title}" (${category}) across Open Library, OpenAlex, Project Gutenberg, Wikisource, Internet Archive, Crossref, Europe PMC, DOAJ, arXiv, Wikibooks, Wikiquote, The Met, Library of Congress, WHO GHO & World Bank.`
         });
         state.council.unshift({
           bot: leadBot.name,
@@ -644,20 +848,65 @@
         });
         state.council = state.council.slice(0, 40);
 
-        const [openLibRefs, openAlexRefs, gutenRefs, wsRefs, iaRefs] = await Promise.all([
+        const [
+          openLibRefs,
+          openAlexRefs,
+          gutenRefs,
+          wsRefs,
+          iaRefs,
+          crossrefRefs,
+          europePmcRefs,
+          doajRefs,
+          arxivRefs,
+          wikibooksRefs,
+          wikiquoteRefs,
+          dictRefs,
+          metData,
+          locRefs,
+          whoRefs,
+          wbRefs
+        ] = await Promise.all([
           fetchOpenLibraryRefs(article.title),
           fetchOpenAlexRefs(article.title),
           fetchGutendexRefs(article.title),
           fetchWikisourceRefs(article.title),
-          fetchInternetArchiveRefs(article.title)
+          fetchInternetArchiveRefs(article.title),
+          fetchCrossrefRefs(article.title),
+          fetchEuropePmcRefs(article.title),
+          fetchDoajRefs(article.title),
+          fetchArxivRefs(article.title),
+          fetchWikibooksRefs(article.title),
+          fetchWikiquoteRefs(article.title),
+          fetchDictionaryRefs(article.title),
+          fetchMetMuseumData(article.title),
+          fetchLocRefs(article.title),
+          fetchWhoGhoRefs(article.title),
+          fetchWorldBankRefs(article.title)
         ]);
+
+        // Use a public-domain Met artwork as cover fallback if Wikipedia has no image
+        if (!article.image && metData.image) {
+          article.image = metData.image;
+        }
+
         const refs = [
           { title: `Wikipedia: ${article.title}`, url: article.url },
           ...openLibRefs,
           ...openAlexRefs,
           ...gutenRefs,
           ...wsRefs,
-          ...iaRefs
+          ...iaRefs,
+          ...crossrefRefs,
+          ...europePmcRefs,
+          ...doajRefs,
+          ...arxivRefs,
+          ...wikibooksRefs,
+          ...wikiquoteRefs,
+          ...dictRefs,
+          ...metData.refs,
+          ...locRefs,
+          ...whoRefs,
+          ...wbRefs
         ];
 
         let targetBook = state.books.find(b => b.title.toLowerCase() === article.title.toLowerCase());
@@ -733,7 +982,6 @@
         if (allCh.length === 0) return false;
         const nonEmpty = allCh.filter(c => (c.text || '').trim().length > 40);
         if (nonEmpty.length === 0) return false;
-        // Drop old books where multiple chapters have the exact same text
         if (nonEmpty.length >= 2) {
           const uniqueTexts = new Set(nonEmpty.map(c => c.text.trim()));
           if (uniqueTexts.size === 1) return false;
@@ -760,7 +1008,7 @@
       if (state.questionQueue.length > 0) {
         qStatus.textContent = `${state.questionQueue.length} question(s) queued — bots will research them next.`;
       } else {
-        qStatus.textContent = 'Question queue empty — bots are researching Wikipedia & Open Library automatically.';
+        qStatus.textContent = 'Question queue empty — bots are researching Wikipedia & open sources automatically.';
       }
 
       // Render category filter chips
@@ -918,7 +1166,7 @@
           ${ch.image ? `
             <figure class="rounded-xl overflow-hidden border border-[#e4dfd5] bg-white">
               <img src="${escapeHtml(ch.image)}" alt="${escapeHtml(displayTitle)}" class="w-full max-h-80 object-cover" onerror="this.closest('figure').style.display='none'" />
-              <figcaption class="px-3 py-1.5 text-[11px] text-[#6b645e]">${escapeHtml(book.title)} (Wikimedia Commons)</figcaption>
+              <figcaption class="px-3 py-1.5 text-[11px] text-[#6b645e]">${escapeHtml(book.title)}</figcaption>
             </figure>
           ` : ''}
           <p class="font-book text-base sm:text-[17px] leading-relaxed text-[#2f2b27] whitespace-pre-line">${escapeHtml(ch.text)}</p>
@@ -964,7 +1212,6 @@
     // === Cross-Origin Translation (Google Translate GTX with MyMemory fallback) ===
     async function translateChunk(chunk, targetLang) {
       if (!chunk || !chunk.trim()) return chunk;
-      // Primary: Google Translate free client=gtx endpoint (fast, no 500-byte limit)
       try {
         const gUrl = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=en&tl=${encodeURIComponent(targetLang)}&dt=t&q=${encodeURIComponent(chunk)}`;
         const gRes = await fetchWithTimeout(gUrl, 7000);
@@ -977,7 +1224,6 @@
         }
       } catch (_e) {}
 
-      // Fallback: MyMemory API
       try {
         const mUrl = `https://api.mymemory.translated.net/get?q=${encodeURIComponent(chunk)}&langpair=en|${encodeURIComponent(targetLang)}`;
         const res = await fetchWithTimeout(mUrl, 7000);
@@ -996,7 +1242,6 @@
       const maxLen = 450;
       if (text.length <= maxLen) return translateChunk(text, targetLang);
 
-      // Split into sentence-sized chunks under MyMemory's 500-byte limit
       const parts = text.match(/[^.!?\n]+[.!?\n]*/g) || [text];
       const chunks = [];
       let buf = '';
