@@ -344,7 +344,7 @@
   </div>
 
   <!-- Toast Message Box (no alert()) -->
-  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden px-4 py-2 rounded-full bg-[#24211f] text-white text-xs font-medium shadow-lg no-print"></div>
+  <div id="toastBox" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-[60] hidden max-w-[90vw] text-center px-4 py-2 rounded-2xl bg-[#24211f] text-white text-xs font-medium shadow-lg no-print"></div>
 
   <!-- Firebase SDK (Compat for single-file reliability) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
@@ -361,8 +361,13 @@
       appId: "1:524473177367:web:8f71abb6f80456662c1352"
     };
 
-    const FIRESTORE_DOC = 'library_v4';
-    const STORAGE_KEY = 'graycopies_state_v4';
+    // Per-book Firestore collections (removes 1 MiB single-document ceiling)
+    const LEGACY_FIRESTORE_DOC = 'library_v4';
+    const META_COLLECTION = 'graycopies';
+    const META_DOC = 'meta_v5';
+    const BOOKS_COLLECTION = 'graycopies_books';
+    const STORAGE_KEY = 'graycopies_state_v5';
+    const LEGACY_STORAGE_KEY = 'graycopies_state_v4';
     const CYCLE_SECONDS = 18;
     const COVER_GRADIENTS = [
       'from-[#1e3c36] to-[#0f1f1c]',
@@ -455,10 +460,12 @@
         revisionsPushed: 0,
         trendingResearched: 0
       },
-      customCategories: []
+      customCategories: [],
+      migratedFromV4: false
     };
 
     let db = null;
+    let isMigrating = false;
     let countdown = CYCLE_SECONDS;
     let currentBookId = null;
     let currentPartIndex = 0;
@@ -477,13 +484,13 @@
     let randomHistoryIndex = -1;
 
     // === UI Helpers ===
-    function showToast(msg) {
+    function showToast(msg, duration = 2800) {
       const box = document.getElementById('toastBox');
       if (!box) return;
       box.textContent = msg;
       box.classList.remove('hidden');
       clearTimeout(box._t);
-      box._t = setTimeout(() => box.classList.add('hidden'), 2600);
+      box._t = setTimeout(() => box.classList.add('hidden'), duration);
     }
 
     function escapeHtml(str) {
@@ -511,16 +518,30 @@
       state.council = state.council.slice(0, 60);
     }
 
-    function setSyncStatus(isLive) {
+    function setSyncStatus(mode, detail = '') {
       const el = document.getElementById('syncStatus');
       if (!el) return;
-      if (isLive) {
+      if (mode === 'live' || mode === true) {
         el.className = 'inline-flex items-center gap-1 font-medium text-emerald-700';
         el.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span>Live • Synced';
+        el.title = 'Connected to Firestore (per-book documents)';
+      } else if (mode === 'error') {
+        el.className = 'inline-flex items-center gap-1 font-medium text-red-700';
+        el.innerHTML = `<span class="w-2 h-2 rounded-full bg-red-500"></span>Sync Error`;
+        el.title = detail || 'Firestore sync failed';
       } else {
         el.className = 'inline-flex items-center gap-1 font-medium text-amber-700';
         el.innerHTML = '<span class="w-2 h-2 rounded-full bg-amber-500"></span>Local Mode';
+        el.title = detail || 'Using local storage only';
       }
+    }
+
+    function handleFirestoreError(context, err) {
+      const code = err?.code ? ` (${err.code})` : '';
+      const message = err?.message || String(err || 'Unknown Firestore error');
+      console.error(`[graycopies Firestore Error] ${context}:`, err);
+      setSyncStatus('error', `${context}${code}: ${message}`);
+      showToast(`Save error in ${context}${code}: ${message.slice(0, 120)}`, 5500);
     }
 
     // Fetch wrapper with timeout so one slow open-source API never stalls the bot cycle
@@ -634,9 +655,9 @@
         }
       }
 
-      // Cap queue size so Firestore doc stays lightweight
-      if (state.trendWordQueue.length > 250) {
-        state.trendWordQueue = state.trendWordQueue.slice(0, 250);
+      // Cap queue size so metadata doc stays lightweight
+      if (state.trendWordQueue.length > 200) {
+        state.trendWordQueue = state.trendWordQueue.slice(0, 200);
       }
 
       if (added > 0) {
@@ -644,53 +665,205 @@
       }
     }
 
-    // === Storage & Firebase Sync ===
+    // === Storage & Per-Book Firebase Sync ===
+    function buildMetaPayload() {
+      return {
+        bots: state.bots || [],
+        questionQueue: (state.questionQueue || []).slice(0, 100),
+        trendWordQueue: (state.trendWordQueue || []).slice(0, 200),
+        council: (state.council || []).slice(0, 60),
+        usedTopics: (state.usedTopics || []).slice(-600),
+        auditStats: state.auditStats || {
+          duplicatesMerged: 0,
+          emptyRemoved: 0,
+          revisionsPushed: 0,
+          trendingResearched: 0
+        },
+        customCategories: (state.customCategories || []).slice(0, 50),
+        migratedFromV4: Boolean(state.migratedFromV4),
+        updatedAt: Date.now()
+      };
+    }
+
     function loadLocalState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
-          if (parsed && Array.isArray(parsed.books)) {
+          if (parsed && typeof parsed === 'object') {
             state = { ...state, ...parsed };
+            if (!Array.isArray(state.books)) state.books = [];
           }
         }
-      } catch (_e) {}
+      } catch (err) {
+        console.warn('[graycopies] Failed to load local state:', err);
+      }
       ensureCoreOpsBots();
     }
 
-    function saveState() {
+    function saveLocalState() {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (_e) {}
-      if (db) {
-        db.collection('graycopies').doc(FIRESTORE_DOC).set(state).catch(() => {});
+      } catch (err) {
+        console.warn('[graycopies] localStorage quota reached (books remain safe in Firestore):', err);
+      }
+    }
+
+    async function saveMeta() {
+      saveLocalState();
+      if (!db) return;
+      try {
+        await db.collection(META_COLLECTION).doc(META_DOC).set(buildMetaPayload(), { merge: true });
+      } catch (err) {
+        handleFirestoreError('metadata save', err);
+      }
+    }
+
+    async function saveBookToFirestore(book) {
+      saveLocalState();
+      if (!db || !book || !book.id) return;
+      try {
+        await db.collection(BOOKS_COLLECTION).doc(String(book.id)).set(book);
+        setSyncStatus('live');
+      } catch (err) {
+        handleFirestoreError(`book "${book.title || book.id}"`, err);
+      }
+    }
+
+    async function deleteBooksFromFirestore(bookIds) {
+      if (!db || !Array.isArray(bookIds) || bookIds.length === 0) return;
+      try {
+        for (let i = 0; i < bookIds.length; i += 400) {
+          const batch = db.batch();
+          const slice = bookIds.slice(i, i + 400);
+          for (const id of slice) {
+            batch.delete(db.collection(BOOKS_COLLECTION).doc(String(id)));
+          }
+          await batch.commit();
+        }
+      } catch (err) {
+        handleFirestoreError('book cleanup delete', err);
+      }
+    }
+
+    async function migrateLegacyBooksIfNeeded() {
+      if (!db || isMigrating) return;
+      isMigrating = true;
+      try {
+        const metaSnap = await db.collection(META_COLLECTION).doc(META_DOC).get();
+        if (metaSnap.exists && metaSnap.data()?.migratedFromV4) {
+          state.migratedFromV4 = true;
+          return;
+        }
+
+        const existingBooksSnap = await db.collection(BOOKS_COLLECTION).limit(1).get();
+        if (!existingBooksSnap.empty) {
+          state.migratedFromV4 = true;
+          await saveMeta();
+          return;
+        }
+
+        // Load legacy single-document library_v4
+        const legacySnap = await db.collection(META_COLLECTION).doc(LEGACY_FIRESTORE_DOC).get();
+        if (!legacySnap.exists) {
+          state.migratedFromV4 = true;
+          await saveMeta();
+          return;
+        }
+
+        const legacy = legacySnap.data() || {};
+        if (Array.isArray(legacy.bots) && legacy.bots.length) state.bots = legacy.bots;
+        if (Array.isArray(legacy.questionQueue)) state.questionQueue = legacy.questionQueue;
+        if (Array.isArray(legacy.trendWordQueue)) state.trendWordQueue = legacy.trendWordQueue;
+        if (Array.isArray(legacy.council)) state.council = legacy.council;
+        if (Array.isArray(legacy.usedTopics)) state.usedTopics = legacy.usedTopics;
+        if (legacy.auditStats) state.auditStats = legacy.auditStats;
+        if (Array.isArray(legacy.customCategories)) state.customCategories = legacy.customCategories;
+        if (Array.isArray(legacy.books)) state.books = legacy.books;
+
+        ensureCoreOpsBots();
+        runSentinelAudit(true);
+
+        const toMigrate = [...state.books];
+        if (toMigrate.length > 0) {
+          showToast(`Migrating ${toMigrate.length} books to per-book storage...`, 5000);
+          for (let i = 0; i < toMigrate.length; i += 350) {
+            const batch = db.batch();
+            const chunk = toMigrate.slice(i, i + 350);
+            for (const book of chunk) {
+              if (!book.id) book.id = `bk_${Date.now()}_${Math.floor(Math.random() * 10000)}`;
+              batch.set(db.collection(BOOKS_COLLECTION).doc(String(book.id)), book);
+            }
+            await batch.commit();
+          }
+          logCouncil('Sentinel', `Migrated ${toMigrate.length} book(s) from ${LEGACY_FIRESTORE_DOC} into individual Firestore documents.`);
+        }
+
+        state.migratedFromV4 = true;
+        await saveMeta();
+        renderAll();
+        showToast(`Migration complete — ${toMigrate.length} books synced individually!`, 4000);
+      } catch (err) {
+        handleFirestoreError('migration from library_v4', err);
+      } finally {
+        isMigrating = false;
       }
     }
 
     function initFirebase() {
       try {
-        if (!window.firebase) return;
+        if (!window.firebase) {
+          setSyncStatus('local', 'Firebase SDK failed to load');
+          return;
+        }
         firebase.initializeApp(FIREBASE_CONFIG);
         db = firebase.firestore();
-        db.collection('graycopies').doc(FIRESTORE_DOC).onSnapshot(
+
+        // 1) Listen to lightweight metadata doc
+        db.collection(META_COLLECTION).doc(META_DOC).onSnapshot(
           (snap) => {
-            setSyncStatus(true);
+            setSyncStatus('live');
             if (snap.exists) {
-              const data = snap.data();
-              if (data && Array.isArray(data.books)) {
-                state = { ...state, ...data };
-                ensureCoreOpsBots();
-                renderAll();
-                if (currentBookId) renderReader();
-              }
-            } else {
-              saveState();
+              const data = snap.data() || {};
+              if (Array.isArray(data.bots)) state.bots = data.bots;
+              if (Array.isArray(data.questionQueue)) state.questionQueue = data.questionQueue;
+              if (Array.isArray(data.trendWordQueue)) state.trendWordQueue = data.trendWordQueue;
+              if (Array.isArray(data.council)) state.council = data.council;
+              if (Array.isArray(data.usedTopics)) state.usedTopics = data.usedTopics;
+              if (data.auditStats) state.auditStats = data.auditStats;
+              if (Array.isArray(data.customCategories)) state.customCategories = data.customCategories;
+              if (typeof data.migratedFromV4 === 'boolean') state.migratedFromV4 = data.migratedFromV4;
+              ensureCoreOpsBots();
+              renderAll();
             }
           },
-          () => setSyncStatus(false)
+          (err) => handleFirestoreError('metadata listener', err)
         );
-      } catch (_e) {
-        setSyncStatus(false);
+
+        // 2) Listen to per-book collection (no composite index required — sorted client-side)
+        db.collection(BOOKS_COLLECTION).onSnapshot(
+          (snap) => {
+            setSyncStatus('live');
+            const remoteBooks = [];
+            snap.forEach((doc) => {
+              const d = doc.data();
+              if (d && typeof d === 'object') {
+                remoteBooks.push({ ...d, id: d.id || doc.id });
+              }
+            });
+            remoteBooks.sort((a, b) => (b.updatedAt || 0) - (a.updatedAt || 0));
+            state.books = remoteBooks;
+            saveLocalState();
+            renderAll();
+            if (currentBookId) renderReader();
+          },
+          (err) => handleFirestoreError('books listener', err)
+        );
+
+        // 3) Run one-time migration from library_v4 if needed
+        migrateLegacyBooksIfNeeded();
+      } catch (err) {
+        handleFirestoreError('Firebase init', err);
       }
     }
 
@@ -758,29 +931,53 @@
       }
     }
 
-    // === Sentinel Bot: Deduplicate & Remove Empty Books ===
+    // Detect old books that were published with a raw news headline as the title
+    function isHeadlineBook(book) {
+      if (!book) return false;
+      const sub = String(book.subtitle || '').trim();
+      const title = String(book.title || '').trim();
+      const wordCount = title.split(/\s+/).filter(Boolean).length;
+      if (/^trending via\b/i.test(sub)) return true;
+      if (/[‘’“”"'`:?!]/.test(title) && wordCount >= 6) return true;
+      if (wordCount >= 9) return true;
+      return false;
+    }
+
+    // === Sentinel Bot: Deduplicate & Remove Empty / Headline Books ===
     function runSentinelAudit(silent = false) {
       let mergedCount = 0;
       let removedCount = 0;
+      let headlineRemovedCount = 0;
+      const removedIds = [];
+      const updatedBooks = [];
       const byTitle = new Map();
       const cleanedBooks = [];
 
       for (const book of state.books) {
+        if (isHeadlineBook(book)) {
+          headlineRemovedCount++;
+          if (book.id) removedIds.push(book.id);
+          continue;
+        }
+
         const allCh = (book.parts || []).flatMap(p => p.chapters || []);
         const validCh = allCh.filter(c => (c.text || '').trim().length > 40);
         if (validCh.length === 0) {
           removedCount++;
+          if (book.id) removedIds.push(book.id);
           continue;
         }
         const uniqueTexts = new Set(validCh.map(c => c.text.trim()));
         if (validCh.length >= 2 && uniqueTexts.size === 1) {
           removedCount++;
+          if (book.id) removedIds.push(book.id);
           continue;
         }
 
         const key = normalizeTopicKey(book.title);
         if (!key) {
           removedCount++;
+          if (book.id) removedIds.push(book.id);
           continue;
         }
 
@@ -822,23 +1019,26 @@
             }
           }
           primary.contributors = Array.from(new Set([...(primary.contributors || []), ...(book.contributors || [])]));
+          primary.updatedAt = Date.now();
+          if (!updatedBooks.includes(primary)) updatedBooks.push(primary);
+          if (book.id) removedIds.push(book.id);
           mergedCount++;
         }
       }
 
-      if (mergedCount > 0 || removedCount > 0) {
+      if (mergedCount > 0 || removedCount > 0 || headlineRemovedCount > 0) {
         state.books = cleanedBooks;
         state.auditStats.duplicatesMerged = (state.auditStats.duplicatesMerged || 0) + mergedCount;
-        state.auditStats.emptyRemoved = (state.auditStats.emptyRemoved || 0) + removedCount;
+        state.auditStats.emptyRemoved = (state.auditStats.emptyRemoved || 0) + removedCount + headlineRemovedCount;
         if (!silent) {
           logCouncil(
             'Sentinel',
-            `Full shelf audit complete: merged ${mergedCount} duplicate volume(s) and pruned ${removedCount} empty/repeat book(s).`
+            `Full shelf audit complete: merged ${mergedCount} duplicate volume(s), pruned ${removedCount} empty/repeat book(s), and removed ${headlineRemovedCount} old headline book(s).`
           );
         }
-        return true;
+        return { changed: true, removedIds, updatedBooks };
       }
-      return false;
+      return { changed: false, removedIds: [], updatedBooks: [] };
     }
 
     // === Open-Source Research Helpers ===
@@ -1796,15 +1996,20 @@
 
     // === Autonomous Multi-Bot Cycle (Writers + Reviser + Auditor + Trend Scout + Recruiter) ===
     async function runBotCycle() {
-      if (isCycleRunning) return;
+      if (isCycleRunning || isMigrating) return;
       isCycleRunning = true;
       cycleCounter += 1;
 
       try {
         ensureCoreOpsBots();
 
-        // 1) Sentinel checks for duplicate or empty books before writing
-        runSentinelAudit(false);
+        // 1) Sentinel checks for duplicate, empty, or headline books before writing
+        const auditRes = runSentinelAudit(false);
+        if (auditRes.changed) {
+          if (auditRes.removedIds.length) await deleteBooksFromFirestore(auditRes.removedIds);
+          for (const b of auditRes.updatedBooks) await saveBookToFirestore(b);
+          await saveMeta();
+        }
 
         const writerBots = state.bots.filter(b => b.dept !== 'ops');
         const leadBot = writerBots[Math.floor(Math.random() * writerBots.length)] || state.bots[0];
@@ -1829,11 +2034,13 @@
 
         // Priority 2: Cortex Revision Bot pushes an existing book for deeper Part/Chapters
         if (!topicTitle && state.books.length >= 2 && cycleCounter % 3 === 0) {
-          const sortedBySize = [...state.books].sort((a, b) => {
-            const countA = (a.parts || []).reduce((s, p) => s + p.chapters.length, 0);
-            const countB = (b.parts || []).reduce((s, p) => s + p.chapters.length, 0);
-            return countA - countB;
-          });
+          const sortedBySize = state.books
+            .filter(b => !isHeadlineBook(b))
+            .sort((a, b) => {
+              const countA = (a.parts || []).reduce((s, p) => s + p.chapters.length, 0);
+              const countB = (b.parts || []).reduce((s, p) => s + p.chapters.length, 0);
+              return countA - countB;
+            });
           const reviseTarget = sortedBySize[0];
           if (reviseTarget) {
             fromRevision = true;
@@ -1950,6 +2157,7 @@
         ];
 
         let targetBook = state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(finalBookTitle));
+        let changedBook = null;
 
         if (!targetBook && !fromRevision) {
           const initialSections = article.sections.slice(0, 12).map((sec, idx) => ({
@@ -1981,6 +2189,7 @@
 
           if (newBook.parts[0].chapters.length > 0) {
             state.books.unshift(newBook);
+            changedBook = newBook;
             logCouncil(leadBot.name, `Published "${newBook.title}" (${category}) with ${newBook.parts.reduce((s, p) => s + p.chapters.length, 0)} chapter(s) across ${newBook.parts.length} Part(s).`);
           }
         } else {
@@ -2014,6 +2223,7 @@
 
             if (added > 0) {
               bookToExpand.contributors = Array.from(new Set([...(bookToExpand.contributors || []), leadBot.name, peerBot.name, 'Cortex']));
+              changedBook = bookToExpand;
               logCouncil('Cortex', `${leadBot.name} expanded "${bookToExpand.title}" with ${added} new chapter(s) (now ${bookToExpand.parts.length} Part(s)).`);
             }
           }
@@ -2021,11 +2231,17 @@
 
         if (!state.usedTopics.includes(finalBookTitle)) state.usedTopics.push(finalBookTitle);
 
-        runSentinelAudit(true);
-        saveState();
+        const postAudit = runSentinelAudit(true);
+        if (postAudit.removedIds.length) await deleteBooksFromFirestore(postAudit.removedIds);
+        for (const b of postAudit.updatedBooks) await saveBookToFirestore(b);
+        if (changedBook && !postAudit.removedIds.includes(changedBook.id)) {
+          await saveBookToFirestore(changedBook);
+        }
+        await saveMeta();
         renderAll();
-      } catch (_e) {
-        // Silent recovery on network hiccup
+      } catch (err) {
+        console.error('[graycopies] Bot cycle error:', err);
+        showToast(`Cycle error: ${err?.message || 'network issue'}`);
       } finally {
         isCycleRunning = false;
       }
@@ -2033,8 +2249,12 @@
 
     // === Rendering ===
     function renderAll() {
-      const changedByAudit = runSentinelAudit(true);
-      if (changedByAudit) saveState();
+      const auditRes = runSentinelAudit(true);
+      if (auditRes.changed) {
+        if (auditRes.removedIds.length) deleteBooksFromFirestore(auditRes.removedIds);
+        for (const b of auditRes.updatedBooks) saveBookToFirestore(b);
+        saveMeta();
+      }
 
       const totalParts = state.books.reduce((sum, b) => sum + (b.parts?.length || 1), 0);
       const totalPages = state.books.reduce(
@@ -2461,7 +2681,7 @@
         if (!q) return;
         state.questionQueue.push(q);
         input.value = '';
-        saveState();
+        saveMeta();
         renderAll();
         showToast('Question queued! Bots will research it shortly.');
         runBotCycle();
