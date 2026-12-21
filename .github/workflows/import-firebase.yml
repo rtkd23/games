@@ -1,0 +1,28 @@
+name: Import Old Firebase Books
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import-books:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Copy books from Firebase to GitHub
+        run: node import-firebase.js
+
+      - name: Save books to GitHub
+        run: |
+          git config user.name "graycopies-bot"
+          git config user.email "bot@peepalped.in"
+          git add graycopies/books/
+          git diff --cached --quiet || git commit -m "Imported old books from Firebase"
+          git push
