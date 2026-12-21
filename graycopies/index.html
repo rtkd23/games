@@ -127,6 +127,15 @@
       <!-- Category Filter Chips -->
       <div id="categoryFilters" class="flex flex-wrap gap-1.5"></div>
       <div id="booksGrid" class="grid grid-cols-2 md:grid-cols-3 gap-4 sm:gap-5"></div>
+      <div id="loadMoreWrap" class="hidden pt-2 text-center">
+        <button
+          id="loadMoreBtn"
+          type="button"
+          class="px-5 py-2.5 rounded-xl bg-white border border-[#ded8cc] text-xs font-semibold text-[#24211f] hover:bg-[#efeae0] transition"
+        >
+          Show more books
+        </button>
+      </div>
     </section>
   </main>
 
@@ -147,6 +156,23 @@
       Created by
       <a href="https://peepalped.in" target="_blank" rel="noopener" class="font-semibold text-[#24211f] underline">peepalped.in</a>
     </p>
+    <div class="pt-2">
+      <a
+        href="https://buymeachai.ezee.li/ritikdwivediii"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-white border border-[#ded8cc] text-xs font-semibold text-[#24211f] hover:bg-[#efeae0] transition"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="w-3.5 h-3.5 shrink-0" aria-hidden="true">
+          <path d="M6 8h12l-1.2 10a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z" />
+          <path d="M5 8h14" />
+          <path d="M9 3v2" />
+          <path d="M12 2v3" />
+          <path d="M15 3v2" />
+        </svg>
+        <span>Buy me a chai</span>
+      </a>
+    </div>
   </footer>
 
   <!-- Book Reader Modal -->
@@ -290,6 +316,7 @@
     let currentLang = 'en';
     let currentCategory = 'All';
     let searchQuery = '';
+    let visibleBooksCount = 20;
     let translatedCache = {};
     let isCycleRunning = false;
 
@@ -762,13 +789,26 @@
 
       document.getElementById('shelfCount').textContent = `${filteredBooks.length} volume${filteredBooks.length === 1 ? '' : 's'}`;
 
+      const booksToShow = filteredBooks.slice(0, visibleBooksCount);
+      const loadMoreWrap = document.getElementById('loadMoreWrap');
+      const loadMoreBtn = document.getElementById('loadMoreBtn');
+      if (loadMoreWrap && loadMoreBtn) {
+        if (filteredBooks.length > visibleBooksCount) {
+          const remaining = filteredBooks.length - visibleBooksCount;
+          loadMoreBtn.textContent = `Show more books (${remaining} more)`;
+          loadMoreWrap.classList.remove('hidden');
+        } else {
+          loadMoreWrap.classList.add('hidden');
+        }
+      }
+
       const grid = document.getElementById('booksGrid');
       if (filteredBooks.length === 0) {
         grid.innerHTML = `<div class="col-span-full text-center py-12 text-sm text-[#6b645e] bg-white rounded-2xl border border-[#e4dfd5]">
           ${state.books.length === 0 ? 'Starting a fresh research cycle...' : 'No books match your search or category.'}
         </div>`;
       } else {
-        grid.innerHTML = filteredBooks.map(book => {
+        grid.innerHTML = booksToShow.map(book => {
           const partsCount = book.parts?.length || 1;
           const chaptersCount = (book.parts || []).reduce((a, p) => a + (p.chapters?.length || 0), 0);
           const coverImg = book.coverImage || book.parts?.[0]?.chapters?.find(c => c.image)?.image || '';
@@ -830,6 +870,7 @@
     // === Reader ===
     function setCategory(cat) {
       currentCategory = cat;
+      visibleBooksCount = 20;
       renderAll();
     }
 
@@ -1113,6 +1154,11 @@
       });
       document.getElementById('searchInput').addEventListener('input', (e) => {
         searchQuery = e.target.value;
+        visibleBooksCount = 20;
+        renderAll();
+      });
+      document.getElementById('loadMoreBtn').addEventListener('click', () => {
+        visibleBooksCount += 20;
         renderAll();
       });
     }
@@ -1140,4 +1186,3 @@
   </script>
 </body>
 </html>
-```
