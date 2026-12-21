@@ -406,6 +406,35 @@
       'Archive Deduplication Monitor'
     ];
 
+    const TERM_STOP_WORDS = new Set([
+      'the', 'and', 'for', 'with', 'from', 'into', 'that', 'this', 'are', 'was', 'were',
+      'has', 'have', 'had', 'over', 'after', 'before', 'says', 'said', 'asked', 'asks',
+      'amid', 'new', 'out', 'off', 'all', 'not', 'but', 'you', 'your', 'our', 'his', 'her',
+      'its', 'their', 'they', 'who', 'what', 'when', 'where', 'why', 'how', 'can', 'could',
+      'will', 'would', 'shall', 'should', 'may', 'might', 'must', 'being', 'been', 'also',
+      'just', 'more', 'most', 'some', 'such', 'than', 'then', 'there', 'these', 'those',
+      'very', 'via', 'about', 'against', 'between', 'during', 'under', 'above', 'near',
+      'become', 'becomes', 'sparks', 'viral', 'clip', 'watch', 'video', 'report', 'reports',
+      'news', 'live', 'update', 'updates', 'breaking', 'here', 'gets', 'got', 'make', 'makes',
+      'made', 'take', 'takes', 'took', 'goes', 'went', 'back', 'down', 'into', 'only', 'wrong'
+    ]);
+
+    const TERM_ABBREVIATIONS = {
+      pm: 'Prime Minister',
+      cm: 'Chief Minister',
+      us: 'United States',
+      usa: 'United States',
+      uk: 'United Kingdom',
+      un: 'United Nations',
+      ai: 'Artificial Intelligence',
+      rbi: 'Reserve Bank of India',
+      sc: 'Supreme Court',
+      isro: 'ISRO',
+      nasa: 'NASA',
+      usgs: 'United States Geological Survey',
+      gdp: 'Gross Domestic Product'
+    };
+
     let state = {
       bots: [
         { name: 'Solis', role: 'Science Specialist', dept: 'writer' },
@@ -417,6 +446,7 @@
       ],
       books: [],
       questionQueue: [],
+      trendWordQueue: [],
       council: [],
       usedTopics: [],
       auditStats: {
@@ -506,6 +536,8 @@
 
     function ensureCoreOpsBots() {
       if (!Array.isArray(state.bots)) state.bots = [];
+      if (!Array.isArray(state.trendWordQueue)) state.trendWordQueue = [];
+      if (!Array.isArray(state.usedTopics)) state.usedTopics = [];
       if (!state.auditStats) {
         state.auditStats = { duplicatesMerged: 0, emptyRemoved: 0, revisionsPushed: 0, trendingResearched: 0 };
       }
@@ -516,6 +548,99 @@
           state.bots.push({ ...ops });
           logCouncil('Loom', `Recruited ${ops.name} as ${ops.role} to support autonomous library operations.`);
         }
+      }
+    }
+
+    // Extract individual searchable words & named phrases from a headline (never repeating already used words)
+    function extractHeadlineTerms(headline) {
+      const cleaned = String(headline || '')
+        .replace(/^#/, '')
+        .replace(/[‘’“”"'`.,:;!?()\[\]{}|/\\–—]+/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      if (!cleaned) return [];
+
+      const rawTokens = cleaned.split(' ').filter(Boolean);
+      const terms = [];
+
+      // 1) Detect consecutive capitalized proper-noun phrases (e.g., "Rahul Gandhi")
+      let i = 0;
+      while (i < rawTokens.length) {
+        const t = rawTokens[i];
+        const next = rawTokens[i + 1];
+        if (
+          /^[A-Z][a-z]+$/.test(t) &&
+          next &&
+          /^[A-Z][a-z]+$/.test(next) &&
+          !TERM_STOP_WORDS.has(t.toLowerCase()) &&
+          !TERM_STOP_WORDS.has(next.toLowerCase())
+        ) {
+          terms.push(`${t} ${next}`);
+          i += 2;
+          continue;
+        }
+        i += 1;
+      }
+
+      // 2) Extract each meaningful single word (expanding abbreviations like "pm" -> "Prime Minister")
+      for (const tok of rawTokens) {
+        if (/^\d+$/.test(tok)) continue;
+        const lower = tok.toLowerCase();
+        if (TERM_ABBREVIATIONS[lower]) {
+          terms.push(TERM_ABBREVIATIONS[lower]);
+          continue;
+        }
+        if (tok.length < 3) continue;
+        if (TERM_STOP_WORDS.has(lower)) continue;
+        terms.push(tok.charAt(0).toUpperCase() + tok.slice(1).toLowerCase());
+      }
+
+      // Deduplicate within the same headline while preserving order
+      const seen = new Set();
+      return terms.filter(term => {
+        const k = normalizeTopicKey(term);
+        if (!k || seen.has(k)) return false;
+        seen.add(k);
+        return true;
+      });
+    }
+
+    function refillTrendWordQueue() {
+      if (!Array.isArray(trendingItems) || trendingItems.length === 0) return;
+
+      const blockedKeys = new Set([
+        ...state.usedTopics.map(normalizeTopicKey),
+        ...state.books.map(b => normalizeTopicKey(b.title)),
+        ...state.trendWordQueue.map(entry => normalizeTopicKey(entry.term))
+      ]);
+
+      let added = 0;
+      for (const item of trendingItems) {
+        const terms = extractHeadlineTerms(item.title);
+        for (const term of terms) {
+          const key = normalizeTopicKey(term);
+          if (!key || blockedKeys.has(key)) continue;
+          state.trendWordQueue.push({
+            term,
+            sourceHeadline: item.title,
+            source: item.source,
+            region: item.region,
+            type: item.type,
+            url: item.url || ''
+          });
+          blockedKeys.add(key);
+          added += 1;
+        }
+      }
+
+      // Cap queue size so Firestore doc stays lightweight
+      if (state.trendWordQueue.length > 250) {
+        state.trendWordQueue = state.trendWordQueue.slice(0, 250);
+      }
+
+      if (added > 0) {
+        logCouncil('Pulse', `Extracted ${added} new unique word(s)/term(s) from Trending headlines for word-by-word book research.`);
       }
     }
 
@@ -587,14 +712,14 @@
       if (/computer|software|internet|robot|ai|openai|machine|tech|algorithm|chip/.test(t)) return 'Technology';
       if (/econom|market|trade|bank|money|tax|finance|gdp|currency|oil/.test(t)) return 'Economics';
       if (/law|court|legal|justice|treaty|statute|charity/.test(t)) return 'Law';
-      if (/politic|contract|state|govern|constitution|rights|election|parliament|war|iran|ukraine|trump/.test(t)) return 'Politics & World Affairs';
+      if (/politic|contract|state|govern|constitution|rights|election|parliament|war|iran|ukraine|trump|minister/.test(t)) return 'Politics & World Affairs';
       if (/psych|behavior|behaviour|mind|cognit|brain|memory|emotion/.test(t)) return 'Psychology & Behavior';
       if (/religion|myth|god|temple|scripture|ritual|buddhis|hindu|islam|christian/.test(t)) return 'Religion & Mythology';
       if (/philosoph|ethic|logic|metaphys|existential/.test(t)) return 'Philosophy';
       if (/history|empire|century|ancient|medieval|dynasty/.test(t)) return 'History';
       if (/physics|chem|quantum|biology|math|science|molecule|atom/.test(t)) return 'Science';
       if (/born|biography|person|leader|scientist|inventor|dies/.test(t)) return 'People';
-      if (/india|delhi|mumbai|indore|bollywood|pib/.test(t)) return 'India & Society';
+      if (/india|delhi|mumbai|indore|bollywood|pib|rajasthan/.test(t)) return 'India & Society';
 
       // Dynamic category creation by Loom if no rule fits
       const cleanedWords = String(desc || '').split(/\s+/).filter(w => w.length > 4 && /^[a-zA-Z]+$/.test(w));
@@ -668,7 +793,6 @@
           const existingHeadings = new Set(
             (primary.parts || []).flatMap(p => (p.chapters || []).map(c => normalizeTopicKey(c.heading.replace(/^\d+\.\s*/, ''))))
           );
-          let appended = 0;
           for (const ch of validCh) {
             const hKey = normalizeTopicKey(ch.heading.replace(/^\d+\.\s*/, ''));
             if (!existingHeadings.has(hKey)) {
@@ -687,7 +811,6 @@
                 heading: `${totalCh + 1}. ${ch.heading.replace(/^\d+\.\s*/, '')}`
               });
               existingHeadings.add(hKey);
-              appended++;
             }
           }
           // Merge unique references
@@ -1093,7 +1216,7 @@
         .replace(/^M\s[\d.]+\s-\s\d+\skm\s[A-Z]+\sof\s/i, '')
         .replace(/[^\w\s,'-]/g, ' ')
         .trim();
-      const words = cleaned.split(/\s+/).filter(w => w.length > 2 && !/^(the|and|for|with|from|into|that|this|are|was|has|have|over|after|says|amid|new|out)$/i.test(w));
+      const words = cleaned.split(/\s+/).filter(w => w.length > 2 && !TERM_STOP_WORDS.has(w.toLowerCase()));
       return words.slice(0, 4).join(' ') || cleaned;
     }
 
@@ -1615,6 +1738,7 @@
           }
         }
         mergeTrendingItems(fresh);
+        refillTrendWordQueue();
 
         const enriched = await Promise.allSettled(
           trendingItems.map(item => enrichTrendingItem(item))
@@ -1689,7 +1813,7 @@
         let fromQueue = false;
         let fromTrending = false;
         let fromRevision = false;
-        let trendingContext = null;
+        let trendingTermEntry = null;
         let queuedQuestion = '';
         let topicTitle = '';
 
@@ -1719,18 +1843,30 @@
           }
         }
 
-        // Priority 3: Pulse Trend Scout pushes unresearched Trending Topics to writers
-        if (!topicTitle && trendingItems.length > 0) {
-          const usedKeys = new Set(state.usedTopics.map(normalizeTopicKey));
-          const freshTrend = trendingItems.find(it => !usedKeys.has(normalizeTopicKey(it.title)));
-          if (freshTrend) {
+        // Priority 3: Pulse Trend Scout picks ONE unused WORD/TERM from Trending headlines
+        if (!topicTitle) {
+          if (state.trendWordQueue.length === 0) refillTrendWordQueue();
+          const usedKeys = new Set([
+            ...state.usedTopics.map(normalizeTopicKey),
+            ...state.books.map(b => normalizeTopicKey(b.title))
+          ]);
+
+          while (state.trendWordQueue.length > 0) {
+            const candidate = state.trendWordQueue.shift();
+            const key = normalizeTopicKey(candidate?.term);
+            if (!key || usedKeys.has(key)) continue;
+
+            trendingTermEntry = candidate;
             fromTrending = true;
-            trendingContext = freshTrend;
-            const searchHint = extractKeywordQuery(freshTrend.title);
-            const hit = await searchWikipediaBestResult(freshTrend.title) || await searchWikipediaBestResult(searchHint);
-            topicTitle = hit?.title || searchHint || freshTrend.title;
+            state.usedTopics.push(candidate.term);
+            const hit = await searchWikipediaBestResult(candidate.term);
+            topicTitle = hit?.title || candidate.term;
             state.auditStats.trendingResearched = (state.auditStats.trendingResearched || 0) + 1;
-            logCouncil('Pulse', `Flagged trending topic "${freshTrend.title}" (${freshTrend.source}) for ${leadBot.name} to research and publish.`);
+            logCouncil(
+              'Pulse',
+              `Picked term "${candidate.term}" from headline "${candidate.sourceHeadline}" (${candidate.source}) → researching "${topicTitle}" with ${leadBot.name}.`
+            );
+            break;
           }
         }
 
@@ -1747,10 +1883,9 @@
         const article = await fetchWikipediaArticle(topicTitle);
         if (!article) return;
 
-        const category = inferCategory(
-          fromTrending && trendingContext ? trendingContext.title : article.title,
-          `${article.description} ${trendingContext?.description || ''}`
-        );
+        // Always use the matched article title so title and content ALWAYS match
+        const finalBookTitle = article.title;
+        const category = inferCategory(finalBookTitle, article.description);
         maybeRecruitSpecialistBot(category);
 
         const [
@@ -1771,34 +1906,31 @@
           whoRefs,
           wbRefs
         ] = await Promise.all([
-          fetchOpenLibraryRefs(article.title),
-          fetchOpenAlexRefs(article.title),
-          fetchGutendexRefs(article.title),
-          fetchWikisourceRefs(article.title),
-          fetchInternetArchiveRefs(article.title),
-          fetchCrossrefRefs(article.title),
-          fetchEuropePmcRefs(article.title),
-          fetchDoajRefs(article.title),
-          fetchArxivRefs(article.title),
-          fetchWikibooksRefs(article.title),
-          fetchWikiquoteRefs(article.title),
-          fetchDictionaryRefs(article.title),
-          fetchMetMuseumData(article.title),
-          fetchLocRefs(article.title),
-          fetchWhoGhoRefs(article.title),
-          fetchWorldBankRefs(article.title)
+          fetchOpenLibraryRefs(finalBookTitle),
+          fetchOpenAlexRefs(finalBookTitle),
+          fetchGutendexRefs(finalBookTitle),
+          fetchWikisourceRefs(finalBookTitle),
+          fetchInternetArchiveRefs(finalBookTitle),
+          fetchCrossrefRefs(finalBookTitle),
+          fetchEuropePmcRefs(finalBookTitle),
+          fetchDoajRefs(finalBookTitle),
+          fetchArxivRefs(finalBookTitle),
+          fetchWikibooksRefs(finalBookTitle),
+          fetchWikiquoteRefs(finalBookTitle),
+          fetchDictionaryRefs(finalBookTitle),
+          fetchMetMuseumData(finalBookTitle),
+          fetchLocRefs(finalBookTitle),
+          fetchWhoGhoRefs(finalBookTitle),
+          fetchWorldBankRefs(finalBookTitle)
         ]);
 
-        if (!article.image && trendingContext?.image && !String(trendingContext.image).startsWith('data:image/svg')) {
-          article.image = trendingContext.image;
-        }
         if (!article.image && metData.image) {
           article.image = metData.image;
         }
 
         const refs = [
-          ...(trendingContext?.url ? [{ title: `${trendingContext.source}: ${trendingContext.title}`, url: trendingContext.url }] : []),
-          { title: `Wikipedia: ${article.title}`, url: article.url },
+          ...(trendingTermEntry?.url ? [{ title: `${trendingTermEntry.source}: ${trendingTermEntry.sourceHeadline}`, url: trendingTermEntry.url }] : []),
+          { title: `Wikipedia: ${finalBookTitle}`, url: article.url },
           ...openLibRefs,
           ...openAlexRefs,
           ...gutenRefs,
@@ -1817,33 +1949,23 @@
           ...wbRefs
         ];
 
-        const bookTitle = fromTrending && trendingContext ? trendingContext.title : article.title;
-        let targetBook = state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(bookTitle));
+        let targetBook = state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(finalBookTitle));
 
         if (!targetBook && !fromRevision) {
-          // Build bigger initial books (up to 12 chapters across Parts of 6)
-          const initialSections = [];
-          if (fromTrending && trendingContext?.description) {
-            initialSections.push({
-              heading: 'Live Report & Context',
-              text: `${trendingContext.description}\n\nSource stream: ${trendingContext.source} (${trendingContext.region} • ${trendingContext.type}).`,
-              image: article.image || ''
-            });
-          }
-          for (const sec of article.sections.slice(0, 12)) {
-            initialSections.push({
-              heading: sec.heading,
-              text: sec.text,
-              image: initialSections.length === 0 ? article.image : ''
-            });
-          }
+          const initialSections = article.sections.slice(0, 12).map((sec, idx) => ({
+            heading: sec.heading,
+            text: sec.text,
+            image: idx === 0 ? article.image : ''
+          }));
 
           const newBook = {
             id: `bk_${Date.now()}_${Math.floor(Math.random() * 1000)}`,
-            title: bookTitle,
+            title: finalBookTitle,
             subtitle: fromQueue
               ? queuedQuestion
-              : (fromTrending && trendingContext ? `Trending via ${trendingContext.source}` : (article.description || `An evolving inquiry into ${category}`)),
+              : (fromTrending && trendingTermEntry
+                ? (article.description || `Term "${trendingTermEntry.term}" from ${trendingTermEntry.source}`)
+                : (article.description || `An evolving inquiry into ${category}`)),
             category,
             gradient: COVER_GRADIENTS[state.books.length % COVER_GRADIENTS.length],
             coverImage: article.image || '',
@@ -1863,7 +1985,7 @@
           }
         } else {
           // Expand/revise existing book with fresh sections or related Wikipedia inquiry
-          const bookToExpand = targetBook || state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(article.title));
+          const bookToExpand = targetBook || state.books.find(b => normalizeTopicKey(b.title) === normalizeTopicKey(finalBookTitle));
           if (bookToExpand) {
             let added = 0;
             for (const sec of article.sections) {
@@ -1873,7 +1995,6 @@
               }
             }
 
-            // If all primary sections are already used, research a related angle
             if (added === 0) {
               const relatedHit = await searchWikipediaBestResult(`${bookToExpand.title} history impact`);
               const nextTitle = relatedHit?.altTitle || relatedHit?.title;
@@ -1898,10 +2019,7 @@
           }
         }
 
-        if (!state.usedTopics.includes(article.title)) state.usedTopics.push(article.title);
-        if (trendingContext?.title && !state.usedTopics.includes(trendingContext.title)) {
-          state.usedTopics.push(trendingContext.title);
-        }
+        if (!state.usedTopics.includes(finalBookTitle)) state.usedTopics.push(finalBookTitle);
 
         runSentinelAudit(true);
         saveState();
@@ -1937,7 +2055,9 @@
       if (state.questionQueue.length > 0) {
         qStatus.textContent = `${state.questionQueue.length} question(s) queued — bots will research them next.`;
       } else {
-        qStatus.textContent = 'Question queue empty — Pulse & writers are researching Trending Topics and Wikipedia automatically.';
+        qStatus.textContent = state.trendWordQueue.length > 0
+          ? `${state.trendWordQueue.length} unique headline word(s) queued — Pulse & writers are publishing one book per term.`
+          : 'Question queue empty — Pulse & writers are researching Trending Topics and Wikipedia automatically.';
       }
 
       // Render category filter chips & Random Read dropdown
