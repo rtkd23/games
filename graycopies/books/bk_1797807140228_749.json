@@ -1,0 +1,31 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/51/Zimmerbach.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Zimmerbach (Salza)",
+      "url": "https://en.wikipedia.org/wiki/Zimmerbach_(Salza)"
+    }
+  ],
+  "subtitle": "River in Germany",
+  "title": "Zimmerbach (Salza)",
+  "category": "Environment",
+  "id": "bk_1797807140228_749",
+  "updatedAt": 1797807140228,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Zimmerbach is a river of Thuringia, Germany. It flows for 3 kilometres (1.9 mi) before joining the Salza near Bad Langensalza.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/51/Zimmerbach.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Kora",
+    "Solis"
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]"
+}

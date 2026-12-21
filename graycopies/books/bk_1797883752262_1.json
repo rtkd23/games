@@ -1,0 +1,116 @@
+{
+  "category": "Topics",
+  "id": "bk_1797883752262_1",
+  "title": "Moto",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "subtitle": "Topics referred to by the same term",
+  "contributors": [
+    "Nadia",
+    "Solis",
+    "Pulse"
+  ],
+  "updatedAt": 1797883752263,
+  "coverImage": "https://images.metmuseum.org/CRDImages/as/web-large/DP122179.jpg",
+  "references": [
+    {
+      "url": "https://pib.gov.in/PressReleaseIframePage.aspx?PRID=2352435",
+      "title": "PIB India (HI): माननीय वाणिज्य एवं उद्योग मंत्री श्री पीयूष गोयल द्वारा राज्य सभा में 'व्यापार समझौतों' पर स्वतः संज्ञान (suo moto) वक्तव्य"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Moto",
+      "title": "Wikipedia: Moto"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL151936W",
+      "title": "Open Library: The Mouse and the Motorcycle — Beverly Cleary"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL4236833W",
+      "title": "Open Library: Elementos de derecho — Efraín Moto Salazar"
+    },
+    {
+      "title": "OpenAlex: Moto-mobilities: Geographies of the Motorcycle and Motorcyclists (2012)",
+      "url": "https://doi.org/10.1080/17450101.2012.659466"
+    },
+    {
+      "url": "https://doi.org/10.6013/jbrewsocjapan1988.85.196",
+      "title": "OpenAlex: The Number of Living Yeast Cells in Koontoka-moto (Hot-mashed Moto) and Kihaku-moto (Dilute mashed Moto) During Karashi (resting) (1990)"
+    },
+    {
+      "title": "Wikisource: Poems (Henley)/Andante con Moto",
+      "url": "https://en.wikisource.org/wiki/Poems_(Henley)%2FAndante_con_Moto"
+    },
+    {
+      "url": "https://archive.org/details/MSC3SomcorregocolegioestadualMorumbiLigia",
+      "title": "Internet Archive: Sons de um córrego próximo ao colégio estadual"
+    },
+    {
+      "title": "Crossref: Moto (2001)",
+      "url": "https://doi.org/10.1093/gmo/9781561592630.article.19223"
+    },
+    {
+      "title": "Crossref: asdfsdf (2026)",
+      "url": "https://doi.org/10.55277/rhj.zz1izg1u"
+    },
+    {
+      "title": "Europe PMC: Comparative Analysis of Neem (Azadirachta Indica A. Juss.) Oil Extraction Techniques and Their Impact on Oil Quality in Far North Cameroon (2026)",
+      "url": "https://doi.org/10.21203/rs.3.rs-11297574/v1"
+    },
+    {
+      "url": "https://doi.org/10.1007/s44211-026-00993-z",
+      "title": "Europe PMC: Electrochromic visualization of visible-light photocharging of iridium oxide via p-type plasmon-induced charge separation. (2026)"
+    },
+    {
+      "url": "https://www.mdpi.com/1424-8220/26/13/4172",
+      "title": "DOAJ: Depth-Sensitive Optical Sensing for Non-Invasive Measurement of Human Muscle Activity (2026)"
+    },
+    {
+      "url": "https://polipapers.upv.es/index.php/wrs/article/view/20238",
+      "title": "DOAJ: Potential, challenges and prospects of rabbit farming in urban and peri-urban areas of Dodoma city, Tanzania (2024)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/J2ME_Programming%2FAplix_JBlend",
+      "title": "Wikibooks: J2ME Programming/Aplix JBlend"
+    },
+    {
+      "title": "Wikiquote: Iwa Moto",
+      "url": "https://en.wikiquote.org/wiki/Iwa_Moto"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/36927",
+      "title": "The Met: Totsuka; Moto Machi Betsudo"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Moto Hospitality, a chain of motorway service stations in the United Kingdom\nMoto Gold Mines, an exploration and mining company acquired by Randgold Resources\nMoto (restaurant), a restaurant in Chicago known for its \"high-tech\" food\nMotorola Mobility, whose nickname was \"Moto\" during the feature-phone era before the rise of smartphones when the company was a division of Motorola\nMotorola Moto, a brand of smartphones and smartwatches manufactured by Motorola Mobility",
+          "image": "",
+          "heading": "1. Business"
+        },
+        {
+          "text": "Moto Hagio (born 1949), Japanese manga artist\nMoto Harada (born 1957), Japanese concert pianist and composer\nMoto (surname)",
+          "heading": "2. People",
+          "image": ""
+        },
+        {
+          "text": "Mr. Moto, a fictional Japanese secret agent\nM.O.T.O. (short for Masters of the Obvious), a Chicago band\nMoto, one of the first two tribes featured in Survivor: Fiji\nGirls on Top (album), a 2005 album by BoA, reissued under the title Moto\nMoto Moto, a supporting character from the Madagascar franchise",
+          "image": "",
+          "heading": "3. Entertainment"
+        },
+        {
+          "heading": "4. Sports",
+          "image": "",
+          "text": "Motocross, a form of off-road motorcycle racing consisting of races called motos\nMotoGP and its divisions Moto1, Moto2 and Moto3\nMoto Club de São Luís, a Brazilian football club\nMoto Esporte Clube, a Brazilian football club"
+        },
+        {
+          "text": "Moto, a genus of bugs in the tribe Harpactorini\nMoto (magazine), a Zimbabwean Catholic community newspaper\nShorthand for a small motorcycle or moped\nMoto, a Central American and Peruvian incarnation of the auto rickshaw",
+          "heading": "5. Other uses",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "subtitle": "2007 studio album by Burning Brides",
+  "updatedAt": 1797859548294,
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Hang_Love",
+      "title": "Wikipedia: Hang Love"
+    },
+    {
+      "title": "Open Library: Hangwoman — K. R. Meera",
+      "url": "https://openlibrary.org/works/OL25335767W"
+    },
+    {
+      "title": "Open Library: Hanging hill — Mo Hayder",
+      "url": "https://openlibrary.org/works/OL20942762W"
+    },
+    {
+      "title": "Wikisource: Al Que Quiere!/Love Song (2nd)",
+      "url": "https://en.wikisource.org/wiki/Al_Que_Quiere!%2FLove_Song_(2nd)"
+    },
+    {
+      "url": "https://archive.org/details/wvmnurusuo6xnnea6hzjd1jhrtjkedowudjlalst",
+      "title": "Internet Archive: #195 - Better Call Ezra"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/d/d3/BurningBridesHL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Hang Love",
+  "id": "bk_1797859548294_923",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Hang Love is the third album by the American hard rock band Burning Brides. It was released on June 19, 2007, independently by the band.\nAllMusic stated in its review of the album, \"On their third full-length album, 2007's HANG LOVE, Philadelphia heavies Burning Brides unveil another set of lumbering post-grunge rock.\"",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/d/d3/BurningBridesHL.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "category": "Music"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "bk_1797810244538_679",
+  "subtitle": "Italian politician",
+  "references": [
+    {
+      "title": "Wikipedia: Giorgio Vido",
+      "url": "https://en.wikipedia.org/wiki/Giorgio_Vido"
+    },
+    {
+      "title": "Wikisource: Notes upon Russia/Volume 1/Introduction",
+      "url": "https://en.wikisource.org/wiki/Notes_upon_Russia%2FVolume_1%2FIntroduction"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Giorgio_Vido_XII.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Giorgio Vido (born 1 April 1941 in Padua, died 8 December 2018) was an Italian politician. Elected to the Italian Chamber of Deputies for the Liga Veneta-Lega Nord, he left the party in 1994.\nIn 2000, he contributed to the foundation of the Fronte Marco Polo with Fabio Padovan. After a dismal result in the 2000 regional elections (1.2%), he managed to merge his party with the Veneti d'Europa. The new party was called Liga Fronte Veneto, and Giorgio Vido was national secretary from 2001 to 2003.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b3/Giorgio_Vido_XII.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797810244538,
+  "category": "Politics",
+  "title": "Giorgio Vido",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "contributors": [
+    "Dev",
+    "Solis"
+  ]
+}

@@ -1,0 +1,57 @@
+{
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "subtitle": "Subterranean river in London, United Kingdom",
+  "id": "bk_1797861323403_53",
+  "title": "River Neckinger",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/River_Neckinger",
+      "title": "Wikipedia: River Neckinger"
+    },
+    {
+      "title": "Internet Archive: Vibrations inside St Saviour's Bridge; contact microphones hear winds, tides and heavy steps, London Borough of Southwark, England, United Kingdom - Vibrations inside St Saviour's Bridge; a contact microphones hears wind, tides and heavy steps on a stormy day",
+      "url": "https://archive.org/details/aporee_72730_84911"
+    },
+    {
+      "url": "https://doi.org/10.1093/oed/5862837445",
+      "title": "Crossref: neckinger, n. (2023)"
+    },
+    {
+      "title": "Crossref: Neckinger (2017)",
+      "url": "https://doi.org/10.5040/9781474269728.1807"
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/river",
+      "title": "Free Dictionary: river"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/92/Stsavioursdock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Environment",
+  "updatedAt": 1797861323403,
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Stsavioursdock.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The River Neckinger is a reduced subterranean river that rises in Southwark and flows approximately 2.5 kilometres (1.6 miles) through south London to St Saviour's Dock where it enters the Thames. What remains of the river is enclosed and runs underground and most of its narrow catchment has been diverted into other combined and surface water sewers, flowing into the Southern Outfall Sewer and the Thames, respectively.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "The watercourse drained first the seasonally wet (and occasionally flooded) ground at St George's Fields, where the former building of the Bethlem Royal Hospital, now the Imperial War Museum, stands. Geraldine Mary Harmsworth Park, in western Southwark. Its course was east as follows: it took the line of Brook Drive then passed by the Elephant and Castle, then passed the site of Lock Hospital, Kent Street. This upper section was also known before that hospital's closure in the early 19th century as the Lock Stream. It then runs under Abbey Street and passed the grounds of (since ruined and underground) Bermondsey Abbey to the south, forming the channel north of what was the large Thames island of Bermond's ey (island). The channel is today resembled by Abbey Street. In the first millennium, the river merged into the Thames by hooking north at three points.  At least three tidally broadly flooded mouths existed, two of which were west of the former small island of Horsleydown and the third at the approximate site of St Saviour's Dock. The Neckinger's northern mouth (now a surface water point of discharge into a deep, excavated inlet) divides the much built-up former marshland at the",
+          "heading": "2. Course",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "3. History",
+          "text": "In the 17th century convicted pirates were hanged at the wharf where the Neckinger entered the Thames. The name of the river is believed to derive from the term \"devil's neckcloth\", a slang term for the hangman's noose. In London Past and Present, published in 1891, Henry B. Wheatley argued that there was 'much good evidence' that 'the 'Devil's Neckinger'... the ancient place of punishment and execution' was at the site of the 'Dead Tree public-house' on Jacob's Island. Writing in The Inns of Old Southwark And Their Associations, in 1888, authors William Rendle and Philip Norman note that a place called Devol's Neckenger appears on a map in 1740 and, in the same location, in 1813, the Dead Tree inn. \n\n\n\nHistorian Walter Besant says the Neckinger's early section, where it crosses what is now the New Kent Road, at Lock Bridge, was also known as Canute's Trench. In May, 1016, Danish Cnut the Great, who had invaded England, dug a trench through Southwark to allow his boats to avoid the heavily defended London Bridge. In 1173, a channel following a similar course was used to drain the Thames to allowing building work on London Bridge.\n\n\n\n\nDuring the Middle Ages, the local religious hous"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

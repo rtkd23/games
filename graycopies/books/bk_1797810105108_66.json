@@ -1,0 +1,45 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: Matt Hanson (politician)",
+      "url": "https://en.wikipedia.org/wiki/Matt_Hanson_(politician)"
+    },
+    {
+      "title": "Internet Archive: Why Young Conservatives Are Turning Anti-Mormon (Shocking Truth)",
+      "url": "https://archive.org/details/West_End_Collegiate-APO3568196765"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b9/IL_State_Rep._Matt_Hanson.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Politics",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "title": "Matt Hanson (politician)",
+  "subtitle": "American politician and engineer",
+  "id": "bk_1797810105108_66",
+  "updatedAt": 1797810105108,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Matt Hanson is an American railroad engineer and politician who has served as an Illinois State Representative for the 83rd District since 2023. A Democrat, Hanson defeated Republican Keith Wheeler in 2022. His district covers parts of St. Charles, Geneva, Batavia, North Aurora, Aurora, Montgomery, and Oswego.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/IL_State_Rep._Matt_Hanson.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Illinois House of Representatives",
+          "image": "",
+          "text": "In 2022, Hanson sought the Democratic nomination for state representative from the 83rd District which he won. He went on to defeat incumbent Republican Keith Wheeler with 53.7 percent of the vote. Hanson ran on a platform of protecting worker's rights, standing up for Illinois families, protecting a woman's right to choose and fighting gun violence. He was sworn in for his first term on January 11, 2023.\nIn the 103rd General Assembly, Hanson served on the Appropriations-General Service Committee; Cities & Villages Committee; Police & Fire Committee; and the Transportation: Regulations, Roads & Bridges Committee.\nHanson won the 2024 Democratic primary, after facing a challenger."
+        },
+        {
+          "heading": "3. Personal life",
+          "text": "He is an engineer for the BNSF Railway as well as an officer in the Smart-TD union.\nHe was previously elected to the Kane County Board from District 6 in 2018, but lost re-election to the seat in 2020 in the primary. He is also a former member of the Kane County Forest Preserve Commission. He currently serves on the Aurora Historic Preservation Commission and the Metra Citizens' Advisory Board in addition to his service in the House of Representatives.\nIn 2023, Hanson was arrested for driving under the influence of alcohol, after being found asleep in his vehicle in the parking lot of his apartment complex. His blood alcohol content was measured at 0.186%, On December 19, 2023, Hanson pleaded guilty, and was sentenced to 12 months of court supervision, 100 hours of community service, an evaluation, counseling, treatment, and a $3,555 fine.",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

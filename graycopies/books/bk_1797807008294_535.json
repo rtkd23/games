@@ -1,0 +1,52 @@
+{
+  "category": "Music",
+  "title": "Sentimental Me (album)",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "id": "bk_1797807008294_535",
+  "references": [
+    {
+      "title": "Wikipedia: Sentimental Me (album)",
+      "url": "https://en.wikipedia.org/wiki/Sentimental_Me_(album)"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL24200040W",
+      "title": "Open Library: Album géant d'autocollants — Collectif"
+    },
+    {
+      "title": "Open Library: Todo el amor en poemas — José Albi",
+      "url": "https://openlibrary.org/works/OL26172481W"
+    },
+    {
+      "title": "Wikisource: A happy half-century and other essays/The Album Amicorum",
+      "url": "https://en.wikisource.org/wiki/A_happy_half-century_and_other_essays%2FThe_Album_Amicorum"
+    },
+    {
+      "url": "https://archive.org/details/Prodabiertas",
+      "title": "Internet Archive: Sentimental Journey"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/3/3c/Sentimental_Me.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "2008 studio album by Marti Pellow",
+  "updatedAt": 1797807008294,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/3/3c/Sentimental_Me.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Sentimental Me is the fourth studio album by Wet Wet Wet frontman Marti Pellow. Released on 14 April 2008, the album was preceded by the single \"Take a Letter, Miss Jones\".\nThe album takes on a number of classic jazz standards, together with jazz pianist Jim Watson.  All instrumentation was arranged by Pellow, with a stronger focus on the tempo, enabling a move away from the big band feel usually associated with some of these tracks. The album includes one original composition, \"Chicago Rose\", written with frequent collaborators Chris Difford and James Hallawell."
+        },
+        {
+          "image": "",
+          "text": "Sentimental Me was not a commercial success. The album debuted and peaked at number 87 on the Scottish Albums Chart on 26 April 2008. The album debuted at number 4 on the UK's Jazz & Blues Albums Chart, appearing on that chart for five consecutive weeks.",
+          "heading": "2. Chart performance"
+        }
+      ]
+    }
+  ]
+}

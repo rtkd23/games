@@ -1,0 +1,49 @@
+{
+  "subtitle": "Protein-coding gene in the species Homo sapiens",
+  "id": "bk_1797809939456_286",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ideogram_human_chromosome_18.svg/500px-Ideogram_human_chromosome_18.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "text": "Laminin subunit alpha-3 is a protein that in humans is encoded by the LAMA3 gene."
+        },
+        {
+          "heading": "2. Function",
+          "image": "",
+          "text": "Laminins are basement membrane components thought to mediate the attachment, migration and organization of cells into tissues during embryonic development by interacting with other extracellular matrix components. The protein encoded by this gene is the alpha-3 chain of laminin 5, which is a complex glycoprotein composed of three subunits (alpha, beta, and gamma). Alternatively spliced transcript variants encoding different isoforms have been identified. \nLaminin 5 is thought to be involved in cell adhesion, signal transduction and differentiation of keratinocytes."
+        },
+        {
+          "image": "",
+          "heading": "3. Clinical significance",
+          "text": "Mutations in this gene have been identified as the cause of Herlitz type junctional epidermolysis bullosa.\nIt may be associated with Laryngoonychocutaneous syndrome."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Laminin%2C_alpha_3",
+      "title": "Wikipedia: Laminin, alpha 3"
+    },
+    {
+      "title": "Open Library: Interferon-mediated block in the cell cycle and alteration of integrin expression in an in vitro model of Sjögren's Syndrome — Patrick J. Daniels",
+      "url": "https://openlibrary.org/works/OL45523694W"
+    },
+    {
+      "url": "https://archive.org/details/tobacco_ptdb0000",
+      "title": "Internet Archive: LAMININ ALPHA 2-LIKE ANTIGENS IN CNS DENDRITIC SPINES"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/Ideogram_human_chromosome_18.svg/500px-Ideogram_human_chromosome_18.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "category": "Animals & Nature",
+  "title": "Laminin, alpha 3",
+  "contributors": [
+    "Arjun",
+    "Solis"
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "updatedAt": 1797809939456
+}

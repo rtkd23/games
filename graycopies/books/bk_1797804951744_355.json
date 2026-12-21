@@ -1,0 +1,62 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hari_Dhillon_at_the_2019_TIFF_premier_of_Bad_Education_01_%2848810354686%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Hari Dhillon (Punjabi: ਹਰੀ ਢਿੱਲੋਂ (Gurmukhi)) is an American television, film and stage actor, best known for playing Michael Spence in British television medical drama series Holby City. His name has also been spelled Hari Dillon and Harry Dillon."
+        },
+        {
+          "text": "Dhillon was born and raised in San Francisco, California. He spent nine months of his childhood in India. He took one acting class at UC Berkeley in his senior year at San Francisco State University. After graduation, he worked as a prison AIDS educator in California and Hawaii before setting up a theatre company in San Francisco with friends. In 1994, he attended drama school in the United Kingdom.",
+          "image": "",
+          "heading": "2. Early life and education"
+        },
+        {
+          "heading": "3. Career",
+          "image": "",
+          "text": "Dhillon originally appeared in Holby City in 2001 as recurring minor character Dr. Sunil Gupta, before returning in November 2007 as consultant Michael Spence. Dhillon took an 'extended break' from Holby City on December 17, 2013, after Michael was forced to leave his post by new CEO, Guy Self (John Michie).\nOn June 19, 2014, it was announced Dhillon would be returning to Holby City as Michael for a short stint in late 2014. During this time, Dhillon also starred alongside Amanda Mealing on Casualty.\nHis appearances in US TV shows include Medium, Charmed, Without a Trace, The Loop, and Law & Order: Special Victims Unit.\nHe also had minor, unnamed roles in the films Cradle 2 the Grave, Wit and Entrapment. He also starred in the Broadway debut of the Ayad Akhtar play, Disgraced."
+        },
+        {
+          "text": "Entrapment (1999)\nNew World Disorder (1999)\nWit (2001)\nCradle 2 the Grave (2003)\nBad Education (2019)\nDoom: Annihilation (2019)\nThe Beanie Bubble (2023)\nWe Strangers (2024)\nTrigger Warning (2024)\n\n\n\nMother Teresa Is Dead (2002), Royal Court Theatre, London\nDrifting Elegant (2004), Magic Theatre, San Francisco\nA Perfect Wedding (2004), Kirk Douglas Theatre, Los Angeles\nMorbidity and Mortality (2006), Magic Theatre, San Francisco\nCharles L. Mee's A Perfect Wedding, which was the inaugural production of the Kirk Douglas Theatre in Los Angeles\nOriginal production of Stephen Belber's Drifting Elegant at San Francisco's Magic Theatre, which was later developed into a feature film\nBroadway debut of the Ayad Akhtar play, Disgraced.",
+          "heading": "4. Filmography",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Hari_Dhillon",
+      "title": "Wikipedia: Hari Dhillon"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL19895204W",
+      "title": "Open Library: Plant breeding reviews — Jules Janick"
+    },
+    {
+      "url": "https://doi.org/10.59744/jumeha.v3i1.49",
+      "title": "OpenAlex: Sosialisasi Proses Pengolahan Limbah Cair Di Dhillon Medical Centre Deli Serdang (2023)"
+    },
+    {
+      "title": "OpenAlex: ‘The Home Beyond Home’: Dr. Balbinder S. Bhogal in conversation with Dr. Sunny Dhillon (2024)",
+      "url": "https://doi.org/10.62307/srj.v8i2.7"
+    },
+    {
+      "title": "Internet Archive: img016",
+      "url": "https://archive.org/details/img016_202109"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Hari_Dhillon_at_the_2019_TIFF_premier_of_Bad_Education_01_%2848810354686%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "category": "Film & Media",
+  "id": "bk_1797804951744_355",
+  "title": "Hari Dhillon",
+  "updatedAt": 1797804951744,
+  "subtitle": "American actor",
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ]
+}

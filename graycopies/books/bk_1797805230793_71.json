@@ -1,0 +1,81 @@
+{
+  "category": "Society",
+  "contributors": [
+    "Vega",
+    "Solis",
+    "Quill"
+  ],
+  "title": "Pencil",
+  "updatedAt": 1797805230793,
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "subtitle": "Pencil",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/08/Pencils_hb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Pencil",
+      "url": "https://en.wikipedia.org/wiki/Pencil"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL181333W",
+      "title": "Open Library: Fun With a Pencil — Andrew Loomis"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL108580W",
+      "title": "Open Library: Thinking with a pencil — Henning Nelms"
+    },
+    {
+      "url": "https://doi.org/10.1039/c6an00402d",
+      "title": "OpenAlex: Pencil it in: pencil drawn electrochemical sensing platforms (2016)"
+    },
+    {
+      "title": "OpenAlex: Lefschetz pencils on symplectic manifolds (1999)",
+      "url": "https://doi.org/10.4310/jdg/1214425535"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FPencil",
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Pencil"
+    },
+    {
+      "title": "Internet Archive: Pencil Woman Favorites",
+      "url": "https://archive.org/details/fav-pencil_woman"
+    }
+  ],
+  "id": "bk_1797805230793_71",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "A pencil ( ) is a writing or drawing implement with a solid pigment core in a protective casing that reduces the risk of core breakage and keeps it from marking the user's hand.\nPencils create marks by physical abrasion, leaving a trail of solid core material that adheres to a sheet of paper or other surface. They are distinct from pens, which dispense liquid or gel ink onto the marked surface.\nMost pencil cores are made of graphite powder mixed with a clay binder. Graphite pencils (traditionally known as \"lead pencils\") produce grey or black marks that are easily erased, but otherwise resistant to moisture, most solvents, ultraviolet radiation and natural aging. Other types of pencil cores, such as those of charcoal, are mainly used for drawing and sketching. Coloured pencils are sometimes used by teachers or editors to correct submitted texts, but are typically regarded as art supplies, especially those with cores made from wax-based binders that tend to smear when erasers are applied to them. Grease pencils have a softer, oily core that can leave marks on smooth surfaces such as glass or porcelain.\nThe most common pencil casing is thin wood, usually hexagonal in section, but sometimes cylindrical or triangular, permanently bonded to the core. Casings may be of other materials, such as plastic or paper. To use the pencil, the casing must be carved or peeled off to expose the working end of the core, which serves as a sharp point. Mechanical pencils have more elaborate casings which are not bonded to the core; instead, they support separate, mobile pigment cores that can be extended or retracted (usually through the casing's tip) as needed. These casings can be reloaded with new cores (usually graphite) as the previous ones are exhausted.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/Pencils_hb.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. History",
+          "image": "",
+          "text": "Pencil, from Old French pincel, from late Latin penicillus a \"little tail\" (see penis; pincellus) originally referred to an artist's fine brush of camel hair, also used for writing before modern lead or chalk pencils.\nThough the archetypal pencil was an artist's brush, the stylus, a thin metal stick used for scratching in papyrus or wax tablets, was used extensively by the Romans and for palm-leaf manuscripts.\n\n\n\nAs a technique for drawing, the closest predecessor to the pencil was silverpoint or leadpoint until, in 1565 (some sources say as early as 1500), a large deposit of graphite was discovered on the approach to Grey Knotts from the hamlet of Seathwaite in Borrowdale parish, Cumbria, England. This particular deposit of graphite was extremely pure and solid, and it could easily be sawn into sticks. It remains the only large-scale deposit of graphite ever found in this solid form. Chemistry was in its infancy, and the substance was thought to be a form of lead. Consequently, it was called plumbago (Latin for \"lead ore\"). Because the pencil core is still referred to as \"lead\", or \"a lead\", many people have the misconception that the graphite in the pencil is lead, and the black "
+        },
+        {
+          "text": "Graphite pencils are the most common type of pencil, and are encased in wood. They are made of a mixture of clay and graphite, and their darkness varies from light grey to black. Their composition allows for the smoothest strokes. Pentel has marketed synthetic resin bonded graphite for mechanical pencils since the introduction of its Hi Polymer lead in 1960, and it also sold wood cased graphite pencils such as the Japanese Black Polymer 999 (CB100), described by a retailer as using a carbon graphite \"resin core\".\n\n\n\nSolid graphite pencils are solid sticks of graphite and clay composite (as found in a 'graphite pencil'), about the diameter of a common pencil, which have no casing other than a wrapper or label. They are often called \"woodless\" pencils. They are used primarily for artistic purposes, as the lack of casing allows them to cover larger spaces more easily, create different effects, and provide greater economy, as the entire pencil is used. They are available in the same darkness range as wood-encased graphite pencils.\n\n\n\nLiquid graphite pencils are pencils that write like pens. The technology was first invented in 1955 by Scripto and Parker Pens. Scripto's liquid graphite ",
+          "image": "",
+          "heading": "3. Types"
+        },
+        {
+          "heading": "4. Health",
+          "image": "",
+          "text": "Residual graphite from a pencil stick is not poisonous, and graphite is harmless if consumed.\nAlthough lead has not been used for writing since antiquity, such as in Roman styli, lead poisoning from pencils was not uncommon. Until the middle of the 20th century, the paint used for the outer coating could contain high concentrations of lead, and this could be ingested when the pencil was sucked or chewed."
+        },
+        {
+          "image": "",
+          "text": "The lead of the pencil is a mix of finely ground graphite and clay powders. Before the two substances are mixed, they are separately cleaned of foreign matter and dried to form large square cakes. Once the cakes have fully dried, the graphite and the clay squares are mixed using water. The amount of clay content added to the graphite depends on the intended pencil hardness (lower proportions of clay makes the core softer), and the amount of time spent on grinding the mixture determines the quality of the lead. The mixture is then shaped into long spaghetti-like strings, straightened, dried, cut, and then tempered in a kiln. The resulting strings are dipped in oil or molten wax, which seeps into the material's tiny pores and enables the pencil's smooth writing. A juniper or incense-cedar plank with several long parallel grooves is cut to fashion a \"slat,\" and the graphite/clay strings are inserted into the grooves. Another grooved plank is glued on top, and the whole assembly is then cut into individual pencils, which are then varnished or painted. Many pencils feature an eraser on the top, and so the process is usually still considered incomplete at this point. Each pencil has a sh",
+          "heading": "5. Manufacture"
+        },
+        {
+          "text": "Graphite pencils are made of a mixture of clay and graphite, and their darkness varies from black to light grey. Adding more clay to the pencil makes it harder, leaving lighter marks. There is a wide range of grades available, mainly for artists who are interested in creating a full range of tones from light grey to black. Engineers prefer harder pencils, which allow for greater control in the shape of the lead.\nManufacturers distinguish their pencils by grading them, but there is no common standard. Two pencils of the same grade, but different manufacturers, will not necessarily make a mark of identical tone nor have the same hardness.\nMost manufacturers, and almost all in Europe, designate their pencils with the letters H (commonly interpreted as \"hardness\") to B (commonly \"blackness\"), as well as F (usually taken to mean \"fineness\", although F pencils are no finer or more easily sharpened than any other grade. Also referred to as \"firm\" by many manufacturers). The standard writing pencil is graded HB. This designation, in the form \"H. B.\", was in use at least as early as 1814. Softer or harder pencil grades were described by a sequence or successive Bs or Hs such as BB and BBB f",
+          "heading": "6. Grading and classification",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

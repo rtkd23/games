@@ -1,0 +1,49 @@
+{
+  "subtitle": "Building in Tokyo, Japan",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/IBM-Japan-Hakozaki-Facility.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "IBM Hakozaki Facility (ＩＢＭ箱崎ビル or 三井倉庫箱崎ビル) is IBM's largest building in Japan, in terms of the number of people working there. Located in Nihonbashi-Hakozaki-cho, Chuo-ku, Tokyo, it mainly houses IBM's marketing and market support departments, and – since October 2009 – headquarters, which moved from Roppongi, Tokyo. It was built for IBM in 1989.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "IBM Hakozaki Facility is located at 19-21 Nihonbashi-Hakozaki-cho, Chuo-ku, Tokyo, on the right bank of the Sumida River. It houses mainly IBM's marketing and systems engineering departments, and is IBM's largest facility in Japan, in terms of the number of people working there. Because of the seminars and demonstrations of the latest products and services frequently held there, it is also familiar to many users and potential users of IBM.\nIts main building was completed in 1989, designed by Takenaka Corporation, and is owned and leased by Mitsui-Soko, Mitsui Group's warehousing & distribution company. The building complex also houses cafeterias, restaurants, a post office, a bookstore, a gym and a tea ceremony house.",
+          "heading": "2. General description"
+        },
+        {
+          "image": "",
+          "heading": "3. Access",
+          "text": "The facility can be accessed from Suitengūmae Station on the Tokyo Metro Hanzomon Line, Ningyōchō Station on the Toei Asakusa Line, Tokyo City Air Terminal, and from the Toei Bus bus stop."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797827949971_586",
+  "category": "Architecture",
+  "references": [
+    {
+      "title": "Wikipedia: IBM Hakozaki Facility",
+      "url": "https://en.wikipedia.org/wiki/IBM_Hakozaki_Facility"
+    },
+    {
+      "title": "OpenAlex: Fourth International Symposium on Laser-Aided Plasma-Diagnostics (1990)",
+      "url": "https://doi.org/10.1080/18811248.1990.9731182"
+    },
+    {
+      "title": "OpenAlex: Intelligent building technology in Japan (1991)",
+      "url": "https://doi.org/10.6028/nist.ir.4546"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/6/6b/IBM-Japan-Hakozaki-Facility.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Kora",
+    "Solis"
+  ],
+  "updatedAt": 1797827949972,
+  "title": "IBM Hakozaki Facility",
+  "gradient": "from-[#1f3142] to-[#101924]"
+}

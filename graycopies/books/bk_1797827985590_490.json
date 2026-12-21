@@ -1,0 +1,75 @@
+{
+  "category": "Medicine & Health",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "The miasma theory (also called the miasmic theory) is an abandoned medical theory that held that diseases—such as cholera, chlamydia, or plague—were caused by a miasma (μίασμα, Ancient Greek for pollution), a noxious form of \"bad air\", also known as night air. The theory held that epidemics were caused by miasma, emanating from rotting organic matter, the breath of humans and animals, and other odors. The theory explained why epidemics tend to happen in places with high population density, such as cities, as well as in swampy or hot and humid climates; and it addressed correlations between contagious diseases and lacking hygiene, lack of fresh air, and contacting the sick.\nThough miasma theory is typically associated with the spread of contagious diseases, some academics in the early 19th century suggested that the theory extended to other conditions as well; e.g. one could become obese by inhaling the odor of food.\nThe miasma theory was advanced by Hippocrates in the fifth century BC and accepted from ancient times in Europe, the Middle East, and China. The theory was eventually abandoned after 1880 and replaced by the germ theory of disease: microscopic germs, such as microorganisms and viruses, caused specific diseases, and were not only spread via the air but also via fluids and touching other objects.\nMiasma theory motivated improvements in urban hygiene, such as the clean-up of waste and closing of sewers, thereby in fact reducing the spread of germs. It also encouraged the construction of well-ventilated hospital facilities, schools, and other buildings. Despite germ theory, bad air quality is still a health issue, whether it is caused by industrial pollution, exhaled air, or the airborne spread of germs.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Cholera-nlm_nlmuid-101393375-imgAA.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The word \"miasma\" comes from ancient Greek and though conceptually, no word in English has the same exact meaning, it can be loosely translated as stain or pollution. The idea later gave rise to the name malaria (literally \"bad air\" in Medieval Italian).",
+          "heading": "2. Etymology",
+          "image": ""
+        },
+        {
+          "text": "Miasma was considered to be a poisonous vapor or mist filled with particles from decomposed matter (miasmata) that caused illnesses. The miasmatic position was that diseases were the product of environmental factors such as contaminated water, foul air, and poor hygienic conditions. Such infection was not passed between individuals, but would affect individuals within the locale that gave rise to such vapors. It was identifiable by its foul smell. Initially miasmas were believed to be propagated through worms from ulcers within those affected by a plague.\n\n\n\nIn the fifth century BC, Hippocrates wrote about the effects of the environs over the human diseases:\n\nWhoever wishes to investigate medicine properly, should proceed thus: In the first place to consider the seasons of the year, and what effects each of them produces for they are not at all alike, but differ much from themselves in regard to their changes. Then the winds, the hot and the cold, especially such as are common to all countries, and then such as are peculiar to each locality. We must also consider the qualities of the waters, for as they differ from one another in taste and weight, so also do they differ much in the",
+          "heading": "3. Views worldwide",
+          "image": ""
+        },
+        {
+          "text": "Based on zymotic theory, people believed vapors called miasmata (singular: miasma) rose from the soil and spread diseases. Miasmata were believed to come from rotting vegetation and foul water—especially in swamps and urban ghettos.\nMany people, especially the weak or infirm, avoided breathing night air by going indoors and keeping windows and doors shut. In addition to ideas associated with zymotic theory, a general fear that cold or cool air spread disease also existed. The fear of night air gradually disappeared as understanding about disease increased, as well as with improvements in home heating and ventilation. Particularly important was the understanding that the agent spreading malaria was the mosquito (active at night) rather than miasmata.\n\n\n\nPrior to the late 19th century, \"night air\" was considered dangerous in most Western cultures. Throughout the 19th century, the medical community was divided on the explanation for disease proliferation. On one side were the contagionists, believing disease was passed through physical contact, while others believed disease was present in the air in the form of miasma, thus could proliferate without physical contact. Two members of th",
+          "image": "",
+          "heading": "4. Developments from 19th century onwards"
+        },
+        {
+          "heading": "5. Replacement by germ theory",
+          "text": "Although the connection between germ and disease was proposed quite early, the germ theory was not generally accepted until the late 1800s. The miasmatic theory was challenged by John Snow, suggesting that some means existed by which the disease was spread via a poison or morbid material (orig: materies morbi) in the water. He suggested this before and in response to a cholera epidemic on Broad Street in central London in 1854. Because of the miasmatic theory's predominance among Italian scientists, the discovery in the same year by Filippo Pacini of the bacillus that caused the disease was completely ignored. In 1876, Robert Koch proved that the bacterium Bacillus anthracis caused anthrax, which brought a definitive end to miasma theory.\n\n\n\n\nThe work of John Snow is notable for helping to make the connection between cholera and typhoid epidemics and contaminated water sources, which contributed to the eventual demise of miasma theory. During the cholera epidemic of 1854, Snow traced high mortality rates among the citizens of Soho to a water pump in Broad Street. Snow convinced the local government to remove the pump handle, which resulted in a marked decrease in cases of cholera i",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Cholera-nlm_nlmuid-101393375-imgAA.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Miasma theory",
+      "url": "https://en.wikipedia.org/wiki/Miasma_theory"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL8906969W",
+      "title": "Open Library: Plague Legends — Socrates Litsios"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL16585711W",
+      "title": "Open Library: Contagious metaphor — Peta Mitchell"
+    },
+    {
+      "url": "https://doi.org/10.1007/bf01434389",
+      "title": "OpenAlex: The “medical model,” miasma theory, and community mental health (1965)"
+    },
+    {
+      "url": "https://openalex.org/W2953577415",
+      "title": "OpenAlex: History of the Miasma Theory of Disease (2018)"
+    },
+    {
+      "title": "Wikisource: The Annotated The Tales of John Oliver Hobbes/The Sinner's Comedy/Chapter 11",
+      "url": "https://en.wikisource.org/wiki/The_Annotated_The_Tales_of_John_Oliver_Hobbes%2FThe_Sinner's_Comedy%2FChapter_11"
+    },
+    {
+      "title": "Internet Archive: what if everything we thought we knew about disease spread is wrong?",
+      "url": "https://archive.org/details/the-scientific-mistake-public-health-refuses-to-admit"
+    }
+  ],
+  "title": "Miasma theory",
+  "updatedAt": 1797827985590,
+  "subtitle": "Obsolete medical theory about the transmission of disease through bad air",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "id": "bk_1797827985590_490"
+}

@@ -1,0 +1,65 @@
+{
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "category": "People",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Grace Marie Reiter (born May 18, 2001) is an American comedian and actress. She first gained a following on TikTok in early 2019. Reiter is a cast member of American High's sketch comedy team, and recurs in the HBO series The Chair Company. In September 2026, she joined the cast of Saturday Night Live for its 52nd season.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Grace_Reiter.jpg/3840px-Grace_Reiter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "text": "Reiter was born in Madison, Wisconsin, the daughter of Valerie \"Val\" (née Cardinal) and Timothy \"Tim\" Reiter. She has a younger sister, Molly, who has appeared with her in some of her online videos. Reiter was raised in Chippewa Falls, moving there with her family in 2007, and graduating from Chippewa Falls High School in 2019. Reiter attributes her comedic voice to the YouTube and influencer culture of her generation.",
+          "image": "",
+          "heading": "2. Early life"
+        },
+        {
+          "image": "",
+          "heading": "3. Career",
+          "text": "While in high school, Reiter began posting on TikTok; she became popular on the platform in January 2019. By 2022, she had roughly 1.7 million TikTok followers, and by late 2023 her following had grown to over 2 million. In June 2021, Reiter performed a stand-up routine on The Drew Barrymore Show as part of the show's Bananamore's segment. In early 2022, Reiter debuted as one of the original cast members of the TikTok live sketch comedy show Stapleview; the cast included Jane Wickline, a future Saturday Night Live castmate of Reiter.\nIn late 2022, Reiter joined the core cast of actors to create daily short-form sketches under the banners American High Shorts and College Life. Reiter co-wrote the song \"Single in Fall\" with Matt Bowen for American High. In 2023, she made her film debut in First Time Female Director, a comedy film directed by Chelsea Peretti. In late 2024, Reiter launched her podcast That's Enough with Grace Reiter. That's Enough held a live podcast at Union Hall as part of the New York Comedy Festival in November 2025.  \nIn 2025, she appeared in a recurring role in HBO's The Chair Company. In November 2025, she directed and starred in a parody of The Hunger Games, ti"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797804662949,
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "subtitle": "American comedian and actress (born 2001)",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Grace_Reiter",
+      "title": "Wikipedia: Grace Reiter"
+    },
+    {
+      "title": "Open Library: Astroball — Ben Reiter",
+      "url": "https://openlibrary.org/works/OL19746474W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL4890136W",
+      "title": "Open Library: Grace in the New Testament — James Moffatt"
+    },
+    {
+      "title": "OpenAlex: Neuralgic Amyotrophy In Reiter'S Disease (1965)",
+      "url": "https://doi.org/10.1136/sti.41.1.62"
+    },
+    {
+      "url": "https://doi.org/10.25259/csdm_213_2024",
+      "title": "OpenAlex: Hans Conrad Julius Reiter (1881–1969): A forbidden eponym “Reiter’s syndrome” not to be forgotten (2025)"
+    },
+    {
+      "title": "Wikisource: Idalia/Volume 1/Chapter 7",
+      "url": "https://en.wikisource.org/wiki/Idalia%2FVolume_1%2FChapter_7"
+    },
+    {
+      "title": "Internet Archive: The Hunger Games (but better) - A Parody",
+      "url": "https://archive.org/details/youtube-G6ID6U4Xd7k"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Grace_Reiter.jpg/3840px-Grace_Reiter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "title": "Grace Reiter",
+  "id": "bk_1797804662949_352"
+}

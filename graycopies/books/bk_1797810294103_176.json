@@ -1,0 +1,52 @@
+{
+  "category": "Technology",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Aerobus is a self-propelled electrically powered bus-like vehicle riding on a suspended overhead cable. The cable arrangement, similar to a suspension bridge, allows for long spans of up to 600 metres between pylons. The Aerobus system was invented in the late 1960s by Gerhard Mueller of the GMD Mueller aerial lift company in Switzerland. The patents to Aerobus are currently owned by Aerobus International Ltd. of Houston, Texas, United States.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Aerobus2_small.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Installations",
+          "text": "1970 – First test track in Schmerikon (Switzerland)\n1975 – Test track sold and moved to Mont-Sainte-Anne (Canada) where it stayed in operation until 1992.\n1974 New test track in Dietlikon (Switzerland).\n1975 Temporary installation in Mannheim (Germany) with 8 cars and 2.2 million people transported in six months.\n1992 (not installed) - awarded Phase I planning study funding for Milwaukee County, (Wisconsin) Regional Medical Center.\n2000 (not installed)– Chinese city of Chongqing awards a contract to Aerobus for a 2.6 km system with three stations that crosses the Yangtze and Jialing rivers in the downtown area, with pylons up to 300 ft high.  This was project was apparently cancelled, as the rapidly growing city installed bigger, more costly transit modes instead.\n2007 (not installed)– Final approval for construction of a 4.2 km-long installation carried by eight pylons in Weihai (China).  The system would connect Liugong Island with the mainland city of Weihei, with a large observation-tower station in the center.  According to a company spokesman in early 2009 construction was underway on the $100 million Weihai line, with completion originally scheduled for 2011. However the pro",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "subtitle": "Cable suspension monorail",
+  "references": [
+    {
+      "title": "Wikipedia: Aerobus",
+      "url": "https://en.wikipedia.org/wiki/Aerobus"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL44736096W",
+      "title": "Open Library: En aérobus — Henry Cordonnier"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL13442956W",
+      "title": "Open Library: Services D'aérobus — France. Secrétariat général. Direction de la documentation."
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Aerial_Travel_for_Business_or_Pleasure",
+      "title": "Wikisource: Aerial Travel for Business or Pleasure"
+    },
+    {
+      "title": "Internet Archive: viva-aerobus-psvpaqcsm-t1",
+      "url": "https://archive.org/details/viva-aerobus-psvpaqcsm-t1"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/dd/Aerobus2_small.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Aerobus",
+  "id": "bk_1797810294103_176",
+  "updatedAt": 1797810294103
+}

@@ -1,0 +1,56 @@
+{
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "updatedAt": 1797805088466,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Thorvald_Aagaard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Thorvald Aagaard (8 June 1877 – 22 March 1937) was a Danish composer, organist and college teacher.\nHe was born in Rolsted, Faaborg-Midtfyn. He wrote the music to several continually popular songs, such as \"Spurven sidder stum bag kvist\" (The sparrow sits in silence behind a twig) and \"Jeg ser de bøgelyse øer\" (I see the light beech islands). Alongside such composers as Carl Nielsen, Oluf Ring and Thomas Laub, he is considered one of the innovators of Danish popular music.\nAagaard died in Ringe. In his memory, a statue was designed by Søren West and erected in Th. Aagaard Square, by the Valgmenighed (Voluntary Congregation) of Ryslinge where Aagaard served as organist for several years."
+        },
+        {
+          "text": "Ring, Frands Johann (1954). Thorvald Aagaard : Mennesket, Musikeren. Odense: Fyns Boghandels Forlag. OCLC 7341914 (in Danish)\nBalslev, Povl Chr. (2009). Thorvald Aagaard: komponist og musikformidler i den folkelige sangs tjeneste. Odense : Odense Bys Museer. OCLC 476182051 (in Danish)",
+          "heading": "2. Biographies",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Music",
+  "id": "bk_1797805088466_547",
+  "subtitle": "Danish composer, organist, and college teacher",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Thorvald_Aagaard.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Thorvald_Aagaard",
+      "title": "Wikipedia: Thorvald Aagaard"
+    },
+    {
+      "title": "Open Library: Thorvald Aagaard — Frands Johan Ring",
+      "url": "https://openlibrary.org/works/OL7330460W"
+    },
+    {
+      "title": "Open Library: Étude chimique des fruits du haronga Madagascariensis — Thorvald Bernhardt Aagaard",
+      "url": "https://openlibrary.org/works/OL42054231W"
+    },
+    {
+      "title": "OpenAlex: På sporet af den tabte revolution: Folkelig fællessang på retræte (2023)",
+      "url": "https://doi.org/10.7146/sang.vi.142290"
+    },
+    {
+      "title": "OpenAlex: Herregårdens Spisekammer (2015)",
+      "url": "https://openalex.org/W7215349769"
+    },
+    {
+      "title": "Internet Archive: UNGE VILJER",
+      "url": "https://archive.org/details/UngeViljer"
+    }
+  ],
+  "title": "Thorvald Aagaard"
+}

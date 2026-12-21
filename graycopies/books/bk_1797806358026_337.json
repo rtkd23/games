@@ -1,0 +1,57 @@
+{
+  "updatedAt": 1797806358026,
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/06/Alan_higgs_centre2_27s07.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: The Alan Higgs Centre",
+      "url": "https://en.wikipedia.org/wiki/The_Alan_Higgs_Centre"
+    },
+    {
+      "title": "OpenAlex: Spectral data for G-Higgs bundles (2013)",
+      "url": "https://doi.org/10.48550/arxiv.1301.1981"
+    },
+    {
+      "title": "OpenAlex: A Journey in to the World of Higg's Bosons (2024)",
+      "url": "https://doi.org/10.36948/ijfmr.2024.v06i03.22631"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Literary_Research_Guide%2FM",
+      "title": "Wikisource: Literary Research Guide/M"
+    },
+    {
+      "title": "Internet Archive: The Taxpayer Magazine 079 CTF",
+      "url": "https://archive.org/details/the-taxpayer-magazine-079-ctf"
+    }
+  ],
+  "title": "The Alan Higgs Centre",
+  "category": "Society",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "id": "bk_1797806358026_337",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Alan Higgs Centre is a leisure centre situated in about 80 acres (32 ha) grounds near to the River Sowe, on Allard Way in the south-east of Coventry, England.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Alan_higgs_centre2_27s07.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "heading": "2. History",
+          "text": "The building was funded by the Alan Higgs Charity. It was designed by RHWL architects, built by Galliford Try at a cost of about £8 million, and was opened in September 2004.\nThe judo and volleyball competitions of the 2007 UK School Games were held in The Alan Higgs Centre, being one of the venues for the games which were held in the Coventry from 23 to 26 August 2007. In August 2013, non-league football team Coventry United announced that The Alan Higgs Centre would be their new home ground. On 12 February 2019, a new dome opened. In February 2020 a new Olympic-sized swimming pool at the Alan Higgs Centre opened, replacing the one at the defunct Coventry Sports & Leisure Centre. The new pool facilities include a hot tub, a sauna, and seating for 500 people."
+        },
+        {
+          "heading": "3. Facilities",
+          "image": "",
+          "text": "The Coventry City Football Club's Academy is based at The Alan Higgs Centre. There are four outdoor grass football pitches, a synthetic indoor pitch, and a synthetic floodlit outdoor pitch. It is also a venue for county netball games, and there is a skateboard area."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Leisure centre in Coventry, England"
+}

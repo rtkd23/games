@@ -1,0 +1,49 @@
+{
+  "updatedAt": 1797805959442,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Tadeusz_Szpotanski_%2898548576%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Tadeusz Szpotański (Polish: [taˈdɛ.uʂ ʂpɔˈtaɲ.ski]; 18 December 1883 – 27 February 1944) was a Polish politician and schoolteacher. He was a deputy mayor of the city of Warsaw, Poland from July 1927 to 7 September 1934. From 8 February to 15 February 1934, Szpotański served as the acting mayor of Warsaw. From 1919 to 1934, he was a member of the Warsaw City Council. From 1939 to 1941, Szpotański fought in the Union of Armed Struggle, an armed resistance group active in Poland under German occupation, during the Second World War. He operated under the cryptonym Tomasz Sawicki (Polish: [ˈtɔ.maʂ saˈvit͡s.ki]). Szpotański belonged to the Polish Socialist Party, the Revolutionary Faction of the Polish Socialist Party, and the Former Revolutionary Faction of the Polish Socialist Party.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Biography",
+          "image": "",
+          "text": "Tadeusz Szpotański was born on 18 December 1883 in the village of Suchcice, then located in the Piotrków Governorate in the Kingdom of Poland, a part of the Russian Empire, and now located within the Łódź Voivodeship, Poland. He was a son of Maria Szpotańska (née Podczaska) and Teofil Szpotański. His father was an insurgent in the January Uprising. Szpotański was also a brother of writer and diplomant Stanisław Szpotański.\nSzpotański worked as a schoolteacher. He published numerous articles and research papiers, regarding politics, society, and local government. In 1923, Szpotański was one of the co-founders of the Workers' University Society. In 1904, Szpotański joined the Polish Socialist Party. In 1906, following a split, Szpotański joined the Revolutionary Faction of the Polish Socialist Party, until the re-mering of the party in 1909. In 1928, following another slip, he joined into the Former Revolutionary Faction of the Polish Socialist Party. Szpotański was a member of the Warsaw Central National Committee from February 1916 to May 1917, and the Democratic Parties' Liaison Commission from June 1917 to November 1918, two cross-party left-wing political organisations active in"
+        },
+        {
+          "image": "",
+          "heading": "3. Published works",
+          "text": "Michał Czaykowski w Turcyi (1911)\nLa vérité sur les légions polonaises (1915)\nPrawda o legionach polskich (1915; SSZNDP)\nW imię niepodległości (1915)\nDzieje polityczne Polski w krótkiem streszczeniu (1922; F. Hoesick)\nGruzja (1924; Workers' University Society)\nKraj w którym żyjemy (1924; Workers' University Society)\nWewnętrzne czynniki rozwoju Polski (1925; Workers' University Society)"
+        }
+      ]
+    }
+  ],
+  "category": "Politics",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "id": "bk_1797805959441_973",
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "subtitle": "Polish politician and schoolteacher (1883–1944)",
+  "title": "Tadeusz Szpotański",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/76/Tadeusz_Szpotanski_%2898548576%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Tadeusz Szpotański",
+      "url": "https://en.wikipedia.org/wiki/Tadeusz_Szpota%C5%84ski"
+    },
+    {
+      "url": "https://openalex.org/W2980603390",
+      "title": "OpenAlex: Inż. Kazimierz Tadeusz Szpotański (1887-1966) (2014)"
+    },
+    {
+      "url": "https://openalex.org/W1533214272",
+      "title": "OpenAlex: Kazimierz Tadeusz Szpotański (1887 – 1966) pionier polskiego przemysłu aparatów elektrycznych, „Polski Siemens”, współtwórca SEP (2013)"
+    }
+  ]
+}

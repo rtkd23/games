@@ -1,0 +1,44 @@
+{
+  "id": "bk_1797806339473_398",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Milo Martin \"Mike\" Brisco (November 7, 1912 – March 28, 2000) was an American oilman who served as the 10th president of Standard Oil of New Jersey (now ExxonMobil). Brisco's career began in 1935 and for the next 30 years he worked for several of Standard's affiliate companies in South America. In 1966 he was elected a director of Standard, and in 1967 was appointed a vice-president. On October 1, 1969, Brisco was appointed president of Standard and held the position until his retirement on October 31, 1972.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/8/89/Milo_M._Brisco.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "Milo Martin Brisco was born in Maud, Oklahoma, on November 7, 1912, to John Marion Brisco (1879–1919) and Mattie Moss. Milo grew up in Seminole, Oklahoma, and was present during the town's oil boom that began in 1926. After high school he studied at the University of Oklahoma from 1930 to 1934, though it is unclear whether he graduated. In 1935, Brisco joined the Tropical Oil Company and remained with the company until 1946. From 1946 to 1948 he worked for the Andian National Corporation. In 1948 he joined in the International Petroleum Company, where he would remain through 1966. From 1955 to 1957 he served as the president of the Andian National Corporation and Esso Colombiana. In 1957 he was elected a director of International Petroleum, and later that year appointed an executive vice-president. At this time, he returned from South America to the United States and was based in Coral Gables, Florida, where International had its headquarters. He became International's president in 1961, succeeding John Kenneth Jamieson, who became a vice-president of Humble Oil.\nOn February 1, 1966, Brisco was elected a director of Standard Oil of New Jersey, and on May 17, 1967, was appointed a v",
+          "heading": "2. Biography",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797806339474,
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Milo_M._Brisco",
+      "title": "Wikipedia: Milo M. Brisco"
+    },
+    {
+      "title": "OpenAlex: Prognostic Significance of Creatinine Increases During an Acute Heart Failure Admission in Patients With and Without Residual Congestion: A Post Hoc Analysis of the PROTECT Data (2018)",
+      "url": "https://doi.org/10.1161/circheartfailure.117.004644"
+    },
+    {
+      "url": "https://doi.org/10.1186/s13054-015-1017-3",
+      "title": "OpenAlex: Loop diuretics in acute heart failure: beyond the decongestive relief for the kidney (2015)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/8/89/Milo_M._Brisco.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Society",
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "title": "Milo M. Brisco",
+  "subtitle": "American oilman"
+}

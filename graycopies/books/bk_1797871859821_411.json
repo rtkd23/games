@@ -1,0 +1,50 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Society_for_Crypto-Judaic_Studies",
+      "title": "Wikipedia: Society for Crypto-Judaic Studies"
+    },
+    {
+      "url": "https://archive.org/details/ypg0tpryk6yor010mt7vl355u6is8mbxpzajmibj",
+      "title": "Internet Archive: Episode 13: The Myth of New Mexican Spanish"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/1/17/SCJS.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Society for Crypto-Judaic Studies (SCJS) is an American nonprofit organization that promotes historical research and contemporary scholarship on Sephardic crypto-Jews and their descendants. It focuses on members of the Jewish diaspora originating in Spain and Portugal who fled to the New World during the Inquisition. The society was founded in 1991 by three people in response to growing interest in Jewish ancestry in New Mexico and the broader Southwestern United States. The SCJS hosts an annual conference, publishes a biannual journal, and produces several newsletters.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/1/17/SCJS.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. History",
+          "image": "",
+          "text": "The SCJS was founded in 1991 by Rabbi Joshua Stampfer, Dr. Stanley Hordes, and playwright Rena Down. The organization was established in response to growing interest in Jewish ancestral ties in New Mexico and the broader southwestern United States, a region with historical connections to Sephardic Jews dating back to early colonization. The first SCJS meeting was held that year at Fort Burgwin, near Taos, New Mexico. In 1993, Sephardic Jewish historian Arthur Benveniste of Los Angeles, California, joined the SCJS. The following year, the society held its annual conference in two towns in Portugal, marking the first time it convened outside the United States. In 1995, it launched its first website.\nThe SCJS grew rapidly in its early years, with many members discovering the organization through online searches. By the late 1990s, several other Sephardic Jewish organizations had emerged in the southwestern and western United States. During this period, the SCJS was also among the first organizations to promote the term \"crypto-Jew\", which refers to the secret practice of Judaism while outwardly professing another faith. In a 1997 interview, Benveniste explained that several SCJS membe"
+        },
+        {
+          "heading": "3. Objectives",
+          "image": "",
+          "text": "The organization's primary mission is to promote historical research and contemporary scholarship related to Sephardic crypto-Jews and their descendants, members of the Jewish diaspora originating in Spain and Portugal who fled Europe during the 14th and 15th centuries amid the Inquisition and are now dispersed globally.\nInitially founded as a strictly academic research institution, the organization later expanded into a multidisciplinary body that includes non-academics from diverse cultural backgrounds and engages both religious and secular communities. Secular in nature, the SCJS serves as a major repository of resource materials related to Sephardic Jews who fled Europe for the New World during the Inquisition.\nThe organization hosts an annual conference that bring together academics and non-academics to discuss recent research and personal narratives related to crypto-Jewish studies. A large portion of attendees come from New Mexico and other states in the Southwestern United States. The conferences typically feature a keynote address, research presentations, personal accounts from individuals reconnecting with their crypto-Jewish heritage, and cultural programming. The Sosin-"
+        },
+        {
+          "text": "The SCJS publishes a biannual journal titled HaLapid ('The Torch'), which features research articles and essays on topics related to Sephardic Jews and crypto-Judaism. Its name was inspired by a newsletter of the same title published by Artur Carlos de Barros Basto, a Portuguese military officer who wrote extensively on Judaism. HaLapid was founded in 1992 by Bob Hattem and has remained in continuous publication since its inception. Following Hattem's tenure, Benveniste assumed the role of editor of the journal. HaLapid publishes a range of material, including academic research articles by scholars of Sephardic Jewish history, personal narratives, news, and articles on the history of Sephardic Jews and their communities.\nThe SCJS also publishes La Granada, a free online newsletter founded in 2013 and managed by Debbie Wohl Isard, which is issued several times per year to provide updates between issues of HaLapid. In addition, the SCJS co-sponsored the Journal of Spanish, Portuguese, and Italian Crypto-Jews (JOSPIC-J), published by FIU, which featured scholarly research on Jewish communities from Spain, Portugal, and Italy. Italian Jewish studies were included due to Italy's status ",
+          "image": "",
+          "heading": "4. Publications"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "American nonprofit organization",
+  "updatedAt": 1797871859821,
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "id": "bk_1797871859821_411",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "category": "Technology",
+  "title": "Society for Crypto-Judaic Studies"
+}

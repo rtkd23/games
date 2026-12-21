@@ -1,0 +1,36 @@
+{
+  "contributors": [
+    "Dev",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Falmouth Arwenack (Cornish: Aberfala Arwynnek) is an electoral division of Cornwall in the United Kingdom and returns one member to sit on Cornwall Council. The current Councillor is Laurie Magowan, a Labour member. The current division is distinct from those of the same name used from 2009 to 2013 and from 2013 to 2021, after boundary changes at the 2013 and 2021 local elections.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Falmouth_Arwenack_electoral_division_map_2021.svg/1920px-Falmouth_Arwenack_electoral_division_map_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "text": "Falmouth Arwenack represented part of the town of Falmouth, including Swanpool, Gyllyngvase, Falmouth Docks, the Falmouth campus of Falmouth University, and Pendennis Castle. The division was nominally abolished and recreated at the 2013 election but this had only minor effects on the ward. From 2009 to 2013, the division covered 71 hectares in total; after the boundary changes, it covered 195 hectares.",
+          "heading": "2. 2009-2021 divisions",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797828006021,
+  "subtitle": "Electoral division of Cornwall in the UK",
+  "title": "Falmouth Arwenack (electoral division)",
+  "id": "bk_1797828006021_958",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "category": "Society",
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Falmouth_Arwenack_electoral_division_map_2021.svg/1920px-Falmouth_Arwenack_electoral_division_map_2021.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "title": "Wikipedia: Falmouth Arwenack (electoral division)",
+      "url": "https://en.wikipedia.org/wiki/Falmouth_Arwenack_(electoral_division)"
+    }
+  ]
+}

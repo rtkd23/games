@@ -1,0 +1,65 @@
+{
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Beltsville Small White is a modern American breed of domestic turkey. It was developed from 1934 at the Beltsville Agricultural Research Center of the United States Department of Agriculture in Beltsville, Maryland, and was named for that town and for its physical characteristics — small size and white plumage. It enjoyed a brief period of commercial success in the mid-twentieth century, but numbers then declined sharply; in the twenty-first century it is an endangered breed, and may be considered a heritage turkey breed.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Beltsville_Small_White.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "Development for the Small White began in the 1930s in response to market research that said consumers wanted a turkey of small to medium size with no dark pinfeathers and more white meat. In 1934, the Beltsville Research Center started a seven-year breeding and research program; led by Stanley J. Marsden and lasting until 1941. Initially, the Small White was a cross of the Bronze, White Holland, White Austrian, Black, and wild turkeys. Two years later, the Broad Breasted Bronze was introduced as well. The new breed was characterized by early maturity, more breast meat, high hatchability, and an adequate size for smaller ovens and families. The breed was used commercially in the 1940s and was recognized officially by the American Poultry Association in 1951. Commercial production of Small Whites began in 1947 and increased to about 28 percent (or 19,000,000 of 67,693,000) of turkeys produced in 1954. However, in the following years, production slowly declined in favor of larger white strains to about 9 percent (9,000,000 of 93,370,000) of turkeys raised in 1963. In 1964, light breed turkeys (presumed to be Beltsville Whites or of similar breeding) saw a slight increase to 11 percent",
+          "heading": "2. History",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "Small Whites have entirely white plumage, with a red to blueish-white head, black beard, horn-colored beak, and dark brown eyes. Their shanks and toes are typically pinkish white. Weights range from  approximately 17 to 21 lb (7.7 to 9.5 kg) for toms, and about 10 to 17 lb (4.5 to 7.7 kg) for hens. The eggs vary from mid-brown to a pale cream color; they may show some spotting.",
+          "heading": "3. Characteristics"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797806704385,
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "subtitle": "American breed of turkey",
+  "id": "bk_1797806704385_506",
+  "title": "Beltsville Small White",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Beltsville_Small_White.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Beltsville Small White",
+      "url": "https://en.wikipedia.org/wiki/Beltsville_Small_White"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL17843593W",
+      "title": "Open Library: The Beltsville small white turkey — Stanley J. Marsden"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL17078226W",
+      "title": "Open Library: Beltsville small white turkeys appear on many retail markets — United States. Department of Agriculture. Office of Information"
+    },
+    {
+      "title": "OpenAlex: The Beltsville Small White Turkey (1967)",
+      "url": "https://doi.org/10.1079/wps19670008"
+    },
+    {
+      "url": "https://doi.org/10.3382/ps.0430187",
+      "title": "OpenAlex: Ovulation and Egg Formation in the Beltsville Small White Turkey , (1964)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Commercial_Growing_of_Watercress",
+      "title": "Wikisource: Commercial Growing of Watercress"
+    },
+    {
+      "url": "https://archive.org/details/cia-readingroom-document-cia-rdp78b05707a000800070001-9",
+      "title": "Internet Archive: CIA Reading Room cia-rdp78b05707a000800070001-9: U.S. COAST AND GEODETIC SURVEY RESULTS WITH COLOR AERIAL PHOTOGRAPHY"
+    }
+  ],
+  "category": "Society"
+}

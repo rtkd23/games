@@ -1,0 +1,148 @@
+{
+  "contributors": [
+    "Quill",
+    "Solis",
+    "Pulse"
+  ],
+  "id": "bk_1797891090435_334",
+  "title": "Error",
+  "updatedAt": 1797891090435,
+  "subtitle": "Incorrect or inaccurate action",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "category": "Incorrect",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "An error (from the Latin errāre, meaning 'to wander') is an inaccurate or incorrect action, thought, or judgement.\nIn statistics, \"error\" refers to the difference between the value which has been computed and the correct value. An error could result in failure or in a deviation from the intended performance or behavior.",
+          "image": ""
+        },
+        {
+          "heading": "2. Human behavior",
+          "image": "",
+          "text": "One reference differentiates between \"error\" and \"mistake\" as follows:\n\nAn 'error' is a deviation from accuracy or correctness. A 'mistake' is an error caused by a fault: the fault being misjudgment, carelessness, or forgetfulness. Now, say that I run a stop sign because I was in a hurry, and wasn't concentrating, and the police stop me, that is a mistake. If, however, I try to park in an area with conflicting signs, and I get a ticket because I was incorrect on my interpretation of what the signs meant, that would be an error. The first time it would be an error. The second time it would be a mistake since I should have known better.\nIn human behavior the norms or expectations for behavior or its consequences can be derived from the intention of the actor or from the expectations of other individuals or from a social grouping or from social norms. (See deviance.) Gaffes and faux pas can be labels for certain instances of this kind of error. More serious departures from social norms carry labels such as misbehavior and labels from the legal system, such as misdemeanor and crime. Departures from norms connected to religion can have other labels, such as sin.\n\n\n\n\nAn individual language user's deviations from standard language norms in grammar, pronunciation and orthography are sometimes referred to as errors. However, in light of the role of language usage in everyday social class distinctions, many feel that linguistics should restrain itself from such prescriptivist judgments to avoid reinforcing dominant class value claims about what linguistic forms should and should not be used. One may distinguish various kinds of linguistic errors – some, such as aphasia or speech disorders, where the user is unable to say what they intend to, are generally considered errors, while cases where natural, intended speech is non-standard (as in vernacular dialects), are considered legitimate speech in scholarly linguistics, but might be considered errors in prescriptivist contexts. See also Error analysis (linguistics).\n\n\n\n\nA gaffe is usually made in a social environment and may come from saying something that may be true but inappropriate. It may also be an erroneous attempt to reveal a truth. Gaffes can be malapropisms, grammatical errors or other verbal and gestural weaknesses or revelations through body language. Actually revealing factual or social truth through words or body language, however, can commonly result in embarrassment or, when the gaffe has negative connotations, friction between people involved.\nPhilosophers and psychologists interested in the nature of the gaffe include Sigmund Freud (Freudian slip) and Gilles Deleuze. Deleuze, in his The Logic of Sense, places the gaffe in a developmental process that can culminate in stuttering.\nSportswriters and journalists commonly use \"gaffe\" to refer to any kind of mistake, e.g. a dropped ball (baseball error) by a player in a baseball game."
+        },
+        {
+          "heading": "3. Science and engineering",
+          "image": "",
+          "text": "In statistics, an error (or residual) is not a \"mistake\" but rather a difference between a computed, estimated, or measured value and the accepted true, specified, or theoretically correct value.\nIn science and engineering in general, an error is defined as a difference between the desired and actual performance or behavior of a system or object. This definition is the basis of operation for many types of control systems, in which error is defined as the difference between a set point and the process value. An example of this would be the thermostat in a home heating system – the operation of the heating equipment is controlled by the difference (the error) between the thermostat setting and the sensed air temperature. Another approach is related to considering a scientific hypothesis as true or false, giving birth to two types of errors: Type 1 and Type 2. The first one is when a true hypothesis is considered false, while the second is when a false one is considered true.\nEngineers seek to design devices, machines and systems and in such a way as to mitigate or preferably avoid the effects of error, whether unintentional or not. Such errors in a system can be latent design errors that may go unnoticed for years, until the right set of circumstances arises that cause them to become active. Other errors in engineered systems can arise due to human error, which includes cognitive bias. Human factors engineering is often applied to designs in an attempt to minimize this type of error by making systems more forgiving or error-tolerant.\n(In computational mechanics, when solving a system such as Ax = b there is a distinction between the \"error\" – the inaccuracy in x – and residual – the inaccuracy in Ax.)\nA notable result of Engineering and Scientific errors that occurred in history is the Chernobyl disaster of 1986, which caused a nuclear meltdown in the City of Chernobyl in present-day Ukraine, and is used as a case study in many Engineering/Science research \nErroneous outputs of generative AI models are known as \"hallucinations.\""
+        },
+        {
+          "image": "",
+          "text": "Numerical analysis provides a variety of techniques to represent (store) and compute approximations to mathematical numerical values. Errors arise from a trade-off between efficiency (space and computation time) and precision, which is limited anyway, since (using common floating-point arithmetic) only a finite amount of values can be represented exactly. The discrepancy between the exact mathematical value and the stored/computed value is called the approximation error.",
+          "heading": "4. Numerical analysis"
+        },
+        {
+          "heading": "5. Cybernetics",
+          "image": "",
+          "text": "In applying corrections to the trajectory or course being steered, cybernetics can be seen as the most general approach to error and its correction for the achievement of any goal. The term was suggested by Norbert Wiener to describe a new science of control and information in the animal and the machine. Wiener's early work was on noise.\nThe cybernetician Gordon Pask held that the error that drives a servomechanism can be seen as a difference between a pair of analogous concepts in a servomechanism: the current state and the goal state. Later he suggested error can also be seen as an innovation or a contradiction depending on the context and perspective of interacting (observer) participants. The founder of management cybernetics, \nStafford Beer, applied these ideas most notably in his viable system model."
+        },
+        {
+          "text": "In biology, an error is said to occur when perfect fidelity is lost in the copying of information. For example, in an asexually reproducing species, an error (or mutation) has occurred for each DNA nucleotide that differs between the child and the parent. Many of these mutations can be harmful, but unlike other types of errors, some are neutral or even beneficial. Mutations are an important force driving evolution. Mutations that make organisms more adapted to their environment increase in the population through natural selection as organisms with favorable mutations have more offspring.",
+          "heading": "6. Biology",
+          "image": ""
+        }
+      ],
+      "number": 1
+    },
+    {
+      "number": 2,
+      "chapters": [
+        {
+          "text": "In philately, an error refers to a postage stamp or piece of postal stationery that exhibits a printing or production mistake that differentiates it from a normal specimen or from the intended result. Examples are stamps printed in the wrong color or missing one or more colors, printed with a vignette inverted in relation to its frame, produced without any perforations on one or more sides when the normal stamps are perforated, or printed on the wrong type of paper. Legitimate errors must always be produced and sold unintentionally. Such errors may or may not be scarce or rare. A design error may refer to a mistake in the design of the stamp, such as a mislabeled subject, even if there are no printing or production mistakes.",
+          "image": "",
+          "heading": "7. Philately"
+        },
+        {
+          "text": "In appellate review, error typically refers to mistakes made by a trial court or some other court of first instance in applying the law in a particular legal case. This may involve such mistakes as improper admission of evidence, inappropriate instructions to the jury, or applying the wrong standard of proof.",
+          "image": "",
+          "heading": "8. Law"
+        },
+        {
+          "text": "A stock market error is a stock market transaction that was done due to an error, due to human failure or computer errors.",
+          "image": "",
+          "heading": "9. Stock market"
+        },
+        {
+          "text": "Within United States government intelligence agencies, such as Central Intelligence Agency agencies, error refers to intelligence error, as previous assumptions that used to exist at a senior intelligence level within senior intelligence agencies, but has since been disproven, and is sometimes eventually listed as unclassified, and therefore more available to the public and citizenry of the United States. The Freedom of information act provides American citizenry with a means to read intelligence reports that were mired in error. Per United States Central Intelligence Agency's website (as of August, 2008) intelligence error is described as:\n\"Intelligence errors are factual inaccuracies in analysis resulting from poor or missing data; intelligence failure is systemic organizational surprise resulting from incorrect, missing, discarded, or inadequate hypotheses.\"",
+          "heading": "10. Governmental policy",
+          "image": ""
+        },
+        {
+          "heading": "11. Numismatics",
+          "text": "In numismatics, an error refers to a coin or medal that has a minting mistake, similar to errors found in philately. Because the U.S. Bureau of the Mint keeps a careful eye on all potential errors, errors on U.S. coins are very few and usually very scarce. Examples of numismatic errors: extra metal attached to a coin, a clipped coin caused by the coin stamp machine stamping a second coin too early, double stamping of a coin. A coin that has been overdated, e.g. 1942/41, is also considered an error.",
+          "image": ""
+        },
+        {
+          "text": "In applied linguistics, an error is an unintended deviation from the immanent rules of a language variety made by a second language learner. Such errors result from the learner's lack of knowledge of the correct rules of the target language variety. A significant distinction is generally made between errors (systematic deviations) and mistakes (speech performance errors) which are not treated the same from a linguistic viewpoint. The study of learners' errors has been the main area of investigation by linguists in the history of second-language acquisition research.",
+          "heading": "12. Linguistics",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "url": "https://www.thehindu.com/news/national/assam/assam-nrc-employees-admit-errors-during-updating-exercise/article71842397.ece",
+      "title": "The Hindu: Assam NRC employees admit errors during updating exercise"
+    },
+    {
+      "title": "Wikipedia: Error",
+      "url": "https://en.wikipedia.org/wiki/Error"
+    },
+    {
+      "title": "Open Library: The Comedy of Errors — William Shakespeare",
+      "url": "https://openlibrary.org/works/OL362679W"
+    },
+    {
+      "title": "Open Library: Night of Error — Kay Thorpe",
+      "url": "https://openlibrary.org/works/OL3759497W"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Syllabus_of_Errors",
+      "title": "Wikisource: Syllabus of Errors"
+    },
+    {
+      "url": "https://doi.org/10.35483/jaeor.7.23.2024",
+      "title": "Crossref: Error DOI (2024)"
+    },
+    {
+      "url": "https://doi.org/10.4272/978-84-9745-411-7.ch1",
+      "title": "Crossref: Primer error; Segundo error; Tercer error; Cuarto error; Quinto error"
+    },
+    {
+      "title": "Europe PMC: Department of Error. (2027)",
+      "url": "https://doi.org/10.1016/s0140-6736(26)02588-2"
+    },
+    {
+      "title": "Europe PMC: Department of Error. (2027)",
+      "url": "https://doi.org/10.1016/s0140-6736(26)02587-0"
+    },
+    {
+      "title": "DOAJ: Day-Ahead Electric Load Forecasting for the Residential Building with a Small-Size Dataset Based on a Self-Organizing Map and a Stacking Ensemble Learning Method (2019)",
+      "url": "https://www.mdpi.com/2076-3417/9/6/1231"
+    },
+    {
+      "url": "https://www.mdpi.com/2076-3417/10/16/5589",
+      "title": "DOAJ: Spacing Allocation Method for Vehicular Platoon: A Cooperative Game Theory Approach (2020)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/C_programming%2FError_handling",
+      "title": "Wikibooks: C programming/Error handling"
+    },
+    {
+      "title": "Wikiquote: Error",
+      "url": "https://en.wikiquote.org/wiki/Error"
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/error",
+      "title": "Free Dictionary: error"
+    },
+    {
+      "title": "The Met: [Exposure Error: Yellow]",
+      "url": "https://www.metmuseum.org/art/collection/search/280928"
+    }
+  ],
+  "coverImage": ""
+}

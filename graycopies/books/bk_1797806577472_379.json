@@ -1,0 +1,56 @@
+{
+  "updatedAt": 1797806577472,
+  "subtitle": "Building in Zamość, Poland",
+  "title": "Franciscan Church, Zamość",
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Stare_Miasto_w_Zamo%C5%9Bciu_K21-99.jpg/3840px-Stare_Miasto_w_Zamo%C5%9Bciu_K21-99.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Franciscan_Church%2C_Zamo%C5%9B%C4%87",
+      "title": "Wikipedia: Franciscan Church, Zamość"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL32649815W",
+      "title": "Open Library: Dziedzictwo franciszkanów konwentualnych w Zamościu — Ewa Lorentz"
+    },
+    {
+      "url": "https://doi.org/10.11588/artdok.00004071",
+      "title": "OpenAlex: The Collegiate Church in Zamość in the context of European architecture (2016)"
+    },
+    {
+      "title": "OpenAlex: The Renovation of the Former Zamość Academy Building in Zamość in the Context of Renovation and Research Challenges (2025)",
+      "url": "https://doi.org/10.59440/ceer/199691"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Catholic_Encyclopedia_(1913)%2FDiocese_of_Lublin",
+      "title": "Wikisource: Catholic Encyclopedia (1913)/Diocese of Lublin"
+    },
+    {
+      "title": "Internet Archive: CIA Reading Room cia-rdp83-00415r001600020010-0: MISCELLANEOUS POLITICAL AND ECONOMIC INFORMATION",
+      "url": "https://archive.org/details/cia-readingroom-document-cia-rdp83-00415r001600020010-0"
+    }
+  ],
+  "category": "Architecture",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/79/Stare_Miasto_w_Zamo%C5%9Bciu_K21-99.jpg/3840px-Stare_Miasto_w_Zamo%C5%9Bciu_K21-99.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "text": "Church of the Annunciation to the Blessed Virgin Mary (Polish: Kościół Zwiastowania NMP w Zamościu) commonly known as the Franciscan Church (Polish: Kościół Franciszkanów) is a Baroque Franciscan church in the Old Town in Zamość, dedicated to the Annunciation. This largest church in Zamość (56-meter long and 29-meter wide) was regarded as one of the most prominent 17th-century churches in Poland.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "The construction of one of the largest 17th-century Polish churches began with the arrival in the city of the Franciscan friars in 1637; it was founded by Jan \"Sobiepan\" Zamoyski and erected in Baroque style on the site of the former Guildhall, an association of merchants. The construction work began under Jan Jaroszewicz and Jan Wolff between 1637 and 1665, and was completed by the artillery major Jan Michał Link (Linek) of Prawdzic coat of arms between 1680 and 1685.\n\nThe structure, taller and larger than the other churches in the city (even Zamość Cathedral), consisted of three aisles, a semicircular chancel and two side chapels. The interior of the church was decorated with a profuse polychromy and sculptures. The present site of Liberty Square was occupied by a Franciscan monastery, and in the north-western corner the bell tower was erected.\nThe greatest changes occurred during the Partitions of Poland in 1784, after the takeover of the city by the Austrians, when the order was suppressed. During the period of modernization in the Zamość Fortress under Russian rule, the church building was turned into a military store. The interior was divided into tiers, the bell tower and th",
+          "image": "",
+          "heading": "2. History"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797806577472_379",
+  "gradient": "from-[#2c2538] to-[#16121d]"
+}

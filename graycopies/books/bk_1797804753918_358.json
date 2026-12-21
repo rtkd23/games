@@ -1,0 +1,56 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c7/MID_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "The ambassador extraordinary and plenipotentiary of the Russian Federation to the Commonwealth of Australia is the official representative of the president and the government of the Russian Federation to the prime minister and the government of Australia.\nThe ambassador and his staff work at large in the Embassy of Russia in Canberra. There is a consulate-general in Sydney. The ambassador of Russia to Australia is concurrently accredited to Fiji, Nauru, Tuvalu and Vanuatu.\nThe post of Russian ambassador to Australia is currently held by Mikhail Petrakov, incumbent since 21 August 2025."
+        },
+        {
+          "image": "",
+          "heading": "2. History of diplomatic relations",
+          "text": "Contact between Australia and the Russian Empire began in the 1800s with the visit of the Neva to Sydney, then part of the British-administered Colony of New South Wales. Consular relations began in 1857. Diplomatic relations between the Soviet Union and the Commonwealth of Australia were formally established on 10 October 1942. The first envoy, Andrey Vlasov, was appointed on 13 October 1942. Representation was upgraded to the exchange of ambassadors after 1948. On 4 April 1954 the ambassador, Nikolai Generalov, was recalled to Moscow in the wake of the Petrov Affair. Diplomatic representation was thereafter suspended until 3 March 1959, when an agreement was made to exchange ambassadors. Ivan Kurdyukov was appointed on 23 June 1959, and presented his credentials on 10 August 1959. With the dissolution of the Soviet Union in 1991, the Soviet ambassador, Vyacheslav Dolgov, continued as representative of the Russian Federation until 1993."
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "category": "Society",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "id": "bk_1797804753918_358",
+  "subtitle": "Chief of Russian diplomatic mission to Australia",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c7/MID_emblem.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/List_of_ambassadors_of_Russia_to_Australia",
+      "title": "Wikipedia: List of ambassadors of Russia to Australia"
+    },
+    {
+      "title": "Open Library: A TOUR OF THE WORLD — Malik Mansab Khan",
+      "url": "https://openlibrary.org/works/OL42823332W"
+    },
+    {
+      "title": "OpenAlex: Deliverable 5.8 Report on the Ambassador Programme (2021)",
+      "url": "https://doi.org/10.5281/zenodo.4415419"
+    },
+    {
+      "title": "OpenAlex: American First Ladies as Goodwill Ambassadors (2010)",
+      "url": "https://openalex.org/W1752950113"
+    },
+    {
+      "title": "Wikisource: Australian Government response to the Foreign Affairs, Defence and Trade References Committee report: Inquiry into Australian support for Ukraine",
+      "url": "https://en.wikisource.org/wiki/Australian_Government_response_to_the_Foreign_Affairs%2C_Defence_and_Trade_References_Committee_report%3A_Inquiry_into_Australian_support_for_Ukraine"
+    },
+    {
+      "url": "https://archive.org/details/VOA_Africa_20171114_180000",
+      "title": "Internet Archive: VOA [Voice of America] Africa : November 14, 2017 01:00PM-02:00PM EST"
+    }
+  ],
+  "updatedAt": 1797804753918,
+  "title": "List of ambassadors of Russia to Australia"
+}

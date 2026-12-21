@@ -1,0 +1,52 @@
+{
+  "id": "bk_1797809955687_215",
+  "contributors": [
+    "Lyra",
+    "Solis"
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/e/e4/Men_in_the_Dark.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Men in the Dark",
+      "url": "https://en.wikipedia.org/wiki/Men_in_the_Dark"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL1386632W",
+      "title": "Open Library: Men in dark times — Hannah Arendt"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL81594W",
+      "title": "Open Library: Wolves of the Calla — Stephen King"
+    },
+    {
+      "title": "Wikisource: Men and Women (Browning)/Volume 1/Childe Roland to the Dark Tower Came",
+      "url": "https://en.wikisource.org/wiki/Men_and_Women_(Browning)%2FVolume_1%2FChilde_Roland_to_the_Dark_Tower_Came"
+    },
+    {
+      "title": "Internet Archive: Better in the Dark 158: The Badass with the Bladed Heart - The Career of Danny Trejo",
+      "url": "https://archive.org/details/x2g2knxgffh00xzbf9xhe0oljukaewv6rnbbkjvs"
+    }
+  ],
+  "subtitle": "1955 film",
+  "title": "Men in the Dark",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "updatedAt": 1797809955687,
+  "category": "Film & Media",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/e/e4/Men_in_the_Dark.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Men in the Dark (Swedish: Männen i mörker) is a 1955 Swedish drama film directed by Arne Mattsson and starring Elof Ahrle, Sigge Fürst and Sven Lindberg. It was shot at the Kungsholmen Studios of Nordisk Tonefilm in Stockholm and on location in Dannemora. The film's sets were designed by the art director Bibi Lindström.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Cast",
+          "image": "",
+          "text": "Elof Ahrle as \tHelge Vilde\nSigge Fürst as Bertil Lund\nSven Lindberg as \tÅke Landberg\nSven Magnusson as \tValter Stjärna\nNils Hallberg as Stranger\nVictor Sjöström as \tGustaf Landberg\nBengt Eklund as \tRagnar Tranberg\nLennart Lindberg as \tLennart Bergman\nDouglas Håge as \tKjellander\nJohn Norrman as \tHiss-Lasse\nCurt Löwgren as \tVillage Idiot\nEdvin Adolphson as \tHerbert Åslund\nElsa Prawitz as \tStina\nBrita Öberg as \tAnna\nMarianne Bengtsson as Karin\nBritta Brunius as \tBritta Lund\nUlla Holmberg as Ingrid"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

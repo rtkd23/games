@@ -1,0 +1,43 @@
+{
+  "title": "Piazza San Marco, Florence",
+  "subtitle": "City square in Florence",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "id": "bk_1797806898518_343",
+  "contributors": [
+    "Lyra",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Piazza San Marco is a city square in Florence, Italy. In the center of the piazza is the Monument to Generale Manfredo Fanti.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Fi%2C_chiesa_di_san_marco_con_facciata_restaurata%2C_settembre_2013.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Piazza_San_Marco%2C_Florence",
+      "title": "Wikipedia: Piazza San Marco, Florence"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL32765420W",
+      "title": "Open Library: \"Fatta dell'olmo della piazza\" — Marco Ciatti"
+    },
+    {
+      "title": "Open Library: Renzo Grazzini — Renzo Grazzini",
+      "url": "https://openlibrary.org/works/OL583151W"
+    },
+    {
+      "title": "Wikisource: Lives of the Most Excellent Painters, Sculptors, and Architects/Fra Bartolommeo di San Marco",
+      "url": "https://en.wikisource.org/wiki/Lives_of_the_Most_Excellent_Painters%2C_Sculptors%2C_and_Architects%2FFra_Bartolommeo_di_San_Marco"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Fi%2C_chiesa_di_san_marco_con_facciata_restaurata%2C_settembre_2013.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Geography",
+  "updatedAt": 1797806898518
+}

@@ -1,0 +1,92 @@
+{
+  "updatedAt": 1797862636388,
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Carduus_crispus",
+      "title": "Wikipedia: Carduus crispus"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL45851161W",
+      "title": "Open Library: On Carduus crispus L. in Japan — Masami Mizushima"
+    },
+    {
+      "title": "Wikisource: The New Forest: its history and its scenery/Appendix 2",
+      "url": "https://en.wikisource.org/wiki/The_New_Forest%3A_its_history_and_its_scenery%2FAppendix_2"
+    },
+    {
+      "title": "Crossref: Carduus crispus (curly plumeless thistle) (2019)",
+      "url": "https://doi.org/10.1079/cabicompendium.112968"
+    },
+    {
+      "url": "https://doi.org/10.21956/wellcomeopenres.31460.r185737",
+      "title": "Crossref: Peer Review Report For: The genome sequence of Welted Thistle, Carduus crispus L. (Asterales: Asteraceae) [version 1; peer review: 1 approved] (2026)"
+    },
+    {
+      "url": "https://doi.org/10.12688/wellcomeopenres.28612.1",
+      "title": "Europe PMC: The genome sequence of Welted Thistle, Carduus crispus L. (Asterales: Asteraceae) (2026)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8548519/",
+      "title": "Europe PMC: Antibacterial activity and characteristics of silver nanoparticles biosynthesized from Carduus crispus. (2021)"
+    },
+    {
+      "title": "DOAJ: Antibacterial activity and characteristics of silver nanoparticles biosynthesized from Carduus crispus (2021)",
+      "url": "https://doi.org/10.1038/s41598-021-00520-2"
+    },
+    {
+      "title": "DOAJ: Lipid Lowering Effect of Ethanolic Extract of  Carduus crispus  L. on  Hypercholesterolemic Rats (2010)",
+      "url": "http://mjbs.num.edu.mn/uploads/files/MJBS%20Volume%208%20Number%202%20December%202010/pdf/mjbs008-02-07.pdf"
+    },
+    {
+      "title": "Wikibooks: Flora of New York/Plants of Monroe County",
+      "url": "https://en.wikibooks.org/wiki/Flora_of_New_York%2FPlants_of_Monroe_County"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Carduus_crispus_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Species of flowering plant in the daisy family",
+  "title": "Carduus crispus",
+  "contributors": [
+    "Kai",
+    "Solis"
+  ],
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "id": "bk_1797862636388_714",
+  "category": "Animals & Nature",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Carduus crispus, the curly plumeless thistle or welted thistle, is a biennial herb in the daisy family Asteraceae. It is native to Eurasia and has been naturalized in North America and India.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Carduus_crispus_-_Keila.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Carduus crispus has upright growth, and individuals can grow up to 3 metres (10 ft) tall, with the typical height being 50–180 centimetres (19+1⁄2–71 in). This species flowers from May and seeds ripen in July. Its main form of seed dispersal is by wind.\nThe leaves of this plant are simple, alternate and they start at the base of the pant. The leaves cannot be in leaflets, but they can vary between being lobed and unlobed. The blade edges of the leaves can either be toothed, have lobes, or have both. The top of the leaves does not have a lot of hair, while the underside of the leaves has white hair. The size of the leaf blades varies from 10–20 centimetres (4–8 in) in length, and the petioles are winged at the base of the leaves.\nUnlike most other members of Asteraceae, this plant does not have any ray-shaped flowers, only disk-shaped flowers, with the head width reaching 15 to 18 millimetres (5⁄8 to 3⁄4 in). The colours of the flowers can range from purple to pink and white. The flowers are hermaphrodite, as they have both male and female parts. The flowers are pollinated by insects such as bees.\nThe type of fruit this species produces is called achenes, and they are yellow or slig",
+          "heading": "2. Description",
+          "image": ""
+        },
+        {
+          "text": "The genus Carduus comes from the Latin language, and it means \"a kind of thistle\", or \"thistlelike plant\". The specific epithet, crispus, has a Latin origin meaning \"curly\" or \"wavy\".",
+          "image": "",
+          "heading": "3. Etymology"
+        },
+        {
+          "text": "Carduus crispus is native to Europe and Asia. Some of the countries in Asia include Armenia, China, and Hebei. C. crispus is naturalized in Greenland, parts of the United States and Canada, and India",
+          "heading": "4. Distribution",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "It needs a lot of sunlight, and therefore is not shade tolerant. The soil must be wet, and have the proper pH for the plant to grow and thrive. This species can also be called a noxious weed in North America, and can be found in areas such as pastures and along the sides of the road.\nThe species and genus is a favorite food plant of caterpillars of the painted lady butterfly (Vanessa cardui), which derives its specific epithet, cardui, from their preference for Carduus thistles. It is also used by bees for honey production.",
+          "heading": "5. Ecology"
+        },
+        {
+          "heading": "6. Uses",
+          "text": "This plant has been found to have anti-tumour properties, the active ingredient is Crispine B, an alkaloid that has cytotoxic properties, meaning that Crispine B is toxic enough to prevent cancer cells from replicating.\nThe roots of C. crispus are said to have anodyne properties which are pain-killing properties that lessen the pain an organism is experiencing.",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

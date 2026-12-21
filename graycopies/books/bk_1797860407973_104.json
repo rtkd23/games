@@ -1,0 +1,43 @@
+{
+  "id": "bk_1797860407973_104",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/4/41/Hockey_and_baseball_player_Tizon_Bougie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Jean Bougie",
+      "url": "https://en.wikipedia.org/wiki/Jean_Bougie"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL31189547W",
+      "title": "Open Library: Magie des bougies et des chandelles — Jean-Luc Caradeau"
+    },
+    {
+      "title": "Open Library: 80 Bougies de Notre Lulu — Jean-Claude Orru",
+      "url": "https://openlibrary.org/works/OL38189303W"
+    },
+    {
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Arago, Dominique François Jean",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FArago%2C_Dominique_Fran%C3%A7ois_Jean"
+    }
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Joseph Jean \"Tizon\" Bougie (January 11, 1886 – October 19, 1918) was a Canadian professional ice hockey and baseball player. He played one game with the Montreal Canadiens of the National Hockey Association in February 1912.\nHe played baseball in the Montreal City League with Montreal Voltigeurs in 1912  and with Valleyfield. At his death from Spanish flu in October 1918, he was described as one of the most effective and popular players with the Lachine team of the Ligue Nationale Independante de Baseball.  He was an outfielder and outstanding hitter.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/4/41/Hockey_and_baseball_player_Tizon_Bougie.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "subtitle": "Canadian ice hockey player",
+  "title": "Jean Bougie",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "category": "Society",
+  "updatedAt": 1797860407973
+}

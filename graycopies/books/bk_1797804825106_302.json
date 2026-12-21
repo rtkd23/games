@@ -1,0 +1,54 @@
+{
+  "title": "Intellivision Amico",
+  "subtitle": "Video game console",
+  "updatedAt": 1797804825106,
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Render_amicoWhite_3quarterRight_NoBG_2K_2021_06_11D_highres.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Intellivision Amico",
+      "url": "https://en.wikipedia.org/wiki/Intellivision_Amico"
+    },
+    {
+      "title": "OpenAlex: Development of Interactive Resources from the WPI Video Game Archive’s Intellivision Materials (2020)",
+      "url": "https://openalex.org/W3041614065"
+    },
+    {
+      "title": "Internet Archive: Intellivision Amico Crybaby Darius Truxton Begs Me To Stop Humiliating Him - 5lotham",
+      "url": "https://archive.org/details/youtube-0kyW_m2JFtI"
+    }
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "id": "bk_1797804825106_302",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The Intellivision Amico (currently referred to as simply Amico) is a planned home video game console developed and marketed by Amico Entertainment (known as Intellivision Entertainment prior to Atari SA's acquisition of the Intellivision brand in May 2024). It was originally slated to be released in October 2020, but repeated delays followed, leaving the console without a release date.\nThe Intellivision, a home console released in 1979 that sold 3 million units, was produced by Mattel. Tommy Tallarico, a video game composer, bought a stake in the company that owned the branding for Intellivision, and then, in May 2018, announced a planned launch of a console under the Intellivision brand (which would later be named the Amico). The console was planned to target families, and it was planned to only allow family-friendly games in its library. Intellivision Entertainment was working with developers (including people who made games for the original Intellivision) to create games for the console. The Amico was to feature touchscreen controllers that dock into the console itself for charging, and could be played using an app downloaded on phones. After facing supply-chain issues because of the COVID-19 pandemic, the console's release was repeatedly delayed. Some journalists have criticized Intellivision's presentations and the console itself.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Render_amicoWhite_3quarterRight_NoBG_2K_2021_06_11D_highres.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. History",
+          "image": "",
+          "text": "In 2017, Tommy Tallarico, best known for creating the concert series Video Games Live, bought a stake in Intellivision Productions after the death of its former owner, Keith Robinson. Tallarico announced in May 2018 that he planned to relaunch the Intellivision, a home console that sold 3 million units in the early to mid-1980s, as a new, retro-branded console. Tallarico noted to Venture Beat that the target audience was \"the non-gamer, the family\", and that he wanted \"simplicity.\" In December 2018, the new Intellivision Entertainment company that Tallarico had founded announced a planned October 2020 release date and revealed more proposed details about the console. The console's wireless controllers would have a touchscreen on them, and would allow smartphones to be used as controllers for games. Games would be required to have a maximum rating of E10+ on the ESRB ratings scale, meaning that games would be completely focused on targeting families. Tallarico stated that quality control for the console's games would be strict. The console would have an RFID system in it that allows for payments from credit cards to be easily processed for new game purchases and would allow easy sha"
+        },
+        {
+          "image": "",
+          "heading": "3. Hardware",
+          "text": "The console is based on an 8-core 1.8 GHz Qualcomm Snapdragon 624 system on a chip with an Adreno 506 GPU. The system supports Bluetooth, Wi-Fi, RFID, HDMI out, a microSD card slot, a charging cradle for two Amico controllers on the top, passive cooling, and one USB-C port on the back for accessories and expansions. The body also features a built-in LED ambient lighting system with 40 independently controlled LEDs that can change pattern and color in response to gameplay, known as Interactive Guidance Lighting. The console will launch with five available colors: Glacier White, Graphite Black, Vintage Woodgrain, Galaxy Purple and GTO Red. The system has 32 GB of internal memory storage, and utilizes a custom Android/Linux operating system customized in-house.\n\n\n\n\nThe system would have come with two controllers, designed to be ambidextrous for right- or left-handed preference. The controllers charge in the cradle on top of the console, or via a wired USB-C connection. They charge in 2 hours, and can run for 4–6 hours on a full charge. They feature Bluetooth, speakers, a microphone, an accelerometer, gyroscope, and haptic force feedback. They also feature a 3.2 in (81.28 mm) color cap"
+        },
+        {
+          "text": "According to Tallarico, all games for the Amico would have been both single player and multiplayer, with local cooperative play. Six games were expected to have come included with the Amico, and more than 20 additional games announced to be available at launch. Five of the six included games were announced to have been Skiing, Astrosmash, Shark! Shark!, Cornhole, and Farkle, with the sixth game being a party game. Digitally downloaded games were to be priced at $9.99 (€8.49) or less, while physical copies of games were to have been available at retail for US$19.99 (€17.99). In July 2021, the first 50,000 run of physical game products for both Europe and North America were manufactured but did not contain actual games.",
+          "heading": "4. Games",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Society",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ]
+}

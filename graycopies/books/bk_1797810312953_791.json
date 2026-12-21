@@ -1,0 +1,53 @@
+{
+  "subtitle": "Spanish journalist and radio and television presenter (born 1961)",
+  "updatedAt": 1797810312953,
+  "title": "Isabel Gemio",
+  "id": "bk_1797810312953_791",
+  "contributors": [
+    "Kora",
+    "Solis"
+  ],
+  "category": "People",
+  "references": [
+    {
+      "title": "Wikipedia: Isabel Gemio",
+      "url": "https://en.wikipedia.org/wiki/Isabel_Gemio"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL24749762W",
+      "title": "Open Library: 365 recetas de cocina para cada día — Isabel Gemio"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL35237622W",
+      "title": "Open Library: Te doy mi palabra — Isabel Gemio"
+    },
+    {
+      "title": "Internet Archive: IÃ±aki Gabilondo, el fin de una Ã©poca",
+      "url": "https://archive.org/details/IakiGabilondoElFinDeUnapoca"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Isabel_Gemio_2012_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Isabel_Gemio_2012_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Isabel Gemio Cardoso (born 5 January 1961) is a Spanish journalist and radio and television presenter. She was married to a Cuban sculptor (Julio Nilo Manrique Roldán) and has a biological son and an adopted son.\nShe started in Radio Extremadura, and later in Radio Barcelona as Isabel Garbí. Her debut in television was in 1983 with the TVE quiz show Los Sabios.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "TP de Oro (1994) Best Conductor, Lo que necesitas es amor.\nTP de Oro (1996) Best Conductor, Sorpresa ¡Sorpresa!.\nGarbanzo de Plata (1996).\n':Micrófono de Plata': (2005), Te doy mi palabra.\nAntena de Oro (2006), Te doy mi palabra.",
+          "heading": "2. Prizes",
+          "image": ""
+        },
+        {
+          "heading": "3. TV",
+          "image": "",
+          "text": "Los Sabios (1983–1984) TVE.\nTal Cual (TVE) (1989) TVE.\n3X4 (1989–1990) TVE.\nArco de Triunfo (1991) TVE.\nJuegos sin fronteras (1991) TVE.\nAcompáñame (1992) TVE.\nLo que necesitas es amor (1993–1994) Antena 3.\nEsta noche, sexo (1995) Antena 3.\nHoy por ti (1996) Antena 3.\nSorpresa ¡Sorpresa! (1996–1998) Antena 3.\nHablemos claro (1999–2000) Canal Sur.\nNoche y día (2001) Antena 3.\nDe buena mañana (2002) Antena 3.\nHay una carta para ti (2002–2004) Antena 3.\nSorpresa ¡Sorpresa! (2007) Antena 3.\nCuéntaselo a Isabel (2008-2009) Canal Extremadura TV.\nTodos somos raros, todos somos únicos (2014) TVE."
+        }
+      ]
+    }
+  ]
+}

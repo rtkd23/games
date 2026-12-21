@@ -1,0 +1,68 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Alberta_Highway_666.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Alberta Provincial Highway No. 666, commonly referred to as Highway 666, is a highway in the province of Alberta, Canada. It runs mostly west-east, on mostly existing township and range roads in the Municipal District of Greenview No. 16 in Northern Alberta, for 37 km."
+        },
+        {
+          "text": "The highway starts on Range Road 85 at a creek crossing. South of this point, Weyerhaeuser Canada Corporation maintains a network of forestry roads, extending approximately 100 km (62 mi) south to the Two Lakes Provincial Park and Nose Mountain camping areas, and further to the 30 m (98 ft) high Kakwa Falls on the Kakwa River. Highway 666 travels north east on Township Road 692, Range Road 82, and Township Road 700, to the hamlet of Grovedale. It then follows the south bank of Wapiti River, with O'Brien Provincial Park in between, before meeting up with Highway 40. The Highway 40 bridge over Wapiti River south of Grande Prairie also crosses Highway 666, and with separate northbound and southbound exits to Hwy 666, it makes a Trumpet/Directional-T hybrid.\nIt is used by forestry and the oil and gas industry working in the area of the Wapiti River valley, as well as for recreational use (two summer campgrounds are open in this wilderness area). It is paved for its entire length.",
+          "image": "",
+          "heading": "2. Route description"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797864372912_367",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "updatedAt": 1797864372912,
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "category": "Society",
+  "title": "Alberta Highway 666",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Alberta_Highway_666",
+      "title": "Wikipedia: Alberta Highway 666"
+    },
+    {
+      "title": "Wikisource: U.S. Route Numbering Committee Agenda 1964-06-03",
+      "url": "https://en.wikisource.org/wiki/U.S._Route_Numbering_Committee_Agenda_1964-06-03"
+    },
+    {
+      "title": "Crossref: HIGHWAY 2 NORTH OF EDMONTON, ALBERTA",
+      "url": "https://doi.org/10.2307/j.ctv6gqvxj.151"
+    },
+    {
+      "url": "https://doi.org/10.2307/j.ctv6gqwwh.18",
+      "title": "Crossref: Roadkills on the Highway to Progress"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13826884/",
+      "title": "Europe PMC: Teach trainees the value of home visits (2026)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11462077/",
+      "title": "Europe PMC: ﻿Review of Asaphes Walker, 1834 (Hymenoptera, Chalcidoidea, Asaphesinae) from Xinjiang, China. (2024)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/Transportation_Systems_Casebook%2FPrintable_version",
+      "title": "Wikibooks: Transportation Systems Casebook/Printable version"
+    },
+    {
+      "title": "Wikiquote: Mystery Science Theater 3000",
+      "url": "https://en.wikiquote.org/wiki/Mystery_Science_Theater_3000"
+    },
+    {
+      "title": "The Met: Bell Pendant",
+      "url": "https://www.metmuseum.org/art/collection/search/309938"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Alberta_Highway_666.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Highway in Alberta, Canada"
+}

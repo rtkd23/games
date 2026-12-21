@@ -1,0 +1,60 @@
+{
+  "subtitle": "New car assessment program in India",
+  "title": "Bharat NCAP",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "updatedAt": 1797810208279,
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Bharat_NCAP",
+      "title": "Wikipedia: Bharat NCAP"
+    },
+    {
+      "title": "Internet Archive: Maruti Suzuki Escudo: A Premium Mid-Size SUV Gearing Up for Launch in India",
+      "url": "https://archive.org/details/maruti-suzuki-escudo-a-premium-mid-size-suv-gearing-up-for-launch-in-india"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/a/a8/Bharat_NCAP.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "id": "bk_1797810208279_623",
+  "category": "Society",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/a/a8/Bharat_NCAP.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Bharat New Car Assessment Program, also known as the Bharat NCAP, is the official New Car Assessment Program for India. It was launched by Ministry of Road Transport and Highways (MoRTH), Government of India on 22 August 2023.\nCars sold in the country will be assigned by star ratings based on their safety performance. It was implemented in phases, according to the plans drawn up by the National Automotive Testing and R&D Infrastructure Project.  It is the 10th NCAP in the world and was set up by the government of India. The program was expected to begin mid-2014, but postponed to start from 2017. It was later scrapped until finally launching in August 2023. Within two years of implementation, new cars sold in India will need to comply with voluntary star ratings based on crash safety performance tests. Crucial safety features such as airbags, ABS and seat belt reminders will become standard in cars sold in India resulting from rankings and mandatory crash testing. Offset front crash, side, and rear impact tests. Cars will gradually have to meet more stringent norms such as pedestrian protection, whiplash injury and child restraint systems standards and requirements.\n\nThe number of deaths due to road accidents in India is around three to four times that of European countries like France, Germany and Spain. The Indian automotive safety standards have been criticised as being insufficient and ineffective. India has the world's sixth-largest car market, but is still the only country among the global top ten car markets without a testing program that measures the safety of vehicles. It is estimated that vehicles in India will cost 8–15% more resulting from compliance with these norms. However, harmonizing India's vehicle safety standards with global standards is expected to help automakers export locally produced cars globally.\nWhile crash testing under Bharat NCAP has been a positive step in enhancing automotive safety, the testing has not been made mandatory. This has led to a speculation of leniency to some manufacturers selling cars with poor safety ratings despite compliance of making safety features as standard equipment."
+        },
+        {
+          "text": "Before the launch of Bharat NCAP, the rules and regulations related to automotive safety in India were governed by the Central Motor Vehicles rules 1989 (CMVR) – Technical Standing Committee.\nThe CMVR - Technical Standing Committee (CMVR-TSC) advises MoRT&H on various technical aspects related to CMVR. This Committee has representatives from various organisations namely; Ministry of Heavy Industries & Public Enterprises (MoHI&PE), MoRT&H, Bureau of Indian Standards (BIS), Testing Agencies such as International Centre for Automotive Technology (ICAT), Automotive Research Association of India (ARAI), Vehicle Research and Development Establishment (VRDE), Central Institute of Road Transport (CIRT), industry representatives from Society of Indian Automobile Manufacturers (SIAM), Automotive Component Manufacturers Association (ACMA) and Tractor Manufacturers Association (TMA) and representatives from State Transport Departments. CMVR-TSC is assisted by another Committee called the Automobile Industry Standards Committee (AISC) having members from various stakeholders in drafting the technical standards related to safety which include:\n\nPreparation of new standards for automotive items r",
+          "heading": "2. History",
+          "image": ""
+        },
+        {
+          "heading": "3. Protocols",
+          "text": "BNCAP started the official testing from December 2023 onwards. The car testing protocols is defined by the Automotive Research Association of India (ARAI) as follows:\n\nFrontal offset testing (64 km/h proposed)\nSide impact testing\nPedestrian protection testing\nRear impact testing\nChild dummy dynamic crash testing\nPoints would be awarded to the car based on the safety features in the car like ABS, seat belt reminders, child lock, and Electronic Stability Control.\nIndia has seen more road deaths per year than any other nation since 2006, costing lives at the rate of 230,000 annually. Manufacturers and vehicle safety lobbyists support the retention of the inferior frontal crash test at 56 km/h (34.8 mph).\nNHTSA is the standards followed by the US safety standards, carry out frontal crash tests at 64.3 km/h (40 mph). Under BNCAP, similar to Euro NCAP, vehicles will be crash tested at 64 km/h for frontal impacts which is the average speed in India. \nCrash test facilities are being set up and are regularly updated on the official site.\nBharat NCAP 2023 is similar to Global NCAP 2023, which is based on Latin NCAP 2016.",
+          "image": ""
+        },
+        {
+          "text": "Although Bharat NCAP has been hailed as a significant step to reduce fatalities by improving vehicular safety in road crashes across India, the program has been criticized by automotive experts and enthusiasts for several reasons.\nAfter official testing began in October 2023, it was started as voluntary testing for manufacturers. This led to a speculation of leniency for automakers, as not all cars have been tested in the program by all manufacturers, limiting the coverage and comparability. As a result of this, several cars currently sold continue to remain untested, even though they have been noted to be equipped with mandatory safety features. Furthermore, the 5-star rating assigned to cars after crash testing do not necessarily state that a vehicle is quite safe due to various factors occurring in a crash.\nAccording to former Maruti Suzuki chairman R. C. Bhargava, he stated in June 2022 that crash testing at Bharat NCAP should not be made mandatory as the market in India differs from Europe, sparking a backlash. In December 2022, right after the Maruti Suzuki Swift, Ignis, and S-Presso scored only 1 star in adult protection at Global NCAP, Bhargava questioned the credibility of",
+          "image": "",
+          "heading": "4. Criticisms and Limitations"
+        },
+        {
+          "text": "In February 2025, the Government of India announced that a major upgrade to the testing program will be incorporated starting October 2027. The testing, apart from mandating ADAS requirements, will incorporate the following testing:\n\n64 km/h (40 mph) offset frontal impact\n50 km/h (31 mph) full-width frontal impact\n50 km/h (31 mph) mobile lateral barrier impact\n32 km/h (20 mph) oblique pole side impact\n50 km/h (31 mph) mobile rigid rear impact\nThe tests will be conducted on a model’s base variant, and the added full-width frontal and rear-impact tests aim to better replicate real-world crashes.",
+          "heading": "5. Bharat NCAP 2.0",
+          "image": ""
+        },
+        {
+          "heading": "6. Comparison groups",
+          "text": "The results are grouped into 4 increasingly demanding classes:\n\nDecember 2023 – 2027 (Similar to Global NCAP 2022, based on Latin NCAP 2016)\n2028 – 2029 (based on Latin NCAP 2020)\n2030 – 2031 (similar to Latin NCAP 2023)\n2032 onward",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

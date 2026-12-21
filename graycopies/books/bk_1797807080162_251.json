@@ -1,0 +1,40 @@
+{
+  "updatedAt": 1797807080162,
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "id": "bk_1797807080162_251",
+  "category": "Law",
+  "title": "Bassetlaw Wapentake",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Nottinghamshire_Administrative_Map_1832.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Bassetlaw was a wapentake (equivalent to a hundred) in the English county of Nottinghamshire. The wapentake covered an area in the north of the county, roughly equivalent to the modern Bassetlaw local government district.  The wapentake was divided into the divisions of Hatfield, North Clay and South Clay.\nThe place name Bassetlaw means the hill of the people of Bersa. Bersa was an early Anglo-Saxon leader who settled in the area.\nThe chief town in the hundred was East Retford.  Other towns were Tuxford, Worksop and Ollerton (the latter of which is in the modern Newark and Sherwood district).\nThe original meeting place of the wapentake was Blyth Low Hill, while another moot place was an enclosure at East Markham.  At some point between 1610 and 1719, it absorbed the Oswaldbeck wapentake, which became the North Clay division. This may originally have met at an enclosure at Gringley-on-the-Hill.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "The following ancient parishes were included in the wapentake:\n\nAskham\nBabworth, Beckingham, Bevercotes, Bilsthorpe, Blyth (part) (Barnby Moor, Hodsock, Ranskill, Styrrup, Torworth), Bole, Bothamsall, Boughton\nCarlton in Lindrick\nClarborough, Clayworth (including Wiseton)\nDarlton, Dunham\nEakring, Eaton, East Drayton, East Markham, East Retford, Edwinstowe (including Budby, Carburton, Clipstone, Ollerton, Perlethorpe), Egmanton, Elkesley, Everton (including Scaftworth)\nPart of Finningley (Auckley)\nGamston, Gringley on the Hill, Grove\nHabblesthorpe, Harworth, Haughton, Hayton, Headon cum Upton\nKirton, Kneesall (part) (Ompton)\nLaneham, Laxton, Littleborough\nMattersey, Misson, Misterton (including West Stockwith)\nNorth Wheatley, Norton Cuckney (including Cuckney, Holbeck, Nether Langwith, Norton), North Leverton\nOrdsall\nRagnall, Rampton, Rufford (extra-parochial)\nSaundby, Scrooby, South Leverton (including Cottam), South Wheatley, Stokeham, Sturton le Steeple, Sutton cum Lound\nTreswell, Tuxford\nWalesby, Walkeringham, Wallingwells (extra-parochial), Warsop (including Sookholme), Welbeck (extra-parochial), Wellow\nWest Burton, West Drayton, West Markham, West Retford, Woodhouse Hall (extr",
+          "heading": "2. Parishes"
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "subtitle": "Former division of Northamptonshire, England",
+  "references": [
+    {
+      "title": "Wikipedia: Bassetlaw Wapentake",
+      "url": "https://en.wikipedia.org/wiki/Bassetlaw_Wapentake"
+    },
+    {
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Nottinghamshire",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FNottinghamshire"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Nottinghamshire_Administrative_Map_1832.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

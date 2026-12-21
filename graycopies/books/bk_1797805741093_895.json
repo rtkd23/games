@@ -1,0 +1,53 @@
+{
+  "updatedAt": 1797805741093,
+  "category": "Animals & Nature",
+  "id": "bk_1797805741093_895",
+  "title": "Heterotheca villosa",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "subtitle": "Species of flowering plant",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Heterotheca_villosa_involucral_bracts_%283488027010%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Heterotheca villosa, commonly known as the hairy goldenaster, is a species of flowering plant in the family Asteraceae found in central and western North America."
+        },
+        {
+          "image": "",
+          "heading": "2. Description",
+          "text": "Hairy golden aster can grow from 5 to 70 centimeters (2 to 28 in) tall, but is more typically 16 to 40 cm (6 to 16 in) tall. Their leaves may be as long as 60 cm (24 in), but are more often 22 to 40 cm (9 to 16 in) in length. Blooming from May to October, the flower head is about 2.5 cm (1 in) wide, with yellow ray and disk florets. The seeds have white bristles at the tip. The species  can be difficult to identify, as it has a number of close relatives and many varieties.\n\nVarieties\nHeterotheca villosa var. ballardii (Rydb.) Semple - northern Great Plains in US and Canada\nHeterotheca villosa var. depressa (Rydb.) Semple - Wyoming\nHeterotheca villosa var. foliosa (Nutt.) V.L.Harms - Rockies, Black Hills, northern Cascades, etc.\nHeterotheca villosa var. minor (Hook.) Semple - Rockies, Cascades, Sierra Nevada, etc.\nHeterotheca villosa var. nana (A.Gray) Semple - Rockies + other mountains from South Dakota to Arizona\nHeterotheca villosa var. pedunculata (Greene) V.L.Harms ex Semple - Arizona, New Mexico, Colorado, Utah\nHeterotheca villosa var. scabra (Eastw.) Semple - Mexico, southwestern USA\nHeterotheca villosa  var. sierrablancensis  Semple - New Mexico\nHeterotheca villosa var. vill"
+        },
+        {
+          "image": "",
+          "heading": "3. Distribution and habitat",
+          "text": "The species is widespread across central and western North America, from Ontario west to British Columbia and south as far as Illinois, Kansas, Nuevo León, Guanajuato, and northern Baja California. It grows well on dry lands, but also on plains, rocky slopes and cliffs, at low elevations and in coniferous forests."
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/22/Heterotheca_villosa_involucral_bracts_%283488027010%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Heterotheca_villosa",
+      "title": "Wikipedia: Heterotheca villosa"
+    },
+    {
+      "url": "https://doi.org/10.1016/s0031-9422(00)81429-6",
+      "title": "OpenAlex: Humulene derivatives from Heterotheca villosa (1987)"
+    },
+    {
+      "url": "https://doi.org/10.3535/ph3-y86-aty",
+      "title": "OpenAlex: Heterotheca villosa (Pursh) Shinners (2026)"
+    },
+    {
+      "title": "Internet Archive: Indigenous species added in Cancer Formulations as Tertiary Ingredients. Part-81 © Pankaj Oudhia",
+      "url": "https://archive.org/details/IndigenousSpeciesAddedInCancerFormulationsAsTertiaryIngredientsPart-81PankajOudh_xT_Nkb5C_GU"
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "subtitle": "Municipality in Olomouc, Czech Republic",
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "updatedAt": 1797806934357,
+  "id": "bk_1797806934356_789",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Horní Studénky is a municipality and village in Šumperk District in the Olomouc Region of the Czech Republic. It has about 400 inhabitants.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/HorniStudenkyKostel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "heading": "2. Etymology",
+          "text": "The name is probably derived from the Czech word studánky (i.e. 'springs') and refers to a large number of springs flowing from the slopes around the village. There is also a theory that the name is derived from studený, i.e. 'cold'."
+        },
+        {
+          "heading": "3. Geography",
+          "image": "",
+          "text": "Horní Studénky is located about 11 kilometres (7 mi) west of Šumperk and 50 km (31 mi) northwest of Olomouc. It lies in the Zábřeh Highlands. The highest point is the Pustina hill at 626 m (2,054 ft) above sea level. The Nemilka Stream originates here and flows through the municipality."
+        },
+        {
+          "image": "",
+          "heading": "4. Sights",
+          "text": "The main landmark of Horní Studénky is the Church of Saint Linhart. The original church was built shortly after the village was founded. The current building dates from 1666."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Society",
+  "title": "Horní Studénky",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "references": [
+    {
+      "title": "Wikipedia: Horní Studénky",
+      "url": "https://en.wikipedia.org/wiki/Horn%C3%AD_Stud%C3%A9nky"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a9/HorniStudenkyKostel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

@@ -1,0 +1,44 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: Creux-de-Genthod railway station",
+      "url": "https://en.wikipedia.org/wiki/Creux-de-Genthod_railway_station"
+    },
+    {
+      "url": "https://openalex.org/W2955266947",
+      "title": "OpenAlex: SBB Regional Transport: Evolution of the passenger services (2005)"
+    },
+    {
+      "url": "https://doi.org/10.1515/rbm-2011-6480",
+      "title": "OpenAlex: Strain-hardening Ultra-high Performance Fibre Reinforced Concrete: Deformability versus Strength Optimization (2011)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Creux-de-Genthod_railway_station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Railway station in Genthod, Switzerland",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Creux-de-Genthod railway station (French: Gare de Creux-de-Genthod) is a railway station in the municipality of Genthod, in the Swiss canton of Geneva. It is an intermediate stop on the standard gauge Lausanne–Geneva line of Swiss Federal Railways.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Creux-de-Genthod_railway_station.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Services",
+          "text": "As of the December 2024 timetable change, the following services stop at Creux-de-Genthod:\n\nLéman Express L1 / L2 / L3 / L4: service every fifteen minutes between Coppet and Annemasse via Genève-Cornavin, from Annemasse every hour to Annecy, half-hourly or hourly service or service every two hours to Évian-les-Bains and every two hours to Saint-Gervais-les-Bains-Le Fayet.",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "id": "bk_1797847956809_796",
+  "title": "Creux-de-Genthod railway station",
+  "updatedAt": 1797847956809,
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "category": "Technology"
+}

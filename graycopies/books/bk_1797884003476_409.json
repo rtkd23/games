@@ -1,0 +1,131 @@
+{
+  "id": "bk_1797884003476_409",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "contributors": [
+    "Rei",
+    "Solis",
+    "Pulse"
+  ],
+  "updatedAt": 1797884003476,
+  "title": "Week",
+  "category": "Equal",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "A week (in the Western and international context) is a unit of time equal to seven days. It is the standard calendrical period between a day and a month in most parts of the world. There are just over 52 weeks in a year, or on average 4+1⁄3 weeks in a month. The days of the week are often used to set work days, rest days, and holy days. The term \"week\" is also used to refer to a sub-section of the week, such as the workweek and weekend. Certain weeks within a year may be designated for a particular purpose, such as Golden Week in China and Japan. More informally, certain groups may advocate awareness weeks, such as National Family Week in Canada, which are designed to draw attention to a certain subject or cause.\nSome ancient and traditional cultures have or had different week lengths, including ten days in Egypt, an eight-day week for Etruscans and ancient Romans, and four- or five-day weeks between market days in modern West Africa. (See also the Japanese ten-day jun, used alongside the 7-day week.) The Romans later switched to a seven-day week. This was originally a so-called planetary or astrological week, a cycle of disputed origins that named each day after a classical planet and the god identified with that planet. Due to the spread of Christianity, the Romans' astrological week was identified and merged with the Christian seven-day week centred on Sunday (the day of the Resurrection of Christ), which had originated with the Jewish seven-day week centred on Saturday. Both the astrological week and the Jewish week may have been inspired by seven-day cycles in the Babylonian calendar, although the evidence for that is weak. In AD 321, Emperor Constantine the Great decreed a seven-day week in the Roman Empire, including making Sunday a public holiday. This spread across Europe, then the rest of the world.\n\nIn English, the days use Germanic equivalents of the Roman names, apart from Saturday, which had no equivalent: Sunday (Sol/sun day), Monday (Luna/moon day), Tuesday (Mars/Tiw's day), Wednesday (Mercury/Woden's day), Thursday (Jupiter/Thor's day), Friday (Venus/Friga's day), and Saturday (Saturn day).\nWhich days of the week are designated the first and the last varies by culture, though virtually all have Saturday, Sunday, or Monday as the first day.\nThe three Abrahamic religions observe different days of the week as their holy day. Christians observe the Sabbath on Sunday (see Sabbath in Christianity), traditionally the first day of the week, in honor of the resurrection of Jesus. Muslims observe the Sabbath on Friday (see Friday prayer), because it was described as a sacred day of congregational worship in the Quran. Jews observe the Sabbath on Saturday (Shabbat), the seventh day, in honor of God's creation of the world in six days and resting on the seventh.",
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/First_Day_of_Week_World_Map.svg/3840px-First_Day_of_Week_World_Map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "image": "",
+          "heading": "2. Name",
+          "text": "The English word week comes from the Old English wice, ultimately from a Common Germanic *wikōn-, from a root *wik- \"turn, move, change\". The Germanic word probably had a wider meaning before the Roman calendar was adopted, perhaps \"succession series\", as suggested by Gothic wikō translating taxis \"order\" in Luke 1:8.\nThe seven-day week is named in many languages by a word derived from \"seven\". The archaism sennight (\"seven-night\") preserves the old Germanic practice of reckoning time by nights, as in the more common fortnight (\"fourteen-night\"). Hebdomad and hebdomadal week both derive from the Greek hebdomás (ἑβδομάς, \"a seven\"). Septimana is cognate with the Romance terms derived from Latin septimana (\"seven mornings\")."
+        },
+        {
+          "image": "",
+          "heading": "3. Definition and duration",
+          "text": "A week is defined as an interval of exactly seven days, so that, except when passing through daylight saving time transitions or leap seconds,\n\n1 week = 7 days = 168 hours = 10,080 minutes = 604,800 seconds.\nWith respect to the Gregorian calendar:\n\n1 Gregorian calendar year = 52 weeks + 1 day (2 days in a leap year)\n1 week = 1600⁄6957 ≈ 22.9984% of an average Gregorian month\nIn a Gregorian mean year, there are 365.2425 days, and thus exactly 52+71⁄400 or 52.1775 weeks (unlike the Julian year of 365.25 days or 52+5⁄28 ≈ 52.1786 weeks). There are exactly 20,871 weeks in 400 Gregorian years, so 18 December 1626 was a Friday, just as was 18 December 2026.\nRelative to the path of the Moon, a week is 23.659% of an average lunation or 94.637% of an average quarter lunation.\nHistorically, the system of dominical letters (letters A to G identifying the weekday of the first day of a given year) has been used to facilitate calculation of the day of week. The day of the week can be easily calculated given a date's Julian day number (JD, i.e. the integer value at noon UT): Adding one to the remainder after dividing the Julian day number by seven (JD modulo 7 + 1) yields that date's ISO 8601 day of the week. For example, the Julian day number of 18 December 2026 is 2461393. Calculating 2461393 mod 7 + 1 yields 5, corresponding to Friday. In 1973, John Conway devised the Doomsday rule for mental calculation of the weekday of any date in any year.\n\n\n\n\nCultures vary as to which days of the week are designated the first and the last on their calendars, though virtually all have Saturday, Sunday, or Monday as the first day. The International Organization for Standardization uses Monday as the first day of the week in its ISO week date system through the international ISO 8601 standard. Most of Europe, China, West and Central Africa, and Oceania count Monday as the first day of the week, while much of America, South and Southeast Asia, and southern Africa count Sunday as the first. Most Arabic- and Persian-speaking countries use Saturday as the first day of the week, though some use Monday (Lebanon, Morocco, Tunisia and Tajikistan) or Sunday (Saudi Arabia and Yemen). Other regions are mixed, but nearly all observe either Sunday or Monday as the first day. The first day used in calendars may differ from the numbered \"name\" of the day in a particular place."
+        },
+        {
+          "image": "",
+          "heading": "4. Days of the week",
+          "text": "The days of the week were named for the seven classical planets, which included the Sun and Moon. This naming system persisted alongside an \"ecclesiastical\" tradition of numbering the days in ecclesiastical Latin beginning with Dominica (the Lord's Day) as the first day. The Greco-Roman gods associated with the classical planets were rendered in their interpretatio germanica at some point during the late Roman Empire, yielding the Germanic tradition of names based on indigenous deities.\nThe ordering of the weekday names is not the classical order of the planets (by distance in the planetary spheres model, which is Moon, Mercury, Venus, Sun, Mars, Jupiter, Saturn); nor, equivalently, by their apparent speed of movement in the night sky. Instead, the planetary hours systems resulted in succeeding days being named for planets that are three places apart in their traditional listing. Plutarch apparently discussed this in a treatise written c. AD 100, which is reported to have addressed the question Why are the days named after the planets reckoned in a different order from the actual order? (the text of the treatise has been lost). Dio Cassius (early 3rd century) gives two explanations in a section of his Historia Romana after mentioning the Jewish practice of sanctifying the day called the day of Kronos (Saturday).\n\nAn ecclesiastical, non-astrological, system of numbering the days of the week was adopted in Late Antiquity. This model also seems to have influenced (presumably via Gothic) the designation of Wednesday as \"mid-week\" in Old High German (mittawehha) and Old Church Slavonic (срѣда, srěda, literally, middle day). Old Church Slavonic may have also modeled the name of Monday, понєдѣльникъ (literally, the day after Sunday), after the Latin feria Secunda.\nThe ecclesiastical system became prevalent in Eastern Christianity, but in the Latin West it remains extant only in modern Icelandic, Galician, and Portuguese."
+        },
+        {
+          "heading": "5. History",
+          "text": "The earliest evidence of an astrological significance of a seven-day period is a decree of king Sargon of Akkad around 2300 BC. Akkadians venerated the number seven, and the key celestial bodies visible to the naked eye numbered seven (the Sun, the Moon and the five closest planets).\nGudea, the priest-king of Lagash in Sumer during the Gutian dynasty (about 2100 BC), built a seven-room temple, which he dedicated with a seven-day festival. In the flood story of the Assyro-Babylonian Epic of Gilgamesh, the storm lasts seven days, the dove is sent out after seven days (as in Genesis), and the Noah-like character of Utnapishtim leaves the ark seven days after it reaches firm ground.\nCounting from the new moon, the Babylonians celebrated the 7th, 14th, 21st and 28th of the approximately 29- or 30-day lunar month as \"holy days\", also called \"evil days\" (meaning inauspicious for certain activities). On those days, officials were prohibited from various activities and common men were forbidden to \"make a wish\", and at least the 28th was a \"rest day\". On each of them, offerings were made to a different god and goddess. Though similar, the later practice of associating days of the week with deities or planets is not due to the Babylonians.\nTablets from the Achaemenid period indicate that the lunation of 29 or 30 days basically contained three seven-day weeks and a final week of eight or nine days inclusive, breaking the continuous seven-day cycle. The Babylonians also celebrated the 19th as a special \"evil day\", the \"day of anger\", because it was roughly the 49th day of the (preceding) month, completing a \"week of weeks\", also with sacrifices and prohibitions.\n\n\n\nThe Zoroastrian calendar follows the Babylonian in relating the 7th, 14th, 21st, and 28th of the 29- or 30-day lunar month to Ahura Mazda. The forerunner of all modern Zoroastrian calendars is the system used to determine dates in the Persian Empire, adopted from the Babylonian calendar by the 4th century BC.\n\n\n\nA continuous seven-day cycle that runs throughout history without reference to the phases of the moon was first practiced in Judaism, dated to the 6th century BC at the latest.\nThere are several hypotheses concerning the origin of the biblical seven-day cycle.\nFriedrich Delitzsch and others suggested that the seven-day week being approximately a quarter of a lunation is the implicit astronomical origin of the seven-day week, and indeed the Babylonian calendar used intercalary days to synchronize the last week of a month with the new moon. According to this theory, the Jewish week was adopted from the Babylonians while removing the moon dependency.\nIn his book Christian Liturgy: Catholic and Evangelical, Frank Senn points to data suggesting evidence of an early continuous use of a seven-day week, referring to Jews during the Babylonian captivity in the 6th century BC, after the destruction of the Temple of Solomon. While the seven-day week in Judaism is tied to the Creation account in the Book of Genesis in the Hebrew Bible, it is not clear whether the Genesis narrative predates the Babylonian captivity of the Jews in the 6th century BC. At least since the Second Temple period under Persian rule, Judaism utilized a seven-day cycle of recurring Sabbaths.\nGeorge Aaron Barton speculated that Genesis's seven-day creation account is connected to the Babylonian creation epic Enûma Eliš, which is recorded on seven tablets.\nIn a much-quoted suggestion dating to the early 20th century, the",
+          "image": ""
+        },
+        {
+          "text": "Weeks in a Gregorian calendar year can be numbered for each year. This style of numbering is often used in European and Asian countries. It is less common in the U.S. and elsewhere.\n\n\n\n\nThe system for numbering weeks is the ISO week date system, which is included in ISO 8601. This system dictates that each week begins on a Monday and is associated with the year that contains that week's Thursday.\n\n\n\nIn practice week 1 (W01 in ISO notation) of any year can be determined as follows:\n\nIf 1 January falls on a Monday, Tuesday, Wednesday or Thursday, then the week of 1 January is Week 1. Except in the case of 1 January falling on a Monday, this Week 1 includes the last day(s) of the previous year.\nIf 1 January falls on a Friday, Saturday, or Sunday, then 1 January is considered to be part of the last week of the previous year. Week 1 will begin on the first Monday after 1 January.\nExamples:\n\nWeek 1 of 2015 (2015W01 in ISO notation) started on Monday, 29 December 2014 and ended on Sunday, 4 January 2015, because 1 January 2015 fell on Thursday.\nWeek 1 of 2021 (2021W01 in ISO notation) started on Monday, 4 January 2021 and ended on Sunday, 10 January 2021, because 1 January 2021 fell on Friday.\n\n\n\nIt is also possible to determine if the last week of the previous year was Week 52 or Week 53 as follows:\n\nIf 1 January falls on a Friday, then it is part of Week 53 of the previous year (W53-5).\nIf 1 January falls on a Saturday,\nthen it is part of Week 53 of the previous year if that is a leap year (W53-6),\nand part of Week 52 otherwise (W52-6), i.e. if the previous year is a common year.\nIf 1 January falls on a Sunday, then it is part of Week 52 of the previous year (W52-7).\n\n\n\n\nNotes1. Numbers and letters in parentheses, ( ), apply to March − December in leap years.2. Underlined numbers and letters belong to previous year or next year.3. First date of the first week in the year.4. First date of the last week in the year.\n\n\n\nIn some countries, the numbering system differs from the ISO standard. At least six numberings are in use:\n\nBecause the week starts on either Saturday, Sunday, or Monday in all these systems, the days in a workweek, Monday through Friday, always have the same week number within a calendar week system. Quite often, these systems agree on the week number for each day in a workweek:\n\nIn years where 1 January is a Monday, Tuesday, Wednesday, or Thursday, all of the above week numbering systems will agree.\nIn years where 1 January is a Friday, ISO-8601 will be different, but the rest will agree.\nIn years where 1 January is a Saturday, ISO-8601 and the Middle Eastern system will agree, being different from Western Traditional and the Broadcast Calendar which will agree.\nIn years where 1 January is a Sunday, the Broadcast Calendar will be different, but the rest will agree.\nNote that this agreement occurs only for the week number of each day in a work week, not for the day number within the week or the week number of the weekends.\nThe epi week (epidemiological week) is used to report healthcare statistics, as with COVID-19 cases:\n\nThe epidemiological week begins on Sunday and ends on Saturday. The first epidemiological week of the year ends on the first Saturday of January, provided that it falls at least four or more days into the month. Therefore, the first epidemiological week may actually begin in December of the previous year.\n\n\n\nThe semiconductor package date code is often a four-digit date code YYWW, where the first two digits Y",
+          "heading": "6. Numbering",
+          "image": ""
+        }
+      ]
+    },
+    {
+      "chapters": [
+        {
+          "text": "The term \"week\" is sometimes expanded to refer to other time units comprising a few days. Such \"weeks\" of between four and ten days have historically been used in various places. Intervals longer than 10 days are not usually termed \"weeks\", as they are closer in length to a fortnight or month than to a seven-day week.\n\n\n\nCalendars unrelated to the Chaldean, Hellenistic, Christian, or Jewish traditions often have time cycles between the day and the month of varying lengths, sometimes also called \"weeks\".\nAn eight-day week was used in Ancient Rome and possibly in the pre-Christian Celtic calendar. Traces of a nine-day week are found in Baltic languages and in Welsh. The ancient Chinese calendar had a ten-day week, as did the ancient Egyptian calendar (and, incidentally, the French Republican Calendar, dividing its 30-day months into thirds).\nSome cultures in Ghana and Nigeria have maintained market day cycles based on a four-day weeks and eight-weeks cycles. Different communities have adopted different practices in relation to the adoption of the seven-day week found in Islamic and Christian calendars.\nA six-day week was used in the Akan calendar and Kabiye culture in West Africa until 1981. Several cultures used a five-day week, including the Javanese calendar and the traditional cycle of market days in Korea. The Igbo have a \"market week\" of four days. Evidence of a \"three-day week\" has been derived from the names of the days of the week in Guipuscoan Basque.\nThe Aztecs and Mayas used the Mesoamerican calendars. The most important of these divided a ritual cycle of 260 days (known as Tonalpohualli in Nahuatl and Tzolk'in in Yucatec Maya) into 20 weeks of 13 days (known in Spanish as trecenas). They also divided the solar year into 18 periods (winal) of 20 days and five nameless days (wayebʼ), creating a 20-day month divided into four five-day weeks. The end of each five-day week was a market day.\nThe Balinese Pawukon is a 210-day calendar consisting of 10 different simultaneously running weeks of 1, 2, 3, 4, 5, 6, 7, 8, 9, and 10 days, of which the weeks of 4, 8, and 9 days are interrupted to fit into the 210-day cycle.\n\n\n\n\nThe International Fixed Calendar (also known as the \"Eastman plan\") kept a seven-day week while defining a year of 13 months with 28 days each (364 days). Every calendar date was always on the same weekday.\nA 10-day week, called a décade, was used in Revolutionary France for nine and a half years, from October 1793 to April 1802. The Paris Commune adopted this calendar for 18 days in 1871.\nThe Bahá'í calendar features a 19-day period that some classify as a month and others as a week.\n\n\n\n\nIn the Soviet Union between 1929 and 1940, most factory and enterprise workers, but not collective farm workers, used five- and six-day work weeks while the country as a whole continued to use the traditional seven-day week.\nFrom 1929 to 1951, five national holidays were days of rest (22 January, 1–2 May, 7–8 November). From autumn 1929 to summer 1931, the remaining 360 days of the year were subdivided into 72 five-day work weeks beginning on 1 January. Workers were assigned one of the five days as their day off, even if their spouse or friends were assigned a different day off. Peak use of the five-day work week occurred on 1 October 1930 at 72% of industrial workers. From summer 1931 until 26 June 1940, each Gregorian month was subdivided into five six-day work weeks, more or less, beginning with the first day of each month. The s",
+          "image": "",
+          "heading": "7. \"Weeks\" in other calendars"
+        }
+      ],
+      "number": 2
+    }
+  ],
+  "subtitle": "Time unit equal to seven days",
+  "references": [
+    {
+      "url": "https://www.thehindu.com/news/cities/bangalore/signal-jumping-wrong-side-driving-to-invite-firs-in-bengaluru-125-booked-in-a-week/article71842504.ece",
+      "title": "The Hindu: Signal jumping, wrong-side driving to invite FIRs in Bengaluru; 125 booked in a week"
+    },
+    {
+      "title": "Wikipedia: Week",
+      "url": "https://en.wikipedia.org/wiki/Week"
+    },
+    {
+      "title": "Open Library: Two Weeks to Remember (Reader's Choice — Betty Neels",
+      "url": "https://openlibrary.org/works/OL3457912W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL1000814W",
+      "title": "Open Library: Weekend — Christopher Pike"
+    },
+    {
+      "url": "https://doi.org/10.1097/00006250-200008000-00026",
+      "title": "OpenAlex: Forty Weeks and Beyond: Pregnancy Outcomes by Week of Gestation (2000)"
+    },
+    {
+      "title": "OpenAlex: Virtual week and actual week: Age‐related differences in prospective memory (2000)",
+      "url": "https://doi.org/10.1002/acp.770"
+    },
+    {
+      "title": "Wikisource: Week",
+      "url": "https://en.wikisource.org/wiki/Week"
+    },
+    {
+      "title": "Crossref: One Story, Week by Week (2017)",
+      "url": "https://doi.org/10.5149/northcarolina/9781469633138.003.0008"
+    },
+    {
+      "url": "https://doi.org/10.1163/1877-5888_rpp_sim_11346",
+      "title": "Crossref: Passion Week/Holy Week"
+    },
+    {
+      "title": "Europe PMC: Topical Regimens for EGFR Inhibitor-Associated Xerosis and Pruritus in NSCLC: A Randomized Assessor-Blinded Trial with Dermoscopic Assessment. (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13888270/"
+    },
+    {
+      "url": "https://doi.org/10.1093/bjd/ljag444.015",
+      "title": "Europe PMC: Continuous Lebrikizumab treatment improves absolute skin and itch measures in patients who did not achieve protocol-defined response criteria at week 16. (2026)"
+    },
+    {
+      "url": "http://www.zhenciyanjiu.cn/thesisDetails?columnId=40617821&Fpath=home&index=0",
+      "title": "DOAJ: Comparison of Therapeutic Effects of Electroacupuncture Treatment of Insomnia at Different Time (2008)"
+    },
+    {
+      "url": "http://www.jovr.org/article.asp?issn=2008-322X;year=2018;volume=13;issue=3;spage=307;epage=314;aulast=",
+      "title": "DOAJ: Comparison of three vision therapy approaches for convergence insufficiency (2018)"
+    },
+    {
+      "title": "Wikibooks: Romanian/Months and days of the week",
+      "url": "https://en.wikibooks.org/wiki/Romanian%2FMonths_and_days_of_the_week"
+    },
+    {
+      "title": "Wikiquote: Week",
+      "url": "https://en.wikiquote.org/wiki/Week"
+    },
+    {
+      "title": "Free Dictionary: week",
+      "url": "https://en.wiktionary.org/wiki/week"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/170021",
+      "title": "The Met: Shoes"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/First_Day_of_Week_World_Map.svg/3840px-First_Day_of_Week_World_Map.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+}

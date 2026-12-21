@@ -1,0 +1,44 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e1/KaviyoorTemple-EastGate-Dinakarr-May2011-DSC0032.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Kaviyoor",
+      "url": "https://en.wikipedia.org/wiki/Kaviyoor"
+    },
+    {
+      "title": "Open Library: The Oxford India anthology of modern Malayalam literature — P. P. Raveendran",
+      "url": "https://openlibrary.org/works/OL32444993W"
+    },
+    {
+      "title": "Europe PMC: Illness to poverty in India: a qualitative exploration of hardship financing for healthcare. (2025)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12595663/"
+    }
+  ],
+  "updatedAt": 1797864236741,
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/KaviyoorTemple-EastGate-Dinakarr-May2011-DSC0032.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Kaviyoor is a village located in Thiruvalla taluk in Pathanamthitta of Kerala in India, situated on the western bank of the Manimala River. It comes under Thiruvalla sub-district & Thiruvalla constituency."
+        },
+        {
+          "image": "",
+          "heading": "2. Demographics",
+          "text": "Area: 12.67 km2\nPopulation Data: (According to the 2011 census)[2]\nTotal: 16,852 (increased by 3.32% from 2001)\nMale Population: 7,778 (46.15%)\nFemale Population: 9,074 (53.85%)\nPopulation Density: 1,330 per square km\nLiteracy: 98.27%, Male 98.64% (7,040), Female 97.96% (8,224)\n(Note: These figures are based on statistics of Census Dept.\nThe summary given by them is different:\nLiteracy 98.27%, M - 98.64%, F - 97.96%)[3]\nMajority of the residents belong to the Hindu community. The total population is estimated to be about 16,852 people with a literacy rate of about 97%."
+        }
+      ]
+    }
+  ],
+  "category": "Society",
+  "id": "bk_1797864236741_340",
+  "title": "Kaviyoor",
+  "subtitle": "Village in Kerala, India",
+  "contributors": [
+    "Arjun",
+    "Solis"
+  ]
+}

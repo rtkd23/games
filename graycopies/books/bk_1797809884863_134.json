@@ -1,0 +1,49 @@
+{
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Hyderabad Street Circuit was a 2.835 km (1.762 mi) street circuit laid out on the streets of Hyderabad, Telangana, India. The track was set up in and around the Secretariat Complex and went through Lumbini Park, situated on the banks of Hussain Sagar Lake. The Hyderabad ePrix was staged on the circuit in 2023. It was held as part of the 2022–23 Formula E World Championship season and was the first Formula E race held in the country.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hyderabad_Street_Track_FE_Layout.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "Hyderabad was one of a number of Indian cities bidding to host a round of the FIA Formula E World Championship, although it was only seriously considered after the COVID-19 pandemic had halted the discussions between the FIA and proposed hosts in Delhi and Mumbai. On 17 January 2022, the Government of Telangana signed a \"letter of intent\" with Formula E to stage the Hyderabad ePrix, with a planned debut as a round of the 2022/23 season, towards the start of the season. The Hyderabad ePrix was subsequently listed on the first provisional calendar for 2022–23 as the fourth round of the season, with an initial date of 11 February 2023.\nBesides Formula E, it was also planned for Hyderabad Street Circuit to host races for the Formula Regional Indian Championship and the F4 Indian Championship, however both championships were cancelled in 2022. After the cancellation of those championships, the circuit was scheduled to host two rounds of the new Indian Racing League in 2022 as a test before Formula E's debut. The first of these events was cancelled following the opening practice session after a driver broke their leg in a crash, but this was not communicated to patrons or the outside wor",
+          "heading": "2. History",
+          "image": ""
+        },
+        {
+          "text": "Hyderabad Motor Racing Pvt Ltd constructed the first ever street race circuit certified by the FIA in India. The racetrack's starting position was across from the NTR Garden, from where it would pass via NTR Marg and IMAX road before returning to the starting point in a loop. The track is 11 m (36 ft) wide on average. For the competing teams, a total of 12 FIA pit garages are being constructed close to the IMAX turning.",
+          "image": "",
+          "heading": "3. Circuit"
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Zane",
+    "Solis"
+  ],
+  "category": "Sports",
+  "id": "bk_1797809884863_134",
+  "references": [
+    {
+      "title": "Wikipedia: Hyderabad Street Circuit",
+      "url": "https://en.wikipedia.org/wiki/Hyderabad_Street_Circuit"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Modern_Hyderabad_(Deccan)%2FChapter_10",
+      "title": "Wikisource: Modern Hyderabad (Deccan)/Chapter 10"
+    },
+    {
+      "url": "https://archive.org/details/Newsline_2178",
+      "title": "Internet Archive: Amateur Radio Newsline 2178"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/be/Hyderabad_Street_Track_FE_Layout.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Hyderabad Street Circuit",
+  "subtitle": "Motorsport track in India",
+  "updatedAt": 1797809884864
+}

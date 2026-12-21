@@ -1,0 +1,76 @@
+{
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Paul Henry Ginsparg is an American physicist.  He developed the arXiv.org e-print archive.",
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Paul_Ginsparg_in_2025_2.jpg/3840px-Paul_Ginsparg_in_2025_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "text": "He is a graduate of Syosset High School in Syosset, New York, on Long Island. He graduated from Harvard University with a Bachelor of Arts in physics and from Cornell University with a Doctor of Philosophy in theoretical particle physics with a thesis titled Aspects of symmetry behavior in quantum field theory.",
+          "image": "",
+          "heading": "2. Education"
+        },
+        {
+          "image": "",
+          "text": "Ginsparg was a junior fellow and taught in the physics department at Harvard University until 1990.\nThe pre-print archive was developed while he was a member of staff of Los Alamos National Laboratory, 1990–2001. Since 2001, Ginsparg has been a professor of Physics and Computing & Information Science at Cornell University.\nHe has published physics papers in the areas of quantum field theory, string theory, conformal field theory, and quantum gravity. He often comments on the changing world of physics in the Information Age.",
+          "heading": "3. Career in physics"
+        },
+        {
+          "image": "",
+          "text": "He has been awarded the P.A.M. (Physics-Astronomy-Math) Award from the Special Libraries Association, named a Lingua Franca \"Tech 20\", elected as a Fellow of the American Physical Society, awarded a MacArthur Fellowship in 2002, received the Council of Science Editors Award for Meritorious Achievement, and received the Paul Evans Peters Award from Educause, ARL, and CNI.\nHe was a Radcliffe Institute Fellow in 2008–2009.\nHe was named a White House Champion of Change in June 2013. He was awarded with Einstein Foundation Award in 2021 for creating the arXiv.org.",
+          "heading": "4. Awards"
+        },
+        {
+          "image": "",
+          "text": "He has two children - a daughter, Miryam Ginsparg (b. 2000), and a son, cellist Noam Ginsparg (b. 2004). His wife is Laura Jones, a mathematical biologist, statistician and researcher.",
+          "heading": "5. Personal life"
+        },
+        {
+          "image": "",
+          "text": "\"Creating a global knowledge network\", UNESCO Expert Conference on Electronic Publishing in Science, Paris, 19–23 February 2001, Second Joint ICSU Press\nFluctuating geometries in statistical mechanics and field theory, Editors François David, Paul Ginsparg, Jean Zinn-Justin, Elsevier, 1996, ISBN 978-0-444-82294-9\n\"First Steps toward Electronic Research Communication\", Gateways to knowledge: the role of academic libraries in teaching, learning, and research, Editor Lawrence Dowler, MIT Press, 1997, ISBN 978-0-262-04159-1\nGinsparg, P. (2006). \"As We May Read\". Journal of Neuroscience. 26 (38): 9606–9608. doi:10.1523/JNEUROSCI.3161-06.2006. PMC 6674456. PMID 16988030.\nGinsparg, P.; Houle, P.; Joachims, T.; Sul, J. (2004). \"Mapping subsets of scholarly information\". Proceedings of the National Academy of Sciences. 101 (Suppl 1): 5236–5240. arXiv:cs/0312018. Bibcode:2004PNAS..101.5236G. doi:10.1073/pnas.0308253100. PMC 387301. PMID 14766973.\nBachrach, S.; Berry, R.; Blume, M.; Von Foerster, T.; Fowler, A.; Ginsparg, P.; Heller, S.; Kestner, N.; Odlyzko, A.; Okerson, A.; Wigington, R.; Moffat, A. (1998). \"Who should own scientific papers?\". Science. 281 (5382): 1459–1460. Bibcode:1998Sci",
+          "heading": "6. Publications"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Paul_Ginsparg",
+      "title": "Wikipedia: Paul Ginsparg"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL16974532W",
+      "title": "Open Library: Gateways to knowledge — Lawrence Dowler"
+    },
+    {
+      "title": "OpenAlex: Paul Ginsparg on arXiv, OA, and the future (2006)",
+      "url": "https://doi.org/10.63485/fkhrb-7ph44"
+    },
+    {
+      "url": "https://doi.org/10.63485/4wfw2-wbx09",
+      "title": "OpenAlex: Paul Ginsparg wins CNI/ARL/Educause Award (2006)"
+    },
+    {
+      "title": "Wikisource: Open access and the humanities/Notes",
+      "url": "https://en.wikisource.org/wiki/Open_access_and_the_humanities%2FNotes"
+    },
+    {
+      "url": "https://archive.org/details/arxiv-1407.1855",
+      "title": "Internet Archive: Kenneth G. Wilson: Renormalized After-Dinner Anecdotes"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Paul_Ginsparg_in_2025_2.jpg/3840px-Paul_Ginsparg_in_2025_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "id": "bk_1797806523903_825",
+  "subtitle": "American physicist",
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "updatedAt": 1797806523903,
+  "category": "Society",
+  "title": "Paul Ginsparg"
+}

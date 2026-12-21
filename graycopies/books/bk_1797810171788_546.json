@@ -1,0 +1,67 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Columbus_Symphony_Orchestra",
+      "title": "Wikipedia: Columbus Symphony Orchestra"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL19341252M",
+      "title": "Open Library: Christophe Colomb — Félicien César David"
+    },
+    {
+      "title": "Open Library: Grand Opera House, London, Ont. , Programme [microform] — Ont ) Grand Opera House (London",
+      "url": "https://openlibrary.org/works/OL32507633W"
+    },
+    {
+      "title": "Wikisource: Public Law 117-56",
+      "url": "https://en.wikisource.org/wiki/Public_Law_117-56"
+    },
+    {
+      "title": "Internet Archive: Priscilla R. Tyson Cultural Arts Center Dedication Ceremony",
+      "url": "https://archive.org/details/cocoh-Priscilla_R._Tyson_Cultural_Arts_Center_Dedication_Ceremony"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Columbus_Symphony_Orchestra_concert_in_the_Ohio_Theater.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "American symphony orchestra",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Columbus_Symphony_Orchestra_concert_in_the_Ohio_Theater.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Columbus Symphony Orchestra (CSO) is an American symphony orchestra based in Columbus, Ohio.  The oldest performing arts organization in the city, its home is the Ohio Theatre.  The orchestra's current executive director is Maureen O'Brien.  Rossen Milanov is the orchestra's music director.\nThe Columbus Symphony offers 12 classical concert programs annually, mostly in pairs of two performances, 6 pops programs, and 2 Concerts for Kids. In the summer, the orchestra performs a series of outdoor pops programs, \"Picnic with the Pops\" and \"Popcorn Pops\", on the lawn of Columbus Commons. The Columbus Symphony also serves as the orchestra for Opera Columbus and BalletMet.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "The Columbus Symphony Orchestra was founded in 1951 as the Columbus Little Symphony, following the demise of the city's previous professional symphony, the Columbus Philharmonic Orchestra.  The first music director of the orchestra George Hardesty.  In its first year, the Columbus Little Symphony presented a series of 5 concerts with 28 musicians. Its first full season of concerts took place at Central High School (now COSI Columbus) in 1952. In 1955, the Columbus Little Symphony officially became the Columbus Symphony Orchestra. From its founding until 1961, the symphony was unique in that it was governed exclusively by women, veterans of the Women's Association of the Columbus Philharmonic.\nThe longest-serving music director was Evan Whallon, who led the orchestra for 26 seasons, from 1956 to 1982.  From 1956 to 1970, the orchestra performed concerts at the Franklin County Veterans Memorial Auditorium.  The Ohio Theatre has been the orchestra's home since 1970. The former movie theater was saved from demolition and renovated largely to provide a new hall for the orchestra.\n\nIn the absence of a professional opera company in Columbus, the Columbus Symphony began presenting opera in",
+          "heading": "2. History"
+        },
+        {
+          "text": "Claude Monteux (1953–1956)\nEvan Whallon (1956–1982)\nChristian Badea (1983–1991)\nAlessandro Siciliani (1991–2003)\nGunther Herbig (2003–2006; and 2009–2011; music adviser)\nJunichi Hirokami (June 1, 2006 – 2008)\nJean-Marie Zeitouni (2010–2014)\nRossen Milanov (2015–present)",
+          "image": "",
+          "heading": "3. Music directors"
+        },
+        {
+          "text": "The Columbus Symphony also sponsors a youth orchestra program, directed by Elias Miller.\nThe program is divided into four Orchestras, based on ability and age.\n\nJunior Strings - grades 3-6\nChamber Strings - grades 6-9\nRepertory Orchestra - grades 7-10\nYouth Orchestra - grades 9-12",
+          "heading": "4. Youth Orchestra",
+          "image": ""
+        },
+        {
+          "text": "1951 - Columbus Little Symphony, conducted by violinist George Hardesty, debuts at the Ohio State Archaeological and Historical Museum.\n1960 - Columbus Symphony Chorus is organized as an auditioned all-volunteer ensemble of more than 100 voices.\n1970 - The Columbus Symphony Orchestra moves its concerts to a new home, the Ohio Theatre, which was preserved in part to provide an acoustically superior hall for the orchestra.\n1974 - A grant from the National Endowment for the Arts enables the Columbus Symphony to produce The Barber of Seville, making the CSO one of only a handful of U.S. orchestras producing opera. The CSO continued to produce staged operas each season until the establishment of the independent Opera Columbus company in 1981.\n1978 - A grant from Battelle Foundation enables the orchestra to hire additional full-time musicians, giving the institution a core of 13 professional players and helping it to achieve a higher quality of performance.\n1999 - The CSO performs with Luciano Pavarotti for a sold-out crowd at the Schottenstein Center.\n2001 - As part of its year-long, 50th anniversary celebration, the symphony and chorus perform at Carnegie Hall in New York City.\n2008 - ",
+          "heading": "5. Notable events",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797810171788_546",
+  "updatedAt": 1797810171788,
+  "category": "Music",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "title": "Columbus Symphony Orchestra",
+  "gradient": "from-[#2c2538] to-[#16121d]"
+}

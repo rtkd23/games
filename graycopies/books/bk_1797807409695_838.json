@@ -1,0 +1,48 @@
+{
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "title": "South Alabama Regional Airport",
+  "updatedAt": 1797807409696,
+  "category": "Technology",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "South Alabama Regional Airport at Bill Benton Field (FAA LID: 79J), formerly known as Andalusia-Opp Airport, is a public use airport in Covington County, Alabama, United States. It is located four nautical miles (5 mi, 7 km) east of the central business district of Andalusia and about 9 miles (14 km) west of Opp. The airport is governed by the South Alabama Regional Airport Authority, with members appointed by the Andalusia City Council, the Opp Council, and the Covington County Commission.\nThis airport is included in the FAA's National Plan of Integrated Airport Systems for 2011–2015 and 2009–2013, both of which categorized it as a general aviation facility.\nThe Andalusia-Opp Airport Authority voted in May 2007 to change the name of the airport to South Alabama Regional Airport. It was also announced the same month that the airport had received a grant from the U.S. Department of Transportation to extend the runway from 5,000 to 6,000 feet (1,800 m).",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/South_Alabama_Regional_Airport.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Facilities and aircraft",
+          "text": "South Alabama Regional Airport covers an area of 615 acres (249 ha) at an elevation of 310 feet (94 m) above mean sea level. It has one runway designated 11/29 with an asphalt surface measuring 6,000 by 100 feet (1,829 x 30 m).\nFor the 12-month period ending June 16, 2009, the airport had 62,750 aircraft operations, an average of 171 per day: 81% military and 19% general aviation. At that time there were 18 aircraft based at this airport: 89% single-engine and 11% multi-engine.",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797807409695_838",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/09/South_Alabama_Regional_Airport.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: South Alabama Regional Airport",
+      "url": "https://en.wikipedia.org/wiki/South_Alabama_Regional_Airport"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL15364120M",
+      "title": "Open Library: Joint upper Gulf Coast regional air transportation study."
+    },
+    {
+      "title": "Wikisource: Alabama State Constitution of 1901/Amendments 501-600",
+      "url": "https://en.wikisource.org/wiki/Alabama_State_Constitution_of_1901%2FAmendments_501-600"
+    },
+    {
+      "url": "https://archive.org/details/VOA_Global_English_20200224_030000",
+      "title": "Internet Archive: VOA [Voice of America] Global English : February 23, 2020 10:00PM-11:00PM EST"
+    }
+  ],
+  "subtitle": "Airport in Covington County, Alabama"
+}

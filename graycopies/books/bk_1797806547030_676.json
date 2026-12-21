@@ -1,0 +1,53 @@
+{
+  "id": "bk_1797806547030_676",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Talakag",
+      "title": "Wikipedia: Talakag"
+    },
+    {
+      "url": "https://doi.org/10.47119/ijrp1001441320246135",
+      "title": "OpenAlex: Parental School Involvement in Talakag-II District, Bukidnon (2024)"
+    },
+    {
+      "title": "OpenAlex: Early Language Literacy and Numeracy Skills of Kindergarten Learners in Talakag Bukidnon (2024)",
+      "url": "https://doi.org/10.54536/ajahs.v3i3.3198"
+    },
+    {
+      "title": "Wikisource: Department Executive Order No. 5 (1917)",
+      "url": "https://en.wikisource.org/wiki/Department_Executive_Order_No._5_(1917)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Flag_of_Talakag%2C_Bukidnon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Talakag",
+  "subtitle": "Municipality in Bukidnon, Philippines",
+  "updatedAt": 1797806547030,
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Flag_of_Talakag%2C_Bukidnon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Talakag, officially the Municipality of Talakag (Bukid and Higaonon: Banuwa ta Talakag; Cebuano: Lungsod sa Talakag; Tagalog: Bayan ng Talakag), is a  municipality in the province of Bukidnon, Philippines. According to the 2024 census, it has a population of 81,932 people.\nIt is located on the border to major cities of Cagayan de Oro and Iligan, and between Marawi and Malaybalay, the provincial capital.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "In World War II, Talakag was occupied for virtually the entire war by guerrillas opposing the Japanese occupation of Mindanao. From June 8 to 29, 1944, the Japanese attacked the area. Lieut. Col. James Grinstead had his headquarters in Talakag and before a force of 500 Japanese and Korean troops could take the town, Grinstead ordered his headquarters burned. On June 28 the Japanese-Korean force left Talakag and the guerrillas moved back into town and re-established their headquarters there.",
+          "image": "",
+          "heading": "2. History"
+        },
+        {
+          "text": "In the 2024 census, the population of Talakag was 81,932 people, with a density of 100 inhabitants per square kilometre or 260 inhabitants per square mile.",
+          "image": "",
+          "heading": "3. Demographics"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Society"
+}

@@ -1,0 +1,52 @@
+{
+  "title": "Blue Condominium",
+  "category": "Society",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "updatedAt": 1797810331806,
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "subtitle": "Residential skyscraper in Manhattan, New York",
+  "id": "bk_1797810331806_994",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "The Blue Condominium, also known as the Blue Tower, is located on the Lower East Side of Manhattan in New York City at 105 Norfolk Street. Designed by Bernard Tschumi, it is his first residential and first high-rise structure. At 16 stories tall, it opened in 2007 with 32 condominium apartments, a ground floor commercial space occupied by the Thierry Goldberg Gallery, and a third floor roof terrace for residents. Commercial at the ground floor with residential above is a common method of programming space in urban residential projects. The tower is not LEED certified. The faceted pixelated form, a reaction to the zoning and set back requirements, is clad in a blue panel and window curtain wall system, contrasting with the low rise brick buildings that typify the neighborhood.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/105_Norfolk_Street_as_seen_from_Broome_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The Blue Condominium opened in November 2007 and was planned, designed, and constructed in two years. It was able to be built due to the purchase of air rights from several neighboring buildings. Developers Angelo Consentini and John Carson commissioned the project, and their company, On the Level Enterprises, was the general contractor.\nHistorically the Lower East Side was an immigrant neighborhood, including Germans, Jewish, Irish, Italians, and Hispanics, but it has been experiencing a period of gentrification since the late 1990s. The building's construction sparked debate among residents, design professionals, and the general public as an example of the growing number of new luxury condominiums in the neighborhood, a phenomenon that has caused concern about the physical and demographic preservation of the neighborhood and the preservation of its character.\nConstruction of the tower involved several milestones. For Bernard Tschumi, it was his first residential building and skyscraper. For the Lower East Side, this was the first building with 24-hour doorman service, along with cold storage for food deliveries.\n\n\n\nThe Blue Condominium is located in the future Essex Crossing deve",
+          "image": "",
+          "heading": "2. Construction"
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Blue_Condominium",
+      "title": "Wikipedia: Blue Condominium"
+    },
+    {
+      "title": "Open Library: 2012 condominium bluebook for California — Branden E. Bickel",
+      "url": "https://openlibrary.org/works/OL24246103W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL26435448W",
+      "title": "Open Library: 2011 condominium bluebook for California — Branden E. Bickel"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FSennar",
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Sennar"
+    },
+    {
+      "url": "https://archive.org/details/491424main_oakland_fire",
+      "title": "Internet Archive: oakland_fire"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/5c/105_Norfolk_Street_as_seen_from_Broome_Street.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

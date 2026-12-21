@@ -1,0 +1,75 @@
+{
+  "updatedAt": 1797805393682,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "category": "Animals & Nature",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bird_nest_in_grass.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Nesting behavior is an instinct in animals during reproduction where they prepare a place with optimal conditions to nurture their offspring. The nesting place provides protection against predators and competitors that mean to exploit or kill offspring. It also provides protection against the physical environment. \nNest building is important in family structure and is therefore influenced by different mating behaviours and social settings. It is found in a variety of animals such as birds, fish, mammals, amphibians, and reptiles."
+        },
+        {
+          "text": "Female dogs may show signs of nesting behaviour about one week before they are due that include pacing and building a nest with items from around the house such as blankets, clothing, and stuffed animals. (They also sometimes do this in cases of false pregnancy, or pseudocyesis). Domestic cats often make nests by bringing straw, cloth scraps, and other soft materials to a selected nook or box; they particularly are attracted to haylofts as nest sites. Commercial whelping and queening boxes are available; however, children's wading pools (dogs) and plastic dishpans (cats) work just as well.  Marsupials do not exhibit a nesting instinct per se, because the mother's pouch fulfills the function of housing the newborns. Nest building is performed in order to provide sufficient shelter and comfort to the arriving offspring. Threats, such as predators, that decrease the chance of survival will increase care of offspring.\n\n\n\nUnder natural conditions, sows will leave the herd and travel up to 6.5 km (4.0 mi) a day prior to parturition in order to find the appropriate spot for a nest. The sows will use their forelimbs and snouts in order to create excavated depressions within the ground and ",
+          "heading": "2. In mammals",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "Research on avian paternal behavior shows that nest-building is triggered by different stimuli in the two sexes. Unlike the case for females, male nest-building among ring doves depends on the behavior of the prospective mate rather than on hormonal mechanisms. Males that are castrated and injected daily with testosterone either court females or build nests, depending purely on the behavior of the female. Hence, the male avian transition from courtship to nest-building is prompted by social cues and not by changes in hormone levels.",
+          "heading": "3. In birds"
+        },
+        {
+          "text": "In sand goby (Pomatoschistus minutus) the males are the ones who build the nests. When males exhibit increased paternal care to eggs, they build nests with smaller entrances in comparison to males who provide less parental care. This helps prevent predators from entering the nest and consuming the offspring or developing eggs.",
+          "image": "",
+          "heading": "4. In fish"
+        },
+        {
+          "heading": "5. In insects",
+          "text": "Nesting behavior is also present in many invertebrates. The best known example of nesting behavior in insects is that of the domestic honey bee. Most bees build nests. Solitary bees, unlike honey bees, make nests. However, solitary bees make individual nests for larvae and are not always in colonies. Solitary bees will burrow into the ground, dead wood and plants.",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797805393682_401",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Nesting_instinct",
+      "title": "Wikipedia: Nesting instinct"
+    },
+    {
+      "title": "Open Library: The nesting instinct — Elizabeth August",
+      "url": "https://openlibrary.org/works/OL20468112W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL3916626W",
+      "title": "Open Library: Nesting Instinct — Elizabeth August"
+    },
+    {
+      "url": "https://openalex.org/W2415975783",
+      "title": "OpenAlex: The nesting instinct. (2004)"
+    },
+    {
+      "title": "OpenAlex: Introduction: Nesting Instincts (2007)",
+      "url": "https://doi.org/10.3138/9781442684065-002"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Windsor_Magazine%2FThe_Discovery_of_Nesting",
+      "title": "Wikisource: Windsor Magazine/The Discovery of Nesting"
+    },
+    {
+      "url": "https://archive.org/details/uusf_org-20190616VRSSermon",
+      "title": "Internet Archive: Her paternal grandfather dandy dandy father"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Bird_nest_in_grass.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Nesting instinct",
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "subtitle": "Instinct in pregnant animals related to estradiol"
+}

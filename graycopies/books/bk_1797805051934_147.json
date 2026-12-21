@@ -1,0 +1,92 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Quantum_mechanics",
+      "title": "Wikipedia: Quantum mechanics"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL1999759W",
+      "title": "Open Library: Introduction to Quantum Mechanics (2nd Edition) by David J. Griffiths — David Jeffrey Griffiths"
+    },
+    {
+      "title": "Open Library: A Textbook of quantum mechanics — Piravonu Mathews Mathews",
+      "url": "https://openlibrary.org/works/OL6814714W"
+    },
+    {
+      "url": "https://doi.org/10.1017/9781108587280",
+      "title": "OpenAlex: Modern Quantum Mechanics (2020)"
+    },
+    {
+      "title": "OpenAlex: Modern Quantum Mechanics (2017)",
+      "url": "https://doi.org/10.1017/9781108499996"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Note_on_quantum_statistics",
+      "title": "Wikisource: Note on quantum statistics"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Hydrogen_Density_Plots.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Description of physical properties at the atomic and subatomic scale",
+  "id": "bk_1797805051934_147",
+  "title": "Quantum mechanics",
+  "contributors": [
+    "Lyra",
+    "Solis",
+    "Meridian"
+  ],
+  "category": "Science",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Quantum mechanics, also known as quantum physics, is the fundamental physical theory that describes the behavior of matter and of light; the behaviors it models typically occur at and below the scale of atoms, and have often been described as counterintuitive. Its concepts and methods have been applied across many disciplines, including quantum chemistry, quantum biology, quantum field theory, quantum technology, and quantum information science.\nQuantum mechanics can describe many systems that classical physics cannot. Classical physics can describe many aspects of nature at an ordinary (macroscopic and (optical) microscopic) scale; however, it is insufficient for describing them at very small submicroscopic (atomic and subatomic) scales. Classical mechanics can be derived from quantum mechanics as an approximation that is valid at ordinary scales.\nQuantum systems have bound states that are quantized to discrete values of energy, momentum, angular momentum, and other quantities, in contrast to classical systems where these quantities can be measured continuously. Measurements of quantum systems show characteristics of both particles and waves (wave–particle duality), and there are limits to how accurately the value of a physical quantity can be predicted prior to its measurement, given a complete set of initial conditions (the uncertainty principle).\nQuantum mechanics arose gradually from theories to explain observations that could not be reconciled with classical physics, such as Max Planck's solution in 1900 to the black-body radiation problem, which proposed that energy is emitted in discrete packets, and the correspondence between energy and frequency in Albert Einstein's 1905 paper, which explained the photoelectric effect. In 1924, Louis de Broglie published a breakthrough hypothesis: matter particles can have wave properties. These attempts to understand microscopic phenomena, now known as the \"old quantum theory\", led to the full development of quantum mechanics in the mid-1920s by Erwin Schrödinger, Werner Heisenberg, Max Born, Paul Dirac and others. The modern theory is formulated in various specially developed mathematical formalisms. In one of them, a mathematical entity called the wave function provides information, in the form of probability amplitudes, about what measurements of a particle's energy, momentum, and other physical properties may yield.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/e/e7/Hydrogen_Density_Plots.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "Quantum mechanics allows the calculation of properties and behaviour of physical systems. It is typically applied to microscopic systems: molecules, atoms and subatomic particles. It has been demonstrated to hold for complex molecules with thousands of atoms, but its application to human beings raises philosophical problems, such as Wigner's friend, and its application to the universe as a whole remains speculative. Predictions of quantum mechanics have been verified experimentally to an extremely high degree of accuracy. For example, the refinement of quantum mechanics for the interaction of light and matter, known as quantum electrodynamics (QED), has been shown to agree with experiment to within 1 part in 1012 when predicting the magnetic properties of an electron.\nA fundamental feature of the theory is that it usually cannot predict with certainty what will happen, but only gives probabilities. Mathematically, a probability is found by taking the square of the absolute value of a complex number, known as a probability amplitude. This is known as the Born rule, named after physicist Max Born. For example, a quantum particle like an electron can be described by a wave function, w",
+          "image": "",
+          "heading": "2. Overview and fundamental concepts"
+        },
+        {
+          "text": "In the mathematically rigorous formulation of quantum mechanics, the state of a quantum mechanical system is a vector ψ belonging to a (separable) complex Hilbert space ℋ. This vector is postulated to be normalized under the Hilbert space inner product, that is, it obeys ⟨ψ,ψ⟩=1, and it is well-defined up to a complex number of modulus 1 (the global phase), that is, ψ and eiαψ represent the same physical system. In other words, the possible states are points in the projective space of a Hilbert space, usually called the complex projective space. The exact nature of this Hilbert space is dependent on the system – for example, for describing position and momentum the Hilbert space is the space of complex square-integrable functions L2(ℂ), while the Hilbert space for the spin of a single proton is simply the space of two-dimensional complex vectors ℂ2 with the usual inner product.\nPhysical quantities of interest – position, momentum, energy, spin – are represented by observables, which are Hermitian (more precisely, self-adjoint) linear operators acting on the Hilbert space. A quantum state can be an eigenvector of an observable, in which case it is called an eigenstate, and the assoc",
+          "image": "",
+          "heading": "3. Mathematical formulation"
+        },
+        {
+          "heading": "4. Examples",
+          "text": "The simplest example of a quantum system with a position degree of freedom is a free particle in a single spatial dimension. A free particle is one which is not subject to external influences, so that its Hamiltonian consists only of its kinetic energy:\nH=12mP2=−ℏ22md2dx2.\nThe general solution of the Schrödinger equation is given by\nψ(x,t)=12π∫−∞∞ψ̂(k,0)ei(kx−ℏk22mt)dk,\nwhich is a superposition of all possible plane waves ei(kx−ℏk22mt), which are eigenstates of the momentum operator with momentum p=ℏk. The coefficients of the superposition are ψ̂(k,0), which is the Fourier transform of the initial quantum state ψ(x,0).\nIt is not possible for the solution to be a single momentum eigenstate, or a single position eigenstate, as these are not normalizable quantum states. Instead, we can consider a Gaussian wave packet:\nψ(x,0)=1πa4e−x22a\nwhich has Fourier transform, and therefore momentum distribution\nψ̂(k,0)=aπ4e−ak22.\nWe see that as we make a smaller the spread in position gets smaller, but the spread in momentum gets larger. Conversely, by making a larger we make the spread in momentum smaller, but the spread in position gets larger. This illustrates the uncertainty principle.\nAs we ",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "Quantum mechanics has had enormous success in explaining many of the features of our universe, with regard to small-scale and discrete quantities and interactions which cannot be explained by classical methods. Quantum mechanics is often the only theory that can reveal the individual behaviors of the subatomic particles that make up all forms of matter (electrons, protons, neutrons, photons, and others). Solid-state physics and materials science are dependent upon quantum mechanics.\nIn many aspects, modern technology operates at a scale where quantum effects are significant. Important applications of quantum theory include quantum chemistry, quantum optics, quantum computing, superconducting magnets, light-emitting diodes, the optical amplifier and the laser, the transistor and semiconductors such as the microprocessor, medical and research imaging such as magnetic resonance imaging and electron microscopy. Explanations for many biological and physical phenomena are rooted in the nature of the chemical bond, most notably the macro-molecule DNA.",
+          "heading": "5. Applications"
+        },
+        {
+          "heading": "6. Relation to other scientific theories",
+          "text": "The rules of quantum mechanics assert that the state space of a system is a Hilbert space and that observables of the system are Hermitian operators acting on vectors in that space – although they do not tell us which Hilbert space or which operators. These can be chosen appropriately in order to obtain a quantitative description of a quantum system, a necessary step in making physical predictions. An important guide for making these choices is the correspondence principle, a heuristic which states that the predictions of quantum mechanics reduce to those of classical mechanics in the regime of large quantum numbers. One can also start from an established classical model of a particular system, and then try to guess the underlying quantum model that would give rise to the classical model in the correspondence limit. This approach is known as quantization.\nWhen quantum mechanics was originally formulated, it was applied to models whose correspondence limit was non-relativistic classical mechanics. For instance, the well-known model of the quantum harmonic oscillator uses an explicitly non-relativistic expression for the kinetic energy of the oscillator, and is thus a quantum version",
+          "image": ""
+        }
+      ],
+      "number": 1
+    },
+    {
+      "chapters": [
+        {
+          "image": "",
+          "heading": "7. Philosophical implications",
+          "text": "Since its inception, the many counter-intuitive aspects and results of quantum mechanics have provoked strong philosophical debates and many interpretations. The arguments centre on the probabilistic nature of quantum mechanics, the difficulties with wavefunction collapse and the related measurement problem, and quantum nonlocality. Perhaps the only consensus that exists about these issues is that there is no consensus. Richard Feynman once said, \"I think I can safely say that nobody understands quantum mechanics.\" According to Steven Weinberg, \"There is now in my opinion no entirely satisfactory interpretation of quantum mechanics.\"\nThe views of Niels Bohr, Werner Heisenberg and other physicists are often grouped together as the \"Copenhagen interpretation\". According to these views, the probabilistic nature of quantum mechanics is not a temporary feature which will eventually be replaced by a deterministic theory, but is instead a final renunciation of the classical idea of \"causality\". Bohr in particular emphasized that any well-defined application of the quantum mechanical formalism must always make reference to the experimental arrangement, due to the complementary nature of ev"
+        },
+        {
+          "heading": "8. History",
+          "text": "Quantum mechanics was developed in the early decades of the 20th century, driven by the need to explain phenomena that, in some cases, had been observed in earlier times. Scientific inquiry into the wave nature of light began in the 17th and 18th centuries, when scientists such as Robert Hooke, Christiaan Huygens and Leonhard Euler proposed a wave theory of light based on experimental observations. In 1803 English polymath Thomas Young described the famous double-slit experiment. This experiment played a major role in the general acceptance of the wave theory of light.\nDuring the early 19th century, chemical research by John Dalton and Amedeo Avogadro lent weight to the atomic theory of matter, an idea that James Clerk Maxwell, Ludwig Boltzmann and others built upon to establish the kinetic theory of gases. The successes of kinetic theory gave further credence to the idea that matter is composed of atoms, yet the theory also had shortcomings that would only be resolved by the development of quantum mechanics. While the early conception of atoms from Greek philosophy had been that they were indivisible units – the word \"atom\" deriving from the Greek for 'uncuttable' – the 19th centu",
+          "image": ""
+        }
+      ],
+      "number": 2
+    }
+  ],
+  "updatedAt": 1797806471327
+}

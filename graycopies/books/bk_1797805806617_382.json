@@ -1,0 +1,36 @@
+{
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: José Manuel Aguilera",
+      "url": "https://en.wikipedia.org/wiki/Jos%C3%A9_Manuel_Aguilera"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Jos%C3%A9_Manuel_Aguilera_con_La_Barranca.jpg/3840px-Jos%C3%A9_Manuel_Aguilera_con_La_Barranca.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "category": "Music",
+  "title": "José Manuel Aguilera",
+  "updatedAt": 1797805806617,
+  "id": "bk_1797805806617_382",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "José Manuel Aguilera (born 14 February 1959, in Guadalajara, Mexico) is a Mexican guitar player, singer and composer. He has been part of bands such as Sangre Azteka, Nine Rain and Jaguares. He is the founder and leader of rock band La Barranca. He has also collaborated with artists such as Julieta Venegas, Cecilia Toussaint, Ely Guerra y Lila Downs.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Jos%C3%A9_Manuel_Aguilera_con_La_Barranca.jpg/3840px-Jos%C3%A9_Manuel_Aguilera_con_La_Barranca.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "image": "",
+          "heading": "2. Career",
+          "text": "Aguilera started playing with his cousins and guitarist Luis Arteaga in the band El Fracaso (The Failure) in the area of Ciudad Satélite, Mexico City. In 1986 he was part of the audience in the first gig of the band Sangre Asteka, in the Museo Universitario del Chopo. The next year accordionist Humberto Alvarez invited Aguilera to join Sangre Asteka.\nIn 1994 Aguilera recorded the album Odio Fonky: tomas de buró with Mexican singer and songwriter Jaime López, which has achieved a cult status in Mexican rock. The album has blues, folk and Danzón influences and consists of 16 songs, including the classic Chilanga Banda, which was covered by Café Tacuba in Avalancha de Exitos. Hugo García Michel, writing in Nexos, described Odio Fonky as: \"... an eminently urban work, with a taste of pavement, neon lights, vehicular traffic, rough neighborhoods, street soccer, homeless people and scavengers, office workers and secretaries and students and housewives, canteens with stained floors, seedy bars and dives, bucolic parks with yellowish trees, atmospheric and visual pollution, fog, alcohol and bohemianism, the slow rush to get nowhere.\"\nAguilera was part of the initial line up of Jaguares, al"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Mexican composer and guitarist"
+}

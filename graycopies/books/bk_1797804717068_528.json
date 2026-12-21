@@ -1,0 +1,60 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: Albuquerque volcanic field",
+      "url": "https://en.wikipedia.org/wiki/Albuquerque_volcanic_field"
+    },
+    {
+      "title": "Open Library: Southeastern Colorado Plateau — Orin J. Anderson",
+      "url": "https://openlibrary.org/works/OL42790366W"
+    },
+    {
+      "title": "Open Library: Groundwater in fractured rocks — Groundwater in Fractured Rocks International Conference (2003 : Prague, Czech Republic)",
+      "url": "https://openlibrary.org/works/OL12075154W"
+    },
+    {
+      "title": "OpenAlex: INSIGHT INTO SMALL-VOLUME VOLCANIC FIELDS IN CENTRAL RIO GRANDE RIFT—ALBUQUERQUE VOLCANOES, NEW MEXICO (2016)",
+      "url": "https://doi.org/10.1130/abs/2016am-286572"
+    },
+    {
+      "url": "https://doi.org/10.56577/ffc-33.285",
+      "title": "OpenAlex: Rift volcanics of the Albuquerque Basin--Overview with some new data (1982)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/An_Annotated_Bibliography_of_the_Apollo_Program%2FScience",
+      "title": "Wikisource: An Annotated Bibliography of the Apollo Program/Science"
+    },
+    {
+      "url": "https://archive.org/details/crs-if13331.2",
+      "title": "Internet Archive: Geothermal Resources for Energy Development in the United States (IF13331, v2, October 20, 2026)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/ca/JA_Volcano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The Albuquerque volcanic field is a monogenetic volcanic field in the Albuquerque Basin in New Mexico, United States. It is located about 7 miles (11 km) west of the city of Albuquerque, and is contained within the borders of Petroglyph National Monument. The field was active from 190,000 to 155,000 years ago and includes lava flows, cinder cones, and spatter cones. The oldest lava flows cover about 23 square miles (60 km2). The cones are aligned and possibly formed above two roughly north-south trending fissures. Vulcan (also called J Volcano) is the highest feature. Its base is made of cinder, but the crater contains a lava dome that was cut by an explosive eruption.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/ca/JA_Volcano.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The field consists of six named volcanoes. From north to south, they are\n\nButte Volcano, elevation 5,886 feet (1,794 m)\nBond Volcano, elevation 5,879 feet (1,792 m)\nVulcan or J Volcano, elevation 6,030 feet (1,840 m)\nCinder Volcano, elevation 5,902 feet (1,799 m)\nBlack Volcano, elevation 5,974 feet (1,821 m)\nJA Volcano, elevation 5,948 feet (1,813 m)\nCinder Volcano has little topographical prominence and is not usually considered one of the main volcanoes. The cone was much higher in the past but was substantially eroded by mining activity, with the cinder material extracted for use in landscaping, cinder blocks, and railroad beds.\nThe three closely spaced southern volcanoes, JA, Black, and Vulcan, are sometimes collectively referred to as the \"Three Sisters\". These three volcanoes are accessible by hiking trails and a parking area administered as part of Petroglyph National Monument.\n\n\n\n\nThe largest of the cones in the Albuquerque volcanic field is Vulcan, named after the Roman god of fire. From a vantage point on top of the cone 200 feet above mesa, the alignment of the 5-mile-long chain of vents is particularly noticeable. Vulcan is a spatter cone, formed primarily by fire fount",
+          "image": "",
+          "heading": "2. Notable vents"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Volcanic field in the Albuquerque Basin in New Mexico, United States",
+  "updatedAt": 1797804717068,
+  "id": "bk_1797804717068_528",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "category": "Politics",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "title": "Albuquerque volcanic field"
+}

@@ -1,0 +1,65 @@
+{
+  "updatedAt": 1797864024426,
+  "id": "bk_1797864024425_889",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aleksandar_canovic.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Aleksandar Čanović (Serbian Cyrillic: Александар Чановић; born 18 February 1983) is a Serbian retired footballer who played as a goalkeeper."
+        },
+        {
+          "text": "Čanović played for Voždovac (twice), Pobeda and Bregalnica Štip (in Macedonia), Vojvodina, BASK, Rad, BSK Borča (twice), Dinamo Minsk (in Belarus), Ermis Aradippou (in Cyprus), Birkirkara (in Malta), Jedinstvo Užice, and Cherno More Varna (in Bulgaria).",
+          "heading": "2. Club career",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "3. International career",
+          "text": "Čanović was named in the Serbia and Montenegro squad for the 2004 Summer Olympics. He served as a backup to Nikola Milojević, failing to make any appearances in the tournament."
+        }
+      ]
+    }
+  ],
+  "subtitle": "Serbian footballer",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/07/Aleksandar_canovic.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Aleksandar_%C4%8Canovi%C4%87",
+      "title": "Wikipedia: Aleksandar Čanović"
+    },
+    {
+      "title": "Crossref: Lukovic, Aleksandar (2011)",
+      "url": "https://doi.org/10.1093/benz/9780199773787.article.b00112570"
+    },
+    {
+      "url": "https://doi.org/10.1093/gmo/9781561592630.article.48034",
+      "title": "Crossref: Vladigerov, Aleksandar (2001)"
+    },
+    {
+      "title": "Europe PMC: Newly synthesized palladium(II) complexes with aminothiazole derivatives: in vitro study of antimicrobial activity and antitumor activity on the human prostate cancer cell line. (2022)",
+      "url": "https://doi.org/10.1039/d1dt03364f"
+    },
+    {
+      "title": "Europe PMC: Vitamin D, Albumin, and D-Dimer as Significant Prognostic Markers in Early Hospitalization in Patients with COVID-19. (2023)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10145116/"
+    },
+    {
+      "url": "https://www.mdpi.com/1999-4923/16/1/1",
+      "title": "DOAJ: Synthesis, Characterization, and Investigation of Anti-Inflammatory and Cytotoxic Activities of Novel Thiourea Derivatives of Naproxen (2023)"
+    },
+    {
+      "url": "https://doi.org/10.1515/med-2026-1409",
+      "title": "DOAJ: Fever of unknown origin: cost of illness study (2026)"
+    }
+  ],
+  "title": "Aleksandar Čanović",
+  "category": "Sports",
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Judds--Their_Finest_Collection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Their_Finest_Collection",
+      "title": "Wikipedia: Their Finest Collection"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL30512937W",
+      "title": "Open Library: Handwriting Practice Paper — Finest Collection"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL18412W",
+      "title": "Open Library: Dorothy and the Wizard in Oz — L. Frank Baum"
+    },
+    {
+      "title": "OpenAlex: Bangs Merwin y Co... The finest collection in the North West (2024)",
+      "url": "https://openalex.org/W7225484142"
+    },
+    {
+      "url": "https://doi.org/10.5962/bhl.title.141205",
+      "title": "OpenAlex: Delphinium of distinction : the finest collection of improved hybrids in Canada [price list] (1928)"
+    },
+    {
+      "title": "Wikisource: Popular Science Monthly/Volume 4/February 1874/The Spang Collection of Minerals",
+      "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly%2FVolume_4%2FFebruary_1874%2FThe_Spang_Collection_of_Minerals"
+    },
+    {
+      "url": "https://archive.org/details/UU_Congregation_at_Shelter_Rock_Services-8918851_practicing_joy_led_by_guest_min",
+      "title": "Internet Archive: Practicing Joy, led by Guest Minister Rev. Nic Filzen"
+    }
+  ],
+  "updatedAt": 1797805321292,
+  "category": "Music",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "id": "bk_1797805321292_703",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/8/8c/The_Judds--Their_Finest_Collection.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Their Finest Collection is a compilation album by American country duo The Judds. It was released in 1991 and 1993 via the Curb and Dino record labels. The album was the duo's third compilation release in their career. It was also their first compilation issued to international markets in Europe and Australia.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "heading": "2. Background and release",
+          "text": "Their Finest Collection consisted of previously recorded material by The Judds during their career in the 1980s. The album contained songs first produced by Brent Maher. The same year of the album's release, Naomi Judd announced her retirement from the duo after being diagnosed with Hepatitis C. Their final studio album was released the previous year. The album contained a total of 16 tracks, 15 of which had previously been released as singles. Of the singles, 14 of them had been number one hits for the duo. This included \"Mama He's Crazy,\" \"Why Not Me,\" and \"Rockin' with the Rhythm of the Rain.\"\nTheir Finest Collection was first released on November 2, 1991, but only to international markets outside their home market, the United States. It was released in Australia as both a vinyl LP and a compact disc. It was also released to markets in the Netherlands the same year. In 1993, the album was introduced to the German market. The album charted in one major publication. In the Netherlands, it reached number 61 on their album chart."
+        },
+        {
+          "text": "All credits are adapted from the liner notes of Collector's Series.\nMusical and technical personnel\n\nThe Judds – lead vocals, harmony vocals\nBrent Maher – producer",
+          "image": "",
+          "heading": "3. Personnel"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "1991 compilation album by The Judds",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "title": "Their Finest Collection"
+}

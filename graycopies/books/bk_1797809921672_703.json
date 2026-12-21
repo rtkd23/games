@@ -1,0 +1,54 @@
+{
+  "title": "Pinnacle Mountain (Alberta)",
+  "references": [
+    {
+      "title": "Wikipedia: Pinnacle Mountain (Alberta)",
+      "url": "https://en.wikipedia.org/wiki/Pinnacle_Mountain_(Alberta)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Canadian_Alpine_Journal%2FVolume_1%2FNumber_2",
+      "title": "Wikisource: Canadian Alpine Journal/Volume 1/Number 2"
+    },
+    {
+      "title": "Internet Archive: Pinnacle Mountain, Laggan, Alta.",
+      "url": "https://archive.org/details/PC008850"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinnacle_Mountain_of_Banff_National_Park%2C_Canada.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Mountain in Banff NP, Canada",
+  "updatedAt": 1797809921672,
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Pinnacle Mountain is a 3,070-metre (10,070-foot) mountain summit in Banff National Park in Alberta, Canada. It's part of the Bow Range, which is a sub-range of the Canadian Rockies. The nearest higher peak is Eiffel Peak, 1.0 km (0.62 mi) to the southwest. Mount Temple is situated immediately northeast of Pinnacle Mountain, with Sentinel Pass as the low point between the two.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Pinnacle_Mountain_of_Banff_National_Park%2C_Canada.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "The peak was named in 1894 by Walter Wilcox because of large pinnacles on the mountain near Sentinel Pass. Wilcox wrote of the pinnacles in his 1896 book, \"Camping in the Canadian Rockies\":  \"The limestone strata of this mountain were nearly perfectly horizontal, and had been sculptured by rain and frost into an endless variety of minarets, spires, and pinnacles. These, crowning the summits of ridges and slopes with ever changing angles, as though they represented alternating walls and roofs of some great cathedral, all contributed to give this mountain, with its elegant contours and outlines, the most artistically perfect assemblage of forms that nature can offer throughout the range of mountain architecture. On the north side of this mountain, as though, here, nature had striven to outdo herself, there rose from the middle slopes a number of graceful spires or pinnacles, perhaps 200 or 300 feet in height, slender and tapering, which, having escaped the irresistible force of moving glaciers and destructive earthquakes, through the duration of thousands of years, while the elements continued their slow but constant work of disintegration and dissolution, now presented these strange",
+          "heading": "2. History"
+        },
+        {
+          "heading": "3. Geology",
+          "image": "",
+          "text": "Like other mountains in Banff Park, Pinnacle Mountain is composed of sedimentary rock laid down during the Precambrian to Jurassic periods. Formed in shallow seas, this sedimentary rock was pushed east and over the top of younger rock during the Laramide orogeny.\nThe Grand Sentinel is the largest of the pinnacles located on the mountain. This quartzite tower rises 120 metres above the scree slopes on the Paradise Valley side of Sentinel Pass."
+        },
+        {
+          "heading": "4. Climate",
+          "image": "",
+          "text": "Based on the Köppen climate classification, Pinnacle Mountain is located in a subarctic climate zone with cold, snowy winters, and mild summers. Winter temperatures can drop below −20 °C with wind chill factors below −30 °C."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ],
+  "category": "Environment",
+  "id": "bk_1797809921672_703"
+}

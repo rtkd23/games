@@ -1,0 +1,48 @@
+{
+  "subtitle": "Cultural venue in Oberhausen, Germany",
+  "title": "Turbinenhalle Oberhausen",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Turbinenhalle_Oberhausen",
+      "title": "Wikipedia: Turbinenhalle Oberhausen"
+    },
+    {
+      "title": "OpenAlex: Wie relevant ist die Gewerbesteuer als Standortfaktor? (2026)",
+      "url": "https://doi.org/10.24352/ub.ovgu-2026-058"
+    },
+    {
+      "title": "OpenAlex: Denkmale der Industrie und Technik auf der deutschen Weltkulturerbeliste (2010)",
+      "url": "https://doi.org/10.18452/7125"
+    },
+    {
+      "url": "https://archive.org/details/hybryds-oberhausen-turbinenhalle-teil-1-you-tube",
+      "title": "Internet Archive: Hybryds Oberhausen Turbinenhalle ( Teil 1) 2022"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Turbinenhalle_Oberhausen_Oct_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Society",
+  "updatedAt": 1797805106325,
+  "id": "bk_1797805106325_513",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/3d/Turbinenhalle_Oberhausen_Oct_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Turbinenhalle is a music and cultural venue on Mülheimerstraße in Oberhausen, North Rhine-Westphalia, Germany.\nThe complex opened in 1909 to generate power to the Gutehoffnungshütte coal and steel engineering company which was based in Oberhausen until 1986.\nAfter a number of years derelict, the building was reopened as a disco in 1993 and has since evolved into one of the largest venues in the surrounding area. The complex consists of numerous rooms of varying sizes. The largest room is Turbinenhalle 1 with a capacity of approximately 3,500 - followed by Turbinenhalle 2 which fits approximately 1,800. There are also three nightclubs on site - T-Club, Steffy and COSMO.\nThe Turbinenhalle is situated on the Duisburg–Dortmund railway and is a stop on the Ruhrpott Industrial Heritage Trail."
+        },
+        {
+          "text": "Several international and domestic acts have performed at the Turbinenhalle including:\n\nThe Turbinenhalle is also a regular venue for Gelsenkirchen-based professional wrestling promotion Westside Xtreme Wrestling.",
+          "image": "",
+          "heading": "2. Events and Acts"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

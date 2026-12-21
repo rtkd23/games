@@ -1,0 +1,57 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/45/Lifan_820_01_China_2018-03-12.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Lifan_820",
+      "title": "Wikipedia: Lifan 820"
+    },
+    {
+      "title": "OpenAlex: The effect of h-BN reinforcement on wear and friction properties of copper based alloy (2023)",
+      "url": "https://doi.org/10.2298/sos230717044d"
+    },
+    {
+      "title": "OpenAlex: The Study of Influential Integrated Marketing Communication on Iranian Consumer Buying Behavior for Imported Branded Cars: Datis Khodro (2017)",
+      "url": "https://doi.org/10.5539/ibr.v10n12p148"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Medicina_de_Quadrupedibus%2FGlossary",
+      "title": "Wikisource: Medicina de Quadrupedibus/Glossary"
+    },
+    {
+      "title": "Internet Archive: Optical Observations of the Type Ia Supernova 2011fe in M101 for Nearly 500 Days",
+      "url": "https://archive.org/details/arxiv-1602.02951"
+    }
+  ],
+  "category": "Society",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "contributors": [
+    "Arjun",
+    "Solis"
+  ],
+  "id": "bk_1797805357063_421",
+  "title": "Lifan 820",
+  "subtitle": "Chinese mid-size sedan",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Lifan_820_01_China_2018-03-12.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Lifan 820 is a four-door mid-size sedan produced by the Lifan Motors division of Lifan Group.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Launched in 2014 at the Beijing Auto Show, the Lifan 820 was available to the Chinese market in 2015 with a price range of 81,800 yuan to 119,800 yuan, and was later adjusted to 76,800 yuan to 119,800 yuan as of 2019.\n\n\n\nEngine options for the 820 includes a 4-cylinder engines 1.8 L engine producing 99 kW (133 hp) with a torque of 168 N⋅m (124 lb⋅ft), and a 4-cylinder engines 2.4 L engine producing 125 kW (167 hp) with a torque of 226 N⋅m (167 lb⋅ft).",
+          "heading": "2. Overview",
+          "image": ""
+        },
+        {
+          "text": "Revealed during the 2015 Shanghai Auto Show, the Lifan 820EV is the electric version of the Lifan 820 mid-size sedan. The Lifan 820EV is powered by a 142 kW (190 hp) electric motor with a torque of 440 N⋅m (325 lb⋅ft). According to official numbers by Lifan, top speed of the 820EV is 150 km/h (93 mph) and the maximum range is 400 km (249 mi).",
+          "image": "",
+          "heading": "3. Lifan 820EV"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797805357063
+}

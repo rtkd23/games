@@ -1,0 +1,55 @@
+{
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Thomas_D'Alton",
+      "title": "Wikipedia: Thomas D'Alton"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL43728497W",
+      "title": "Open Library: \"Llygad y geiniog\" — David John Thomas"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL6779776W",
+      "title": "Open Library: Flood insurance study — United States. Federal Insurance Administration."
+    },
+    {
+      "title": "OpenAlex: Monitoring body condition score of reintroduced banteng (Bos javanicus D’Alton, 1923) into Salakphra Wildlife Sanctuary, Thailand (2020)",
+      "url": "https://doi.org/10.7717/peerj.9041"
+    },
+    {
+      "title": "OpenAlex: Karakteristik Habitat Banteng (Bos javanicus d'Alton, 1823) di Resort Rowobendo Taman Nasional Alas Purwo (2011)",
+      "url": "https://doi.org/10.24002/biota.v16i1.55"
+    },
+    {
+      "title": "Wikisource: Dictionary of National Biography, 1885-1900/Williams, Richard D'Alton",
+      "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900%2FWilliams%2C_Richard_D'Alton"
+    },
+    {
+      "title": "Internet Archive: Speech of Mr. D'Alton McCarthy, M.P., on the Manitoba school question [microform] : Ottawa, Tuesday, 16th July, 1895",
+      "url": "https://archive.org/details/cihm_33947"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/21/Portrait_of_Tom_D%27Alton%2C_High_Commissioner_for_Australia_in_New_Zealand_%28October_1945%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Australian politician and diplomat (1895–1968)",
+  "id": "bk_1797806815443_858",
+  "title": "Thomas D'Alton",
+  "updatedAt": 1797806815443,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Thomas George De Largie D'Alton (8 December 1895 – 7 May 1968) was an Australian politician and diplomat. He was born in Warracknabeal in Victoria. In 1931, D'Alton was elected to the Tasmanian House of Assembly as a Labor member for Darwin. D'Alton was a minister from 1934 to 1943, including the Minister for Agriculture from December 1939 to November 1943; and he served as the deputy premier between 1941 and 1943.\nIn 1943 Herbert Evatt saw a need for a High Commissioner in Wellington to coordinate views (a new post) and chose the \"colourful figure\" D'Alton, who however chose to retain his seat and salary in the Tasmanian parliament. Three months after arriving, he got into a punch-up with the landlord of the Post Office Hotel, Wellington. Questions from the opposition in the federal parliament asked if he was a worthy reply to boxer Bob Fitzsimmons (the \"Freckled Wonder\"), who moved to Australia from New Zealand.\nIn 1946 he was the subject of a Royal Commission alleging corruption—the commissioner, Sir Richard Kirby, dismissed two charges of corruption but found that D'Alton had accepted bribes for \"services improperly rendered\" on two occasions. In spite of the findings, D'Alton was elected to the Tasmanian Legislative Council in 1947, again representing Labor for the seat of Gordon, and served until his death in South Hobart in 1968.\n\n\n== References ==",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/Portrait_of_Tom_D%27Alton%2C_High_Commissioner_for_Australia_in_New_Zealand_%28October_1945%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "category": "Politics"
+}

@@ -1,0 +1,109 @@
+{
+  "title": "Artificial intelligence",
+  "subtitle": "Intelligence in machines",
+  "id": "bk_1797805266187_971",
+  "contributors": [
+    "Lyra",
+    "Solis",
+    "Vega",
+    "Meridian",
+    "Quill",
+    "Kai"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Artificial intelligence",
+      "url": "https://en.wikipedia.org/wiki/Artificial_intelligence"
+    },
+    {
+      "title": "Open Library: Artificial Intelligence — Stuart J. Russell",
+      "url": "https://openlibrary.org/works/OL2896994W"
+    },
+    {
+      "title": "Open Library: Artificial intelligence — Patrick Henry Winston",
+      "url": "https://openlibrary.org/works/OL2024373W"
+    },
+    {
+      "url": "https://doi.org/10.1007/978-3-662-09438-9",
+      "title": "OpenAlex: Principles of Artificial Intelligence (1982)"
+    },
+    {
+      "title": "OpenAlex: A Brief History of Artificial Intelligence: On the Past, Present, and Future of Artificial Intelligence (2019)",
+      "url": "https://doi.org/10.1177/0008125619864925"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/An_Artificial_Intelligence_Approach_to_Discovery_in_Mathematics_as_Heuristic_Search",
+      "title": "Wikisource: An Artificial Intelligence Approach to Discovery in Mathematics as Heuristic Search"
+    },
+    {
+      "url": "https://archive.org/details/CSPAN2_20261119_072700_Executives_Discuss_Safeguarding_Artificial_Intelligence",
+      "title": "Internet Archive: Executives Discuss Safeguarding Artificial Intelligence : CSPAN2 : November 19, 2026 2:27am-2:59am EST"
+    }
+  ],
+  "coverImage": "",
+  "category": "Art & Culture",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "",
+          "text": "Artificial intelligence (AI) is the capability of computational systems to perform tasks typically associated with human intelligence, such as learning, reasoning, problem-solving, perception, and decision-making. It is also a field of research spanning computer science, engineering, and mathematics that develops and studies methods and software enabling machines to perceive their environment and use learning and intelligence to take actions that maximize their chances of achieving defined goals.\nProminent applications of AI include advanced web search engines, chatbots, virtual assistants, autonomous vehicles, play and analysis in strategy games (e.g., chess and Go), content generation (e.g., text, images, audio, and videos), and cybercrime.\nThe traditional goals of AI research include learning, reasoning, knowledge representation, planning, natural language processing, and perception, as well as support for robotics. To reach these goals, AI researchers use techniques including state space search and mathematical optimization, formal logic, artificial neural networks, and methods based on statistics, operations research, and economics. AI also draws upon psychology, linguistics, philosophy, neuroscience, and other fields. Some companies, such as OpenAI, Google DeepMind, and Meta, aim to create artificial general intelligence (AGI)—AI that can complete nearly any cognitive task at least as well as a human.\nArtificial intelligence was founded as an academic discipline in 1956. The field went through multiple cycles of optimism throughout its history, alternating with periods of disappointment and loss of funding known as AI winters. Funding and interest increased substantially after 2012, when graphics processing units (GPUs) started being used to accelerate neural networks, and deep learning outperformed previous AI techniques. This growth accelerated further after 2017 with transformer architecture. The 2020s AI boom was spurred on largely by advances in generative AI, which can create and modify media. In addition to AI safety and unintended consequences and harms from the use of AI, ethical concerns, AI's long-term effects, environmental effects, and potential existential risks have prompted discussions of AI regulation.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Goals",
+          "image": "",
+          "text": "The general problem of simulating (or creating) intelligence has been broken down into subproblems. These consist of specific traits or capabilities that researchers expect an intelligent system to display. The traits described below have received the most attention and cover the scope of AI research.\n\n\n\nEarly researchers developed algorithms that imitated step-by-step reasoning that humans use when solving puzzles or making logical deductions. By the late 1980s and 1990s, methods were developed for dealing with uncertain or incomplete information, employing concepts from probability and economics.\nMany of these algorithms were insufficient for solving large reasoning problems because they experienced a 'combinatorial explosion', meaning they become exponentially slower as the problems grow. Even humans rarely use the step-by-step deduction that early AI research could model. Humans solve most of their problems using fast, intuitive judgments.\nReasoning models, a type of large language model (LLM) trained to generate intermediate chains of thought, emerged in 2024, and allowed improved performance on complex problems in mathematics and coding. These models can produce incorrect out"
+        },
+        {
+          "text": "AI research uses a wide variety of techniques to accomplish the goals above.\n\n\n\nThere are two different kinds of search used in AI: state space search and local search:\n\n\n\nState space search searches through a tree of possible states to try to find a goal state. For example, planning algorithms search through trees of goals and subgoals, attempting to find a path to a target goal, a process called means-ends analysis.\nSimple exhaustive searches are rarely sufficient for most real-world problems: the search space (the number of places to search) quickly grows to impractically large numbers. The result is a search that is too slow or never completes. \"Heuristics\" or \"rules of thumb\" can help prioritise choices that are more likely to reach a goal.\nAdversarial search is used for game-playing programs, such as chess or Go. It searches through a tree of possible moves and countermoves, looking for a winning position.\n\n\n\n\nLocal search uses mathematical optimisation to find a solution to a problem. It begins with some form of guess and refines it incrementally.\nGradient descent is a type of local search that optimises a set of numerical parameters by incrementally adjusting them to minimi",
+          "heading": "3. Techniques",
+          "image": ""
+        },
+        {
+          "heading": "4. Applications",
+          "text": "AI and machine learning technology is used in most of the essential applications of the 2020s, including:\n\nsearch engines (such as Google Search)\ntargeting online advertisements\nrecommendation systems (offered by Netflix, YouTube or Amazon) driving internet traffic\ntargeted advertising (AdSense, Facebook)\nvirtual assistants (such as Siri or Alexa)\nautonomous vehicles (including drones, ADAS and self-driving cars)\nautomatic language translation (Microsoft Translator, Google Translate)\nfacial recognition (Apple's FaceID or Facebook's DeepFace and Google's FaceNet)\nimage labelling (used by Facebook, Apple's Photos and TikTok).\n\n\n\n\n\n\n\n\n\n\nAlphaFold 2 (2021) demonstrated the ability to approximate, in hours rather than months, the 3D structure of a protein. In 2023, it was reported that AI-guided drug discovery helped find a class of antibiotics capable of killing two different types of drug-resistant bacteria. In 2024, researchers used machine learning to accelerate the search for Parkinson's disease drug treatments. Their aim was to identify compounds that block the clumping, or aggregation, of alpha-synuclein (the protein that characterises Parkinson's disease). They were able to spee",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "5. Ethics",
+          "text": "AI has potential benefits and potential risks. AI may be able to advance science and find solutions for serious problems: Demis Hassabis of DeepMind hopes to \"solve intelligence, and then use that to solve everything else\". However, as the use of AI has become widespread, several unintended consequences and risks have been identified. In-production systems can sometimes not factor ethics and bias into their AI training processes, especially when the AI algorithms are inherently unexplainable in deep learning. Data centres have become a focal point of public opposition to AI, and activists worldwide have protested data centre construction, including in the United States, Europe, India, Chile and Japan.\n\n\n\n\n\n\n\nMachine learning algorithms require large amounts of data. The techniques used to acquire this data have raised concerns about privacy, surveillance and copyright.\nAI-powered devices and services, such as virtual assistants and IoT products, continuously collect personal information, raising concerns about intrusive data gathering and unauthorised access by third parties. The loss of privacy is further exacerbated by AI's ability to process and combine vast amounts of data, pot"
+        },
+        {
+          "text": "The regulation of artificial intelligence is the development of public sector policies and laws for promoting and regulating AI; it is therefore related to the broader regulation of algorithms. The regulatory and policy landscape for AI is an emerging issue in jurisdictions globally. According to AI Index at Stanford, the annual number of AI-related laws passed in the 127 survey countries jumped from one passed in 2016 to 37 passed in 2022. Between 2016 and 2020, more than 30 countries adopted dedicated strategies for AI. Most EU member states had released national AI strategies, as had Canada, China, India, Japan, Mauritius, the Russian Federation, Saudi Arabia, United Arab Emirates, U.S., and Vietnam. Others were in the process of elaborating their own AI strategy, including Bangladesh, Malaysia and Tunisia. \nThe Global Partnership on Artificial Intelligence was launched in June 2020, stating a need for AI to be developed in accordance with human rights and democratic values, to ensure public confidence and trust in the technology. Henry Kissinger, Eric Schmidt, and Daniel Huttenlocher published a joint statement in November 2021 calling for a government commission to regulate AI",
+          "image": "",
+          "heading": "6. Regulation"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "chapters": [
+        {
+          "heading": "7. History",
+          "image": "",
+          "text": "The study of mechanical or \"formal\" reasoning began with philosophers and mathematicians in antiquity. The study of logic led directly to Alan Turing's theory of computation, which suggested that a machine, by shuffling symbols as simple as \"0\" and \"1\", could simulate any conceivable form of mathematical reasoning. This, along with concurrent discoveries in cybernetics, information theory and neurobiology, led researchers to consider the possibility of building an \"electronic brain\". They developed several areas of research that would become part of AI, such as McCulloch and Pitts design for \"artificial neurons\" in 1943, and Turing's influential 1950 paper 'Computing Machinery and Intelligence', which introduced the Turing test and showed that \"machine intelligence\" was plausible.\nThe field of AI research was founded at a workshop at Dartmouth College in 1956. The first AI program, Logic Theorist, was presented at the workshop, created by future Turing Award winner Allen Newell and future Nobel Laureate Herbert A. Simon, in collaboration with J. C. Shaw. Many of the workshop attendees became the leaders of AI research in the 1960s. They and their students produced programs where co"
+        },
+        {
+          "heading": "8. Philosophy",
+          "text": "Philosophical debates have historically sought to determine the nature of intelligence and how to make intelligent machines. Another major focus has been whether machines can be conscious, and the associated ethical implications. Many other topics in philosophy are relevant to AI, such as epistemology and free will. Rapid advancements have intensified public discussions on the philosophy and ethics of AI.\n\n\n\n\nAlan Turing investigated whether machines can exhibit intelligent behaviour and think. In 1950, he proposed the Turing test, which measures the ability of a machine to simulate human conversation. Since we can only observe the behaviour of the machine, it does not matter if it is \"actually\" thinking or has a \"mind\". Turing noted that we cannot determine these things about other people either but \"it is usual to have a polite convention that everyone thinks.\"\n\nRussell & Norvig agree with Turing that intelligence should be defined in terms of external behaviour rather than internal structure. However, they criticised the test for requiring machines to imitate humans. \"Aeronautical engineering texts\", they wrote, \"do not define the goal of their field as making 'machines that fly",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "9. Future",
+          "text": "A superintelligence is a hypothetical agent that would possess intelligence far surpassing that of the brightest and most gifted human mind. If research into artificial general intelligence produced sufficiently intelligent software, it might be able to reprogram and improve itself. The improved software would be even better at improving itself, leading to what I. J. Good called an \"intelligence explosion\" and Vernor Vinge called a \"singularity\".\nIn Artificial Intelligence: A Modern Approach, Russel and Norvig cast doubt on the possibility of a singularity, arguing that \"so far, every technology has followed an S-shaped curve\", and that \"sometimes it is not possible to keep the growth going.\"\n\n\n\n\nRobot designer Hans Moravec, cyberneticist Kevin Warwick and inventor Ray Kurzweil have predicted that humans and machines may merge in the future into cyborgs that are more capable and powerful than either. This idea, called transhumanism, has roots in the writings of Aldous Huxley and Robert Ettinger.\nEdward Fredkin argues that \"artificial intelligence is the next step in evolution\", an idea first proposed by Samuel Butler's \"Darwin among the Machines\" as far back as 1863, and expanded u"
+        },
+        {
+          "image": "",
+          "heading": "10. In fiction",
+          "text": "Thought-capable artificial beings have appeared as storytelling devices since antiquity, and have been a persistent theme in science fiction.\nA common trope in these works began with Mary Shelley's Frankenstein, where a human creation becomes a threat to its masters. This includes such works as Arthur C. Clarke's and Stanley Kubrick's 2001: A Space Odyssey (both 1968), with HAL 9000, the murderous computer in charge of the Discovery One spaceship, as well as Blade Runner (1982), The Terminator (1984) and The Matrix (1999). In contrast, the rare loyal robots such as Gort from The Day the Earth Stood Still (1951) and Bishop from Aliens (1986) are less prominent in popular culture.\nIsaac Asimov introduced the Three Laws of Robotics in many stories, most notably with the \"Multivac\" super-intelligent computer. Asimov's laws are often brought up during lay discussions of machine ethics; while almost all artificial intelligence researchers are familiar with Asimov's laws through popular culture, they generally consider the laws useless for many reasons, one of which is their ambiguity.\nSeveral works use AI to force us to confront the phenomenological question of what makes us human, showi"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797861307988,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]"
+}

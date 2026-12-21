@@ -1,0 +1,48 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/%C5%9Eaziye_Erdo%C4%9Fan",
+      "title": "Wikipedia: Şaziye Erdoğan"
+    },
+    {
+      "title": "OpenAlex: Su sondajları ve sondaj kuyusunun inşaası (2002)",
+      "url": "https://openalex.org/W7241337783"
+    },
+    {
+      "url": "https://doi.org/10.1080/19475020.2025.2488284",
+      "title": "OpenAlex: Beyond Borders and Binaries: Young Ottoman Women’s Experiments with Gender, Body, and Sexuality in Germany During World War I (2024)"
+    },
+    {
+      "url": "https://archive.org/details/newroz-2016-1",
+      "title": "Internet Archive: Newroz 2016-1"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/5._Islamic_Solidarity_Games_2021_Konya_Women_Weightlifting_49kg_20220811_4.jpg/3840px-5._Islamic_Solidarity_Games_2021_Konya_Women_Weightlifting_49kg_20220811_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "id": "bk_1797846656159_889",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "category": "People",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Şaziye Erdoğan-Okur (born February 23,1992) is a Turkish weightlifter competing in the Women's −45 kg division. Okur is the current world record holder in the −44 kg division of youth category with 77 kg in the snatch, 92 kg in the clean & jerk events and 169 kg in total.",
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/5._Islamic_Solidarity_Games_2021_Konya_Women_Weightlifting_49kg_20220811_4.jpg/3840px-5._Islamic_Solidarity_Games_2021_Konya_Women_Weightlifting_49kg_20220811_4.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "heading": "2. Career",
+          "image": "",
+          "text": "She was born to a poor family in Ankara, where her father was a construction worker. Already at the age of 11, she started with weightlifting in the primary school in Keçiören, Ankara.\nAt the 2009 European Weightlifting Junior Championships held in Landskrona, Sweden, on 28 July, she broke four European youth records lifting 79.0 kg in snatch, 97.0 kg in clean&jerk and 172.0 and then 176.kg in total.\nShe is trained by Talat Ünlü, Mustafa Doğan, Erkan Kayır and Nurcihan Gönül.\nIn 2013, Okur was banned from international competition by the International Weightlifting Federation for 2 years for use of anabolic steroid Stanozolol.\nShe won the bronze medal in the women's 45 kg event at the 2021 World Weightlifting Championships held in Tashkent, Uzbekistan.\nShe won the gold medal in the women's 45 kg event at the 2022 European Weightlifting Championships held in Tirana, Albania. She won the bronze medal in the women's 49 kg Snatch and Clean & Jerk events at the 2022 Mediterranean Games held in Oran, Algeria."
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "title": "Şaziye Erdoğan",
+  "updatedAt": 1797846656159,
+  "subtitle": "Turkish weightlifter (born 1992)"
+}

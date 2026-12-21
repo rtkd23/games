@@ -1,0 +1,143 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "",
+          "text": "Distributed computing is a field of computer science that studies distributed systems, defined as computer systems whose inter-communicating components are located on different networked computers. \nThe components of a distributed system communicate and coordinate their actions by passing messages to one another in order to achieve a common goal. Three challenges of distributed systems are: maintaining concurrency of components, overcoming the lack of a global clock, and managing the independent failure of components. When a component of one system fails, the entire system does not fail. Examples of distributed systems vary from SOA-based systems to microservices to massively multiplayer online games to peer-to-peer applications. Distributed systems cost more than monolithic architectures, primarily due to increased needs for additional hardware, servers, gateways, firewalls, new subnets, proxies, and so on. Distributed systems can also suffer from fallacies of distributed computing. Conversely, a well-designed distributed system is more scalable, more durable, more changeable, and more fine-tuned than a monolithic application deployed on a single machine. According to Marc Brooker: \"a system is scalable in the range where marginal cost of additional workload is nearly constant.\" Serverless technologies fit this definition but the total cost of ownership, and not just the infrastructure cost must be considered.\nA computer program that runs within a distributed system is called a distributed program, and distributed programming is the process of writing such programs. There are many types of implementations for the message-passing mechanism, including pure HTTP, RPC-like connectors, and message queues.\nDistributed computing also refers to the use of distributed systems to solve computational problems. In distributed computing, a problem is divided into many tasks, each of which is solved by one or more computers, which communicate with each other via message passing."
+        },
+        {
+          "text": "The word distributed in terms such as \"distributed system\", \"distributed programming\", and \"distributed algorithm\" originally referred to computer networks where individual computers were physically distributed within some geographical area. The terms are nowadays used in a much wider sense, even referring to autonomous processes that run on the same physical computer and interact with each other by message passing.\nThere is no single definition of a distributed system, but two common properties are generally cited:\n\nThere are several autonomous computational entities (computers or nodes), each of which has its own local memory.\nThe entities communicate with each other by message passing.\nA distributed system may have a common goal, such as solving a large computational problem; the user then perceives the collection of autonomous processors as a unit. Alternatively, each computer may have its own user with individual needs, and the purpose of the distributed system is to coordinate the use of shared resources or provide communication services to the users.\nOther typical properties of distributed systems are:\n\nThe system must tolerate failures in individual computers.\nThe structure of the system (network topology, network latency, number of computers) is not known in advance.\nThe system may consist of different kinds of computers and network links.\nThe system may change during the execution of a distributed program.\nEach computer has a limited, incomplete view of the system.\nEach computer may know only one part of the input.",
+          "heading": "2. Introduction",
+          "image": ""
+        },
+        {
+          "text": "Here are common architectural patterns used for distributed computing:\n\nSaga interaction pattern\nMicroservices\nEvent driven architecture\nClient–server architecture\nService-oriented architecture (SOA)\nPublish–subscribe pattern\nPeer-to-peer (P2P)",
+          "heading": "3. Patterns",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "4. Events vs. Messages",
+          "text": "In distributed systems, events represent a fact or state change (e.g., OrderPlaced) and are typically broadcast asynchronously to multiple consumers, promoting loose coupling and scalability. While events generally don't expect an immediate response, acknowledgment mechanisms are often implemented at the infrastructure level (e.g., Kafka commit offsets, SNS delivery statuses) rather than being an inherent part of the event pattern itself.\nIn contrast, messages serve a broader role, encompassing commands (e.g., ProcessPayment), events (e.g., PaymentProcessed), and documents (e.g., DataPayload). Both events and messages can support various delivery guarantees, including at-least-once, at-most-once, and exactly-once, depending on the technology stack and implementation. However, exactly-once delivery is often achieved through idempotency mechanisms rather than true, infrastructure-level exactly-once semantics.\nDelivery patterns for both events and messages include publish/subscribe (one-to-many) and point-to-point (one-to-one). While request/reply is technically possible, it is more commonly associated with messaging patterns rather than pure event-driven systems. Events excel at state propagation and decoupled notifications, while messages are better suited for command execution, workflow orchestration, and explicit coordination.\nModern architectures commonly combine both approaches, leveraging events for distributed state change notifications and messages for targeted command execution and structured workflows based on specific timing, ordering, and delivery requirements."
+        },
+        {
+          "text": "Distributed systems are groups of networked computers which share a common goal for their work.\nThe terms \"concurrent computing\", \"parallel computing\", and \"distributed computing\" have much overlap, and no clear distinction exists between them. The same system may be characterized both as \"parallel\" and \"distributed\"; the processors in a typical distributed system run concurrently in parallel. Parallel computing may be seen as a particularly tightly coupled form of distributed computing, and distributed computing may be seen as a loosely coupled form of parallel computing. Nevertheless, it is possible to roughly classify concurrent systems as \"parallel\" or \"distributed\" using the following criteria:\n\nIn parallel computing, all processors may have access to a shared memory to exchange information between processors.\nIn distributed computing, each processor has its own private memory (distributed memory). Information is exchanged by passing messages between the processors.\nThe figure on the right illustrates the difference between distributed and parallel systems. Figure (a) is a schematic view of a typical distributed system; the system is represented as a network topology in which each node is a computer and each line connecting the nodes is a communication link. Figure (b) shows the same distributed system in more detail: each computer has its own local memory, and information can be exchanged only by passing messages from one node to another by using the available communication links. Figure (c) shows a parallel system in which each processor has a direct access to a shared memory.\nThe situation is further complicated by the traditional uses of the terms parallel and distributed algorithm that do not quite match the above definitions of parallel and distributed systems (see below for more detailed discussion). Nevertheless, as a rule of thumb, high-performance parallel computation in a shared-memory multiprocessor uses parallel algorithms while the coordination of a large-scale distributed system uses distributed algorithms.",
+          "image": "",
+          "heading": "5. Parallel and distributed computing"
+        },
+        {
+          "image": "",
+          "heading": "6. History",
+          "text": "The use of concurrent processes which communicate through message-passing has its roots in operating system architectures studied in the 1960s. The first widespread distributed systems were local-area networks such as Ethernet, which was invented in the 1970s.\nARPANET, one of the predecessors of the Internet, was introduced in the late 1960s, and ARPANET e-mail was invented in the early 1970s. E-mail became the most successful application of ARPANET, and it is probably the earliest example of a large-scale distributed application. In addition to ARPANET (and its successor, the global Internet), other early worldwide computer networks included Usenet and FidoNet from the 1980s, both of which were used to support distributed discussion systems.\nThe study of distributed computing became its own branch of computer science in the late 1970s and early 1980s. The first conference in the field, Symposium on Principles of Distributed Computing (PODC), dates back to 1982, and its counterpart International Symposium on Distributed Computing (DISC) was first held in Ottawa in 1985 as the International Workshop on Distributed Algorithms on Graphs."
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "chapters": [
+        {
+          "heading": "7. Distributed Computing Architectures",
+          "text": "Various hardware and software architectures are used for distributed computing. At a lower level, it is necessary to interconnect multiple CPUs with some sort of network, regardless of whether that network is printed onto a circuit board or made up of loosely coupled devices and cables. At a higher level, it is necessary to interconnect processes running on those CPUs with some sort of communication system.\nWhether these CPUs share resources or not determines a first distinction between three types of architecture:\n\nShared memory\nShared disk\nShared nothing.\nDistributed programming typically falls into one of several basic architectures: client–server, three-tier, n-tier, or peer-to-peer; or categories: loose coupling, or tight coupling.\n\nClient–server: architectures where smart clients contact the server for data then format and display it to the users. Input at the client is committed back to the server when it represents a permanent change.\nThree-tier: architectures that move the client intelligence to a middle tier so that stateless clients can be used. This simplifies application deployment. Most web applications are three-tier.\nn-tier: architectures that refer typically to web applications which further forward their requests to other enterprise services. This type of application is the one most responsible for the success of application servers.\nPeer-to-peer: architectures where there are no special machines that provide a service or manage the network resources. Instead all responsibilities are uniformly divided among all machines, known as peers. Peers can serve both as clients and as servers. Examples of this architecture include BitTorrent and the bitcoin network.\nAnother basic aspect of distributed computing architecture is the method of communicating and coordinating work among concurrent processes. Through various message passing protocols, processes may communicate directly with one another, typically in a main/sub relationship. Alternatively, a \"database-centric\" architecture can enable distributed computing to be done without any form of direct inter-process communication, by utilizing a shared database. Database-centric architecture in particular provides relational processing analytics in a schematic architecture allowing for live environment relay. This enables distributed computing functions both within and beyond the parameters of a networked database.\n\n\n\nCell-based architecture is a distributed computing approach in which computational resources are organized into self-contained units called cells. Each cell operates independently, processing requests while maintaining scalability, fault isolation, and availability.\nA cell typically consists of multiple services or application components and functions as an autonomous unit. Some implementations replicate entire sets of services across multiple cells, while others partition workloads between cells. In replicated models, requests may be rerouted to an operational cell if another experiences a failure. This design is intended to enhance system resilience by reducing the impact of localized failures.\nSome implementations employ circuit breakers within and between cells. Within a cell, circuit breakers may be used to prevent cascading failures among services, while inter-cell circuit breakers can isolate failing cells and redirect traffic to those that remain operational.\nCell-based architecture has been adopted in some large-scale distributed systems, particularly in c",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "8. Applications",
+          "text": "Reasons for using distributed systems and distributed computing may include:\n\nThe very nature of an application may require the use of a communication network that connects several computers: for example, data produced in one physical location and required in another location.\nThere are many cases in which the use of a single computer would be possible in principle, but the use of a distributed system is beneficial for practical reasons. For example:\nIt can allow for much larger storage and memory, faster compute, and higher bandwidth than a single machine.\nIt can provide more reliability than a non-distributed system, as there is no single point of failure. Moreover, a distributed system may be easier to expand and manage than a monolithic uniprocessor system.\nIt may be more cost-efficient to obtain the desired level of performance by using a cluster of several low-end computers, in comparison with a single high-end computer."
+        },
+        {
+          "heading": "9. Examples",
+          "image": "",
+          "text": "Examples of distributed systems and applications of distributed computing include the following:\n\ntelecommunications networks:\ntelephone networks and cellular networks,\ncomputer networks such as the Internet,\nwireless sensor networks,\nrouting algorithms;\nnetwork applications:\nWorld Wide Web and peer-to-peer networks,\nmassively multiplayer online games and virtual reality communities,\ndistributed databases and distributed database management systems,\ndistributed hash tables,\nnetwork file systems,\ndistributed cache such as burst buffers,\ndistributed information processing systems such as banking systems and airline reservation systems;\nreal-time process control:\naircraft control systems,\nindustrial control systems;\nparallel computation:\nscientific computing, including cluster computing, grid computing, cloud computing, and various volunteer computing projects,\ndistributed rendering in computer graphics.\npeer-to-peer"
+        },
+        {
+          "image": "",
+          "text": "According to Reactive Manifesto, reactive distributed systems are responsive, resilient, elastic and message-driven. Subsequently, Reactive systems are more flexible, loosely-coupled and scalable.  To make your systems reactive, you are advised to implement Reactive Principles. Reactive Principles are a set of principles and patterns which help to make your cloud native application as well as edge native applications more reactive.",
+          "heading": "10. Reactive distributed systems"
+        },
+        {
+          "text": "Many tasks that we would like to automate by using a computer are of question–answer type: we would like to ask a question and the computer should produce an answer. In theoretical computer science, such tasks are called computational problems. Formally, a computational problem consists of instances together with a solution for each instance. Instances are questions that we can ask, and solutions are desired answers to these questions.\nTheoretical computer science seeks to understand which computational problems can be solved by using a computer (computability theory) and how efficiently (computational complexity theory). Traditionally, it is said that a problem can be solved by using a computer if we can design an algorithm that produces a correct solution for any given instance. Such an algorithm can be implemented as a computer program that runs on a general-purpose computer: the program reads a problem instance from input, performs some computation, and produces the solution as output. Formalisms such as random-access machines or universal Turing machines can be used as abstract models of a sequential general-purpose computer executing such an algorithm.\nThe field of concurrent and distributed computing studies similar questions in the case of either multiple computers, or a computer that executes a network of interacting processes: which computational problems can be solved in such a network and how efficiently? However, it is not at all obvious what is meant by \"solving a problem\" in the case of a concurrent or distributed system: for example, what is the task of the algorithm designer, and what is the concurrent or distributed equivalent of a sequential general-purpose computer?\nThe discussion below focuses on the case of multiple computers, although many of the issues are the same for concurrent processes running on a single computer.\nThree viewpoints are commonly used:\n\nParallel algorithms in shared-memory model\nAll processors have access to a shared memory. The algorithm designer chooses the program executed by each processor.\nOne theoretical model is the parallel random-access machines (PRAM) that are used. However, the classical PRAM model assumes synchronous access to the shared memory.\nShared-memory programs can be extended to distributed systems if the underlying operating system encapsulates the communication between nodes and virtually unifies the memory across all individual systems.\nA model that is closer to the behavior of real-world multiprocessor machines and takes into account the use of machine instructions, such as Compare-and-swap (CAS), is that of asynchronous shared memory. There is a wide body of work on this model, a summary of which can be found in the literature.\nParallel algorithms in message-passing model\nThe algorithm designer chooses the structure of the network, as well as the program executed by each computer.\nModels such as Boolean circuits and sorting networks are used. A Boolean circuit can be seen as a computer network: each gate is a computer that runs an extremely simple computer program. Similarly, a sorting network can be seen as a computer network: each comparator is a computer.\nDistributed algorithms in message-passing model\nThe algorithm designer only chooses the computer program. All computers run the same program. The system must work correctly regardless of the structure of the network.\nA commonly used model is a graph with one finite-state machine per node.\nIn the case of distributed",
+          "heading": "11. Theoretical foundations",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "subtitle": "System with multiple networked computers",
+  "id": "bk_1797883158522_642",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "updatedAt": 1797883158525,
+  "category": "Technology",
+  "references": [
+    {
+      "url": "https://indianexpress.com/article/trending/trending-in-india/grooming-factory-rajasthan-class-1-boy-distributes-kurkure-to-become-monitor-10997068/",
+      "title": "Indian Express: ‘Grooming factory’: Rajasthan Class 1 boy distributes Kurkure to become monitor"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Distributed_computing",
+      "title": "Wikipedia: Distributed computing"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL8022188W",
+      "title": "Open Library: Distributed Computing — M.L. Liu"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL13477966W",
+      "title": "Open Library: Distributed computing — Ajay D. Kshemkalyani"
+    },
+    {
+      "url": "https://doi.org/10.1109/tc.1982.1675885",
+      "title": "OpenAlex: Elections in a Distributed Computing System (1982)"
+    },
+    {
+      "url": "https://doi.org/10.1145/358468.358487",
+      "title": "OpenAlex: Grapevine: an exercise in distributed computing (1982)"
+    },
+    {
+      "title": "Wikisource: Layered Architecture for Quantum Computing",
+      "url": "https://en.wikisource.org/wiki/Layered_Architecture_for_Quantum_Computing"
+    },
+    {
+      "title": "Internet Archive: github.com-huggingface-candle_-_2023-08-11_17-59-21",
+      "url": "https://archive.org/details/github.com-huggingface-candle_-_2023-08-11_17-59-21"
+    },
+    {
+      "url": "https://doi.org/10.1007/978-3-031-02012-4_1",
+      "title": "Crossref: Distributed Computing (2018)"
+    },
+    {
+      "url": "https://doi.org/10.1002/9781394185542.ch4",
+      "title": "Crossref: Distributed Quantum Computing – Distributed Control of Quantum Gates (2023)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13802521/",
+      "title": "Europe PMC: Map-Shuffle-Reduce Arrays for Cascaded Coded Distributed Computing: Bounds and Constructions. (2026)"
+    },
+    {
+      "url": "https://doi.org/10.21203/rs.3.rs-11679311/v1",
+      "title": "Europe PMC: Predictive Failure Risk Assessment Using Temporal Dependency Modeling in Distributed Computing Environments (2026)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/Jini_and_Network_Computing%2FEight_fallacies_of_distributed_computing",
+      "title": "Wikibooks: Jini and Network Computing/Eight fallacies of distributed computing"
+    },
+    {
+      "url": "https://en.wikiquote.org/wiki/Distributed_computing",
+      "title": "Wikiquote: Distributed computing"
+    },
+    {
+      "title": "Free Dictionary: distributed",
+      "url": "https://en.wiktionary.org/wiki/distribute"
+    }
+  ],
+  "coverImage": "",
+  "contributors": [
+    "Iris",
+    "Solis",
+    "Pulse"
+  ],
+  "title": "Distributed computing"
+}

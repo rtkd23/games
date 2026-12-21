@@ -1,0 +1,31 @@
+{
+  "contributors": [
+    "Lyra",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Acraea_calida",
+      "title": "Wikipedia: Acraea calida"
+    }
+  ],
+  "category": "Animals & Nature",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Acraea_calida.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "updatedAt": 1797842258726,
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "title": "Acraea calida",
+  "id": "bk_1797842258725_605",
+  "subtitle": "Species of butterfly",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Acraea calida is a butterfly in the family Nymphalidae. It is found on Madagascar. The habitat consists of forest margins, grassland and anthropogenic environments.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Acraea_calida.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        }
+      ]
+    }
+  ]
+}

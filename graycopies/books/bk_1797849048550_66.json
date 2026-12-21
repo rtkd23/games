@@ -1,0 +1,64 @@
+{
+  "category": "Technology",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Tahir Gözel (born 23 August 1972) is an Azerbaijani businessman known for work both in the corporate and in sports worlds. He is the president of Qarabağ Football Club. Gözel is also the founder of the Tahir Gözel Initiative for Development (TGID), an organization focused on sustainable development and socio-economic advancement.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tahir_G%C3%B6zel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Early years",
+          "text": "Born into a family with a business background in 1972, Gözel moved to Turkey in 1981 and graduated from the Management faculty of Sheffield University in 1994 and Sup De Co University in France in 1995. He started his career at the Sun Tea company in Dubai in 1995 as General Coordinator and worked in this position until 2000. He was then promoted to the position of vice president in Sun Tea.",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "Under Gözel's leadership which started as vice-president in 2004 and continued as president of the club in 2015, Qarabağ FC won ten - 2023/2024, 2022/2023, 2021/2022, 2019/2020, 2018/2019, 2017/2018, 2016/2017, 2015/2016, 2014/2015 and 2013/2014 Azerbaijan Premier League titles and seven - 2023/2024, 2021/2022, 2016/2017, 2015/2016, 2014/2015, 2008/2009 and 2005/2006 Azerbaijan Cups.\nThe club reached a significant milestone in 2017 by becoming the first Azerbaijani team to qualify for the UEFA Champions League group stage. Qarabağ FK has reached the group stage of the UEFA Europa League eight times since the 2014-15 season, which is the record for Azerbaijani clubs.",
+          "heading": "3. Career with Qarabağ Football Club"
+        },
+        {
+          "text": "Beyond football, Gözel is involved in business and philanthropy. He founded the Tahir Gözel Initiative for Development (TGID), which focused on sustainable development in vulnerable regions, including Middle Corridor countries, as well as climate change vulnerable countries. TGID works with NGOs, think tanks, and international development organizations to formulate cross-boundary policies and initiatives that aim to reverse climate change globally.\nGözel also owns Greentech. Established in 2011, GreenTech specializes in the cultivation of vegetables and seedlings within modern greenhouse conditions. Company is one of the largest tomato production facilities in Azerbaijan, managing 70 hectares of cultivated land. Over the years, GreenTech has expanded its operations through subsidiary companies.\nOne of the Gözel's enterprises, Agrovita focuses on the distribution and trade of agricultural products in Azerbaijan and Uzbekistan. \"Agrovita\" LLC has been operating since 2015 to support the development strategy of agriculture in Azerbaijan. The company engaged in the sale of seeds, fertilizers, biological control products, pesticides, and greenhouse supplies.\nGözel established Gozal Tabi",
+          "heading": "4. Business ventures and sustainable agriculture",
+          "image": ""
+        },
+        {
+          "text": "Tahir Gözel supports the Middle Corridor, a key trade route connecting Europe and Asia via Central Asia and the Caucasus. TGID initiated “Path to Net Zero for the Middle Corridor” act.",
+          "heading": "5. Middle Corridor",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "6. Philosophical interests",
+          "text": "Gözel's philosophical influences include figures like Jiddu Krishnamurti, David Bohm, and the Azerbaijani philosopher and poet Imadaddin Nasimi. Additionally, he is influenced by Pierre Teilhard de Chardin’s concept of the noosphere, which emphasizes the evolution of human consciousness towards unity.\nGözel is a thinker and a philosopher interested in the fields of the philosophy of mind and science, as well as in the philosophy of nature of Chardin and Thomas Berry and the movement toward ecological consciousness."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Azerbaijani businessman",
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "id": "bk_1797849048550_66",
+  "updatedAt": 1797849048550,
+  "title": "Tahir Gözel",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Tahir_G%C3%B6zel",
+      "title": "Wikipedia: Tahir Gözel"
+    },
+    {
+      "url": "https://openalex.org/W7132566903",
+      "title": "OpenAlex: Baba Tahir Di Wêjeya Kurdî De (2016)"
+    },
+    {
+      "title": "OpenAlex: Fakir Baykurt ve Kemal Tahir yapıtlarında köy ve köylülük olgusu: Karşılaştırmalı sosyolojik bir değerlendirme (2019)",
+      "url": "https://openalex.org/W7240896055"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/57/Tahir_G%C3%B6zel.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

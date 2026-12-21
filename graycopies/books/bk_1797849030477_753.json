@@ -1,0 +1,44 @@
+{
+  "id": "bk_1797849030477_753",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Kanzakigawa_Station_%2806%29_IMG_4564_20140209.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Kanzakigawa_Station",
+      "title": "Wikipedia: Kanzakigawa Station"
+    },
+    {
+      "title": "OpenAlex: Benzotriazole UV Stabilizer Contamination of in the Rivers and the Atmosphere of Hyogo Prefecture (2021)",
+      "url": "https://doi.org/10.5985/jec.31.30"
+    },
+    {
+      "title": "OpenAlex: Mino belt: Subduction-generated accretionary complex in central Japan (2013)",
+      "url": "https://openalex.org/W1032531980"
+    }
+  ],
+  "subtitle": "Railway station in Osaka, Japan",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Kanzakigawa_Station_%2806%29_IMG_4564_20140209.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Kanzakigawa Station (神崎川駅, Kanzakigawa-eki) is a train station in Yodogawa-ku, Osaka, Osaka Prefecture, Japan."
+        },
+        {
+          "text": "The station opened on 16 July 1920, simultaneously with the opening of the Kobe Main Line.\nStation numbering was introduced on 21 December 2013, with Kanzakigawa being designated as station number HK-04.",
+          "heading": "2. History",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Dev",
+    "Solis"
+  ],
+  "category": "Technology",
+  "updatedAt": 1797849030477,
+  "title": "Kanzakigawa Station",
+  "gradient": "from-[#2c3330] to-[#161a18]"
+}

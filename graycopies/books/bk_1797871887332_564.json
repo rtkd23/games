@@ -1,0 +1,66 @@
+{
+  "updatedAt": 1797871887332,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "category": "Society",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Cosmology",
+      "title": "Wikipedia: Cosmology"
+    },
+    {
+      "title": "Wikisource: Anaximander and the Origins of Greek Cosmology",
+      "url": "https://en.wikisource.org/wiki/Anaximander_and_the_Origins_of_Greek_Cosmology"
+    },
+    {
+      "url": "https://doi.org/10.1057/9781137393753.0005",
+      "title": "Crossref: Yeatsian Cosmology"
+    },
+    {
+      "url": "https://doi.org/10.23943/princeton/9780691209814.003.0002",
+      "title": "Crossref: General Relativity and Cosmology (2020)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/General_Relativity%2FCosmology",
+      "title": "Wikibooks: General Relativity/Cosmology"
+    },
+    {
+      "title": "Wikiquote: Cosmology",
+      "url": "https://en.wikiquote.org/wiki/Cosmology"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/cc/The_Hubble_eXtreme_Deep_Field.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Cosmology",
+  "id": "bk_1797871887332_564",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/The_Hubble_eXtreme_Deep_Field.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Cosmology (from Ancient Greek  κόσμος (cosmos) 'the universe, the world' and  -λογία (logia) 'study of') is the study of the nature of the universe, the cosmos. The term cosmology was first used in English in 1656 in Thomas Blount's Glossographia, with the meaning of \"a speaking of the world\". In 1731, German philosopher Christian Wolff used the term cosmology in Latin (cosmologia) to denote a branch of metaphysics that deals with the general nature of the physical world. Cosmology is investigated by scientists, including astronomers and physicists, as well as philosophers, such as metaphysicians, philosophers of physics, and philosophers of space and time. Because of this shared scope with philosophy, theories in cosmology may include both scientific and non-scientific propositions and may depend upon assumptions that cannot be tested. Religious or mythological cosmology is a body of beliefs based on mythological, religious, and esoteric literature and traditions of creation myths and eschatology. \nIn the science of astronomy, physical cosmology is concerned with the study of the chronology of the universe, the observable universe's origin, its large-scale structures and dynamics, and the ultimate fate of the universe, including the physical laws that govern these areas. Physical cosmology is a sub-branch of astronomy that is concerned with the universe as a whole. Modern physical cosmology is dominated by the Big Bang theory which attempts to bring together observational astronomy and particle physics; more specifically, a standard parameterization of the Big Bang with dark matter and dark energy, known as the Lambda-CDM model.\nTheoretical astrophysicist David N. Spergel has described cosmology as a \"historical science\" because \"when we look out in space, we look back in time\" due to the finite nature of the speed of light."
+        },
+        {
+          "text": "Physics and astrophysics have played central roles in shaping our understanding of the universe through scientific observation and experiment. Physical cosmology was shaped through both mathematics and observation in an analysis of the whole universe. The universe is generally understood to have begun with the Big Bang, followed almost instantaneously by cosmic inflation, an expansion of space from which the universe is thought to have emerged 13.799 ± 0.021 billion years ago. Cosmogony studies the origin of the universe, and cosmography maps the features of the universe.\nIn Denis Diderot's Encyclopédie, cosmology is broken down into uranology (the science of the heavens), aerology (the science of the air), geology (the science of the continents), and hydrology (the science of waters).\nMetaphysical cosmology has also been described as the placing of humans in the universe in relationship to all other entities. This is exemplified by Marcus Aurelius's observation that a man's place in that relationship: \"He who does not know what the world is does not know where he is, and he who does not know for what purpose the world exists, does not know who he is, nor what the world is.\"\n\n\n\n\nPh",
+          "heading": "2. Disciplines",
+          "image": ""
+        },
+        {
+          "text": "Table notes: the term \"static\" simply means not expanding and not contracting. Symbol G represents Newton's gravitational constant; Λ (Lambda) is the cosmological constant.",
+          "heading": "3. Historical cosmologies",
+          "image": ""
+        },
+        {
+          "text": "Bragg, Melvyn (2023). \"The Universe's Shape\". bbc.co.uk. BBC. Retrieved 23 May 2023. Melvyn Bragg discusses shape, size and topology of the universe and examines theories about its expansion. If it is already infinite, how can it be getting any bigger? And is there really only one?\n\"Cosmic Journey: A History of Scientific Cosmology\". history.aip.org. American Institute of Physics. 2023. Retrieved 23 May 2023. The history of cosmology is a grand story of discovery, from ancient Greek astronomy to -space telescopes.\nDodelson, Scott; Schmidt, Fabian (2020). Modern Cosmology 2nd Edition. Academic Press. ISBN 978-0128159484.\nCharles Kahn. 1994. Anaximander and the Origins of Greek Cosmology. Indianapolis: Hackett.\n\"Genesis, Search for Origins. End of mission wrap up\". genesismission.jpl.nasa.gov. NASA, Jet Propulsion Laboratory, California Institute of Technology. December 2017. Retrieved 23 May 2023. About 4.6 billion years ago, the solar nebula transformed into the present solar system. In order to chemically model the processes which drove that transformation, we would, ideally, like to have a sample of that original nebula to use as a baseline from which we can track changes.\nLyth, ",
+          "image": "",
+          "heading": "4. Sources"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Cosmology"
+}

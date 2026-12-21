@@ -1,0 +1,83 @@
+{
+  "title": "Lilley, Hertfordshire",
+  "subtitle": "Village in Hertfordshire, England",
+  "id": "bk_1797861266012_647",
+  "contributors": [
+    "Kai",
+    "Solis"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Lilley, Hertfordshire",
+      "url": "https://en.wikipedia.org/wiki/Lilley%2C_Hertfordshire"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL6787896W",
+      "title": "Open Library: The guiding stars — Roy Pinnock"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL6787898W",
+      "title": "Open Library: Between the hills — Roy Pinnock"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Dictionary_of_National_Biography%2C_1885-1900%2FBland%2C_Miles",
+      "title": "Wikisource: Dictionary of National Biography, 1885-1900/Bland, Miles"
+    },
+    {
+      "url": "https://doi.org/10.52964/amja.1006",
+      "title": "Crossref: Ambient Voice Technology in Same Day Emergency Care: Enhancing Documentation Efficiency and Patient Flow (2025)"
+    },
+    {
+      "title": "Crossref: Heald, Rt Hon. Sir Oliver, (born 15 Dec. 1954), QC 2012; MP (C) North East Hertfordshire, since 1997 (North Hertfordshire, 1992–97) (2007)",
+      "url": "https://doi.org/10.1093/ww/9780199540884.013.19644"
+    },
+    {
+      "title": "Europe PMC: Pelvis Or Involved Node Treatment: Eradicating Recurrence in Prostate Cancer (POINTER-PC) - study protocol paper for a phase III multicentre, open-label randomised controlled trial. (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11683931/"
+    },
+    {
+      "title": "Europe PMC: \"Who I am\": understanding the self-identity process of autism in adults in the UK. (2026)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13231812/"
+    },
+    {
+      "url": "https://bmjopen.bmj.com/content/14/12/e095560.full",
+      "title": "DOAJ: Pelvis Or Involved Node Treatment: Eradicating Recurrence in Prostate Cancer (POINTER-PC) – study protocol paper for a phase III multicentre, open-label randomised controlled trial (2024)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a3/West_Street%2C_Lilley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Society",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Lilley is a village and civil parish in the North Hertfordshire district of Hertfordshire, England. It lies 3 miles (5 km) north-east of the centre of Luton, its post town, and 4 miles (6 km) west of Hitchin. The parish had a population of 384 at the 2021 census.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/a/a3/West_Street%2C_Lilley.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "The village lies in a dry valley within the Chiltern Hills, a designated Area of Outstanding Natural Beauty. The valley continues for several miles to the south of the village, where it is known as Lilley Bottom, extending into the parishes of Offley and King's Walden. There is a ridge of high ground to the east of the village known as Lilley Hoo, which reaches its highest point at Telegraph Hill, 184 metres (604 ft) above sea level.\nThe Icknield Way Path passes the edge of the parish on its 110-mile course from Ivinghoe Beacon in Buckinghamshire to Knettishall Heath in Suffolk. There is one public house in the village, the Lilley Arms on West Street.",
+          "heading": "2. Geography"
+        },
+        {
+          "text": "Lilley was already a settlement at the time of the Domesday Book of 1086, in the hundred of Hitchin, when it was owned by Geoffrey of Bec. It was described as having a priest, suggesting it was also an established parish.\n\nSt Peter's Church is known to have existed from at least the 12th century. It was completely rebuilt between 1870 and 1872, with a couple of features from the earlier building re-used in the new one.\nAccording to tradition, in the early 19th century Lilley was the residence of John Kellerman, an alleged occultist described by Sir Richard Phillips as the \"last of the alchemists.\"",
+          "heading": "3. History",
+          "image": ""
+        },
+        {
+          "heading": "4. Governance",
+          "text": "There are three tiers of local government covering Lilley, at parish, district, and county level: Lilley Parish Council, North Hertfordshire District Council, and Hertfordshire County Council. The parish council meets at the village hall, known as the Cassel Memorial Hall, which is in the recreation ground off West Street.\nFor national elections, Lilley forms part of the Hitchin constituency.",
+          "image": ""
+        },
+        {
+          "heading": "5. Sport",
+          "text": "The village cricket club is one of the oldest in Hertfordshire, with fixtures dating back to the mid-1890s. The cricket club plays at the Geoff Banks-Smith Memorial Cricket Ground, between St Peter's Church and the village hall.",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797861266012,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]"
+}

@@ -1,0 +1,44 @@
+{
+  "category": "Animals & Nature",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Clavus_putillus",
+      "title": "Wikipedia: Clavus putillus"
+    },
+    {
+      "title": "Crossref: clavus angustus and latus clavus (2015)",
+      "url": "https://doi.org/10.1093/acrefore/9780199381135.013.1646"
+    },
+    {
+      "title": "Crossref: Clavus",
+      "url": "https://doi.org/10.1007/springerreference_40648"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Clavus_putilus_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Clavus putillus is a species of sea snail, a marine gastropod mollusk in the family Drilliidae.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Clavus_putilus_001.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "The shell grows to a length of 15 mm. The shell is yellowish white, chestnut-tinted between the slight longitudinal ribs. The tuberculate periphery forms a strong angle on the whorls. The lip is simple and thin. The anal sinus is broad and shallow.",
+          "heading": "2. Description",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797872062345,
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "subtitle": "Species of gastropod",
+  "id": "bk_1797872062345_246",
+  "title": "Clavus putillus"
+}

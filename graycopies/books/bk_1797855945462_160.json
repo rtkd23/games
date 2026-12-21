@@ -1,0 +1,31 @@
+{
+  "category": "Technology",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "references": [
+    {
+      "title": "Wikipedia: Tell a poem of Kunjannambair",
+      "url": "https://en.wikipedia.org/wiki/Tell%20a%20poem%20of%20Kunjannambair"
+    }
+  ],
+  "coverImage": "",
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "title": "Tell a poem of Kunjannambair",
+  "subtitle": "Tell a poem of Kunjannambair",
+  "id": "bk_1797855945462_160",
+  "updatedAt": 1797855945462,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Tell a poem of Kunjannambair is a topic curated from Wikipedia.",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

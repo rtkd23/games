@@ -1,0 +1,65 @@
+{
+  "subtitle": "1966 novel by Elizabeth Harrower",
+  "id": "bk_1797805125770_485",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The Watch Tower (1966) is a novel by Australian author Elizabeth Harrower.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/8/8d/TheWatchTower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Plot outline",
+          "image": "",
+          "text": "Laura and Clare Vaizey are sisters living in Sydney in the period around World War II. When their father dies and their class-conscious mother decides to return to live in England the sisters are left to fend for themselves. Laura abandons her medical studies, goes to work in a factory and accepts a marriage proposal from Felix Shaw on the understanding that he will also look after her sister.  But Felix is an attention-hungry tyrant with a lack of empathy who sets out to belittle, gaslight and demean the two sisters at every opportunity."
+        },
+        {
+          "text": "Reviewing the novel in The Washington Post on its reissue in 2012 Michael Dirda was unequivocal: \"This is a harrowing novel, relentless in its depiction of marital enslavement, spiritual self-destruction and the exploited condition of women in a masculinist society. It reminded me of Zola in its unflinching depiction of two sisters entangled with a moody, violent man, one of them being gradually crushed into subservience, the other struggling desperately to save her own soul. It is a brilliant achievement.\" Praised by Patrick White in his letters edited by David Marr.",
+          "image": "",
+          "heading": "3. Critical reception"
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/8/8d/TheWatchTower.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Watch_Tower",
+      "title": "Wikipedia: The Watch Tower"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL19689444W",
+      "title": "Open Library: The watch tower — Elizabeth Harrower"
+    },
+    {
+      "title": "Open Library: The watch tower — Elizabeth Harrower",
+      "url": "https://openlibrary.org/works/OL22455894W"
+    },
+    {
+      "title": "OpenAlex: A voyce from the watch tower (1978)",
+      "url": "https://openalex.org/W430170207"
+    },
+    {
+      "url": "https://doi.org/10.1006/reli.1994.1025",
+      "title": "OpenAlex: When festinger fails: Prophecy and the watch tower (1994)"
+    },
+    {
+      "title": "Wikisource: The Watch Tower and Herald of Christ's Presence",
+      "url": "https://en.wikisource.org/wiki/The_Watch_Tower_and_Herald_of_Christ's_Presence"
+    },
+    {
+      "url": "https://archive.org/details/wycemi-Trunk_or_Treat_for_Lead_Defeat_2026_-_Presented_by_Healthy_Homes_Coalition_W-AK4RLl7sQWE",
+      "title": "Internet Archive: Trunk or Treat for Lead Defeat 2026: Presented by Healthy Homes Coalition West Michigan"
+    }
+  ],
+  "updatedAt": 1797805125770,
+  "category": "Books & Literature",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "title": "The Watch Tower"
+}

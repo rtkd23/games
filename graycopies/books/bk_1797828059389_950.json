@@ -1,0 +1,59 @@
+{
+  "category": "Music",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "\"Tough\" is a song by American rapper Quavo and American singer-songwriter Lana Del Rey. It was released on July 3, 2024, through Quality Control Music and Motown Records.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/a/a6/Quavo_and_Lana_Del_Rey_-_Tough.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "On May 9, 2024, a snippet of the song was shared on Instagram, with a second snippet of the song being shared on June 19. The following day, Del Rey performed at Fenway Park as part of her Festival Tour, where she brought out Quavo as a special guest and performed the song. After the song's release, a snippet of Del Rey and Quavo recording the song was shared by the latter on Instagram.",
+          "image": "",
+          "heading": "2. Background and release"
+        },
+        {
+          "image": "",
+          "heading": "3. Critical reception",
+          "text": "Ashley Iasimone of Billboard said of the song; \"A little bit country, a little bit trap and alt-pop, the Andrew Watt- and Cirkut-produced track has a dreamy hook that's tough to quit humming when the song's over\". Clash described the song as a \"country-trap masterclass\", while giving it an 8/10."
+        },
+        {
+          "heading": "4. Commercial performance",
+          "image": "",
+          "text": "In the United States, \"Tough\" debuted at number thirty-three on the Billboard Hot 100 for the week dated July 20, 2024, becoming Quavo's eighth top-forty song on the chart, and Del Rey's sixth. On the Billboard Global 200, \"Tough\" debuted at number twenty-one, becoming Del Rey's highest entry on the chart since \"Say Yes to Heaven\" (2023) peaked in number eighteen in March 2023, and tenth overall, and Quavo's fourth entry.\nIn the United Kingdom, \"Tough\" debuted at number thirty-two on the UK Singles Chart, spending three weeks in the top-fifty, and charted for a total of six weeks before departing. It also reached number one on the UK Physical Singles Chart and number two on the UK Singles Sales Chart, following its release on vinyl, for the week dated September 19, 2024. Elsewhere, the song reached the top-twenty in Switzerland, Greece and Latvia, while reaching the top-forty in Australia, Austria, Canada, Germany, Ireland, Luxembourg, New Zealand, Norway, Portugal and Suriname."
+        },
+        {
+          "heading": "5. Music video",
+          "image": "",
+          "text": "The official music video for \"Tough\" was directed by Wyatt Spain Winfrey, Quavo, and Del Rey. It premiered via Quavo's Vevo channel on YouTube on July 3, 2024. It contains clips of the two singing with each other in open fields, in front of cars. The video ends with Del Rey in the passenger seat smiling at Quavo who is driving a truck."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/a/a6/Quavo_and_Lana_Del_Rey_-_Tough.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Tough (Quavo and Lana Del Rey song)",
+      "url": "https://en.wikipedia.org/wiki/Tough_(Quavo_and_Lana_Del_Rey_song)"
+    },
+    {
+      "title": "OpenAlex: Disseny d'identitat visual per a un àlbum de R&B: creació estètica en el context del disseny gràfic contemporani (2025)",
+      "url": "https://openalex.org/W7207351982"
+    },
+    {
+      "url": "https://doi.org/10.18061/emr.v17i2.8746",
+      "title": "OpenAlex: Is Melody “Dead?”: A Large-scale Analysis of Pop Music Melodies from 1960 through 2019 (2023)"
+    }
+  ],
+  "updatedAt": 1797828059389,
+  "id": "bk_1797828059389_950",
+  "subtitle": "2024 single by Quavo and Lana Del Rey",
+  "title": "Tough (Quavo and Lana Del Rey song)"
+}

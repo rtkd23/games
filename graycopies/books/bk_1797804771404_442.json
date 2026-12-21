@@ -1,0 +1,65 @@
+{
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Evil_Dead_video_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: The Evil Dead (video game)",
+      "url": "https://en.wikipedia.org/wiki/The_Evil_Dead_(video_game)"
+    },
+    {
+      "title": "Open Library: The Video Games Guide — Matt Fox",
+      "url": "https://openlibrary.org/works/OL8473174W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL20981283W",
+      "title": "Open Library: Evil dead — Mark Cohen"
+    },
+    {
+      "title": "OpenAlex: Observe, Dismember, Overcome: \"Resident Evil 4\" (2005; 2023) and \"Dead Space\" (2008; 2023) as Video Game Extensions of the Body Horror Subgenre (2025)",
+      "url": "https://doi.org/10.26485/zrl/2025/68.1/26"
+    },
+    {
+      "url": "https://doi.org/10.4324/9781315179490-3",
+      "title": "OpenAlex: Resurrecting \"Obsolete\" Video Game Techniques From Alone in the Dark and Resident Evil (2019)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Brown_v._Entertainment_Merchants_Association%2FOpinion_of_the_Court",
+      "title": "Wikisource: Brown v. Entertainment Merchants Association/Opinion of the Court"
+    },
+    {
+      "url": "https://archive.org/details/tnmep109_202206",
+      "title": "Internet Archive: Nearly Men Episode 109: Dead Evil"
+    }
+  ],
+  "category": "Society",
+  "title": "The Evil Dead (video game)",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "updatedAt": 1797804771404,
+  "id": "bk_1797804771404_442",
+  "subtitle": "1984 video game",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Evil Dead is an adventure game produced by Palace Software for the Commodore 64, BBC Micro, and ZX Spectrum. Based on the 1981 horror film of the same name, it was the first officially licensed Evil Dead video game. The ZX Spectrum version was never released on its own and eventually appeared on the B-side of Cauldron.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/4/40/The_Evil_Dead_video_game_cover.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Gameplay",
+          "image": "",
+          "text": "The game is set in the cabin from the Evil Dead film. The player controls Ash, and must close cabin windows to prevent monsters from entering, while also killing monsters that are already in the cabin.\nAs the player defeats monsters with various weapons (shovels, shotguns, and axes), Ash's energy level decreases. Ash must continuously pick up new weapons in order to increase his energy. Once he has defeated all the monsters, Ash must obtain The Book of the Dead and destroy it in order to defeat the evil."
+        },
+        {
+          "image": "",
+          "text": "Your Computer magazine's 1984 review noted then-contemporary concerns that gaming spin-offs of \"video nasties\" (such as The Evil Dead) might spawn similarly explicit \"computer nasties\". However, it considered that the game itself allayed any such fears, saying \"you might have wondered if home computer graphics were capable of the sort of gory special effects video nasties trade in. The Evil Dead would confirm your doubts [..] there is nothing here to keep even the most unworldly 12-year-old awake at night\".\nDespite this, and the game's similarities to Atic Atac being noted, the review was generally positive, considering the graphics \"excellent\" and stating that there was \"enough variety in it to keep the interest alive\".\n\n\n\nIn a 2004 retrospective, Retro Gamer stated that while the game was simplistic by current standards, it was \"fun to play (for about five minutes anyway)\".",
+          "heading": "3. Reception"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

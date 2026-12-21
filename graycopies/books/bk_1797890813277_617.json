@@ -1,0 +1,107 @@
+{
+  "category": "Politics & World Affairs",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Adam_de_Coster_-_The_Denial_of_Saint_Peter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Denial, in colloquial English usage, has at least three meanings: \n\nthe assertion that any particular statement or allegation, whose truth is uncertain, is not true;\nthe refusal of a request; and\nthe assertion that a true statement is false.\nIn psychology, denialism is a person's choice to deny reality as a way to avoid a psychologically uncomfortable truth.\nIn psychoanalytic theory, denial is a defense mechanism in which a person is faced with a fact that is too uncomfortable to accept and rejects it instead, insisting that it is not true despite what may be overwhelming evidence. The concept of denial is important in twelve-step programs, where the abandonment or reversal of denial that substance dependence is problematic forms the basis of the first, fourth, fifth, eighth, and tenth steps.\nPeople who are exhibiting symptoms of a serious medical condition sometimes deny or ignore those symptoms because the idea of having a serious health problem is uncomfortable or disturbing. The American Heart Association cites denial as a principal reason that treatment of a heart attack is delayed.  Because the symptoms are so varied, and often have other potential explanations, the opportunity exists for the patient to deny the reality of the emergency, often with fatal consequences. It is common for patients to delay recommended mammograms or other tests because of a fear of cancer, although this usually worsens the long-term medical outcome."
+        },
+        {
+          "text": "Initial short-term denial can be a good thing, giving time to adjust to a painful or stressful issue. It might also be a precursor to making some sort of change in one's life. But denial can also be harmful; if denial persists and prevents a person from taking appropriate action, it's a harmful response.",
+          "heading": "2. Psychology",
+          "image": ""
+        },
+        {
+          "text": "Some people who have been known to be in denial of historical or scientific facts accepted by the mainstream of society or by experts, for political or economic reasons, have been referred to as denialists or true believers. Examples of denialism in this context include:\n\nClimate change denial\nDenial of evolution\nElection denial movement in the United States\nHistorical negationism (such as Holocaust denial)\nHIV/AIDS denialism\nModern flat Earth societies",
+          "image": "",
+          "heading": "3. In political and economic contexts"
+        },
+        {
+          "text": "In the New Testament, the Jewish Sadducee sect is noted for its denial of beliefs held by other sections of the Jewish community: they did not believe in the resurrection of the dead or the existence of angels and spirits.",
+          "image": "",
+          "heading": "4. In religious contexts"
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Farah",
+    "Solis",
+    "Pulse"
+  ],
+  "updatedAt": 1797890813278,
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "title": "Denial",
+  "subtitle": "Assertion that a statement is false",
+  "references": [
+    {
+      "title": "India Today: Telangana controversy: K T Rama Rao denies involvement in illegal IVF racket claims",
+      "url": "https://www.indiatoday.in/india/video/controversy-over-k-t-rama-rao-linked-to-illegal-ivf-and-oocyte-racket-in-telangana-ytvd-3066128-2026-12-21?utm_source=rss"
+    },
+    {
+      "title": "Wikipedia: Denial",
+      "url": "https://en.wikipedia.org/wiki/Denial"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL154572W",
+      "title": "Open Library: The Denial of Death — Ernest Becker"
+    },
+    {
+      "title": "Open Library: Narcissism — Alexander Lowen",
+      "url": "https://openlibrary.org/works/OL2919928W"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Denial",
+      "title": "Wikisource: Denial"
+    },
+    {
+      "url": "https://archive.org/details/github.com-aquasecurity-trivy_-_2022-05-20_17-20-44",
+      "title": "Internet Archive: github.com-aquasecurity-trivy_-_2022-05-20_17-20-44"
+    },
+    {
+      "url": "https://doi.org/10.5040/9781580814379",
+      "title": "Crossref: Denial (2009)"
+    },
+    {
+      "title": "Crossref: A DENIAL OF DENIAL (2019)",
+      "url": "https://doi.org/10.1515/9781618111197-002"
+    },
+    {
+      "title": "Europe PMC: Credit Risk or Structural Barriers? Racial and Geographic Disparities in Texas Mortgage Denial Rates, 2018–2023 (2026)",
+      "url": "https://doi.org/10.21203/rs.3.rs-11966649/v1"
+    },
+    {
+      "title": "Europe PMC: Demographic Portraits of Skepticism and Denial of Global Warming in Japan (2026)",
+      "url": "https://doi.org/10.21203/rs.3.rs-11774535/v1"
+    },
+    {
+      "url": "https://doi.org/10.1038/s41598-025-15011-x",
+      "title": "DOAJ: Vehicular ad hoc networks verification scheme based on bilinear pairings and networks reverse fuzzy extraction (2025)"
+    },
+    {
+      "url": "https://ijp.isca.ac.ir/article_80396_206fff6c4c88dbb9db718b596de5a006.pdf",
+      "title": "DOAJ: A Qur’anic Model of National Security Based on the Principle of Nafy al-Sabil: An Explanation of Its Components and Functions (2026)"
+    },
+    {
+      "title": "Wikibooks: US Criminal Law/Defenses/Denial of a speedy trial",
+      "url": "https://en.wikibooks.org/wiki/US_Criminal_Law%2FDefenses%2FDenial_of_a_speedy_trial"
+    },
+    {
+      "title": "Wikiquote: Denial",
+      "url": "https://en.wikiquote.org/wiki/Denial"
+    },
+    {
+      "title": "Free Dictionary: denial",
+      "url": "https://en.wiktionary.org/wiki/denial"
+    },
+    {
+      "title": "The Met: The Denial of Saint Peter",
+      "url": "https://www.metmuseum.org/art/collection/search/437986"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/22/Adam_de_Coster_-_The_Denial_of_Saint_Peter.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "id": "bk_1797890813277_617"
+}

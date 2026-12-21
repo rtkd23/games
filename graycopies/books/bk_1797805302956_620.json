@@ -1,0 +1,47 @@
+{
+  "category": "Politics",
+  "updatedAt": 1797805302956,
+  "references": [
+    {
+      "title": "Wikipedia: Ciara Conway",
+      "url": "https://en.wikipedia.org/wiki/Ciara_Conway"
+    },
+    {
+      "title": "OpenAlex: Abstract A054: Collagen fiber architecture modulates PDAC cell and organoid phenotype (2024)",
+      "url": "https://doi.org/10.1158/1538-7445.pancreatic24-a054"
+    },
+    {
+      "url": "https://openalex.org/W2341890764",
+      "title": "OpenAlex: THE ABORTION ACT: HOW THE TDS VOTED: (2013)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/The_Heptalogia_(Swinburne)%2FAdvertisements",
+      "title": "Wikisource: The Heptalogia (Swinburne)/Advertisements"
+    },
+    {
+      "title": "Internet Archive: Materials",
+      "url": "https://archive.org/details/osf-registrations-b3ct9-v1"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ciara_Conway_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "id": "bk_1797805302956_620",
+  "title": "Ciara Conway",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "subtitle": "Irish former politician (born 1980)",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/2d/Ciara_Conway_2014.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Ciara Conway (born 13 August 1980) is an Irish former Labour Party politician who served as a Teachta Dála (TD) for the Waterford constituency from 2011 to 2016.\nShe attended NUI Galway. She is married to Gary Honer.\nA former member of Dungarvan Town Council, she was first elected to the council at the 2009 local elections.\nConway seconded the nomination, on Simon Harris moving it, of Enda Kenny as Taoiseach on the first sitting of the 31st Dáil.\nConway lost her seat at the 2016 general election."
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

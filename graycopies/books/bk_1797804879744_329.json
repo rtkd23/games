@@ -1,0 +1,49 @@
+{
+  "subtitle": "French Navy officer",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Gen._Ducuing_LCCN2014697700.jpg/3840px-Gen._Ducuing_LCCN2014697700.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "text": "Commandant Gabriel Auguste Ferdinand Ducuing (22 December 1885 – 25 May 1940) was an officer in the French Navy of the First and Second World Wars."
+        },
+        {
+          "heading": "2. Life",
+          "image": "",
+          "text": "He was the son of a second cousin of Ferdinand Foch. Aiming for the merchant marine, he embarked in 1904 as \"pilotin\" on the three-masted \"Cérès\". Called to carry out his military service in 1907, he served on board the battleships \"Brennus\" and \"Bouvet\". On returning to the merchant fleet, he was promoted lieutenant in the course of 1908 and captain in the course of 1911. He sailed successively on several steamships, all the while taking the time to learn four foreign languages and to study for a law degree.\n\n\n\nAt the outbreak of war in July 1914 he was the second captain of a steamship, but he soon decided to leave the merchant navy to join the infantry chasseurs to defend his country. Named sous lieutenant in December, he could not bear the static life of the trenches and moved to the nascent French Air Force, first as an observer-corps officer, then (briefly in July 1915) as a pilot. In July 1915 he returned to the Navy with a commission, captaining an auxiliary vessel. Assigned to maritime aviation at Dunkerque then at Venice (Italy), he immediately became noted for his brilliant qualities as a trainer. After carrying out many observation and bombing missions, he was injured i"
+        },
+        {
+          "heading": "3. Honours",
+          "image": "",
+          "text": "1915 – Italian knighthood\nJanuary 1917 – knight of the Légion d’honneur\nApril 1928 – officer of the Légion d’honneur\nMay/June 1940 – Posthumously made capitaine de frégate on (with the navy especially waiving its rule forbidding all posthumous promotions for him), and a brilliant citation in the ordre de l’armée.\nIn May 1952, the secretary of state to the navy inaugurated a stela at Cap Gris-Nez in memory of him and the fallen sailors under his command.\nThe D'Estienne d'Orves-class aviso Commandant Ducuing is named after him."
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Gen._Ducuing_LCCN2014697700.jpg/3840px-Gen._Ducuing_LCCN2014697700.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "title": "Wikipedia: Gabriel Auguste Ferdinand Ducuing",
+      "url": "https://en.wikipedia.org/wiki/Gabriel_Auguste_Ferdinand_Ducuing"
+    },
+    {
+      "title": "OpenAlex: Egyptian-French Cultural Encounters at the Paris Exposition Universelle of 1867 (2017)",
+      "url": "https://doi.org/10.14277/2280-8841/mdccc-6-17-3"
+    },
+    {
+      "title": "OpenAlex: List of War Heroes, Vol. 2: German, French and Italian Soldiers of the First World War (2023)",
+      "url": "https://doi.org/10.5281/zenodo.24906692"
+    }
+  ],
+  "updatedAt": 1797804879744,
+  "category": "Society",
+  "title": "Gabriel Auguste Ferdinand Ducuing",
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "id": "bk_1797804879744_329",
+  "gradient": "from-[#2c2538] to-[#16121d]"
+}

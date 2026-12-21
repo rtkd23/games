@@ -1,0 +1,53 @@
+{
+  "subtitle": "1977 studio album by Return to Forever",
+  "title": "Musicmagic",
+  "id": "bk_1797804789185_988",
+  "updatedAt": 1797804789185,
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Musicmagic",
+      "title": "Wikipedia: Musicmagic"
+    },
+    {
+      "url": "https://doi.org/10.24919/2308-4863/84-3-17",
+      "title": "OpenAlex: FORM-SHAPING PROCESSES IN CONTEMPORARY NON-ACADEMIC MUSIC: FROM CLASSICAL MODELS TO MODIFIED STRUCTURES IN JAZZ, ROCK, AND POP MUSIC (2025)"
+    },
+    {
+      "title": "OpenAlex: Can you read? : An observational study of a pianist’s methods for playing pieces from sheet music (2018)",
+      "url": "https://openalex.org/W7112433895"
+    },
+    {
+      "url": "https://archive.org/details/pctvny-Penfield_POPS_Band_Concert_Mon._Nov._13_at_7_30_PM_BT_Middle_School_PROMO.",
+      "title": "Internet Archive: Penfield POPS Band Concert Mon. Nov. 13 at 7:30 PM BT Middle School PROMO."
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/3/32/Musicmagic.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Musicmagic is the seventh and final studio album by the American jazz fusion band Return to Forever, released in 1977.\nThis album contains the final line-up of the band from the 1970s, with only founders Chick Corea and Stanley Clarke returning from the previous album. This is the first album since Light as a Feather (1973) to contain vocals, featuring Stanley Clarke and Corea's wife Gayle Moran.  This album also marks the return of original member Joe Farrell on saxophone and flute, along with several new members making up a five-piece horn section.\nIn addition to the conventional two channel stereo version the album was also released by Columbia in a four channel quadraphonic version in 1977 as one of the last quadraphonic albums released by the label. In 2016 the album was re-issued in stereo on hybrid Super Audio CD by Audio Fidelity. It was re-issued again on SACD by Dutton Vocalion in 2017 containing both the quadraphonic and stereo mixes.\nWith the addition of trombonist Ron Moss, this lineup toured and recorded the live album Live (1977) which was re-issued in 1978 as a 4-LP set called Return to Forever Live: The Complete Concert.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/3/32/Musicmagic.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Track listing",
+          "image": "",
+          "text": "\"The Musician\" (Chick Corea) – 7:12\n\"Hello Again\" (Stanley Clarke) – 3:49\n\"Musicmagic\" (Corea, Gayle Moran) – 11:00\n\"So Long Mickey Mouse\" (Clarke) – 6:09\n\"Do You Ever\" (Moran) – 3:59\n\"The Endless Night\" (Corea, Moran) – 9:41"
+        },
+        {
+          "text": "Chick Corea – acoustic piano, Fender Rhodes electric piano, Hohner clavinet, synthesizers (ARP Odyssey, Minimoog, Polymoog, Moog 15 modular), vocals\nGayle Moran – acoustic piano, Hammond B3 organ, Polymoog, vocals\nJoe Farrell – piccolo flute, flute, soprano saxophone, tenor saxophone\nJames Tinsley – piccolo trumpet, trumpet\nJohn Thomas – trumpet, flugelhorn\nJames E. Pugh – tenor trombone\nHarold Garret – tenor trombone, bass trombone, baritone horn\nStanley Clarke – electric bass, acoustic bass, vocals\nGerry Brown – drums",
+          "heading": "3. Personnel",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Music",
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "gradient": "from-[#3d2922] to-[#1f1410]"
+}

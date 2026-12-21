@@ -1,0 +1,120 @@
+{
+  "contributors": [
+    "Vega",
+    "Solis",
+    "Nadia",
+    "Quill",
+    "Dev",
+    "Vesper",
+    "Meridian"
+  ],
+  "category": "Film & Media",
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "id": "bk_1797805686440_160",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "",
+          "text": "Behavioral economics is the study of the psychological (e.g. cognitive, behavioral, affective, social) factors involved in the decisions of individuals or institutions, and how these decisions deviate from those implied by traditional economic theory.\nBehavioral economics is primarily concerned with the bounds of rationality of economic agents. Behavioral models typically integrate insights from psychology, neuroscience and microeconomic theory.\nBehavioral economics began as a distinct field of study in the 1970s and 1980s, but can be traced back to 18th-century economists, such as Adam Smith, who deliberated how the economic behavior of individuals could be influenced by their desires.\nThe status of behavioral economics as a subfield of economics is a fairly recent development; the breakthroughs that laid the foundation for it were published through the last three decades of the 20th century. Behavioral economics is still growing as a field, being used increasingly in research and in teaching.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Early classical economists included psychological reasoning in much of their writing, though psychology at the time was not a recognized field of study. In The Theory of Moral Sentiments, Adam Smith wrote on concepts later popularized by modern Behavioral Economic theory, such as loss aversion. Jeremy Bentham, a Utilitarian philosopher in the 1700s conceptualized utility as a product of psychology. Other economists who incorporated psychological explanations in their works included Francis Edgeworth, Vilfredo Pareto and Irving Fisher.\nA rejection and elimination of psychology from economics in the early 1900s brought on a period defined by a reliance on empiricism. There was a lack of confidence in hedonic theories, which saw pursuance of maximum benefit as an essential aspect in understanding human economic behavior. Hedonic analysis had shown little success in predicting human behavior, leading many to question its viability as a reliable source for prediction.\nThere was also a fear among economists that the involvement of psychology in shaping economic models was inordinate and a departure from accepted principles. They feared that an increased emphasis on psychology would under",
+          "heading": "2. History",
+          "image": ""
+        },
+        {
+          "heading": "3. Bounded rationality",
+          "text": "Bounded rationality is the idea that when individuals make decisions, their rationality is limited by the tractability of the decision problem, their cognitive limitations and the time available.\nHerbert A. Simon proposed bounded rationality as an alternative basis for the mathematical modeling of decision-making. It complements \"rationality as optimization\", which views decision-making as a fully rational process of finding an optimal choice given the information available. Simon used the analogy of a pair of scissors, where one blade represents human cognitive limitations and the other the \"structures of the environment\", illustrating how minds compensate for limited resources by exploiting known structural regularity in the environment. Bounded rationality implicates the idea that humans take shortcuts that may lead to suboptimal decision-making. Behavioral economists engage in mapping the decision shortcuts that agents use in order to help increase the effectiveness of human decision-making. Bounded rationality finds that actors do not assess all available options appropriately, in order to save on search and deliberation costs. As such decisions are not always made in the sens",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "In 1979, Kahneman and Tversky published Prospect Theory: An Analysis of Decision Under Risk, that used cognitive psychology to explain various divergences of economic decision making from neo-classical theory. Kahneman and Tversky utilising prospect theory determined three generalisations; gains are treated differently than losses, outcomes received with certainty are overweighed relative to uncertain outcomes and the structure of the problem may affect choices. These arguments were supported in part by altering a survey question so that it was no longer a case of achieving gains but averting losses and the majority of respondents altered their answers accordingly. In essence proving that emotions such as fear of loss, or greed can alter decisions, indicating the presence of an irrational decision-making process. Prospect theory has two stages: an editing stage and an evaluation stage. In the editing stage, risky situations are simplified using various heuristics. In the evaluation phase, risky alternatives are evaluated using various psychological principles that include:\n\nReference dependence: When evaluating outcomes, the decision maker considers a \"reference level\". Outcomes ar",
+          "heading": "4. Prospect theory"
+        },
+        {
+          "text": "Nudge is a concept in behavioral science, political theory and economics which proposes designs or changes in decision environments as ways to influence the behavior and decision making of groups or individuals – in other words, it's \"a way to manipulate people's choices to lead them to make specific decisions\".\nThe first formulation of the term and associated principles was developed in cybernetics by James Wilk before 1995 and described by Brunel University academic D. J. Stewart as \"the art of the nudge\" (sometimes referred to as micronudges). It also drew on methodological influences from clinical psychotherapy tracing back to Gregory Bateson, including contributions from Milton Erickson, Watzlawick, Weakland and Fisch, and Bill O'Hanlon. In this variant, the nudge is a microtargeted design geared towards a specific group of people, irrespective of the scale of intended intervention.\nIn 2008, Richard Thaler and Cass Sunstein's book Nudge: Improving Decisions About Health, Wealth, and Happiness brought nudge theory to prominence. It also gained a following among US and UK politicians, in the private sector and in public health. The authors refer to influencing behavior without c",
+          "image": "",
+          "heading": "5. Nudge theory"
+        },
+        {
+          "image": "",
+          "heading": "6. Concepts",
+          "text": "Behavioral economics aims to improve or overhaul traditional economic theory by studying failures in its assumptions that people are rational and selfish. Specifically, it studies the biases, tendencies and heuristics of people's economic decisions. It aids in determining whether people make good choices and whether they could be helped to make better choices. It can be applied both before and after a decision is made.\n\n\n\nBehavioral economics proposes search heuristics as an aid for evaluating options. It is motivated by the fact that it is costly to gain information about options and it aims to maximise the utility of searching for information. While each heuristic is not wholistic in its explanation of the search process alone, a combination of these heuristics may be used in the decision-making process. There are three primary search heuristics.\nSatisficing\nSatisficing is the idea that there is some minimum requirement from the search and once that has been met, stop searching. After satisficing, a person may not have the most optimal option (i.e. the one with the highest utility), but would have a \"good enough\" one. This heuristic may be problematic if the aspiration level is s"
+        }
+      ]
+    },
+    {
+      "chapters": [
+        {
+          "text": "Behavioral finance is the study of the influence of psychology on the behavior of investors or financial analysts. It assumes that investors are not always rational, have limits to their self-control and are influenced by their own biases. For example, behavioral law and economics scholars studying the growth of financial firms' technological capabilities have attributed decision science to irrational consumer decisions. It also includes the subsequent effects on the markets. Behavioral Finance attempts to explain the reasoning patterns of investors and measures the influential power of these patterns on the investor's decision making. The central issue in behavioral finance is explaining why market participants make irrational systematic errors contrary to assumption of rational market participants. Such errors affect prices and returns, creating market inefficiencies.",
+          "image": "",
+          "heading": "7. Behavioral finance"
+        },
+        {
+          "heading": "8. Applied issues",
+          "image": "",
+          "text": "Behavioral game theory, invented by Colin Camerer, analyzes interactive strategic decisions and behavior using the methods of game theory, experimental economics, and experimental psychology. Experiments include testing deviations from typical simplifications of economic theory such as the independence axiom and neglect of altruism, fairness, and framing effects. On the positive side, the method has been applied to interactive learning and social preferences. As a research program, the subject is a development of the last three decades.\n\n\n\n\nMuch of the decisions are more and more made either by human beings with the assistance of artificial intelligent machines or wholly made by these machines. Tshilidzi Marwala and Evan Hurwitz in their book, studied the utility of behavioral economics in such situations and concluded that these intelligent machines reduce the impact of bounded rational decision making. In particular, they observed that these intelligent machines reduce the degree of information asymmetry in the market, improve decision making and thus making markets more rational.\nThe use of AI machines in the market in applications such as online trading and decision making has "
+        },
+        {
+          "image": "",
+          "heading": "9. Honors and awards",
+          "text": "In 1978 Herbert Simon was awarded the Nobel Memorial Prize in Economic Sciences \"for his pioneering research into the decision-making process within economic organizations\". Simon earned his Bachelor of Arts and his Ph.D. in political science from the University of Chicago before going on to teach at Carnegie Tech. Herbert was praised for his work on bounded rationality, a challenge to the assumption that humans are rational actors.\n\n\n\nIn 2002, psychologist Daniel Kahneman and economist Vernon L. Smith were awarded the Nobel Memorial Prize in Economic Sciences. Kahneman was awarded the prize \"for having integrated insights from psychological research into economic science, especially concerning human judgment and decision-making under uncertainty\", while Smith was awarded the prize \"for having established laboratory experiments as a tool in empirical economic analysis, especially in the study of alternative market mechanisms.\"\n\n\n\nIn 2017, economist Richard Thaler was awarded the Nobel Memorial Prize in Economic Sciences for \"his contributions to behavioral economics and his pioneering work in establishing that people are predictably irrational in ways that defy economic theory.\" Th"
+        },
+        {
+          "text": "Taken together, two landmark papers in economic theory which were published before the field of Behavioral Economics emerged, provide a justification for standard neoclassical economic analysis. The first is the paper \"Uncertainty, Evolution, and Economic Theory\" by Armen Alchian from 1950 and the second is the paper \"Irrational Behavior and Economic Theory\" from 1962 by Gary Becker, both of which were published in the Journal of Political Economy. Alchian's 1950 paper uses the logic of natural selection, the Evolutionary Landscape model, stochastic processes, probability theory, and several other lines of reasoning to justify many of the results derived from standard supply analysis assuming firms which maximizing their profits, are certain about the future, and have accurate foresight without having to assume any of those things. Becker's 1962 paper shows that downward sloping market demand curves (the most important implication of the law of demand) do not actually require an assumption that the consumers in that market are rational, as is claimed by behavioral economists and they also follow from a wide variety of irrational behavior as well.\nThe lines of reasoning and argument",
+          "image": "",
+          "heading": "10. Criticism"
+        },
+        {
+          "text": "Experimental economics is the application of experimental methods, including statistical, econometric, and computational, to study economic questions. Data collected in experiments are used to estimate effect size, test the validity of economic theories, and illuminate market mechanisms. Economic experiments usually use cash to motivate subjects, in order to mimic real-world incentives. Experiments are used to help understand how and why markets and other exchange systems function as they do. Experimental economics have also expanded to understand institutions and the law (experimental law and economics).\nA fundamental aspect of the subject is design of experiments. Experiments may be conducted in the field or in laboratory settings, whether of individual or group behavior.\nVariants of the subject outside such formal confines include natural and quasi-natural experiments.\n\n\n\n\nNeuroeconomics is an interdisciplinary field that seeks to explain human decision making, the ability to process multiple alternatives and to follow a course of action. It studies how economic behavior can shape our understanding of the brain, and how neuroscientific discoveries can constrain and guide models ",
+          "image": "",
+          "heading": "11. Related fields"
+        },
+        {
+          "heading": "12. Related texts",
+          "image": "",
+          "text": "A Little History of Economics written by Niall Kishtainy – multi-topic book, touches on behavioral economics and gives real life examples that are easier to understand even without much previous economic knowledge.\nMisbehaving written by Richard H. Thaler – focuses on the development of the field and the struggle to get behavioral economics as a recognized by traditional economics\nThe Behavioral Economics Guide 2023  (multiple authors) – expert, peer-reviewed articles that focus on applying behavioral science relating to employee/client outcomes, reducing decision-making bias, strategic foresight, and nudging for health.\nThinking Fast and Slow written by Daniel Kahneman – explores the two systems that drive the way we think, intuitive thinking and logical thinking.\nPredictably Irrational written by Dan Ariely – looks at how humans consistently make irrational decisions in systematic ways.\nNudge written by Richard H. Thaler – looks at how subtle environmental conditions can improve peoples decision making."
+        }
+      ],
+      "number": 2
+    }
+  ],
+  "subtitle": "Factors influencing economic decisions",
+  "coverImage": "",
+  "references": [
+    {
+      "title": "Wikipedia: Behavioral economics",
+      "url": "https://en.wikipedia.org/wiki/Behavioral_economics"
+    },
+    {
+      "title": "Open Library: Misbehaving — Richard H. Thaler",
+      "url": "https://openlibrary.org/works/OL17940527W"
+    },
+    {
+      "title": "Open Library: A course in behavioral economics — Erik Angner",
+      "url": "https://openlibrary.org/works/OL16585762W"
+    },
+    {
+      "title": "OpenAlex: Advances in Behavioral Economics (2004)",
+      "url": "https://doi.org/10.1515/9781400829118"
+    },
+    {
+      "title": "OpenAlex: BEHAVIORAL ECONOMICS (1984)",
+      "url": "https://doi.org/10.1901/jeab.1984.42-435"
+    },
+    {
+      "title": "Wikisource: The Economics of Climate Change: a Primer/Appendix",
+      "url": "https://en.wikisource.org/wiki/The_Economics_of_Climate_Change%3A_a_Primer%2FAppendix"
+    },
+    {
+      "title": "Internet Archive: Nudge Vs Shove: A Conversation With Richard Thaler",
+      "url": "https://archive.org/details/0vtrdpy5qqpyqezsy01oygjlsdxqferrojuoxzve"
+    }
+  ],
+  "updatedAt": 1797859565921,
+  "title": "Behavioral economics"
+}

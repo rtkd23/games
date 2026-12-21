@@ -1,0 +1,49 @@
+{
+  "category": "Society",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "title": "M. Shameem Ahsan",
+  "subtitle": "Bangladeshi diplomat",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Shameem_Ahsan_Speech_Bangladesh_Independence_Day_High_Commission_Malaysia_2024-03-26_PID_2025-09-05_%28PID-0009542%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/M._Shameem_Ahsan",
+      "title": "Wikipedia: M. Shameem Ahsan"
+    },
+    {
+      "title": "OpenAlex: Experience in Readymade Garments Export: A Study on Global Context (2017)",
+      "url": "https://doi.org/10.58908/tmuj.v2i1.13"
+    },
+    {
+      "title": "OpenAlex: RISK MITIGATION STRATEGIES IN LARGE SCALE INFRASTRUCTURE PROJECT:A PROJECT MANAGEMENT PERSPECTIVE (2024)",
+      "url": "https://doi.org/10.70008/jeser.v1i01.38"
+    }
+  ],
+  "updatedAt": 1797804898267,
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "id": "bk_1797804898267_364",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "M. Shameem Ahsan (born 1 September 1966) is a retired Bangladeshi diplomat and a former High Commissioner of Bangladesh to Malaysia, and an Ambassador to Italy and Nigeria. \nAhsan had served as the director general of external publicity and director general of Europe at the Ministry of Foreign Affairs.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Shameem_Ahsan_Speech_Bangladesh_Independence_Day_High_Commission_Malaysia_2024-03-26_PID_2025-09-05_%28PID-0009542%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Early life",
+          "image": "",
+          "text": "Ahsan was born on 1 September 1966 in Pirojpur District, East Pakistan, Pakistan. He completed his undergraduate and master's in political science from the University of Dhaka. He completed the National Defence Course from the National Defence College."
+        },
+        {
+          "heading": "3. Career",
+          "text": "Ahsan joined the 11th batch of Bangladesh Civil Service in the foreign service cadre in 1993. From 1993 to 1995, he was the assistant secretary at the SAARC, Multilateral Economic Affairs, Americas and Pacific desks at the Ministry of Foreign Affairs. From September 1995 to January 1997, he was the third secretary at the Embassy of Bangladesh in Kuwait. In 1997, Ahsan studied Arabic at the Kuwait University.\nAhsan was the second and then first secretary at the Embassy of Bangladesh in Kenya from December 1997 to February 2002. He was then appointed assistant secretary at the Ministry of Foreign Affairs. From May 2002 to September 2004, he was the director of SAARC at the Ministry of Foreign Affairs. From September 2004 to August 2008, he was a counsellor at the embassy of Bangladesh in Italy. \nAhsan was the deputy chief of mission at the Embassy of Bangladesh in the United States from September 2008 to February 2011. He was the director general of external publicity from March 2011 to January 2012. He was the director general of Europe at the Ministry of Foreign Affairs from January to April 2013. He was the director general of external publicity from January 2013 to April 2014.\nAh",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

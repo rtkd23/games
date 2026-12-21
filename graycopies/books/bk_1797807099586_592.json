@@ -1,0 +1,57 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: John Kefalas",
+      "url": "https://en.wikipedia.org/wiki/John_Kefalas"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL17869383W",
+      "title": "Open Library: Insert title here — Mary P. Sheridan"
+    },
+    {
+      "title": "Open Library: Contemporary authors — Amy Elisabeth Fuller",
+      "url": "https://openlibrary.org/works/OL24819348W"
+    },
+    {
+      "title": "Wikisource: Federal Reporter/Third series/Volume 150",
+      "url": "https://en.wikisource.org/wiki/Federal_Reporter%2FThird_series%2FVolume_150"
+    },
+    {
+      "url": "https://archive.org/details/lrmcoco-September_3_2020_Larimer_County_Commissioner_John_Kefalas_Community_Conversation",
+      "title": "Internet Archive: September 3, 2020 - Larimer County Commissioner John Kefalas Community Conversation"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Colorado-Rep-John-Kefalas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "John Michael Kefalas (born December 26, 1954) is a politician in the U.S. state of Colorado. An educator and lobbyist before first running for the legislature in 2004, Kefalas defeated a Republican incumbent to win election to the Colorado House of Representatives as a Democrat in 2006.  Kefalas won election to the State Senate in 2012 and represented Senate District 14 until early 2019. In 2018, Kefalas ran for and won a seat on the Larimer County Board of County Commissioners. He resigned his Senate seat, and a vacancy committee nominated Joann Ginal to replace him.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Colorado-Rep-John-Kefalas.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Biography",
+          "image": "",
+          "text": "Born in Piraeus, Greece, Kefalas earned a bachelor's degree in botany from Colorado State University in 1978 and then joined the Peace Corps in 1979, serving as an agricultural extension worker in El Salvador. After returning to the United States, he earned a master's degree in teaching, with a secondary science specialization from Fairleigh Dickinson University in 1982 and taught in the Poudre School District. He has also worked as an employment counselor for Larimer County, Colorado, and as a health outreach worker.\n\n\n\nFrom 1997 to 2004, Kefalas worked as a public policy advocate and community development coordinator for Catholic Charities until his departure amidst a controversy regarding his public support for Roe v. Wade and abortion rights during his 2004 legislative campaign. Before entering the legislature, he directed the Colorado Progressive Coalition's Tax Fairness Project. He has served as a member of the Fort Collins Housing Authority and the Colorado Social Legislation Committee, and, in 2001, won the City of Fort Collins Human Relations Award.\nFrom 1980 to 1994, Kefalas redirected a portion of his federal income taxes to charitable organizations as a protest against "
+        },
+        {
+          "text": "Kefalas first ran for the state legislature in 2004, winning the Democratic Party primary by only seven votes over Fort Collins councilman Bill Bertschy after a recount process that lasted for several weeks. Kefalas lost the general election by fewer than 500 votes to incumbent Republican Bob McCluskey in a race that also included Libertarian Party candidate Jassen Bowman. Kefalas ran unchallenged for the Democratic nomination in 2006, and narrowly prevailed over McCluskey in the general election.\n\n\n\nIn the 2007-2008 session of the Colorado General Assembly, Kefalas sat on the House Finance Committee and the House Health and Human Services Committee.\nWhile in the legislature, he sponsored successful bills to encourage state purchasing of \"environmentally preferable\" products, to allow Colorado State University to require graduate student health insurance, and to create licensing standards for hemodialysis technicians.\nKefalas proposed a bill to explore alternative voting systems, which was defeated in committee, but which led to the creation of an 11-member multi-partisan task force to study related issues. Another of Kefalas' proposed bills, which would have required the Colorado ",
+          "image": "",
+          "heading": "3. Legislative career"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797807099586,
+  "subtitle": "American politician (born 1954)",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "title": "John Kefalas",
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "id": "bk_1797807099586_592",
+  "category": "Politics"
+}

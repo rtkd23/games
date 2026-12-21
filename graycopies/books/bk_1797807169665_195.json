@@ -1,0 +1,46 @@
+{
+  "category": "Society",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Caldazinha is a municipality in central Goiás state, Brazil. The population was 3,848 (2020) in a total area of 312 km2.\nLocated 27 kilometers from the state capital, Goiânia, Caldazinha belongs to the Goiânia Microregion. Connections are made by GO-403 / passing through Senador Canedo.\nMunicipal boundaries are:\n\nnorth:  Bonfinópolis and Leopoldo de Bulhões\nwest:  Senador Canedo\nsouth:  Bela Vista de Goiás.",
+          "heading": "1. Overview",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Goias_Municip_Caldazinha.svg/1280px-Goias_Municip_Caldazinha.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "image": "",
+          "text": "(All data are from 2007 unless otherwise mentioned)\nCaldazinha's population distribution is characterized by an almost equal distribution between urban and rural inhabitants.\n\nPopulation density: 10.13 inhabitants/km2\nPopulation growth rate 2000/2007: 2.06%\nUrban population: 1,739\nRural population: 1,418\nEligible voters: 2,532\nCity government: mayor (Jucelino Braz de Castro), vice-mayor (Paulo Roberto de Oliveira), and 09 councilmembers",
+          "heading": "2. Demographic and political facts"
+        },
+        {
+          "text": "The main economic activity of Caldazinha is cattle raising (25,300 head—5,330 milking cows). Some residents have been investing in the commercialization of paca meat, which although considered expensive, has been finding its niche in the market. There is also a small factory producing leather goods for farm use.\nOther agricultural products are honey, bananas, oranges, rice, sugarcane, manioc, and corn (700 hectares). Source: IBGE\n\nfinancial institutions: none\nretail establishments: 16\nindustrial units: 6",
+          "image": "",
+          "heading": "3. Economy"
+        },
+        {
+          "heading": "4. Education",
+          "image": "",
+          "text": "Literacy rate in 2000: 87.8\nschools: 4\nclassrooms: 30\nteachers: 45\nstudents: 1,017\nhigher education: none (IBGE 2006)\nHuman Development Index:  0.742\n\nState ranking:  98 (out of 242 municipalities)\nNational ranking:  2,090 (out of 5,507 municipalities)"
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Goias_Municip_Caldazinha.svg/1280px-Goias_Municip_Caldazinha.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Caldazinha",
+      "title": "Wikipedia: Caldazinha"
+    }
+  ],
+  "updatedAt": 1797807169665,
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "id": "bk_1797807169665_195",
+  "title": "Caldazinha",
+  "subtitle": "Municipality in Goiás, Brazil"
+}

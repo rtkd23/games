@@ -1,0 +1,65 @@
+{
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ],
+  "id": "bk_1797805705214_340",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/e/e8/YouTube_Studio_on_Linux_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "YouTube Studio, formerly known as YouTube Creator Studio, is a platform created by the American video-sharing platform YouTube. YouTube Studio enables content creators to manage their online presence on YouTube, analyze audience engagement and generate revenue if they are in the YouTube Partner Program."
+        },
+        {
+          "image": "",
+          "text": "In 2005, YouTube introduced Creator Studio Classic. In 2019, a significant overhaul of YouTube Studio was conducted to align with Google's Material Design user interface.\nBy November 2019, Creator Studio Classic access was gradually phased out in favor of the rebranded \"YouTube Studio,\" serving as a replacement for around 150,000 creators. The impact expanded from 1% of YouTube channels in January 2020 to 100% by April 2020.",
+          "heading": "2. History"
+        },
+        {
+          "text": "YouTube Studio offers features for creators to manage their own channels, including a dashboard for news and personal notifications, general management of one's own videos on the platform, channel analytics, monetization and copyright management, and other resources and tools for channel customization.",
+          "heading": "3. Features",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "category": "Society",
+  "updatedAt": 1797805705214,
+  "title": "YouTube Studio",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/YouTube_Studio",
+      "title": "Wikipedia: YouTube Studio"
+    },
+    {
+      "title": "Open Library: Youtube Studio Using Guide — Devona Usina",
+      "url": "https://openlibrary.org/works/OL34400122W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL34369894W",
+      "title": "Open Library: Youtube Studio for Newbies — Chris Wheeldon"
+    },
+    {
+      "title": "OpenAlex: เเนวทางการพัฒนาประสิทธิภาพช่อง YouTube ด้วยเครื่องมือ YouTube Studio กรณีศึกษาช่อง YouTube : BAR BE KARN (2024)",
+      "url": "https://openalex.org/W7215475192"
+    },
+    {
+      "title": "OpenAlex: Penginjilan Melalui Youtube Studio Sentosa Yayasan Pelayanan Pekabaran Injil Indonesian (YPPII Batu), Malang, Jawa Timur (2023)",
+      "url": "https://doi.org/10.34307/sophia.v4i1.138"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/YouTube_War%2FIraqi_Innovation%3A_Individual_Video_Segments",
+      "title": "Wikisource: YouTube War/Iraqi Innovation: Individual Video Segments"
+    },
+    {
+      "url": "https://archive.org/details/owwdi0wviblzojiqd8sixhlcaxp5zzmzb7ffqsqc",
+      "title": "Internet Archive: Studio Farewell"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/e/e8/YouTube_Studio_on_Linux_Screenshot.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "YouTube's content creator dashboard"
+}

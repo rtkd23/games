@@ -1,0 +1,61 @@
+{
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Leo_de_Moura_P1210629.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Leonardo de Moura (born in 1971) is a Brazilian computer scientist, creator of the Lean proof assistant and co-creator of the Z3 Theorem Prover during his time at Microsoft Research. He currently works at AWS and is the Chief Architect at the Lean Focused Research Organization. De Moura obtained his Ph.D. in computer science at the Pontifical Catholic University of Rio de Janeiro in 2000.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Born in 1971 in Rio de Janeiro, Brazil. His father was a pulmonologist and his mother was a professor of medicine.\nIn 1983 he received a TRS-80 Color Computer for his birthday, after which he learned to program in BASIC and started coding video games. \nMoura did all of his studies at the Pontifical Catholic University of Rio de Janeiro, where his doctoral thesis dealt with static analysis in compilers. His first job was as a computer scientist at SRI International, where he worked on the model checker for SAL, a language for modeling protocols. By his own account, SRI is where he learned about SAT solving, SMT solving and theorem proving. His last project there was the Yices SMT solver.\nIn 2006 Microsoft Research hired Moura to build an SMT solver. That year he and Nikolaj Bjørner began work on what became Z3. He worked on Z3 until 2013, when he started the Lean project. He initially conceived Lean as a tool for checking that software code was correct and free of bugs, and released it as open-source software in 2013. For several years afterwards, Sebastian Ullrich was the only other person contributing code to Lean. Work on Lean 4 began in 2018, and at the end of 2020 Moura and Ull",
+          "image": "",
+          "heading": "2. Career"
+        },
+        {
+          "text": "2007 CADE Skolem Award for the paper \"Efficient E-Matching for SMT Solvers\".\n2019 Herbrand Award (shared with Nikolaj Bjørner)\n2021 Computer Aided Verification Award for his contributions regarding his work on Z3.\n2025 CADE Skolem Award for the paper \"The Lean Theorem Prover (System Description)\".\n2025 ACM SIGPLAN Programming Languages Software Award for his work on Lean.",
+          "heading": "3. Awards and honors",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797805284914_821",
+  "category": "Technology",
+  "updatedAt": 1797805284914,
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "subtitle": "Computer scientist",
+  "title": "Leonardo de Moura",
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Leonardo_de_Moura",
+      "title": "Wikipedia: Leonardo de Moura"
+    },
+    {
+      "title": "Open Library: Automated Deduction – CADE 26 — Leonardo de Moura",
+      "url": "https://openlibrary.org/works/OL20837934W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL20900819W",
+      "title": "Open Library: Formal Methods : Foundations and Applications — Juliano Iyoda"
+    },
+    {
+      "url": "https://doi.org/10.17771/pucrio.acad.35851",
+      "title": "OpenAlex: FORMALIZAÇÃO DE ALGORITMOS DE CRIPTOGRAFIA EM UM ASSISTENTE DE PROVAS INTERATIVO (2018)"
+    },
+    {
+      "title": "OpenAlex: Entrevista com Leonardo Padura (2024)",
+      "url": "https://doi.org/10.23925/1982-6672.2024v17i50p91-94"
+    },
+    {
+      "title": "Internet Archive: DEIVE LEONARDO o que você fez foi COVARDIA!!!",
+      "url": "https://archive.org/details/youtube-fqp77m0RrGc"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Leo_de_Moura_P1210629.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

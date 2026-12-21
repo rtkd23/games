@@ -1,0 +1,91 @@
+{
+  "title": "Animal cognition",
+  "subtitle": "An evolving inquiry into Animals & Nature",
+  "contributors": [
+    "Quill",
+    "Solis",
+    "Arjun"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Animal cognition",
+      "url": "https://en.wikipedia.org/wiki/Animal_cognition"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL6026422W",
+      "title": "Open Library: Animal Cognition — Nick Lund"
+    },
+    {
+      "title": "Open Library: Animal cognition — Donald A. Riley",
+      "url": "https://openlibrary.org/works/OL19210804W"
+    },
+    {
+      "title": "OpenAlex: Animal cognition and animal behaviour (2001)",
+      "url": "https://doi.org/10.1006/anbe.2000.1606"
+    },
+    {
+      "url": "https://doi.org/10.3390/ijms21051649",
+      "title": "OpenAlex: Serotonin in Animal Cognition and Behavior (2020)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly%2FVolume_43%2FAugust_1893%2FStudies_of_Animal_Speech",
+      "title": "Wikisource: Popular Science Monthly/Volume 43/August 1893/Studies of Animal Speech"
+    },
+    {
+      "title": "Internet Archive: VOA [Voice of America] Africa : May 20, 2018 03:00PM-04:00PM EDT",
+      "url": "https://archive.org/details/VOA_Africa_20180520_190000"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Macaca_fascicularis_aurea_using_a_stone_tool_-_journal.pone.0072872.g002f.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "updatedAt": 1797806320283,
+  "id": "bk_1797804637492_822",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Animal cognition encompasses the mental capacities of non-human animals, including insect cognition. The study of animal conditioning and learning used in this field was developed from comparative psychology. It has also been strongly influenced by research in ethology, behavioral ecology, and evolutionary psychology;  the alternative name cognitive ethology is sometimes used. Many behaviors associated with the term animal intelligence are also subsumed within animal cognition.\nResearchers have examined animal cognition in mammals (especially primates, cetaceans, elephants, bears, dogs, cats, pigs, horses, cattle, raccoons and rodents), birds (including parrots, fowl, corvids and pigeons), reptiles (lizards, crocodilians, snakes, and turtles), fish and invertebrates (including cephalopods, spiders and insects).",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/Macaca_fascicularis_aurea_using_a_stone_tool_-_journal.pone.0072872.g002f.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "The mind and behavior of non-human animals has captivated the human imagination for centuries. Many writers, such as Descartes, have speculated about the presence or absence of the animal mind. These speculations led to many observations of animal behavior before modern science and testing were available. This ultimately resulted in the creation of multiple hypotheses about animal intelligence.\nOne of Aesop's Fables was The Crow and the Pitcher, in which a crow drops pebbles into a vessel of water until he is able to drink. This was a relatively accurate reflection of the capability of corvids to understand water displacement. The Roman naturalist Pliny the Elder was the earliest to attest that said story reflects the behavior of real-life corvids.\nAristotle, in his biology, hypothesized a causal chain where an animal's sense organs transmitted information to an organ capable of making decisions, and then to a motor organ. Despite Aristotle's cardiocentrism (mistaken belief that cognition occurred in the heart), this approached some modern understandings of information processing.\nEarly inferences were not necessarily precise or accurate. Nonetheless, interest in animal mental abil",
+          "heading": "2. Historical background"
+        },
+        {
+          "image": "",
+          "heading": "3. Methods",
+          "text": "The acceleration of research on animal cognition in the last 50 years or so has led to a rapid expansion in the variety of species studied and methods employed.  The remarkable behavior of large-brained animals such as primates and cetacea have claimed special attention, but all sorts of animals large and small (birds, fish, ants, bees, and others) have been brought into the laboratory or observed in carefully controlled field studies.  In the laboratory,  animals push levers, pull strings, dig for food, swim in water mazes, or respond to images on computer screens to get information for discrimination, attention, memory, and categorization experiments.  Careful field studies explore memory for food caches, navigation by stars, communication, tool use, identification of conspecifics, and many other matters. Studies often focus on the behavior of animals in their natural environments and discuss the putative function of the behavior for the propagation and survival of the species. These developments reflect an increased cross-fertilization from related fields such as ethology and behavioral ecology.  Contributions from behavioral neuroscience are beginning to clarify the physiologic"
+        },
+        {
+          "heading": "4. Research questions",
+          "text": "Human and non-human animal cognition have much in common, and this is reflected in the research summarized below; most of the headings found here might also appear in an article on human cognition. Of course, research in the two also differs in important respects.  Notably, much research with humans either studies or involves language, and much research with animals is related directly or indirectly to behaviors important to survival in natural settings. Following are summaries of some of the major areas of research in animal cognition.\nEvolutionary approaches to animal cognition have emphasized that learning and other cognitive abilities are shaped by the structure of environmental change. The predictability and timescale of ecological variation are considered key determinants of when learning should evolve, and recent syntheses have highlighted the need for standardized measures of environmental change to better connect theoretical models with empirical systems.\n\n\n\nAnimals process information from eyes, ears, and other sensory organs to perceive the environment.  Perceptual processes have been studied in many species, with results that are often similar to those in humans. Equall",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "5. Biological constraints",
+          "text": "Instinctive drift can influence the interpretation of cognitive research.  Instinctive drift is the tendency of an animal to revert to instinctive behaviors that can interfere with learned responses. The concept originated with Keller and Marian Breland when they taught a raccoon to put coins into a box. The raccoon drifted to its instinctive behavior of rubbing the coins with its paws, as it would do when foraging for food.\nAnimal ability to process and respond to stimuli is correlated with brain size. Small-brain animals tend to show simple behaviors that are less dependent on learning than those of large-brained animals. Vertebrates, particularly mammals, have larger brains and complex behavior that changes with experience. A formula called the encephalization quotient (EQ) expresses a relationship between brain and body size; it was developed by H.J. Jerison in the late 1960s. When the encephalization quotient is plotted as a curve, an animal with an EQ above the curve is expected to show more cognitive ability than the average animal of its size, whereas an animal with an EQ below the curve is expected to have less. Various formulas been suggested, but the equation  Ew(brain) "
+        },
+        {
+          "image": "",
+          "text": "Several experiments cannot be readily reconciled with the belief that some animal species are intelligent, insightful, or possess a theory of mind.\nJean-Henri Fabre (1823–1915), setting the stage for all subsequent experiments of this kind, argued that insects \"obey their compelling instinct, without realizing what they do\". For instance, to understand that she can grab her paralyzed prey by a leg instead of an antenna is utterly beyond the powers of a sand wasp. \"Her actions are like a series of echoes each awakening the next in a settled order, which allows none to sound until the previous one has sounded.\" Fabre's numerous experiments led him, in turn, to the view that scientists often try to \"exalt animals\" instead of objectively studying them.\nC. Lloyd Morgan's (1852–1936) observations suggested to him that prima facie intelligent behavior in animals is often the result of either instincts or trial and error. For instance, most visitors watching Morgan's dog smoothly lifting a latch with the back of its head (and thereby opening a garden gate and escaping) were convinced that the dog's actions involved thinking. Morgan, however, carefully observed the dog's prior, random, purp",
+          "heading": "6. Experimental evidence against animal cognition"
+        }
+      ]
+    },
+    {
+      "chapters": [
+        {
+          "image": "",
+          "text": "A traditionally common image is the scala naturae, the ladder of nature on which animals of different species occupy successively higher rungs, with humans typically at the top. However, there is some disagreement with the use of such a hierarchy, with some critics saying it may be necessary to understand specific cognitive capacities as adaptations to differing ecological niches. Some biologists argue that humans are not, in fact, the smartest animal, and that no animal can be characterized as the smartest, given that some animals have superior cognitive skills in certain areas. This contrasts with evolutionary psychologists, such as John Tooby, who assess, based on the large list of related unique characteristics that humans do possess, that humans evolved to fill a unique \"cognitive niche\" and can fairly be characterized as the smartest animal.\nWhether fairly or not, the performance of animals is often compared to that of humans on cognitive tasks. Our closest biological relatives, the great apes, tend to perform most like humans. Among the birds, corvids and parrots have typically been found to perform well on human-like tasks. Some octopodes have also been shown to exhibit a n",
+          "heading": "7. Cognitive faculty by species"
+        }
+      ],
+      "number": 2
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "category": "Animals & Nature"
+}

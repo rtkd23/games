@@ -1,0 +1,47 @@
+{
+  "category": "Society",
+  "title": "William of Orange (pigeon)",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Pigeon_William_of_Orange.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "William of Orange was a male war pigeon of British military intelligence service MI14.  He was awarded the 21st Dickin Medal for delivering a message from the Arnhem Airborne Operation. This message saved more than 2000 soldiers at the time of the Battle of Arnhem in September 1944. His official name in military record is NPS.42.NS.15125.  He received the Dickin Medal in May 1945.\nCommunications in that battle were a problem for the Allied units; German troops had surrounded the airborne forces and the few radio sets present malfunctioned. William of Orange was released by British soldiers at 10:30 on 19 September 1944 and arrived at his nest box in England at 14:55.  He flew over 400 km (250 mi) and the message he carried was one of few to make their way back to the United Kingdom.\nWilliam of Orange was bred by Sir William Proctor Smith of Cheshire and trained by the Army Pigeon Service of the Royal Signals. Smith bought him out of service for £185 and ten years later reported that William was \"the grandfather of many outstanding racing pigeons\"."
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797842276299_319",
+  "updatedAt": 1797842276300,
+  "subtitle": "WWII carrier pigeon",
+  "references": [
+    {
+      "title": "Wikipedia: William of Orange (pigeon)",
+      "url": "https://en.wikipedia.org/wiki/William_of_Orange_(pigeon)"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL8090838W",
+      "title": "Open Library: The Conspirators Hierarchy — John Coleman"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL161752W",
+      "title": "Open Library: The history of Detroit and Michigan — Silas Farmer"
+    },
+    {
+      "title": "Wikisource: Jacqueline of the Carrier Pigeons/Chapter 1",
+      "url": "https://en.wikisource.org/wiki/Jacqueline_of_the_Carrier_Pigeons%2FChapter_1"
+    },
+    {
+      "title": "Internet Archive: CIA Reading Room cia-rdp90-00965r000604930001-2: LIKE DIRECTIVES ONCE-A-MONTH SHAMPOO?",
+      "url": "https://archive.org/details/cia-readingroom-document-cia-rdp90-00965r000604930001-2"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/da/Pigeon_William_of_Orange.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ]
+}

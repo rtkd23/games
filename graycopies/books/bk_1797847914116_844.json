@@ -1,0 +1,60 @@
+{
+  "subtitle": "Seat of government of Honolulu, Hawaiʻi",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Honolulu-Hale-widefront.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Honolulu Hale (originally called the Honolulu Municipal Building), located on 530 South King Street in downtown Honolulu in the City & County of Honolulu, Hawaiʻi, is the official seat of government of the city and county, site of the chambers of the Mayor of Honolulu and the Honolulu City Council.\nIn the Hawaiian language, hale (pronounced HAH-leh) means house or building. Honolulu Hale means Honolulu House (although the Hawaiian language word order would be Hale Honolulu). In 1978, it was listed as a contributing property to the Hawaii Capital Historic District, which is listed on the National Register of Historic Places.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "Honolulu Hale was an idea started by Joseph J. Fern. Before becoming a mayor-council type of government, Honolulu was administered by the Board of Supervisors. After the creation of the now-defunct County of Oʻahu, the Board of Supervisors met in city halls located in various downtown Honolulu locations. Supervisor Fern had a vision of a permanent home for the fledgling municipal government, which had only been created in 1900 upon passage of the Hawaiian Organic Act. When the County of Oʻahu and the Board of Supervisors dissolved in 1907 and established the City & County of Honolulu, Fern became its first mayor and began making preliminary plans for the construction of a city hall. Unfortunately, Fern died in 1920 of diabetes before he could persuade residents of the need for a permanent city hall. Mayor John H. Wilson, who was also the Honolulu Chapter President of the American Association of Engineers, carried on Fern's dream.\nHonolulu Hale was finally completed in 1928 with the help of every major architect in town—C.W. Dickey, Hart Wood, Robert Miller, and Rothwell Kangeter & Lester—but did not open for business until the following year. It was built in an Italianate Spanish C",
+          "heading": "2. History"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797847914116_844",
+  "contributors": [
+    "Arjun",
+    "Solis"
+  ],
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "updatedAt": 1797847914141,
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/7e/Honolulu-Hale-widefront.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Honolulu_Hale",
+      "title": "Wikipedia: Honolulu Hale"
+    },
+    {
+      "title": "Open Library: Report on operations of the Hale Koa Hotel — United States. Congress. House. Committee on Armed Services. Subcommittee on Investigations.",
+      "url": "https://openlibrary.org/works/OL3397443W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL13599576W",
+      "title": "Open Library: ʻAha Hīpuʻu 2006 — ʻAha Hīpuʻu (2006 Honolulu, Hawaii)"
+    },
+    {
+      "title": "OpenAlex: Registered Map 2339 : Honolulu Hale Lot, Merchant Street, Honolulu, Oahu (1906)",
+      "url": "https://openalex.org/W7166956935"
+    },
+    {
+      "url": "https://openalex.org/W1900843303",
+      "title": "OpenAlex: Honolulu in 1847 (1970)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Weekly_List%2C_National_Register_of_Historic_Places_(June_12%2C_1984)",
+      "title": "Wikisource: Weekly List, National Register of Historic Places (June 12, 1984)"
+    },
+    {
+      "url": "https://archive.org/details/Newsline_1877",
+      "title": "Internet Archive: Amateur Radio Newsline 1877"
+    }
+  ],
+  "title": "Honolulu Hale",
+  "category": "Technology"
+}

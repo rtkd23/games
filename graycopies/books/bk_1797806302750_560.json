@@ -1,0 +1,43 @@
+{
+  "id": "bk_1797806302750_560",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Naturalis_Biodiversity_Center_-_ZMA.MOLL.409237_-_Ennucula_obliqua_%28Lamarck%2C_1819%29_-_Nuculidae_-_Mollusc_shell.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Ennucula is a genus of marine bivalves that inhabit all the world's oceans. They are placed in the family Nuculidae. Ennucula fossils have been in strata deposited 15.6-15.4 million years ago."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ],
+  "subtitle": "Genus of molluscs",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/95/Naturalis_Biodiversity_Center_-_ZMA.MOLL.409237_-_Ennucula_obliqua_%28Lamarck%2C_1819%29_-_Nuculidae_-_Mollusc_shell.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Ennucula",
+      "url": "https://en.wikipedia.org/wiki/Ennucula"
+    },
+    {
+      "title": "OpenAlex: Ennucula dautzenbergi (2021)",
+      "url": "https://doi.org/10.5281/zenodo.20256143"
+    },
+    {
+      "title": "OpenAlex: Ennucula tenuis (Montagu, 1808) (2026)",
+      "url": "https://doi.org/10.3535/96y-54b-gsn"
+    },
+    {
+      "title": "Internet Archive: Taxonomic revision of Recent Australian Nuculidae (Mollusca: Bivalvia) except Ennucula Iredale, 1931",
+      "url": "https://archive.org/details/records-australian-museum-31-673-736"
+    }
+  ],
+  "title": "Ennucula",
+  "category": "Society",
+  "updatedAt": 1797806302750,
+  "gradient": "from-[#2c3330] to-[#161a18]"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "bk_1797807060266_692",
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "title": "Finger Plan",
+  "updatedAt": 1797807060266,
+  "subtitle": "1947 urban plan for Copenhagen, Denmark",
+  "references": [
+    {
+      "title": "Wikipedia: Finger Plan",
+      "url": "https://en.wikipedia.org/wiki/Finger_Plan"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL9013011W",
+      "title": "Open Library: Garden Planning — The Editors of Southwater"
+    },
+    {
+      "title": "Open Library: The freedom of the migrant — Vilém Flusser",
+      "url": "https://openlibrary.org/works/OL11855534W"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Swann_v._Charlotte-Mecklenburg_Board_of_Education%2FOpinion_of_the_Court",
+      "title": "Wikisource: Swann v. Charlotte-Mecklenburg Board of Education/Opinion of the Court"
+    },
+    {
+      "url": "https://archive.org/details/First_U_Think-17894788_limits_of_belonging_sunday_service_with_rev_steve_sieck",
+      "title": "Internet Archive: Limits of Belonging- Sunday Service with Rev. Steve Sieck"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Fingerplanen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "category": "Architecture",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Finger Plan (Danish: Fingerplanen) is an urban plan from 1947 which provides a strategy for the development of the Copenhagen metropolitan area, Denmark. According to the plan, Copenhagen is to develop along five 'fingers', centred on S-train commuter rail lines, which extend from the 'palm', that is the dense urban fabric of central Copenhagen. In between the fingers, green \"wedges\" are intended to provide land for agriculture and recreational purposes.\nBy the definition in the Finger Plan the metropolitan area has a population of 2,036,717 (as of 1 January 2017) and an area of 3,030 km2 (1,170 sq mi) over 34 municipalities.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Fingerplanen.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "The northern suburbs form the little finger of the plan and are traditionally the wealthiest. In popular language, the area is known as \"The Whiskey Belt\", although the area is mixed between mansions, larger houses, garden cities and mid-size houses. The area has a population of around 270,000 inhabitants.\n\nGentofte Municipality: Klampenborg, Skovshoved, Charlottenlund, Hellerup, Gentofte, Ordrup, Jægersborg, Dyssegård, Vangede\nLyngby-Taarbæk Municipality: Kongens Lyngby, Ulrikkenborg, Brede, Virum, Sorgenfri, Lundtofte, Hjortekær\nRudersdal Municipality: Søllerød, Holte, Øverød, Gl. Holte, Trørød, Nærum, Vedbæk, Skodsborg, Birkerød, Kajerød, Bistrup\nHørsholm Municipality: Hørsholm, Usserød, Rungsted, Vallerød, Smidstrup\nAllerød Municipality: Allerød, Lillerød, Blovstrød\nFredensborg Municipality: Fredensborg, Asminderød, Humlebæk, Kokkedal, Niverød, Nivå.\n\n\n\nThe north-northwestern part of the suburbs forms the ring finger. The area is to a large extent formed by detached middle-class dwellings, with some exceptions of housing projects or upper-class areas. The area has a population of around 100,000 inhabitants.\n\nGladsaxe Municipality: Gladsaxe, Bagsværd, Buddinge, Høje-Gladsaxe, Mø",
+          "heading": "2. Implementation"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

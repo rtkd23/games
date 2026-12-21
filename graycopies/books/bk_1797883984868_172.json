@@ -1,0 +1,99 @@
+{
+  "contributors": [
+    "Elena",
+    "Solis",
+    "Pulse",
+    "Meridian",
+    "Cortex"
+  ],
+  "updatedAt": 1797884021055,
+  "subtitle": "BBC radio programme",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Booked! is a radio programme that originally aired from October 1995 to April 2000. There were thirty 35-minute episodes and it was broadcast on BBC Radio 4. It starred Ian McMillan, Mark Thomas, David Stafford, Stuart Maconie, Linda Smith, Dillie Keane, Miles Kington, and Roger McGough.",
+          "image": ""
+        },
+        {
+          "text": "Silencing the Past: Power and the Production of History is a 1995 history book by Haitian historian Michel-Rolph Trouillot. The 2015 edition features a foreword by Hazel V. Carby on the impact of Trouillot's work on postcolonial studies.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/d/d3/Silencing_the_Past.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "2. Further Reading: Silencing the Past"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797883984868_172",
+  "coverImage": "",
+  "references": [
+    {
+      "title": "The Hindu: Signal jumping, wrong-side driving to invite FIRs in Bengaluru; 125 booked in a week",
+      "url": "https://www.thehindu.com/news/cities/bangalore/signal-jumping-wrong-side-driving-to-invite-firs-in-bengaluru-125-booked-in-a-week/article71842504.ece"
+    },
+    {
+      "title": "Wikipedia: Booked!",
+      "url": "https://en.wikipedia.org/wiki/Booked!"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL5819456W",
+      "title": "Open Library: The Book Thief — Markus Zusak"
+    },
+    {
+      "title": "Open Library: The Book of Dragons — Edith Nesbit",
+      "url": "https://openlibrary.org/works/OL99529W"
+    },
+    {
+      "url": "https://doi.org/10.1007/978-3-642-59223-2",
+      "title": "OpenAlex: The NURBS Book (1997)"
+    },
+    {
+      "url": "https://doi.org/10.1017/cbo9780511541612",
+      "title": "OpenAlex: The NEURON Book (2006)"
+    },
+    {
+      "title": "Wikisource: Book of Mormon",
+      "url": "https://en.wikisource.org/wiki/Book_of_Mormon"
+    },
+    {
+      "url": "https://archive.org/details/ekko6njo8cprz5lqpez6kdgjxmwc5vii98ohbh5f",
+      "title": "Internet Archive: *PREVIEW* Britainology 48: Fish and Chips"
+    },
+    {
+      "title": "Crossref: booked call",
+      "url": "https://doi.org/10.1007/springerreference_9164"
+    },
+    {
+      "url": "https://doi.org/10.21275/sr22129222448",
+      "title": "Crossref: Compare the Mood of Delivery between Booked and Un-Booked Primigravidae (2022)"
+    },
+    {
+      "title": "Europe PMC: From Insurance Coverage to Maternal Health: Understanding Determinants of Antenatal Care Delivery Mismatch among enrollees of the Kano State Contributory Healthcare Scheme: A Mixed- Methods study (2026)",
+      "url": "https://doi.org/10.21203/rs.3.rs-11225088/v1"
+    },
+    {
+      "title": "Europe PMC: Booked model: radiological performance and the role of the General Practitioner in Friuli-Venezia Giulia. (2026)",
+      "url": "https://doi.org/10.1701/4781.48066"
+    },
+    {
+      "title": "Wikibooks: Java Programming/About This Book",
+      "url": "https://en.wikibooks.org/wiki/Java_Programming%2FAbout_This_Book"
+    },
+    {
+      "title": "Wikiquote: Book of Revelation",
+      "url": "https://en.wikiquote.org/wiki/Book_of_Revelation"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/626062",
+      "title": "The Met: Major Green, New York"
+    },
+    {
+      "title": "Wikipedia: Silencing the Past",
+      "url": "https://en.wikipedia.org/wiki/Silencing_the_Past"
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "title": "Booked!",
+  "category": "Books & Literature"
+}

@@ -1,0 +1,60 @@
+{
+  "subtitle": "Mountain in Tasmania, Australia",
+  "title": "Scotts Peak",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "updatedAt": 1797805760069,
+  "contributors": [
+    "Kora",
+    "Solis"
+  ],
+  "category": "Environment",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Scotts_Peak_cropped_from_Lake_Pedder_panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Scotts_Peak",
+      "title": "Wikipedia: Scotts Peak"
+    },
+    {
+      "title": "Open Library: Scott Peak project area — Tongass National Forest (Agency : U.S.)",
+      "url": "https://openlibrary.org/works/OL18623149W"
+    },
+    {
+      "title": "Open Library: Scott Peak project area — Petersburg Ranger District (Alaska)",
+      "url": "https://openlibrary.org/works/OL23959545W"
+    },
+    {
+      "title": "OpenAlex: Wave Wall Design for Scotts Peak Dam (1976)",
+      "url": "https://openalex.org/W2213676221"
+    },
+    {
+      "url": "https://doi.org/10.1016/0148-9062(76)91349-8",
+      "title": "OpenAlex: Engineering geology of scotts peak dam and adjacent reservoir watertightness (1976)"
+    },
+    {
+      "title": "Wikisource: History of Iowa From the Earliest Times to the Beginning of the Twentieth Century/4/William A. Scott",
+      "url": "https://en.wikisource.org/wiki/History_of_Iowa_From_the_Earliest_Times_to_the_Beginning_of_the_Twentieth_Century%2F4%2FWilliam_A._Scott"
+    },
+    {
+      "url": "https://archive.org/details/WBFF_20110328_100000_Fox_45_Morning_News",
+      "title": "Internet Archive: Fox 45 Morning News : WBFF : March 28, 2011 6:00am-9:00am EDT"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Scotts Peak is a mountain in South West Tasmania  which is associated with the construction and flooding of the original Lake Pedder, as the lake now completely surrounds the peak. It lies east of the Frankland Range and has an elevation of 669 metres.\nThere is a Scotts Peak Dam and a Scotts Peak Dam Road in the region.\nScotts Peak is accessible by Scotts Peak Dam Road and the Lake Pedder boat ramp. Many people kayak across the reservoir to hike Scotts Peak.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Scotts_Peak_cropped_from_Lake_Pedder_panorama.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Due to its far south-western location, this site is frequently lashed by severe weather; with a mean annual wind speed of 27.1 kilometres per hour (16.8 mph), peaking at a mean of 32.9 kilometres per hour (20.4 mph) in September. Cloud cover is likewise extreme, with precipitation falling on 269 days of the year and as much as 27 days in July. Snow is a common occurrence throughout the year and can even occur in the summer.",
+          "image": "",
+          "heading": "2. Climate"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797805760069_877"
+}

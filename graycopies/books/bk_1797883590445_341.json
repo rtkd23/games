@@ -1,0 +1,97 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jackson_5_1969.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "A brother (pl.: brothers or brethren) is a man or boy who shares one or more parents with another; a male sibling. The female counterpart is a sister. Although the term typically refers to a familial relationship, it is sometimes used endearingly to refer to non-familial relationships. A full brother is a first degree relative."
+        },
+        {
+          "text": "The book Nicomachean Ethics, Book VIII, written by Aristotle in 350 BCE, offers a way in which people should view the relationships between biological brothers. The relationship of brothers is laid out with the following quote:The friendship of brothers has the characteristics found in that of comrades and in general between people who are like each other, is as much as they belong more to each other and start with a love for each other from their very birth, and in as much as those born to the same parents and brought up together and similarly educated are more akin in character; and the test of time has been applied most fully and convincingly in their case.\nFor these reasons, it is the job of the older brother to influence the ethics of the younger brother by being a person of good action. Aristotle says \"by imitating and reenacting the acts of good people, a child becomes habituated to good action\". Over time the younger brother will develop the good actions of the older brother as well and be like him. Aristotle also adds this on the matter of retaining the action of doing good once imitated: \"Once the habits of ethics or immorality become entrenched, they are difficult to break.\" The good habits that are created by the influence of the older brother become habit in the life of the younger brother and turn out to be seemingly permanent. It is the role of the older brother to be a positive influence on the development of the younger brother's upbringing when it comes to the education of ethics and good actions. When positive characteristics are properly displayed to the younger brother by the older brother, these habits and characteristics are imitated and foster an influential understanding of good ethics and positive actions.",
+          "image": "",
+          "heading": "2. Fraternal relationship"
+        }
+      ]
+    }
+  ],
+  "subtitle": "Male sibling",
+  "id": "bk_1797883590445_341",
+  "references": [
+    {
+      "title": "Indian Express: YouTuber Sourav Joshi’s brother pushes their grandfather into pool ‘for views’",
+      "url": "https://indianexpress.com/article/trending/trending-in-india/youtuber-sourav-joshis-brother-pushes-their-grandfather-into-pool-for-views-10994095/"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Brother",
+      "title": "Wikipedia: Brother"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL10432709W",
+      "title": "Open Library: Братья Карамазовы — Фёдор Достоевский"
+    },
+    {
+      "title": "Open Library: Brother Odd — Dean Koontz",
+      "url": "https://openlibrary.org/works/OL263282W"
+    },
+    {
+      "url": "https://openalex.org/W583562549",
+      "title": "OpenAlex: The Regime of the Brother: After the Patriarchy (1991)"
+    },
+    {
+      "title": "OpenAlex: BROTHERLY LOVE: AN ESSAY ON THE PERSONAL RELATIONS BETWEEN WILLIAM HUNTER AND HIS BROTHER JOHN (1959)",
+      "url": "https://doi.org/10.1017/s0025727300024224"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Brother_and_Sister",
+      "title": "Wikisource: Brother and Sister"
+    },
+    {
+      "title": "Internet Archive: Exhorting The Gainsayer Anderson Cooper (2010/11/07)",
+      "url": "https://archive.org/details/exhorting-the-fag-gainsayer-anderson-cooper-20101107"
+    },
+    {
+      "url": "https://doi.org/10.3998/mpub.11373292.cmp.559",
+      "title": "Crossref: Brother, Brother Image 2"
+    },
+    {
+      "title": "Crossref: Brother, Brother Image 3",
+      "url": "https://doi.org/10.3998/mpub.11373292.cmp.560"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13838961/",
+      "title": "Europe PMC: Extraglomerular post-streptococcal acute glomerulonephritis recognized through concurrent typical disease in a sibling. (2026)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13768569/",
+      "title": "Europe PMC: Growing up in a Rare Disease Family: The Perspectives of Adolescent and Young Adult Siblings. (2026)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/Pinyin%2FMy_brother",
+      "title": "Wikibooks: Pinyin/My brother"
+    },
+    {
+      "url": "https://en.wikiquote.org/wiki/Siblings",
+      "title": "Wikiquote: Siblings"
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/brother",
+      "title": "Free Dictionary: brother"
+    },
+    {
+      "title": "The Met: Black Olive Vase",
+      "url": "https://www.metmuseum.org/art/collection/search/485959"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a1/Jackson_5_1969.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Brother",
+  "category": "Sibling",
+  "contributors": [
+    "Rohan",
+    "Solis",
+    "Pulse"
+  ],
+  "updatedAt": 1797883590445,
+  "gradient": "from-[#3b3320] to-[#1e1a0f]"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "bk_1797805927448_839",
+  "updatedAt": 1797805927448,
+  "title": "Crassilabrum",
+  "subtitle": "Genus of gastropods",
+  "contributors": [
+    "Lyra",
+    "Solis"
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "category": "Society",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Naturalis_Biodiversity_Center_-_ZMA.MOLL.27655_-_Crassilabrum_crassilabrum_%28Sowerby%2C_1834%29_-_Muricidae_-_Mollusc_shell.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Crassilabrum is a genus of sea snails, marine gastropod mollusks in the family Muricidae, the murex snails or rock snails.",
+          "heading": "1. Overview"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Crassilabrum",
+      "title": "Wikipedia: Crassilabrum"
+    },
+    {
+      "url": "https://doi.org/10.15381/rivep.v28i4.13873",
+      "title": "OpenAlex: Imposex en Crassilabrum crassilabrum (Neogastropoda: Muricidae) en la Costa Central del Perú (2017)"
+    },
+    {
+      "url": "https://doi.org/10.3535/hzx-337-4n4",
+      "title": "OpenAlex: Crassilabrum crassilabrum (G. B. Sowerby II, 1834) (2026)"
+    },
+    {
+      "title": "Wikisource: A Conchological Manual/Plate 19",
+      "url": "https://en.wikisource.org/wiki/A_Conchological_Manual%2FPlate_19"
+    },
+    {
+      "url": "https://archive.org/details/biostor-292664",
+      "title": "Internet Archive: Studies in Canarium urceus (Linné, 1758) Part 2: Strombus anatellus Duclos, 1844, Strombus crassilabrum Anton, 1839, Strombus incisus Wood, 1828 and Strombus ustulatus form laevis Dodge, 1946 (Neostromboidae: Strombidae)"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Naturalis_Biodiversity_Center_-_ZMA.MOLL.27655_-_Crassilabrum_crassilabrum_%28Sowerby%2C_1834%29_-_Muricidae_-_Mollusc_shell.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

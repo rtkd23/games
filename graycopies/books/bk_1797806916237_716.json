@@ -1,0 +1,63 @@
+{
+  "updatedAt": 1797806916237,
+  "category": "Music",
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/a/a2/Re-T-ara_%28cover%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Re:T-ara is the second single album by South Korean girl group T-ara. It was released on November 15, 2021 by Dingo Music, and distributed by Dreamus. It marks the group's first release after a four-year hiatus following the EP What's My Name? (2017) and their first independent release. The single consists of two tracks: \"All Kill\" and the lead single \"Tiki Taka\". The group credited as producers for the album and reportedly self-funded the project with no backing label.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Background and release",
+          "image": "",
+          "text": "On July 29, it was announced through the group's 12th anniversary V-Live that they would be making their first comeback in four years before the winter of 2021. It was later revealed that the group will collaborate with Dingo Music to make their comeback with the single album Re:T-ara on November 15, 2021.\nDuring an interview with SPOTV, the group agreed that the single took long to release partially because of the members' individual schedules, as they weren't easy to coordinate. They has to divide the company's work, they had no joint label managing them. Hyomin also stated that the group wanted to release something they created entirely on their own.\nThe single was released on November 15 through Korean online music services, including Melon. For the global market, the album was made available on iTunes. It was also released in physical format."
+        },
+        {
+          "heading": "3. Composition",
+          "image": "",
+          "text": "The single consists of two tracks: \"All Kill\" and \"Tiki Taka\". \"All Kill\" is a lyrical Western-style hip-hop pop dance track. It was produced by Jo Young-soo and Ahn Young-min, who have collaborate with T-ara since their debut song \"Lies\". Jiyeon stated that the song represents T-ara's unique sound and that the group came up with its concepts upon hearing for the first time. \"Tiki Taka\" is also a dance track with a strong bass chorus produced by Colde.\nEunjung explained that the single is a reminiscent of T-ara's traditional musical style, while it also showcases a new mature image for the group. The name of the single, \"Re:Tiara\", conveys T-ara's aspirations for a fresh new beginning. Qri stated that the group came up with the name, as they wanted to protect T-ara's name. This comes after MBK Entertainment, the group's former label, registered a trademark for T-ara on December 28, 2017. The members officially filed documentation outlining grounds for rejection of MBK Entertainment's trademark on January 19. On August 8, MBK Entertainment trademarks for T-ara had been denied by the Trademark Act."
+        },
+        {
+          "text": "On November 12, a first teaser for the music video of \"Tiki Taka\" was released.  On November 14, the second teaser for the music video was released. On November 15, The official music video of \"Tiki Taka\" was released.",
+          "heading": "4. Music video",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "None of the single's tracks were performed on weekly music shows like the rest of T-ara's release. However, the group held a special fan party, titled \"Return of The Queen\", to celebrate the single's release. The event was held on November 21 at Universal Arts Center in Gwangjin District, Seoul.",
+          "heading": "5. Promotion"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Re%3AT-ara",
+      "title": "Wikipedia: Re:T-ara"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL7205119W",
+      "title": "Open Library: Modern Book Illustrators and Their Work — M. C. Salaman"
+    },
+    {
+      "title": "Open Library: Proceedings of the fifth International Seaweed Symposium, Halifax, August 25-28, 1965 — Elrid Gordon Young",
+      "url": "https://openlibrary.org/works/OL45068285W"
+    },
+    {
+      "title": "Wikisource: A Manchu Grammar",
+      "url": "https://en.wikisource.org/wiki/A_Manchu_Grammar"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/a/a2/Re-T-ara_%28cover%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "2021 single album by T-ara",
+  "title": "Re:T-ara",
+  "id": "bk_1797806916237_716"
+}

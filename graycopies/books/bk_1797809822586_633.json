@@ -1,0 +1,57 @@
+{
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/5f/George_I_Oval.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "\"The Wee German Lairdie\" (Roud 2573) is a Scottish folk song that is probably about George I of Great Britain. The king, ridiculed in this song, assumed power to the discontent of the Jacobite rebels, who instead recognised James Francis Edward Stuart as king, from the formerly ruling House of Stuart. Though taking place around 1715, the song first appears in writing in 1810, in Robert Cromek and Allan Cunningham's Remains of Nithsdale and Galloway Song, recalling a song of several versions that was allegedly sung prior. James Hogg, however, mentions \"an older collection\" in the first volume of his 1819 compilation The Jacobite Relics of Scotland.\nAccording to The Jacobite Relics, the song was \"sung to many different tunes in different districts of the kingdom\". Hogg claimed that the most popular tune at the time was the one written by him, but printed alongside it an older tune which he described as \"more in character\"."
+        },
+        {
+          "heading": "2. Background",
+          "image": "",
+          "text": "The Jacobites had been present in Britain and Ireland since the deposition of James VII & II of Stuart for William III & II of Orange-Nassau, the former being a convert to Catholicism, to the antipathy of ardent protestants in English parliament. Along with Catholics all across the realm, the cause for a continued Stuart monarchy became particularly popular in Scotland, whence that house originated. Recovering from an infamous massacre of dissenters, defeats in battle, and laws put in place to restrict Catholicism in the kingdoms and from the crown, the Jacobite standard was raised once again in 1714 on the ascension of George I to the British and Irish thrones.\nThe Elector of Hanover, George I came from the Holy Roman Empire to a new land of which he was now king, was alleged to have spoken only a minimal amount of English. The song suggests he was an avid gardener, something that isn't commonly (if at all) attested of him in surviving literature.\nThe notion of the song ridiculing George I in particular comes from its mid-19th century publications and commentary thereof. Though unlikely, the time between the death of George I in 1727 and the song's first verified written appearanc"
+        },
+        {
+          "text": "Ewan MacColl – Popular Scottish Songs, 1961\nNigel Denver – Rebellion!, 1967\nAlastair McDonald – Scottish Battle Ballads, 1973\nFive Hand Reel – Five Hand Reel, 1976\nJean Redpath – The Songs of Robert Burns, Volumes 5 & 6, 1985\nOld Blind Dogs – New Tricks, 1992",
+          "image": "",
+          "heading": "3. Recordings"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "id": "bk_1797809822586_633",
+  "updatedAt": 1797809822586,
+  "subtitle": "Scottish Jacobite song",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/5f/George_I_Oval.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/The_Wee_German_Lairdie",
+      "title": "Wikipedia: The Wee German Lairdie"
+    },
+    {
+      "title": "Open Library: An excellent collection of popular songs — Joseph Crawhall",
+      "url": "https://openlibrary.org/works/OL43416635W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL28204428W",
+      "title": "Open Library: Songs of two rebellions; the Jacobite Wars of 1715 and 1745 in Scotland — Ewan MacColl"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/The_Wee_Wee_German_Lairdie",
+      "title": "Wikisource: The Wee Wee German Lairdie"
+    },
+    {
+      "title": "Internet Archive: JOHNNIE COPE",
+      "url": "https://archive.org/details/78_johnnie-cope_mr-george-campbell_gbia3017682a"
+    }
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "title": "The Wee German Lairdie",
+  "category": "Music"
+}

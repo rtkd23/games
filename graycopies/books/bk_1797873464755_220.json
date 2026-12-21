@@ -1,0 +1,87 @@
+{
+  "subtitle": "Colour",
+  "id": "bk_1797873464755_220",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Color is the visual perception produced by the activation of the different types of cone cells in the eye caused by light. Though color is not an inherent property of matter, color perception is related to an object's light absorption, emission, reflection and transmission. For most humans, visible wavelengths of light are the ones perceived in the visible light spectrum, with three types of cone cells (trichromacy). Other animals may have a different number of cone cell types or have eyes sensitive to different wavelengths, such as bees that can distinguish ultraviolet, and thus have a different color sensitivity range. Animal perception of color originates from different light wavelength or spectral sensitivity in cone cell types, which is then processed by the brain.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Colouring_pencils.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "Electromagnetic radiation is characterized by its wavelength (or frequency) and its intensity. When the wavelength is within the visible spectrum (the range of wavelengths humans can perceive, approximately from 390 nm to 700 nm), it is known as \"visible light\".\nMost light sources emit light at many different wavelengths; a source's spectrum is a distribution giving its intensity at each wavelength. Although the spectrum of light arriving at the eye from a given direction determines the color sensation in that direction, there are many more possible spectral combinations than color sensations. In fact, one may formally define a color as a class of spectra that give rise to the same color sensation, although such classes would vary widely among different animal species, and to a lesser extent among individuals within the same species. In each such class, the members are called metamers of the color in question. This effect can be visualized by comparing the light sources' spectral power distributions and the resulting colors.\n\n\n\n\nThe familiar colors of the rainbow in the spectrum—named using the Latin word for appearance or apparition by Isaac Newton in 1671—include all those colors that can be produced by visible light of a single wavelength only, the pure spectral or monochromatic colors. The spectrum above shows approximate wavelengths (in nm) for spectral colors in the visible range. Spectral colors have 100% purity, and are fully saturated. A complex mixture of spectral colors can be used to describe any color, which is the definition of a light power spectrum.\nThe spectral colors form a continuous spectrum, and how it is divided into distinct colors linguistically is a matter of culture and historical contingency. Despite the ubiquitous ROYGBIV mnemonic used to remember the spectral colors in English, the inclusion or exclusion of colors is contentious, with disagreement often focused on indigo and cyan. Even if the subset of color terms is agreed, their wavelength ranges and borders between them may not be.\nThe intensity of a spectral color, relative to the context in which it is viewed, may alter its perception considerably. For example, a low-intensity orange-yellow is brown, and a low-intensity yellow-green is olive green. Additionally, hue shifts towards yellow or blue happen if the intensity of a spectral light is increased; this is called Bezold–Brücke shift. In color models capable of representing spectral colors, such as CIELUV, a spectral color has the maximal saturation. In Helmholtz coordinates, this is described as 100% purity.\n\n\n\nThe physical color of an object depends on how it absorbs and scatters light. Most objects scatter light to some degree and do not reflect or transmit light specularly like glasses or mirrors. A transparent object allows almost all light to transmit or pass through, thus transparent objects are perceived as colorless. Conversely, an opaque object does not allow light to transmit through and instead absorbs or reflects the light it receives. Like transparent objects, translucent objects allow light to transmit through, but translucent objects are seen colored because they scatter or absorb certain wavelengths of light via internal scattering. The absorbed light is often dissipated as heat.",
+          "heading": "2. Physical properties"
+        },
+        {
+          "image": "",
+          "text": "Although Aristotle and other ancient scientists had already written on the nature of light and color vision, it was not until Isaac Newton that light was identified as the source of the color sensation. In 1810, Johann Wolfgang von Goethe published his comprehensive Theory of Colors in which he provided a rational description of color experience, which \"tells us how it originates, not what it is\".\nIn 1801, Thomas Young proposed his trichromatic theory, to explain how a wide spectrum of different wavelengths could be detected by the human eye. It would be unreasonable to suppose that the human eye contained hundreds of different receptors each responding to the presence of a specific wavelength. Instead, he suggested that the human experience of color derives from a complex interaction and mixing from the output of three receptors.\nThis theory was later confirmed by James Clerk Maxwell and refined by Hermann von Helmholtz. Maxwell experimentally demonstrated that any color could be matched with a combination of three lights. As Helmholtz puts it, \"the principles of Newton's law of mixture were experimentally confirmed by Maxwell in 1856. Young's theory of color sensations, like so much else that this marvelous investigator achieved in advance of his time, remained unnoticed until Maxwell directed attention to it.\"\nAt the same time as Helmholtz, Ewald Hering developed the opponent process theory of color, noting that color blindness and afterimages typically come in opponent pairs (red-green, blue-orange, yellow-violet, and black-white). Ultimately these two theories were synthesized in 1957 by Hurvich and Jameson, who showed that retinal processing corresponds to the trichromatic theory, while processing at the level of the lateral geniculate nucleus corresponds to the opponent theory.\nIn 1931, the International Commission on Illumination (CIE), an international group of experts, developed a mathematical color model which mapped out the space of observable colors, allowing every individual color able to be specified with a set of three numbers.\n\n\n\n\nThe ability of the human eye to distinguish colors is based upon the varying sensitivity of different cells in the retina to light of different wavelengths. Humans are trichromatic—the retina contains three types of color receptor cells, or cones. One type, relatively distinct from the other two, is most responsive to light that is perceived as blue or blue-violet, with wavelengths around 450 nm; cones of this type are sometimes called short-wavelength cones or S cones (or misleadingly, blue cones). The other two types are closely related genetically and chemically: middle-wavelength cones, M cones, or green cones are most sensitive to light perceived as green, with wavelengths around 540 nm, while the long-wavelength cones, L cones, or red cones, are most sensitive to light that is perceived as greenish yellow, with wavelengths around 570 nm.\nLight, no matter how complex its composition of wavelengths, is reduced to three color components by the eye. Each cone type adheres to the principle of univariance, which is that each cone's output is determined by the amount of light that falls on it over all wavelengths. For each location in the visual field, the three types of cones yield three signals based on the extent to which each is stimulated. These amounts of stimulation are sometimes called tristimulus values.\nThe response curve as a function of wavelength varies for each type of cone. Becau",
+          "heading": "3. Color vision"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797873555243,
+  "title": "Color",
+  "category": "Perception",
+  "contributors": [
+    "Zane",
+    "Solis",
+    "Arjun",
+    "Cortex"
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Colouring_pencils.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Color",
+      "title": "Wikipedia: Color"
+    },
+    {
+      "title": "Open Library: The Color Purple — Alice Walker",
+      "url": "https://openlibrary.org/works/OL273644W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL453657W",
+      "title": "Open Library: The Colour of Magic — Terry Pratchett"
+    },
+    {
+      "title": "Wikisource: Color",
+      "url": "https://en.wikisource.org/wiki/Color"
+    },
+    {
+      "url": "https://archive.org/details/gear_Oko",
+      "title": "Internet Archive: oko"
+    },
+    {
+      "url": "https://doi.org/10.7551/mitpress/11553.003.0014",
+      "title": "Crossref: Color Plates (2020)"
+    },
+    {
+      "title": "Crossref: Color and Color Experience (2018)",
+      "url": "https://doi.org/10.1093/oso/9780198800088.003.0011"
+    },
+    {
+      "title": "DOAJ: A novel sandwich ELISA method for quantifying CHI3L1 in blood serum and cerebrospinal fluid multiple sclerosis patients using sustainable photo-irradiated zero-valence gold nanoparticles (2024)",
+      "url": "http://www.sciencedirect.com/science/article/pii/S2211715624005526"
+    },
+    {
+      "url": "https://journal.laimburg.it/index.php/laimburg-journal/article/view/201",
+      "title": "DOAJ: Feasibility of biodegradable bags for vacuum-packaging of beef: a small-scale study (2026)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/Color_Theory%2FColor_gradient",
+      "title": "Wikibooks: Color Theory/Color gradient"
+    },
+    {
+      "title": "Wikiquote: Colors",
+      "url": "https://en.wikiquote.org/wiki/Colors"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/482268",
+      "title": "The Met: Color"
+    }
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]"
+}

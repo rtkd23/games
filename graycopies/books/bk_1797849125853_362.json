@@ -1,0 +1,63 @@
+{
+  "id": "bk_1797849125853_362",
+  "updatedAt": 1797849125853,
+  "subtitle": "Interagency all-risk information system",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/InciWeb_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "InciWeb is an interagency all-risk incident web information management system provided by the United States Forest Service released in 2004.  It was originally developed for wildland fire emergencies, but can be also used for other emergency incidents (natural disasters, such as earthquakes, floods, hurricanes, and tornadoes).",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "It was developed with two primary missions:\n\nProvide the public a single source of incident related information\nProvide a standardized reporting tool for the Public Affairs community\nOfficial announcements include evacuations, road closures, news releases, maps, photographs, and basic info and current situation about the incident.\nIncident information can be accessed by:\n\nweb browser at https://inciweb.wildfire.gov/\nTwitter\nRSS web feed",
+          "image": "",
+          "heading": "2. Introduction"
+        },
+        {
+          "image": "",
+          "heading": "3. Technical",
+          "text": "The original application was hosted at the United States Forest Service - Wildland Fire Training and Conference Center, at McClellan Airfield, California, comprising three servers:\n\nDatabase server\nAdministrative server\nLoad balancer for the public content which routes traffic to a pool of eight servers.\nWeb traffic averages 2 million plus hits daily during the fire season with the ability to handle 3.5 million hits.\nThe servers were moved to the National information Technology Center (NITC), Kansas City, Missouri on July 16, 2008, along with the release of version 2.0; the current version is 2.2."
+        },
+        {
+          "image": "",
+          "heading": "4. Availability issues",
+          "text": "InciWeb was having technical difficulties due to the high volume of Internet users trying to access the site during the September–October 2006 Day Fire and the Summer 2008 California wildfires."
+        },
+        {
+          "text": "United States Forest Service\nBureau of Land Management\nBureau of Indian Affairs\nFish and Wildlife Service\nNational Park Service\nNational Oceanic & Atmospheric Administration\nDepartment of the Interior Office of Aircraft Services\nNational Association of State Foresters\nUnited States Fire Administration\nThese same agencies are also in the National Interagency Fire Center.",
+          "image": "",
+          "heading": "5. Participating agencies"
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "contributors": [
+    "Rohan",
+    "Solis"
+  ],
+  "title": "InciWeb",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c5/InciWeb_logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/InciWeb",
+      "title": "Wikipedia: InciWeb"
+    },
+    {
+      "title": "OpenAlex: InciWeb (2025)",
+      "url": "https://doi.org/10.7910/dvn/0alhnl"
+    },
+    {
+      "url": "https://doi.org/10.3390/fire5050153",
+      "title": "OpenAlex: A Protocol for Collecting Burned Area Time Series Cross-Check Data (2022)"
+    },
+    {
+      "title": "Wikisource: Encyclopædia Britannica, Ninth Edition/Shakespeare, William",
+      "url": "https://en.wikisource.org/wiki/Encyclop%C3%A6dia_Britannica%2C_Ninth_Edition%2FShakespeare%2C_William"
+    }
+  ],
+  "category": "Society"
+}

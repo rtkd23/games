@@ -1,0 +1,44 @@
+{
+  "category": "Animals & Nature",
+  "id": "bk_1797806649341_680",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "title": "Belonoperca",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/18/Arrowhead_Soapfish%2C_Bunaken2%2C_North_Sulawesi%2C_Indonesia_imported_from_iNaturalist_photo_284105949.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Belonoperca",
+      "title": "Wikipedia: Belonoperca"
+    },
+    {
+      "title": "OpenAlex: Belonoperca pylei (2015)",
+      "url": "https://doi.org/10.2305/iucn.uk.2016-3.rlts.t69584101a69592267.en"
+    },
+    {
+      "url": "https://doi.org/10.2305/iucn.uk.2016-3.rlts.t69584098a69592262.en",
+      "title": "OpenAlex: Belonoperca chabanaudi (2015)"
+    }
+  ],
+  "subtitle": "Genus of fishes",
+  "updatedAt": 1797806649341,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Belonoperca is a genus  of marine ray-finned fish, related to the groupers and included in the subfamily Epinephelinae, part of the family Serranidae, which also includes the anthias and sea basses. They are found in the Indo-Pacific region.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/Arrowhead_Soapfish%2C_Bunaken2%2C_North_Sulawesi%2C_Indonesia_imported_from_iNaturalist_photo_284105949.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The species within Belonoperca are elongated, predatory fish that produce the toxin grammistin in the mucus on their skin. The two species in the genus have 9 spines in their dorsal fin, although B, chabanaudi may have 10, and both have 10 dorsal fin rays. Other members of the tribe Diploprionini have more dorsal fin rays than the species of Belonoperca. They also differ from related fishes in the arrangement of the spines and rays in the anal fin.",
+          "image": "",
+          "heading": "2. Characteristics"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Orion",
+    "Solis"
+  ]
+}

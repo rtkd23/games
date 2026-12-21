@@ -1,0 +1,47 @@
+{
+  "subtitle": "Village in Northern Hungary, Hungary",
+  "contributors": [
+    "Zane",
+    "Solis"
+  ],
+  "id": "bk_1797805879379_671",
+  "updatedAt": 1797805879379,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Szihalom is a village in Heves County, Hungary.\n\n\n== References ==",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Szihalom_k%C3%A1lv%C3%A1ria_k%C3%A1poln%C3%A1ja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "category": "Society",
+  "title": "Szihalom",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "references": [
+    {
+      "title": "Wikipedia: Szihalom",
+      "url": "https://en.wikipedia.org/wiki/Szihalom"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL16680643W",
+      "title": "Open Library: Glaube, Kult und Herrschaft — Internationales Sachsensymposion (59th 2008 Frankfurt am Main, Germany)"
+    },
+    {
+      "url": "https://doi.org/10.1556/archert.138.2013.6",
+      "title": "OpenAlex: Kora Avar kori temetőrészlet Szihalom-Budaszögről (2013)"
+    },
+    {
+      "url": "https://openalex.org/W7225279449",
+      "title": "OpenAlex: A felfedezések új otthona : Szihalom könyvtárának megújulása (2026)"
+    },
+    {
+      "title": "Internet Archive: Egészségünkre! : M1 : July 2, 2026 11:33am-11:49am CEST",
+      "url": "https://archive.org/details/M1_20260702_093300_Egeszsegunkre"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Szihalom_k%C3%A1lv%C3%A1ria_k%C3%A1poln%C3%A1ja.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+}

@@ -1,0 +1,54 @@
+{
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "updatedAt": 1797860436963,
+  "category": "Technology",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/9V-STP_Singapore_Airlines_Airbus_A310-324_at_Kuala_Lumpur_Subang_Airport_in_July_1993.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Singapore Airlines Flight 117 was a regularly-scheduled Singapore Airlines flight from Kuala Lumpur (Sultan Abdul Aziz Shah Airport) to Singapore (Changi Airport).  On 26 March 1991 the Airbus A310 serving the flight was hijacked en route by four terrorists.  The aircraft landed in Singapore. The hijackers, who were members of the Pakistan People's Party (PPP), demanded the release from jail of former Prime Minister of Pakistan Benazir Bhutto's husband, Asif Ali Zardari, who later became President of Pakistan, as well as other PPP members.\nAs their demands were not being met, the hijackers threatened to begin killing the hostages; before their deadline expired, commandos from the Special Operations Force (SOF) stormed the plane, killing the hijackers and freeing all hostages unhurt. This was the first and only hijacking involving a Singapore Airlines aircraft."
+        },
+        {
+          "heading": "2. Timeline",
+          "text": "The plane, an Airbus A310 with registration 9V-STP, had taken off from Sultan Abdul Aziz Shah Airport in Subang near Kuala Lumpur, Malaysia at 21:15 SST, with 114 passengers and 11 crew on board. The plane was hijacked in mid-air while en route to Singapore Changi Airport by four Pakistanis. The hijackers were armed with explosives and knives but no firearms. It landed safely at Changi Airport at 22:15, where a group of officials from the Ministry of Defence, Ministry of Home Affairs and Ministry of Information, Communications and the Arts, along with Singapore Airlines representatives and a negotiating team, were waiting.\nThe hijackers, who claimed to be members of the Pakistan Peoples Party (PPP), demanded the release of former Prime Minister of Pakistan Benazir Bhutto's husband, Asif Ali Zardari (later elected President of Pakistan), as well as other PPP members from jail. The hijackers also required the plane to be refuelled to fly to Australia. The next morning, 27 March, at 02:30, the hijackers pushed two male flight attendants, flight steward Bernard Tan and chief steward Philip Cheong, out of the aircraft, after the plane had been moved to the outer tarmac. Both were the on",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "3. Aftermath",
+          "text": "Singapore received international praise for its prompt action in handling the incident. The Prime Minister of Singapore, Goh Chok Tong, commended all those involved in handling the ordeal and rescue mission for their swiftness and efficiency. Captain Stanley Lim, the pilot of the flight, and Superintendent Foo Kia Juah, chief police negotiator, were awarded the Public Service Star for their roles. The SAF Commando Formation members were awarded the Medal for Valour, and others in the negotiating team were given the President's Certificates of Commendation."
+        },
+        {
+          "text": "The aircraft involved had been delivered to Singapore Airlines on 22 November 1988. It continued in daily service with Singapore Airlines after the incident for the next ten years, until it was transferred to Spanish airline Air Plus Comet on 11 May 2001. The plane was painted all-white and re-registered as EC-HVB. On 31 May 2003, it was retired from flying and was stored in the Mojave Air and Space Port in the United States. On 25 April 2005, the untitled A310 aircraft which was registered N443RR was broken up and scrapped.",
+          "image": "",
+          "heading": "4. Aircraft"
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "id": "bk_1797860436963_207",
+  "subtitle": "1991 aircraft hijacking in Singapore",
+  "title": "Singapore Airlines Flight 117",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/81/9V-STP_Singapore_Airlines_Airbus_A310-324_at_Kuala_Lumpur_Subang_Airport_in_July_1993.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Singapore Airlines Flight 117",
+      "url": "https://en.wikipedia.org/wiki/Singapore_Airlines_Flight_117"
+    },
+    {
+      "title": "Open Library: A TOUR OF THE WORLD — Malik Mansab Khan",
+      "url": "https://openlibrary.org/works/OL42823332W"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/The_9%2F11_Commission_Report%2FChapter_5",
+      "title": "Wikisource: The 9/11 Commission Report/Chapter 5"
+    }
+  ]
+}

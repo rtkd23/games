@@ -1,0 +1,35 @@
+{
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "title": "Wannenkopf (Gerstruben)",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/af/Wannenkopf_vom_Aelpelekopf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Wannenkopf_(Gerstruben)",
+      "title": "Wikipedia: Wannenkopf (Gerstruben)"
+    },
+    {
+      "title": "OpenAlex: Bildhafte Bergnamen (2011)",
+      "url": "https://doi.org/10.58938/ni470"
+    }
+  ],
+  "category": "Environment",
+  "contributors": [
+    "Vesper",
+    "Solis"
+  ],
+  "updatedAt": 1797805846167,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Wannenkopf is a mountain in Bavaria, Germany.\n\n\n== References ==",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/Wannenkopf_vom_Aelpelekopf.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797805846167_97",
+  "subtitle": "Mountain in Bavaria, Germany"
+}

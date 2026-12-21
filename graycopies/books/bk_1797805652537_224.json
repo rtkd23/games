@@ -1,0 +1,56 @@
+{
+  "updatedAt": 1797805652538,
+  "category": "Society",
+  "contributors": [
+    "Zane",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/3/35/Joe_Clarke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Joe Clarke (Irish: Seosamh Ó Clérigh, 22 December 1882 – 22 April 1976) was an Irish republican politician.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Life",
+          "text": "Born in Rush, County Dublin, Clarke worked for the Sinn Féin Bank, and was active in the 1916 Easter Rising. On the Wednesday of Easter week, 26 April, Clarke was one of 13 volunteers who held the Mount Street Bridge for nine hours against the overwhelming forces of the Sherwood Foresters Regiment of the British Army. When captured, he was shot in the head, but survived, and was instead imprisoned in Liverpool Prison, Wakefield Prison and then Frongoch internment camp.\nOn his return to Ireland, Clarke acted as the courier for the First Dáil and served as an usher at the first meeting of the First Dáil. He was interned from January 1921. Released in 1923, he acted as caretaker of the Sinn Féin headquarters on Harcourt Street, and founded the Irish Book Bureau. Although the Anti-Treaty Sinn Féin rejected participation in the Dáil, they continued to contest local elections, and Clarke sat on Dublin City Council.\nClarke was a founder member of Comhairle na Poblachta in 1929. In 1937, he worked with Brian O'Higgins to establish the Wolfe Tone Weekly as a light-hearted party newspaper. In August 1939, Clarke was interned at Arbour Hill, then later at Cork County Jail.\nClarke was elected ",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "subtitle": "Irish activist",
+  "id": "bk_1797805652537_224",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/3/35/Joe_Clarke.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Joe_Clarke_(Irish_republican)",
+      "title": "Wikipedia: Joe Clarke (Irish republican)"
+    },
+    {
+      "title": "Open Library: Provos: patriots or terrorists? — Seán Ó Riain",
+      "url": "https://openlibrary.org/works/OL3047510W"
+    },
+    {
+      "title": "OpenAlex: Ceasefire: The Impact of Republican Political Culture on the Ceasefire Process in Northern Ireland (2000)",
+      "url": "https://doi.org/10.46743/1082-7307/2000.1006"
+    },
+    {
+      "title": "OpenAlex: ‘Dead faces laugh’: Medievalist hungers and Irish republican time, 1917-1981 (2024)",
+      "url": "https://doi.org/10.1057/s41280-023-00302-1"
+    },
+    {
+      "title": "Wikisource: History of Oregon Newspapers/Trail of the Reporters",
+      "url": "https://en.wikisource.org/wiki/History_of_Oregon_Newspapers%2FTrail_of_the_Reporters"
+    },
+    {
+      "url": "https://archive.org/details/VOA_Global_English_20200403_220000",
+      "title": "Internet Archive: VOA [Voice of America] Global English : April 03, 2020 06:00PM-07:00PM EDT"
+    }
+  ],
+  "title": "Joe Clarke (Irish republican)"
+}

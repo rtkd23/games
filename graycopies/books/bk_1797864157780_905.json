@@ -1,0 +1,98 @@
+{
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "A helium atom is an atom of the chemical element helium. Helium is composed of two electrons bound by the electromagnetic force to a nucleus containing two protons along with two neutrons, depending on the isotope, held together by the strong force. Unlike for the hydrogen atom, a closed-form solution to the Schrödinger equation for the helium atom has not been found. However, various approximations, such as the Hartree–Fock method, can be used to estimate the ground state energy and wavefunction of the atom.\nHistorically, the first attempt to obtain the helium spectrum from quantum mechanics was done by Albrecht Unsöld in 1927. Egil Hylleraas obtained an accurate approximation in 1929. Its success was considered to be one of the earliest signs of validity of Schrödinger's wave mechanics.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Helium_atom_%28not_to_scale%29.svg/250px-Helium_atom_%28not_to_scale%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "The quantum mechanical description of the helium atom is of special interest, because it is the simplest multi-electron system and can be used to understand the concept of quantum entanglement. The Hamiltonian of helium, considered as a three-body system of two electrons and a nucleus and after separating out the centre-of-mass motion, can be written as\nH(𝐫1,𝐫2)=∑i=1,2(−ℏ22μ∇ri2−Ze24πε0ri)−ℏ2M∇r1⋅∇r2+e24πε0r12\nwhere μ=mMm+M is the reduced mass of an electron with respect to the nucleus, 𝐫1 and 𝐫2 are the electron-nucleus distance vectors and r12=|𝐫1−𝐫2|. It operates in a 6-dimensional configuration space (𝐫1,𝐫2). The nuclear charge, Z is 2 for helium. In the approximation of an infinitely heavy nucleus, M=∞ we have μ=m and the mass polarization term ℏ2M∇r1⋅∇r2 disappears, so that in operator language, the Hamiltonian simplifies to:\nH=12m𝐩12+12m𝐩22−kZe2𝐫1−kZe2𝐫2+ke2|𝐫1−𝐫2|.\nThe wavefunction belongs to the tensor product of combined spin states and combined spatial wavefunctions, and since this Hamiltonian only acts on spatial wavefunctions, we can neglect spin states until after solving the spatial wavefunction. This is possible since, for any general vector, one has t",
+          "heading": "2. Introduction"
+        },
+        {
+          "heading": "3. Approximation methods",
+          "image": "",
+          "text": "Following from the above approximation, effectively reducing three body problem to two body problem, we have:\nH=12m𝐩12+12m𝐩22−kZe2𝐫1−kZe2𝐫2+ke2|𝐫1−𝐫2|.\nThis Hamiltonian for helium with two electrons can be written as a sum of two terms:H=H0+H′\nwhere the zero-order unperturbed Hamiltonian is\nH0=12m𝐩12+12m𝐩22−kZe2r1−kZe2r2\nwhile the perturbation term:H′=ke2|𝐫1−𝐫2|\nis the electron-electron interaction. H0 is just the sum of the two hydrogenic Hamiltonians:\nH0=12m𝐩12+12m𝐩22−kZe2r1−kZe2r2=H1+H2\nwhereHi=12m𝐩i2−kZe2riare independent Coulomb field Hamiltonian of each electron. Since the unperturbed Hamiltonian is a sum of two independent Hamiltonians (i.e. are separable), the wavefunction must be of form |ψ⟩=|ψ1⟩|ψ2⟩ where |ψ1⟩ and |ψ2⟩ are eigenkets of H1 and H2 respectively. However, the spatial wavefunction of the form ψ(𝐫1,𝐫2)=ψa(𝐫1)ψb(𝐫2) need not correspond to physical states of identical electrons as per the symmetrization postulate. Thus, to obtain physical solutions symmetrization of the wavefunctions |ψ1⟩ and |ψ2⟩ is carried out.\nThe proper wave function then must be composed of the symmetric (+) and antisymmetric (−) linear combinations:ψ±(0)(𝐫1,𝐫2)=12(ψa(𝐫1)"
+        },
+        {
+          "text": "Helium's first ionization energy is −24.587387936(25) eV. This value was measured experimentally. The theoretic value of Helium atom's second ionization energy is −54.41776311(2) eV. The total ground state energy of the helium atom is −79.005154539(25) eV, or −2.90338583(13) Atomic units a.u., which equals −5.80677166(26) Ry.",
+          "image": "",
+          "heading": "4. Experimental value of ionization energy"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "contributors": [
+    "Vesper",
+    "Solis"
+  ],
+  "updatedAt": 1797864157780,
+  "category": "Science",
+  "title": "Helium atom",
+  "subtitle": "Atom of helium",
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Helium_atom_%28not_to_scale%29.svg/250px-Helium_atom_%28not_to_scale%29.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "title": "Wikipedia: Helium atom",
+      "url": "https://en.wikipedia.org/wiki/Helium_atom"
+    },
+    {
+      "title": "Open Library: Electron impact excitation of helium atoms — Michael Terence Hollywood",
+      "url": "https://openlibrary.org/works/OL12721446W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL43096084W",
+      "title": "Open Library: Helium Atom Scattering from Surfaces  — E. Hulpke[ Ed]"
+    },
+    {
+      "title": "Wikisource: Rays of Positive Electricity and Their Application to Chemical Analyses/Evolution of Helium and Neon",
+      "url": "https://en.wikisource.org/wiki/Rays_of_Positive_Electricity_and_Their_Application_to_Chemical_Analyses%2FEvolution_of_Helium_and_Neon"
+    },
+    {
+      "title": "Internet Archive: ERIC EJ1051495: Restricted Closed Shell Hartree Fock Roothaan Matrix Method Applied to Helium Atom Using Mathematica",
+      "url": "https://archive.org/details/ERIC_EJ1051495"
+    },
+    {
+      "title": "Crossref: The spectrum of the helium atom (1994)",
+      "url": "https://doi.org/10.1093/hesc/9780198556886.003.0004"
+    },
+    {
+      "url": "https://doi.org/10.1515/physiko.39.98",
+      "title": "Crossref: Das Helium-Atom (2018)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13592064/",
+      "title": "Europe PMC: The Effective Phonon Frequency and Mass Involved in Electron-Phonon Coupling at Metal Surfaces from Helium Atom Scattering. (2026)"
+    },
+    {
+      "title": "Europe PMC: Tune-out and Magic Wavelengths for Helium Atom with Exponential-Cosine-Screened Coulomb Potentials (2026)",
+      "url": "https://doi.org/10.21203/rs.3.rs-8770762/v1"
+    },
+    {
+      "title": "DOAJ: Harmonic Analysis in Gaseous Helium by Coherent Schr&#x00F6;dinger-Maxwell Method (2019)",
+      "url": "https://ieeexplore.ieee.org/document/8822699/"
+    },
+    {
+      "url": "https://www.mdpi.com/2075-4701/15/4/354",
+      "title": "DOAJ: Primary and Low-Strain Creep Models for 9Cr Tempered Martensitic Steels Including the Effects of Irradiation Softening and High-Helium Re-Hardening (2025)"
+    },
+    {
+      "title": "Wikibooks: A-level Physics/Forces, Fields and Energy/The nuclear atom",
+      "url": "https://en.wikibooks.org/wiki/A-level_Physics%2FForces%2C_Fields_and_Energy%2FThe_nuclear_atom"
+    },
+    {
+      "title": "Wikiquote: Ernest Rutherford",
+      "url": "https://en.wikiquote.org/wiki/Ernest_Rutherford"
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/helium",
+      "title": "Free Dictionary: helium"
+    }
+  ],
+  "id": "bk_1797864157780_905"
+}

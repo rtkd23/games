@@ -1,0 +1,61 @@
+{
+  "category": "Society",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Walter Vernon Hatton (January 13, 1936 – March 21, 2025) was an American basketball player who won a national championship as a player at the University of Kentucky and played professionally in the National Basketball Association (NBA).",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Vernon_Hatton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Kentucky career",
+          "image": "",
+          "text": "Hatton played under Kentucky coach Adolph Rupp. He is considered a Kentucky basketball legend largely due to a memorable half-court shot he made to force a third overtime in a victory over Temple University. He was voted an honorable mention All-American his senior year and scored 30 points to lead the Kentucky Wildcats over Elgin Baylor-led Seattle in winning the 1958 NCAA men's basketball championship. Hatton was named a member of the NCAA All-Tournament team for 1958 along with Baylor, Johnny Cox, and Guy Rodgers. Hatton said of playing for Rupp, \"It takes you six to eight years to get over playing for Adolph Rupp, but once you get over it, you get to like him.\""
+        },
+        {
+          "text": "Hatton was married with three sons and was a member of the Church of Jesus Christ of Latter-day Saints.\nHatton died on March 21, 2025, at the age of 89.",
+          "image": "",
+          "heading": "3. Personal life and death"
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "id": "bk_1797804915761_151",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/1/15/Vernon_Hatton.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Vern_Hatton",
+      "title": "Wikipedia: Vern Hatton"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL15435333W",
+      "title": "Open Library: The Strand Magazine — Various"
+    },
+    {
+      "url": "https://doi.org/10.1080/20507828.2020.1768349",
+      "title": "OpenAlex: Connecting Māori Youth and Landscape Architecture Students through Participatory Design (2020)"
+    },
+    {
+      "title": "OpenAlex: Identification of breast cancer patients with a high risk of developing brain metastases: a single-institutional retrospective analysis (2014)",
+      "url": "https://doi.org/10.1186/1471-2407-14-289"
+    },
+    {
+      "title": "Wikisource: The Mystery of Edwin Drood/Catalogue",
+      "url": "https://en.wikisource.org/wiki/The_Mystery_of_Edwin_Drood%2FCatalogue"
+    },
+    {
+      "url": "https://archive.org/details/memories-of-early-walsh-and-graburn-history-book",
+      "title": "Internet Archive: Memories Of Early Walsh and Graburn"
+    }
+  ],
+  "subtitle": "American basketball player (1936–2025)",
+  "updatedAt": 1797804915761,
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "title": "Vern Hatton"
+}

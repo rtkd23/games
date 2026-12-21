@@ -1,0 +1,57 @@
+{
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Totnes Castle is one of the best preserved examples of a Norman motte and bailey castle in England. It is situated in the town of Totnes on the River Dart in Devon. The surviving stone keep and curtain wall date from around the 14th century. From after the Norman Conquest of 1066 it was the caput of the Feudal barony of Totnes.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Totnes_Castle_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "heading": "2. History",
+          "text": "The castle occupies a commanding position atop a large hill above the town, and guards the approach to three valleys.\nThe first castle on this site is believed to have been built by the Breton Juhel of Totnes (also known as Judhael) who was one of William the Conqueror's lieutenants. The feudal barony of Totnes was granted to him in 1068, and in order to cement his control over the area he constructed a fortification and founded Totnes Priory within the town. This first construction probably consisted of a wooden palisade and tower. On the death of King William I, Juhel lost his lands, possibly as a result of his support for the Rebellion of 1088. The feudal barony of Totnes was then granted to Roger de Nonant, whose descendants appear to have held it for the next three generations. Following this it came into the possession of William de Braose, 3rd Lord of Bramber, who is probably responsible for constructing the first stone shell keep and walls on the site.\nBy 1326, the castle had fallen into ruin and was under the control the de la Zouch family.\nDuring this period a royal order was made for the repair of the fortifications. As a result, the castle was re-fortified with a new sh"
+        },
+        {
+          "text": "Totnes Castle has a history spanning several centuries. It all began in 1067 when Juhel, a Norman Knight, constructed and inhabited the castle. Sixteen years later, in 1083, Roger de Nonant seized control of the castle. The year 1205 saw William de Braose, the 4th Lord of Bramber and a descendant of Juhel, reclaim the castle, although it is unlikely that he resided there. Instead, it was his son, Reginald de Braose, who likely erected the first stone castle on the site. Subsequently, in 1326, the de la Zouch clan assumed ownership of the castle and undertook extensive rebuilding, transforming its structure. Fast forward to 1485, when Sir Richard Edgecomb became the new owner of Totnes Castle. Finally, in 1764, Edward Seymour, the 9th Duke of Somerset, and his family took up residence at the castle. During their tenure, they introduced leisure facilities like a tennis court and a tea room.",
+          "image": "",
+          "heading": "3. Occupants of the Castle"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Norman motte and bailey castle in Devon, England",
+  "references": [
+    {
+      "title": "Wikipedia: Totnes Castle",
+      "url": "https://en.wikipedia.org/wiki/Totnes_Castle"
+    },
+    {
+      "title": "Open Library: Totnes Castle, Devon — S. E. Rigold",
+      "url": "https://openlibrary.org/works/OL10608328W"
+    },
+    {
+      "title": "Open Library: Totnes Castle — Stewart Brown",
+      "url": "https://openlibrary.org/works/OL38005903W"
+    },
+    {
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Totnes",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FTotnes"
+    },
+    {
+      "title": "Internet Archive: Berry Pomeroy, Devon, UK - Roosting pheasants at Berry Pomeroy, Devon",
+      "url": "https://archive.org/details/aporee_20909_24265"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Totnes_Castle_2.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Technology",
+  "title": "Totnes Castle",
+  "updatedAt": 1797810402151,
+  "id": "bk_1797810402151_89",
+  "gradient": "from-[#2c3330] to-[#161a18]"
+}

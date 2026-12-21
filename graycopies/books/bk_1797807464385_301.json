@@ -1,0 +1,35 @@
+{
+  "id": "bk_1797807464385_301",
+  "title": "Villamediana de Iregua",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "subtitle": "Municipality in La Rioja, Spain",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "Villamediana de Iregua is a village in the province and autonomous community of La Rioja, Spain. The municipality covers an area of 20.42 square kilometres (7.88 sq mi) and as of 2017 had a population of 7855 people.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/VILLAM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "category": "Technology",
+  "updatedAt": 1797807464386,
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c4/VILLAM.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Villamediana de Iregua",
+      "url": "https://en.wikipedia.org/wiki/Villamediana_de_Iregua"
+    },
+    {
+      "url": "https://archive.org/details/vencidxs-78",
+      "title": "Internet Archive: Julio Marín Ruiz"
+    }
+  ]
+}

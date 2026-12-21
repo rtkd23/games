@@ -1,0 +1,49 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/4/48/2019HSBCChampionsPoster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: 2019 WGC-HSBC Champions",
+      "url": "https://en.wikipedia.org/wiki/2019_WGC-HSBC_Champions"
+    },
+    {
+      "url": "https://doi.org/10.1016/j.jdmm.2017.02.007",
+      "title": "OpenAlex: Impacts and implications of an annual major sport event: A host community perspective (2017)"
+    },
+    {
+      "title": "OpenAlex: СТРУКТУРА І ЗМІСТ СИСТЕМИ ЗМАГАНЬ У ПРОФЕСІЙНОМУ ГОЛЬФІ (2025)",
+      "url": "https://doi.org/10.69468/2786-7544-2025-2-4"
+    }
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "The 2019 WGC-HSBC Champions was a golf tournament played from 31 October – 3 November 2019 at the Sheshan Golf Club in Shanghai, China. It was the eleventh WGC-HSBC Champions tournament, and the fourth of four World Golf Championships events held in the 2019 calendar year.\nRory McIlroy beat defending champion Xander Schauffele at the first hole of a sudden-death playoff after making a birdie 4 to Schauffele's par 5. It is his first WGC-HSBC Champions victory, and third World Golf Championship win overall, having already won the WGC Match Play and WGC Invitational.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/4/48/2019HSBCChampionsPoster.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The following is a list of players who qualified for the 2019 WGC-HSBC Champions. The criteria are towards the leaders in points lists rather than tournament winners. Players who qualified from multiple categories are listed in the first category in which they are eligible with the other qualifying categories in parentheses next to the player's name.\n\n1. Winners of the four major championships and The Players Championship\nShane Lowry (3,5), Rory McIlroy (3,4)\n\nBrooks Koepka (2,3,4) did not play due to injury.\nGary Woodland (3,4) and Tiger Woods (3) did not play.\n2. Winners of the previous four World Golf Championships\nKevin Kisner (3,4), Xander Schauffele (3,4)\n\nDustin Johnson (3,4) did not play due to injury.\n3. Top 50 from the OWGR on 14 October\nAn Byeong-hun, Abraham Ancer (4), Keegan Bradley, Rafa Cabrera-Bello (5), Paul Casey (4,5), Tony Finau (4,5), Matt Fitzpatrick (5), Tommy Fleetwood (4,5), Sergio García (5), Adam Hadwin, Tyrrell Hatton, Billy Horschel, Im Sung-jae (4), Hideki Matsuyama (4), Phil Mickelson, Francesco Molinari (5), Louis Oosthuizen (4,5), Ian Poulter (5), Andrew Putnam, Chez Reavie (4), Patrick Reed (4), Justin Rose (4,5), Adam Scott (4), Jordan Spieth, Hen",
+          "image": "",
+          "heading": "2. Field"
+        },
+        {
+          "text": "Thursday, 31 October 2019\nLi Haotong took a one-shot lead over Victor Perez by shooting an 8-under-par 64. Defending champion Xander Schauffele was two strokes back in a tied for third.\n\n\n\nFriday, 1 November 2019\nMatt Fitzpatrick shot a 5-under-par 67 to take a one shot lead over Rory McIlroy. First round leader Li Haotong shot 72 to drop into a tied for sixth place. Defending champion Xander Schauffele remained in a tied for third place with a second round 69.\n\n\n\nSaturday, 2 November 2019\n\n\n\nSunday, 3 November 2019\n\n\n\n\n\n\n\nThe sudden-death playoff started at the 18th hole.",
+          "image": "",
+          "heading": "3. Round summaries"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797804683596,
+  "subtitle": "Golf tournament",
+  "id": "bk_1797804683596_878",
+  "contributors": [
+    "Atlas",
+    "Solis"
+  ],
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "title": "2019 WGC-HSBC Champions",
+  "category": "Society"
+}

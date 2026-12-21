@@ -1,0 +1,39 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/OpenAI%20halts%20experimental%20EIM1%20model",
+      "title": "Wikipedia: OpenAI halts experimental EIM1 model"
+    },
+    {
+      "url": "https://doi.org/10.2139/ssrn.4351998",
+      "title": "Crossref: Classification of Trademark Distinctiveness using OpenAI GPT 3.5 model (2023)"
+    },
+    {
+      "title": "Crossref: Instant Transcription and Translation Tool using OpenAI?s Whisper ASR Model (2022)",
+      "url": "https://doi.org/10.21275/sr221203164929"
+    }
+  ],
+  "coverImage": "",
+  "title": "OpenAI halts experimental EIM1 model",
+  "id": "bk_1797862581959_776",
+  "updatedAt": 1797862581959,
+  "subtitle": "OpenAI halts experimental EIM1 model",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "OpenAI halts experimental EIM1 model is a topic curated from Wikipedia.",
+          "image": "",
+          "heading": "1. Overview"
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "category": "Technology",
+  "contributors": [
+    "Kai",
+    "Solis"
+  ]
+}

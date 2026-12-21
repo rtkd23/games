@@ -1,0 +1,39 @@
+{
+  "updatedAt": 1797804735107,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/MOs810_WG_23_2023_Pieni%C4%85%C5%BCkowo%2C_gm._Gniew_%281%29_02.jpg/3840px-MOs810_WG_23_2023_Pieni%C4%85%C5%BCkowo%2C_gm._Gniew_%281%29_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "heading": "1. Overview",
+          "text": "Pieniążkowo [pjɛɲɔ̃ʂˈkɔvɔ] is a village in the administrative district of Gmina Gniew, within Tczew County, Pomeranian Voivodeship, in northern Poland. It is located in the ethnocultural region of Kociewie in the historic region of Pomerania.\n\n\n== References =="
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Pieni%C4%85%C5%BCkowo",
+      "title": "Wikipedia: Pieniążkowo"
+    },
+    {
+      "title": "OpenAlex: Acoustic climate in the environment of the selected road sections in Poland (2015)",
+      "url": "https://doi.org/10.7163/eu21.2015.28.6"
+    },
+    {
+      "url": "https://doi.org/10.15584/anarres.2023.18.12",
+      "title": "OpenAlex: The “Cow-mouth” Footwear from Coffin no. 7 in the Presbytery of the St Nicholas Church in Gniew (Poland) (2023)"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/MOs810_WG_23_2023_Pieni%C4%85%C5%BCkowo%2C_gm._Gniew_%281%29_02.jpg/3840px-MOs810_WG_23_2023_Pieni%C4%85%C5%BCkowo%2C_gm._Gniew_%281%29_02.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "category": "Society",
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "id": "bk_1797804735107_906",
+  "title": "Pieniążkowo",
+  "subtitle": "Village in Pomeranian Voivodeship, Poland"
+}

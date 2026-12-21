@@ -1,0 +1,62 @@
+{
+  "title": "Lega Umbria",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "references": [
+    {
+      "title": "Wikipedia: Lega Umbria",
+      "url": "https://en.wikipedia.org/wiki/Lega_Umbria"
+    },
+    {
+      "title": "Open Library: Educazione alla pace",
+      "url": "https://openlibrary.org/works/OL22594493W"
+    },
+    {
+      "title": "Open Library: il cielo è sempre più blu saggistica",
+      "url": "https://openlibrary.org/works/OL16795802W"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FItaly",
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Italy"
+    },
+    {
+      "url": "https://archive.org/details/totale-fornace",
+      "title": "Internet Archive: Il Borghetto dei Fornaciari a Valle Aurelia: dove convivono paesaggio naturale, memoria e archeologia industriale"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/e/ed/Lega_Umbria_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "id": "bk_1797807498942_168",
+  "category": "Art & Culture",
+  "updatedAt": 1797807498942,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/en/e/ed/Lega_Umbria_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Lega Umbria (English: Umbria League), whose complete name is Lega Umbria per Salvini Premier (English: Umbria League for Salvini Premier), is a regionalist political party active in Umbria. The party was a \"national\" section of Lega Nord (LN) from 1991 to 2020 and has been the regional section of Lega per Salvini Premier (LSP) in Umbria since 2020.\nThe party is led by secretary Riccardo Augusto Marchetti. One of its leading members, Donatella Tesei, was President of Umbria in 2019–2020."
+        },
+        {
+          "text": "In the 2010 Umbrian regional election the party obtained 4.3% and entered the Regional Council for the first time with a regional councillor, while in 2015 it obtained 14.0% and, despite a reduction of the Council's numbers, two councillors.\nIn the 2018 general election the party won 20.2% of the vote regionally and in the subsequent municipal election Leonardo Latini, a leghista, was elected mayor of Terni, the region's second largest city.\nIn 2018 Virginio Caparvi was elected secretary.\nIn the 2019 European Parliament election the party increased its share to 38.2%.\nIn the 2019 regional election the party fielded Donatella Tesei as candidate for president. She was handily elected with 57.6% of the vote and a 20pp-lead over its main opponent, Vincenzo Bianconi, who was the candidate of the centre-left coalition, including the Five Star Movement. The LNT and the \"Tesei President\" list won a combined 40.9% of the vote, of which 37.0% for the LNT. The election ended 49 years of governments led by the Italian Communist Party and its successors, lately the Democratic Party.\nIn 2023 Riccardo Augusto Marchetti was elected secretary, after Caparvi's decision to step aside.\nIn the 2024 reg",
+          "image": "",
+          "heading": "2. Recent history"
+        },
+        {
+          "text": "The party is a tiny one among the national sections of the LN, but it is recently gaining clout.\nThe electoral results of Lega Nord Umbria in Umbria are shown in the tables below.",
+          "image": "",
+          "heading": "3. Popular support"
+        },
+        {
+          "image": "",
+          "heading": "4. Leadership",
+          "text": "Secretary: Alessandro Salvaneschi (1995–1999), Francesco Miroballo (1999–2009), Luca Rodolfo Paolini (commissioner 2009–2012), Gianluca Cirignoni (commissioner 2012–2013), Stefano Candiani (commissioner 2013–2018), Virginio Caparvi (2018–2023, commissioner 2020–2023), Riccardo Augusto Marchetti (2023–present)\nPresident: unknown (1995–2018), Valerio Mancini (2018–2020)"
+        }
+      ]
+    }
+  ],
+  "subtitle": "Political party in Umbria"
+}

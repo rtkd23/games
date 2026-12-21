@@ -1,0 +1,65 @@
+{
+  "title": "The Ultimate Adventure",
+  "updatedAt": 1797819659645,
+  "category": "Music",
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "subtitle": "2006 studio album by Chick Corea",
+  "references": [
+    {
+      "title": "Wikipedia: The Ultimate Adventure",
+      "url": "https://en.wikipedia.org/wiki/The_Ultimate_Adventure"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL262421W",
+      "title": "Open Library: The Adventures of Sherlock Holmes [12 stories] — Arthur Conan Doyle"
+    },
+    {
+      "title": "Open Library: Alice's Adventures in Wonderland / Through the Looking Glass — Lewis Carroll",
+      "url": "https://openlibrary.org/works/OL151411W"
+    },
+    {
+      "title": "OpenAlex: The Ultimate Adventure (2014)",
+      "url": "https://openalex.org/W3158116051"
+    },
+    {
+      "title": "OpenAlex: The ultimate adventure. (1956)",
+      "url": "https://openalex.org/W2424598302"
+    },
+    {
+      "title": "Wikisource: Comedy: American Style/Part 4/Chapter 2",
+      "url": "https://en.wikisource.org/wiki/Comedy%3A_American_Style%2FPart_4%2FChapter_2"
+    },
+    {
+      "url": "https://archive.org/details/2eqneaztixe1cl2llsnkekatkxzzgtvredjx6g6v",
+      "title": "Internet Archive: A for Adventure: the ultimate bucket list"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/1/13/Chick_Corea_The_Ultimate_Adventure.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/1/13/Chick_Corea_The_Ultimate_Adventure.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Ultimate Adventure is an album recorded by Chick Corea and released in 2006.\nLike his 2004 album To the Stars, The Ultimate Adventure is a musical tribute to the work of science fiction author and Scientology founder L. Ron Hubbard. The album draws heavily upon the rhythmic and melodic traditions of African, Spanish, and Arabian music.\nThe Ultimate Adventure peaked at number 7 in the Billboard Top Jazz albums and also won two Grammy awards in 2007 for Best Jazz Instrumental Performance (Individual or Group) and Best Instrumental Arrangement.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "All music composed by Chick Corea\n\n\"Three Ghouls, Pt. 1\" – 1:38\n\"Three Ghouls, Pt. 2\" – 4:02\n\"Three Ghouls, Pt. 3\" – 3:11\n\"City of Brass\" – 6:38\n\"Queen Tedmur\" – 5:15\n\"El Stephen, Pt. 1\" – 6:39\n\"El Stephen, Pt. 2\" – 1:47\n\"King & Queen\" – 6:06\n\"Moseb the Executioner, Pt. 1\" – 1:39\n\"Moseb the Executioner, Pt. 2\" – 2:20\n\"Moseb the Executioner, Pt. 3\" – 1:54\n\"North Africa\" – 6:24\n\"Flight from Karoof, Pt. 1\" – 6:11\n\"Flight from Karoof, Pt. 2\" – 1:36\n\"Planes of Existence, Pt. 1\" – 5:25\n\"Arabian Nights, Pt. 1\" – 4:30\n\"Arabian Nights, Pt. 2\" – 2:38\n\"Gods & Devils\" – 2:15\n\"Planes of Existence, Pt. 2\" – 2:50",
+          "heading": "2. Track listing",
+          "image": ""
+        },
+        {
+          "heading": "3. Personnel",
+          "image": "",
+          "text": "Musicians\nChick Corea – acoustic piano, Fender Rhodes electric piano, acoustic and electronic percussion, synthesizers\nHubert Laws – flute (on \"Three Ghouls\", \"Queen Tedmur\")\nJorge Pardo – flute, saxophone, palmas handclaps (\"City of Brass\", \"El Stephen\", \"King & Queen\", \"North Africa\", \"Flight from Karoof\", \"Planes of Existence\", \"Gods & Devils\")\nTim Garland – bass clarinet (on \"Queen Tedmur\"), tenor saxophone (on \"Moseb the Executioner\")\nFrank Gambale – acoustic guitar (on \"Arabian Nights\")\nCarles Benavent – electric bass, palmas handclaps\nSteve Gadd – drums, palmas handclaps (on \"Three Ghouls\", \"El Stephen\", \"Flight from Karoof\")\nVinnie Colaiuta – drums (on \"Queen Tedmur\", \"Moseb the Executioner\", \"North Africa\", \"Arabian Nights\")\nTom Brechtlein – drums, palmas handclaps (on \"King & Queen\", \"Planes of Existence\")\nAirto Moreira – percussion (on \"Three Ghouls\", \"Moseb the Executioner\", \"North Africa\"), vocals\nHossam Ramzy – percussion (on \"City of Brass\", \"Flight from Karoof\")\nRubem Dantas (in Spanish) – percussion, palmas handclaps (on \"King & Queen\", \"Moseb the Executioner\", \"North Africa\", \"Planes of Existence\", \"Arabian Nights\", \"Gods & Devils\")\nProduction personnel\nBernie Kir"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797819659645_201"
+}

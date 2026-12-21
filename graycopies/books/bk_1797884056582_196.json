@@ -1,0 +1,110 @@
+{
+  "id": "bk_1797884056582_196",
+  "updatedAt": 1797884056582,
+  "category": "Law",
+  "title": "Chose",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "",
+          "text": "Chose (pronounced: , French for \"thing\") is a term used in common law tradition to refer to rights in property, specifically a combined bundle of rights. A chose is the enforcement right which a party possesses in an object. The use of chose extends from the English use of French within the courts. In English and commonwealth law, all personal things fall into one of two categories, either choses in action or choses in possession. English law uses chose to refer to a bundle of rights, traditionally relating to property which may be utilised in certain circumstances. Thus, a chose in action refers to a bundle of personal rights which can only be enforced or claimed by a chose-holder bringing an action through the court to enforce the action. In English law, this category is enormously wide. This is contrasted with a chose in possession which is a bundle of rights which can be enforced or acquired by taking physical possession of the object. This may be, for example, a legal mortgage. Both choses in possession and choses in action represent separate proprietary interests. What differs between each is the method in which each chose may be enforced. This is dependent on the possessory nature of the reference object.\nHistorical uses include a chose local, a thing annexed to a place, such as a mill; and a chose transitory, something movable that can be carried from place to place."
+        },
+        {
+          "heading": "2. Chose in action",
+          "image": "",
+          "text": "A chose in action or thing in action, also known as a chose in suspense, is a right to sue. It has been made trite law, since Torkington v Magee, that chose in action is a legal expression used to describe all personal rights of property that can be claimed or enforced only by legal action. It is a categorisation of interests in assets, therefore, the enforcement of which cannot be secured without the use of a court. It is an intangible property right recognised and protected by the law, which has no existence apart from the recognition given by the law, and that confers no present possession of a tangible object. Since incorporeal assets such as claims for repayment of debts, or assigned rights in contracts cannot be subject to possession, they cannot be categorised as choses in possession. \nIn certain circumstances, the chose in action creates a separate proprietary right, independent from the property in which it may reference. This new property can be subject to charges or can be assigned. For example, a right to enforce and receive payment for a debt, obtain money by way of damages for breach of contract, or receive recompense for a wrong is a chose in action. Two consequences result from this. Firstly, they are claims which cannot be executed by the chose-holder without the enforcement of legal proceedings. Second, these examples may be themselves assigned, novated, or otherwise used by the chose-holder if the economic value of the asset is the right to sue. Historically, documents which represented a title to a chose in action of a particular kind, such as bonds or other documentary intangibles, were themselves choses in possession because, similar to promissory notes, they were negotiable and thus could be physically seised. That is to say, they were transferred solely by delivery of the document itself. Today, most bonds and other financial instruments have been dematerialised and are issued as a single global note. The consequence of this is that most financial instruments are now choses in action held by the beneficial party against the broker holding assets in a securities depository such as CREST, where investors own interlocking interests in trusts, rather than the actual issued note. The development of dematerialised securities brings some objects which are termed as chose in action today full circle, such as bonds or bill of lading which the court first developed as choses in action, and which, without the use of a negotiable instrument no longer operate as choses in possession. Currently, claims which are treated as being \"locked up\" inside the paper include pledges, negotiable instruments, and custodial bailment.\nChoses in action are particularly crucial to the assignment of interests in law, and thus play a crucial role in the operation and coordination of the financial markets. Certain rights, such as a claim to rescission of a mortgage, are rights of action, but not choses in action or part of one that can be assigned. Because the category is often broadly construed, there have been numerous attempts to expand the category to allow new intangible assets to fall within the chose in action.\nIn the United States, the Supreme Court has held in Mullane v. Central Hanover Bank & Trust Co. that a property right can vest in a cause of action over property, and later, in Logan v. Zimmerman Brush Co., in a discrimination claim.\n\n\n\nThe chose can either be legal or equitable. Before the Judicature Acts, which fused the courts o"
+        },
+        {
+          "image": "",
+          "heading": "3. Chose in possession",
+          "text": "A chose in possession refers to a bundle of rights and remedies (which in England are inextricably linked) of an object of tangible personal property that can be physically possessed by the owner and can be transferred by delivery. Relation, or rather, capacity of control and apparent dominion is required as the foundation of the alleged chose in possession. This is impossible with incorporeal rights. Possession and possession-based techniques are of little relevance to modern financial markets, but still play a substantial role in commercial and retail lending. Therefore a chose in possession denotes not only the right to enjoy or possess a thing, but also the actual or constructive enjoyment of it. The possession may be absolute or qualified. It is absolute when the person is fully and completely the proprietor or owner of the thing; it is qualified when he \"has not an exclusive right, or not a permanent right, but a right that may sometimes subsist and at other times not subsist\", as in the case of animals ferae naturae (\"of a feral nature\", or wild). A chose in possession is freely transferable by delivery. Previous to the Married Women's Property Act 1882, a wife's choses in possession became vested in her husband immediately upon her marriage, while her choses in action did not belong to her husband until he had converted them to possession. However, this difference is now practically obsolete.\nIn practice, there is little difference between the utility of a chose in possession and a chose in action, outside of insolvency. However, a Chose in possession is particularly important in view of insolvency as the possessory right of the asset allows for enforcement of security irrespective of the solvency of the company. Where an asset is (1) unique and cannot be replicated, such as shares in a company amounting to board control; (2) a proprietary interest wherein account of profits of the original owed item; or (3) procedural remedies; exist, a chose in possession will be crucial in enforcement."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Rights in property in common law",
+  "contributors": [
+    "Farah",
+    "Solis",
+    "Pulse"
+  ],
+  "references": [
+    {
+      "title": "India Today: Who chose Boeing? Rahul Gandhi's 5 questions to PM Modi over US trade deal",
+      "url": "https://www.indiatoday.in/india/story/india-us-trade-agreement-opposition-farm-oil-500-billion-pledge-3066081-2026-12-21?utm_source=rss"
+    },
+    {
+      "title": "Wikipedia: Chose",
+      "url": "https://en.wikipedia.org/wiki/Chose"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL5853931W",
+      "title": "Open Library: The wife he chose — Susan Fox"
+    },
+    {
+      "title": "Open Library: Choses — Georges Perec",
+      "url": "https://openlibrary.org/works/OL1715282W"
+    },
+    {
+      "title": "OpenAlex: Why Nature Chose Selenium (2016)",
+      "url": "https://doi.org/10.1021/acschembio.6b00031"
+    },
+    {
+      "title": "OpenAlex: Why Nature Chose Phosphates (1987)",
+      "url": "https://doi.org/10.1126/science.2434996"
+    },
+    {
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Chose",
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FChose"
+    },
+    {
+      "url": "https://archive.org/details/First_Unitarian_Universalist_Society_of_Burlington-2012_10_07_2Sermon",
+      "title": "Internet Archive: Religious Experience Religion People Life Unitarian Source Mystery"
+    },
+    {
+      "title": "Crossref: Chose, Geoffroi (2011)",
+      "url": "https://doi.org/10.1093/benz/9780199773787.article.b00037739"
+    },
+    {
+      "url": "https://doi.org/10.7202/1114335ar",
+      "title": "Crossref: Autre chose (2024)"
+    },
+    {
+      "url": "https://doi.org/10.32388/x2u37q.2",
+      "title": "Europe PMC: Goal Intentions and Monetary Compensation for Reviewers in Information Science: An Exploratory Survey (2026)"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13829634/",
+      "title": "Europe PMC: P-225. Motivations for Participation in Vaccine Research: Interventional vs. Observational Clinical Trials (2026)"
+    },
+    {
+      "url": "https://ruas.ub.ac.id/index.php/ruas/article/view/2071",
+      "title": "DOAJ: Strategi Pengembangan Kampung Topeng Malang  sebagai Kampung Wisata Budaya (2022)"
+    },
+    {
+      "url": "https://doi.org/10.2478/quageo-2022-0034",
+      "title": "DOAJ: New Meanings of Computer-Based Entertainment and Communication among Students in Poland During the COVID-19 Pandemic (2022)"
+    },
+    {
+      "title": "Wikibooks: Scouting/BSA/Sports Merit Badge",
+      "url": "https://en.wikibooks.org/wiki/Scouting%2FBSA%2FSports_Merit_Badge"
+    },
+    {
+      "url": "https://en.wikiquote.org/wiki/Choice",
+      "title": "Wikiquote: Choice"
+    },
+    {
+      "title": "Free Dictionary: chose",
+      "url": "https://en.wiktionary.org/wiki/choose"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/283746",
+      "title": "The Met: [Essay in French: \"A propos, chose plutôt interessante...\"]"
+    }
+  ],
+  "coverImage": ""
+}

@@ -1,0 +1,43 @@
+{
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/a/a2/Niklas_Str%C3%B6mstedt_-_Oslagbara_1989%E2%80%9399.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Oslagbara 1989–99 is the first greatest hits album by Swedish singer-songwriter Niklas Strömstedt, released in 1998, by Metronome Records.",
+          "heading": "1. Overview"
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/a/a2/Niklas_Str%C3%B6mstedt_-_Oslagbara_1989%E2%80%9399.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Oslagbara 1989–99",
+      "url": "https://en.wikipedia.org/wiki/Oslagbara_1989%E2%80%9399"
+    },
+    {
+      "url": "https://doi.org/10.1016/0378-4274(89)90106-9",
+      "title": "Crossref: Announcement (1989)"
+    },
+    {
+      "url": "https://doi.org/10.1515/kern-1989-540214",
+      "title": "Crossref: Books / Bücher (1989)"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/206491",
+      "title": "The Met: Side table (commode en console)"
+    }
+  ],
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "subtitle": "1998 greatest hits album by Niklas Strömstedt",
+  "updatedAt": 1797862505773,
+  "id": "bk_1797862505773_769",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "title": "Oslagbara 1989–99",
+  "category": "Music"
+}

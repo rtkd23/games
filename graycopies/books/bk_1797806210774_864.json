@@ -1,0 +1,44 @@
+{
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/77/Mycena_cyanorrhiza3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Mycena cyanorrhiza",
+      "url": "https://en.wikipedia.org/wiki/Mycena_cyanorrhiza"
+    },
+    {
+      "url": "https://doi.org/10.5617/agarica.12390",
+      "title": "OpenAlex: Studies in Mycena – 3. Additions and corrections to the genus Mycena (Agaricales) in Norway (2025)"
+    },
+    {
+      "title": "OpenAlex: MYCENA FLAGELLATA SP. NOV. Une nouvelle espèce phylogénétiquement rattachée aux \"mycènes à pied bleu\". (2016)",
+      "url": "https://openalex.org/W4390654867"
+    }
+  ],
+  "title": "Mycena cyanorrhiza",
+  "subtitle": "Species of fungus",
+  "updatedAt": 1797806210774,
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "category": "Animals & Nature",
+  "id": "bk_1797806210774_864",
+  "contributors": [
+    "Quill",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Mycena_cyanorrhiza3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Mycena cyanorrhiza is a small white mushroom which has blue colors.  Unlike hallucinogenic mushrooms, the blue color is not related to psilocin polymerization. It grows in forests on wood and has a white spore print.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "According to the taxonomic revisions presented in the 2025 Journal of Fungi article, the species formerly known as Mycena cyanorhiza has been formally recombined as Basidopus cyanorhizus (Quél.) Kun L. Yang, Jia Y. Lin & Zhu L. Yang. The correct spelling of the species epithet is cyanorhiza (with a single 'r'), and the nomenclatural novelty is registered under the identifier FN572605.",
+          "heading": "2. Taxonomic revisions",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

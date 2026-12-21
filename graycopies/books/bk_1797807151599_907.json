@@ -1,0 +1,41 @@
+{
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "updatedAt": 1797807151599,
+  "category": "Society",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Hawkesdown Hill, also known as Hawkesdown Camp, is an Iron Age Hill fort close to Axmouth in Devon. It is situated on a prominent hillside above the Axe Estuary and is approximately 130 metres (430 ft) above sea level.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hawkesdown_Hill_and_Axmouth_-_geograph.org.uk_-_815858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Description",
+          "image": "",
+          "text": "The hill fort has a single earthwork boundary enclosing about 2.5 hectares (6.2 acres) with an outwork to the east. The prominent site means that the fort has steep natural defenses on all other sides. The roughly rectangular interior is some 250 metres (820 ft) in length, on an east-west orientation, with a width of some 100 metres (330 ft). The boundary consists of a rampart, which survives in places to a height of 4 metres (13 ft), surrounded by a U-shaped ditch over 2 metres (6 ft 7 in) deep. The outwork lies 100 metres (330 ft) to the east and is 17.8 metres (58 ft) wide and 0.4 metres (1 ft 4 in) high.\nRemains found on the site suggest it was subject to an attack by the Romans, although the circumstances are unrecorded, and may simply reflect use of an abandoned site for training purposes."
+        },
+        {
+          "heading": "3. Status",
+          "image": "",
+          "text": "Hawkesdown Camp was designated as a scheduled monument in 1924, a status it retains. There is no public access to the hill or camp, which forms part of the Bindon estate and is maintained as a pheasant shoot."
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Dev",
+    "Solis"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Hawkesdown Hill",
+      "url": "https://en.wikipedia.org/wiki/Hawkesdown_Hill"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Hawkesdown_Hill_and_Axmouth_-_geograph.org.uk_-_815858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "subtitle": "Iron Age hill fort in Devon, England",
+  "title": "Hawkesdown Hill",
+  "id": "bk_1797807151599_907"
+}

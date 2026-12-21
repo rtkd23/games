@@ -1,0 +1,52 @@
+{
+  "updatedAt": 1797810027760,
+  "subtitle": "1936 film",
+  "title": "The New Testament (film)",
+  "id": "bk_1797810027760_620",
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/8/84/The_New_Testament_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The New Testament (French: Le nouveau testament) is a 1936 French comedy film directed by Sacha Guitry and starring Guitry, Jacqueline Delubac and Christian Gérard. It was adapted by Guitry from his own 1934 play of the same title. It was shot at the Saint-Maurice Studios in Paris. The film's sets were designed by the art director Maurice Dufrêne.",
+          "heading": "1. Overview"
+        },
+        {
+          "text": "Sacha Guitry as Le docteur Marcelin\nJacqueline Delubac as Juliette Lecourtois\nChristian Gérard as Fernand Worms\nBetty Daussmond as Lucie Marcelin\nCharles Dechamps as Monsieur Worms\nMarguerite Templey as Madame Worms\nPauline Carton as Mademoiselle Morot\nLouis Kerly as Le domestique",
+          "image": "",
+          "heading": "2. Cast"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "Film & Media",
+  "references": [
+    {
+      "title": "Wikipedia: The New Testament (film)",
+      "url": "https://en.wikipedia.org/wiki/The_New_Testament_(film)"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL78871W",
+      "title": "Open Library: Twelve years a slave — Solomon Northup"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL47181W",
+      "title": "Open Library: The Rise and Fall of the Third Reich — William L. Shirer"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Warner_Bros._Entertainment_v._X_One_X_Productions_(8th_Cir._2011)",
+      "title": "Wikisource: Warner Bros. Entertainment v. X One X Productions (8th Cir. 2011)"
+    },
+    {
+      "title": "Internet Archive: 18th Television Academy Honors",
+      "url": "https://archive.org/details/18thacademyhonors"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/8/84/The_New_Testament_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "gradient": "from-[#3d2922] to-[#1f1410]"
+}

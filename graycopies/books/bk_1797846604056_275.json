@@ -1,0 +1,47 @@
+{
+  "contributors": [
+    "Sora",
+    "Solis"
+  ],
+  "title": "Spotted jewel-babbler",
+  "updatedAt": 1797846604056,
+  "subtitle": "Species of bird",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The spotted jewel-babbler (Ptilorrhoa leucosticta) is a species of bird in the family Cinclosomatidae.\nIt is found in the New Guinea Highlands.\nIts natural habitat is subtropical or tropical moist montane forests.\n\n\n== References ==",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ptilorrhoa_leucosticta_loriae.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "category": "Animals & Nature",
+  "references": [
+    {
+      "title": "Wikipedia: Spotted jewel-babbler",
+      "url": "https://en.wikipedia.org/wiki/Spotted_jewel-babbler"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL20006335W",
+      "title": "Open Library: Tales of remarkable birds — Dominic Couzens"
+    },
+    {
+      "url": "https://doi.org/10.2173/bow.spjbab1.01",
+      "title": "OpenAlex: Spotted Jewel-babbler (Ptilorrhoa leucosticta) (2020)"
+    },
+    {
+      "title": "OpenAlex: Two new species of Myrsidea waterston (Phthiraptera: Amblycera: Menoponidae) from the jewel-babblers (Passeriformes: Eupetidae) from New Guinea (2005)",
+      "url": "https://doi.org/10.5281/zenodo.16278384"
+    },
+    {
+      "title": "Wikisource: On the Coromandel Coast/Chapter 9",
+      "url": "https://en.wikisource.org/wiki/On_the_Coromandel_Coast%2FChapter_9"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Ptilorrhoa_leucosticta_loriae.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "id": "bk_1797846604056_275"
+}

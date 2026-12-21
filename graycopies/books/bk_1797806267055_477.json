@@ -1,0 +1,56 @@
+{
+  "subtitle": "Soviet architect (1883–1959)",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Alexander_Vesnin",
+      "title": "Wikipedia: Alexander Vesnin"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL8630104W",
+      "title": "Open Library: Alexander Vesnin — S. O Khan-Magomedov"
+    },
+    {
+      "title": "Open Library: Alexander Vesnin and Russian Constructivism",
+      "url": "https://openlibrary.org/works/OL13245691M"
+    },
+    {
+      "url": "https://doi.org/10.1080/13602360110114731",
+      "title": "OpenAlex: Le Corbusier and Alexander Vesnin (2002)"
+    },
+    {
+      "title": "OpenAlex: Alexander Vesnin and Russian Constructivism (1988)",
+      "url": "https://doi.org/10.2307/309202"
+    },
+    {
+      "url": "https://archive.org/details/mastera_sovetskoy_arkhitektury_ob_arkhitekture_t_2",
+      "title": "Internet Archive: Мастера советской архитектуры об архитектуре. Том II"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/a/ab/A.Rodchenko_1924_portrait_of_A.Vesnin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Alexander Vesnin",
+  "updatedAt": 1797806267055,
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/a/ab/A.Rodchenko_1924_portrait_of_A.Vesnin.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Alexander Aleksandrovich Vesnin (Russian: Александр Александрович Веснин; 28 May 1883 – 7 September 1959), together with his brothers Leonid and Viktor, was a leading light of Constructivist architecture. He is best known for his meticulous perspectival drawings such as Leningrad Pravda of 1924.\nIn addition to being an architect, he was a theatre designer and painter, frequently working with Lyubov Popova on designs for workers' festivals, and for the theatre of Tairov. He was one of the exhibitors in the pioneering Constructivist exhibition 5×5=25 in 1921. He was the head, along with Moisei Ginzburg, of the Constructivist OSA Group. Among the completed buildings designed by the Vesnin brothers in the later 1920s were department stores, a club for former Tsarist political prisoners as well as the Likachev Works Palace of Culture in Moscow. Vesnin was a vocal supporter of the works of Le Corbusier, and acclaimed his Tsentrosoyuz building as 'the best building constructed in Moscow for a century'. After the return to Classicism in the Soviet Union, Vesnin had no further major projects."
+        },
+        {
+          "text": "1934 People's Commissariat of Heavy Industry Project\n1930 Oilworkers' Club, Baku\n1930-36 Likachev Palace of Culture, Moscow\n1928 House of Film Actors, Moscow\n1926 Mostorg department store, Moscow\n1924 Leningradskaya Pravda project\n1922-23 Palace of Labor project",
+          "heading": "2. Selected work",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "category": "Architecture",
+  "id": "bk_1797806267055_477",
+  "gradient": "from-[#1f3142] to-[#101924]"
+}

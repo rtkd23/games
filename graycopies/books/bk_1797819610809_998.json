@@ -1,0 +1,53 @@
+{
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "category": "Society",
+  "id": "bk_1797819610809_998",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Badge_of_8th_Estonian_Infantry_Regiment.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The 8th Estonia Infantry Regiment (or 8th Estland Infantry Regiment; Russian: 8-й пехотный Эстляндский полк) was an infantry regiment of the Imperial Russian Army."
+        },
+        {
+          "heading": "2. History",
+          "text": "The seniority of the regiment was traced back to the formation of the Reval Regiment of the Reval Garrison in 1711. The garrison also included the Estonia and Dorpat regiments.\nThe three-battalion Estonia Musketeer Regiment was formed on 17 January 1811 at Reval from six companies of the Reval Garrison Regiment and three companies each from the Pernov and Narva Garrison Battalions. Each battalion included one Grenadier and three Musketeer companies, and the regiment was authorized 2,459 personnel, including 61 officers, 120 non-commissioned officers, and 1,980 privates. Its chef was Major General Gothard Helfreich from formation. On 22 February it was redesignated as the Estonia Infantry Regiment when the Imperial Russian Army replaced the Musketeer designation. A fourth reserve battalion of 559 personnel was added to the regiment on 19 November.\n\n\n\nAt the beginning of 1812 it was part of the 2nd Brigade of the 14th Infantry Division, commanded by General Ivan Sazonov. Between 1812 and 1814 the regimental commander was Lieutenant Colonel Karl Ulrichsen, promoted to colonel on 18 October 1812. At the beginning of the French invasion of Russia, the active battalions of the regiment w",
+          "image": ""
+        },
+        {
+          "text": "Хроника Российской Императорской армии [Chronicle of the Russian Imperial Army] (in Russian). Vol. IV. Saint Petersburg: Voyennaya Tipografiya. 1852.\nLieven, Dominic (2010). Russia Against Napoleon: The True Story of the Campaigns of War and Peace. New York: Viking. ISBN 978-0-670-02157-4.\nPodmazo, Alexander (2004). \"Эстляндский пехотный полк\" [Estonia Infantry Regiment]. Отечественная война 1812. Энциклопедия [Patriotic War of 1812: Encyclopedia] (in Russian). Moscow: ROSSPEN. p. 820.\nShenk, Vladimir (1909). Гренадерские и пехотные полки [Grenadier and Infantry Regiments] (in Russian). Saint Petersburg: V.D. Smirnov.",
+          "image": "",
+          "heading": "3. Citations and references"
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/f/fc/Badge_of_8th_Estonian_Infantry_Regiment.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: 8th Estonia Infantry Regiment",
+      "url": "https://en.wikipedia.org/wiki/8th_Estonia_Infantry_Regiment"
+    },
+    {
+      "title": "OpenAlex: The Baltic Regiment in the Estonian War of Independence, 1918–1920. A Question of Loyalty (2024)",
+      "url": "https://doi.org/10.15181/ahuk.v45i0.2651"
+    },
+    {
+      "title": "OpenAlex: Boris Adamovich's Trysten (1935): The Kexholm Life Guards Regiment at Trysten and on the Stokhod, 1916. A Complete English Translation with Historical Introduction, Commentary, and Appendices (2026)",
+      "url": "https://doi.org/10.5281/zenodo.22845062"
+    },
+    {
+      "title": "Internet Archive: CIA Reading Room cia-rdp78t05162a000500010006-0: SHIELD 76 SUMMARY, POLAND",
+      "url": "https://archive.org/details/cia-readingroom-document-cia-rdp78t05162a000500010006-0"
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "updatedAt": 1797819610809,
+  "subtitle": "Regiment of the Imperial Russian Army",
+  "title": "8th Estonia Infantry Regiment"
+}

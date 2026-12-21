@@ -1,0 +1,48 @@
+{
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Carrickfergus_2001_election.svg/1280px-Carrickfergus_2001_election.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: 2001 Carrickfergus Borough Council election",
+      "url": "https://en.wikipedia.org/wiki/2001_Carrickfergus_Borough_Council_election"
+    },
+    {
+      "title": "OpenAlex: Carrickfergus Borough Council Play Strategy 2013-2016 (2013)",
+      "url": "https://openalex.org/W1167624125"
+    },
+    {
+      "title": "OpenAlex: Changes in Communal Provision for Adult Social Care, 1991-2001 (2006)",
+      "url": "https://openalex.org/W151977224"
+    },
+    {
+      "title": "Wikisource: CIA World Fact Book, 2004/United Kingdom",
+      "url": "https://en.wikisource.org/wiki/CIA_World_Fact_Book%2C_2004%2FUnited_Kingdom"
+    }
+  ],
+  "subtitle": "Local government election in Northern Ireland",
+  "title": "2001 Carrickfergus Borough Council election",
+  "id": "bk_1797805376389_194",
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "updatedAt": 1797805376389,
+  "category": "Politics",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Carrickfergus_2001_election.svg/1280px-Carrickfergus_2001_election.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "heading": "1. Overview",
+          "text": "Elections to Carrickfergus Borough Council were held on 7 June 2001 on the same day as the other Northern Irish local government elections. The election used three district electoral areas to elect a total of 17 councillors."
+        },
+        {
+          "text": "1997: 2 x Independent, 1 x Alliance, 1 x DUP, 1 x UUP\n2001: 2 x DUP, 1 x Alliance, 1 x UUP, 1 x Independent\n1997-2001 Change: DUP gain from Independent\n\n\n\n1997: 2 x Alliance, 2 x Independent Unionist, 1 x UUP, 1 x DUP\n2001: 2 x Alliance, 2 x DUP, 1 x UUP, 1 x Independent\n1997-2001 Change: DUP gain from Independent Unionist, Independent Unionist becomes Independent\n\n\n\n1997: 2 x UUP, 2 x Alliance, 1 x DUP, 1 x Independent Unionist\n2001: 2 x UUP, 2 x Alliance, 2 x DUP\n1997-2001 Change: DUP gain from Independent Unionist",
+          "image": "",
+          "heading": "2. Districts results"
+        }
+      ]
+    }
+  ]
+}

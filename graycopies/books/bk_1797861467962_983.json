@@ -1,0 +1,39 @@
+{
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "title": "Yekateringofsky Municipal Okrug",
+  "category": "Society",
+  "updatedAt": 1797861467962,
+  "references": [
+    {
+      "title": "Wikipedia: Yekateringofsky Municipal Okrug",
+      "url": "https://en.wikipedia.org/wiki/Yekateringofsky_Municipal_Okrug"
+    },
+    {
+      "url": "https://doi.org/10.25807/pbh.22224378.2019.5.91.99",
+      "title": "Crossref: THE PROSPECTS OF RENEWAL OF THE MUNICIPAL MODEL OF TEACHERS’ POST-COURSE SUPPORT AT THE INNOVATIVE AND METHODOLOGICAL CENTRE FOR EDUCATION DEVELOPMENT OF PUROVSKY DISTRICT OF YAMALO-NENETS AUTONOMOUS OKRUG (2019)"
+    },
+    {
+      "url": "https://doi.org/10.1093/oed/1070071423",
+      "title": "Crossref: okrug, n. (2023)"
+    }
+  ],
+  "id": "bk_1797861467962_983",
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Spb_adm_6th.svg/3840px-Spb_adm_6th.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "contributors": [
+    "Elena",
+    "Solis"
+  ],
+  "subtitle": "Municipal division in Russia",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Spb_adm_6th.svg/3840px-Spb_adm_6th.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "text": "Yekateringofsky Municipal Okrug (Russian: Екатеринго́фский муниципа́льный о́круг, known as Municipal Okrug #6 (муниципа́льный о́круг № 6) until 2011, is a municipal okrug of Admiralteysky District of the federal city of St. Petersburg, Russia. Population: 24,038 (2010 census); 31,570 (2002 census).\n\nIt borders Fontanka in the north, Lermontovsky Avenue in the east, Obvodny Canal in the south, and Yekateringofka River in the west.\n\n\n== References ==",
+          "heading": "1. Overview"
+        }
+      ],
+      "number": 1
+    }
+  ]
+}

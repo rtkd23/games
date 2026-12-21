@@ -1,0 +1,52 @@
+{
+  "category": "Film & Media",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/b/b3/Fairy_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Fairy_(film)",
+      "title": "Wikipedia: Fairy (film)"
+    },
+    {
+      "title": "Open Library: Keira the Film Star Fairy — Daisy Meadows",
+      "url": "https://openlibrary.org/works/OL17381045W"
+    },
+    {
+      "title": "Open Library: American Film — American Film Institute",
+      "url": "https://openlibrary.org/works/OL17597290W"
+    },
+    {
+      "title": "Wikisource: Little Red Riding Hood (fairy tale)",
+      "url": "https://en.wikisource.org/wiki/Little_Red_Riding_Hood_(fairy_tale)"
+    },
+    {
+      "url": "https://archive.org/details/youtube-Sy49xsKotTg",
+      "title": "Internet Archive: Fairy Folk"
+    }
+  ],
+  "updatedAt": 1797810136615,
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/en/b/b3/Fairy_%28film%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Fairy (Russian: Фея, romanized: Feya) is a 2020 Russian drama film directed by Anna Melikyan. It was theatrically released in Russia on August 1, 2020, by KinoPoisk HD.",
+          "heading": "1. Overview"
+        },
+        {
+          "heading": "2. Plot",
+          "text": "The film is about a virtual reality game developer who thinks he has control over everything in this world until he meets a young and beautiful activist.",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "title": "Fairy (film)",
+  "contributors": [
+    "Lyra",
+    "Solis"
+  ],
+  "subtitle": "2020 Russian drama film",
+  "id": "bk_1797810136615_90"
+}

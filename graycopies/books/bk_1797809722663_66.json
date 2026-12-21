@@ -1,0 +1,31 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: Arduodens",
+      "url": "https://en.wikipedia.org/wiki/Arduodens"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Arduodens_flammeus_%26_Deihim_mansureae_teeth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "contributors": [
+    "Vesper",
+    "Solis"
+  ],
+  "subtitle": "Extinct genus of cartilaginous fishes",
+  "title": "Arduodens",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "updatedAt": 1797809722663,
+  "category": "Art & Culture",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Arduodens is an extinct genus of ctenacanth fish from the Devonian period. Its name is derived from the Latin Arduus meaning steep and dens meaning tooth. It is currently known from a singular species, A. flammeus. It was described from isolated cladodont teeth found in deposits from the upper Frasnian to lower Fammenian of central Iran. The specific epithet is derived from the Latin for \"flamming.\"\n\n\n== References ==",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/Arduodens_flammeus_%26_Deihim_mansureae_teeth.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview"
+        }
+      ]
+    }
+  ],
+  "id": "bk_1797809722663_66"
+}

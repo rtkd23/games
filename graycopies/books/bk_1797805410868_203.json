@@ -1,0 +1,56 @@
+{
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nathanael_Gottfried_LESKE.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Nathanael Gottfried Leske (22 October 1751 in Muskau – 25 November 1786 in Marburg) was a German natural scientist and geologist from the Holy Roman Empire. He published over thirty scientific articles or books in his relatively short career. He was a collector of natural history specimens that are in the National Museum of Ireland and was an influence on early geological theories, in particular as a supporter of Plutonism.\nAfter his studies at Bergakademie of Freiberg in Saxony and the Franckeschen Stiftungen in Halle, Leske became a special professor of natural history at the University of Leipzig in 1775.\nFrom 1777 to 1786, he taught economics at this university, and in 1786, he was called to the chair of financial science and economics at the University of Marburg. However, he had a fatal accident on his way to Marburg.\nThroughout his life, Leske corresponded with his teacher and close friend of Abraham Gottlob Werner, famous geologist and mineralogist at Weimar. He also edited the Leipziger Magazin zur Naturkunde, Mathematik und Oekonomie (1781-1789) with Christlieb Benedict Funk and Carl Friedrich Hindenburg.\nLeske possessed an extensive mineral and natural history collection called the Leskean Cabinet, which was arranged after his death by Dietrich Ludwig Gustav Karsten and later, in 1792, sold to the Dublin Society (now the Royal Dublin Society). The collection included other natural history specimens many from the collections of Giovanni Arduino, Johann Friedrich Gmelin and Johan Christian Fabricius. These specimens are now in the National Museum of Ireland - Natural History.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "Ichthyologiae Lipsiensis specimen. Lipsiae: Siegfrief Lebrecht Crusius, 1774.\nwith Jacob Theodor Klein Additamenta ad Jacob Theodor Klein Naturalem dispositionem echinodermatum et lucubratiunculam de aculeis echinorum marinorum Lipsiae Ex Officina Gleditschiana, 1778. BHL\nAnfangsgrunde der Naturgeschichte. Zwote [sic] verbesserte und viel vermehrte Ausgabe. Leipzig: Siegfried Lebrecht Crusius, 1784.\nReise durch Sachsen in Rüksicht der Naturgeschichte und Ökonomie unternommen und beschrieben. Leipzig: J.G. Müllersche Buchhandlung, 1785\nMuseum Leskeanum Leipzig: J.G. Müller, 1789. BHL",
+          "heading": "2. Works"
+        }
+      ]
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Nathanael_Gottfried_LESKE.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Nathanael Gottfried Leske",
+      "url": "https://en.wikipedia.org/wiki/Nathanael_Gottfried_Leske"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL10701019W",
+      "title": "Open Library: Anfangsgründe der Naturgeschichte — Nathanael Gottfried Leske"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL10701018W",
+      "title": "Open Library: Additamenta ad Jacob Theodor Klein Naturalem dispositionim echinodermatum et lucubratiunculam de aculeis echinorum marinorum — Nathanael Gottfried Leske"
+    },
+    {
+      "title": "OpenAlex: Nathanael Gottfried Leske (2009)",
+      "url": "https://doi.org/10.1007/978-3-8348-9983-5_9"
+    },
+    {
+      "title": "OpenAlex: The Mineral Collection of Nathanael Gottfried Leske (1751–1786) in the National Museum of Ireland (2025)",
+      "url": "https://doi.org/10.55468/gc1523"
+    },
+    {
+      "url": "https://archive.org/details/hrnjohannbaptist00bohc",
+      "title": "Internet Archive: Hrn. Johann Baptista Bohadsch ... Beschreibung einiger minderbekannten Seethiere : und ihren Eigenschaften, nebst einigen Kupfern, wozu der Verfasser selbst die Abbildungen nach lebendigen Thieren gezeichnet hat"
+    }
+  ],
+  "category": "People",
+  "contributors": [
+    "Orion",
+    "Solis"
+  ],
+  "updatedAt": 1797805410868,
+  "title": "Nathanael Gottfried Leske",
+  "id": "bk_1797805410868_203",
+  "subtitle": "German natural scientist and geologist (1751–1786)"
+}

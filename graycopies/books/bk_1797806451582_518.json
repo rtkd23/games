@@ -1,0 +1,56 @@
+{
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Localitzaci%C3%B3_de_l%27Horta_de_Val%C3%A8ncia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "The Horta of Valencia (Valencian: Horta de València; Spanish: Huerta de Valencia) is a historical comarca of the Valencian Community, in Spain. Currently, Horta of Valencia is the common name and refers to the urban and metro area covered by Valencia (València) and three neighbouring comarques: Horta Nord, Horta Sud, Horta Oest.",
+          "heading": "1. Overview"
+        },
+        {
+          "image": "",
+          "text": "Originally Valencia was founded as a base for Roman campaigns into Spain.\nTraditional Arab irrigation systems were built in the Horta of Valencia during the Al-Andalus period; the historical irrigation system at the Horta of Valencia was named a Globally Important Agricultural Heritage Site in 2019.",
+          "heading": "2. Origin"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "updatedAt": 1797806451583,
+  "category": "Technology",
+  "contributors": [
+    "Kora",
+    "Solis"
+  ],
+  "id": "bk_1797806451582_518",
+  "references": [
+    {
+      "title": "Wikipedia: Horta of Valencia",
+      "url": "https://en.wikipedia.org/wiki/Horta_of_Valencia"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL12776637W",
+      "title": "Open Library: A ús i costum de bon llaurador — José R. Modesto Alapont"
+    },
+    {
+      "title": "OpenAlex: Els molins d´aigua de l´Horta de València (1989)",
+      "url": "https://openalex.org/W2242325636"
+    },
+    {
+      "title": "OpenAlex: Searching for the Origin. A New Interpretation for the Horta of Valencia in the Time of al-Andalus (2021)",
+      "url": "https://doi.org/10.1484/m.tmc-eb.5.124543"
+    },
+    {
+      "title": "Wikisource: United States Reports/Volume 543",
+      "url": "https://en.wikisource.org/wiki/United_States_Reports%2FVolume_543"
+    },
+    {
+      "url": "https://archive.org/details/j0620260129",
+      "title": "Internet Archive: j0620260129"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/4/40/Localitzaci%C3%B3_de_l%27Horta_de_Val%C3%A8ncia.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Horta of Valencia",
+  "subtitle": "Place in Valencian Community, Spain"
+}

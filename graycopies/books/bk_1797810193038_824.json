@@ -1,0 +1,36 @@
+{
+  "references": [
+    {
+      "title": "Wikipedia: 2015 Nicholls State Colonels football team",
+      "url": "https://en.wikipedia.org/wiki/2015_Nicholls_State_Colonels_football_team"
+    }
+  ],
+  "category": "Sports",
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Nicholls_State_Colonels_wordmark.svg/250px-Nicholls_State_Colonels_wordmark.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "contributors": [
+    "Iris",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The 2015 Nicholls State Colonels football team represented Nicholls State University as a member of the Southland Conference during the 2015 NCAA Division I FCS football season. Led by first-year head coach Tim Rebowe, the Colonels compiled an overall record of 3–8 with a mark of 3–6 in conference play, placing in a three-way tie for eighth in the Southland. Nicholls State played home games at John L. Guidry Stadium in Thibodaux, Louisiana.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Nicholls_State_Colonels_wordmark.svg/250px-Nicholls_State_Colonels_wordmark.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "image": "",
+          "text": "Fifth-year head coach Charlie Stubbs resigned after the first three games. Steve Axman was named interim head coach and completed the 2014 season. The Colonels finished the season with a 0–12 overall record and were 0–8 in conference play.\nOn November 21, 2014, following the Colonels' season conclusion, Tim Rebowe was named the tenth head coach of the Nicholls State Colonels. Rebowe had been an assistant coach at University of Louisiana-Lafayette for eleven years as well as an assistant coach at Nicholls State for six years prior to that.",
+          "heading": "2. Previous season"
+        }
+      ]
+    }
+  ],
+  "subtitle": "American college football season",
+  "id": "bk_1797810193038_824",
+  "title": "2015 Nicholls State Colonels football team",
+  "updatedAt": 1797810193038
+}

@@ -1,0 +1,75 @@
+{
+  "gradient": "from-[#2c2538] to-[#16121d]",
+  "contributors": [
+    "Vega",
+    "Solis"
+  ],
+  "updatedAt": 1797805861215,
+  "references": [
+    {
+      "title": "Wikipedia: Nikon I, M and S",
+      "url": "https://en.wikipedia.org/wiki/Nikon_I%2C_M_and_S"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL41912511W",
+      "title": "Open Library: Nikon, milostʹi͡u Bozhieĭ Patriarkh Moskovskiĭ — S. M. Doroshenko"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL32039282W",
+      "title": "Open Library: Patrīarkh Nikon i ego protivniki v di︠e︡li︠e︡ ispravlenīi︠a︡ t︠s︡erkovnykh obri︠a︡dov — Nikolaĭ Fëdorovich Kapterev"
+    },
+    {
+      "title": "OpenAlex: A Son of Nikon or Nikon Victorious: A New Inscription on a Fragment of a Pseudo Panathenaic Amphora (2022)",
+      "url": "https://doi.org/10.3390/arts11040069"
+    },
+    {
+      "url": "https://doi.org/10.53538/arm.2021.1/04",
+      "title": "OpenAlex: The Rock-Carved Tumulus of Nikon in Tisna (2021)"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Nicene_and_Post-Nicene_Fathers%3A_Series_II%2FVolume_XIV%2FAppended_Note%2FPart_I",
+      "title": "Wikisource: Nicene and Post-Nicene Fathers: Series II/Volume XIV/Appended Note/Part I"
+    },
+    {
+      "title": "Internet Archive: Kia",
+      "url": "https://archive.org/details/621-4895_kia"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/78/NIKON35S.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "category": "Society",
+  "title": "Nikon I, M and S",
+  "subtitle": "Camera model",
+  "id": "bk_1797805861215_841",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Nikon's rangefinder cameras, starting with the Nikon I in 1948, marked the entry of Nippon Kogaku K.K. into the photographic market, following its focus on optical instruments such as lenses and microscopes. These models, including the Nikon I, M, S, and subsequent series, utilized the S-Mount bayonet, inspired by the Contax RF system, and featured a compact design with a rangefinder viewfinder. They helped establish Nikon as a leading brand in professional photography until the shift to reflex cameras in the 1960s.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/NIKON35S.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The Nikon was the first camera introduced by the optical manufacturer Nippon Kogaku KK. It is a 35mm rangefinder camera, in retrospect known as the Nikon I. The original design was approved by September 1946, and the camera was released in March 1948. At first, it was sold locally, and it did not come to the attention of the western media until 1950, when photographers from the magazine  Life were shown photographs taken with these cameras. The lenses drew special attention, like the Nikkor-P.C 1:2 f=8.5cm. A demand to fit Nikkors to the reporters' Leicas were immediately met at the factory in Tokyo, and soon the word spread about these Japanese lenses which were just as good as, or possibly better than, their German counterparts. The camera design was strongly inspired by the German Contax and Leica cameras.  After careful studies of these, Nippon Kogaku had decided to base their camera on the Contax, but substitute the complicated shutter design for the cloth focal plane shutter of the Leica, these being considered the best features from either camera.\nThe original Nikon I, as introduced in 1948, had no flash synchronisation, but was otherwise a full-fledged up-to-date rangefinde",
+          "heading": "2. Nikon I (1948)",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "3. Nikon M (1949)",
+          "text": "In consequence, the Nikon M was introduced in the autumn 1949. This model is recognised by the M preceding the body number. Nippon Kogaku had settled for an intermediate frame format of 24 × 34 mm, hoping to find acceptance on the export market. Why Nippon Kogaku was reluctant to go all the way to the widely accepted standard size, is not fully understood, the camera itself seems prepared to accommodate the full frame size for the vast majority of situations. In fact, a new improved model was planned, retaining the non-standard frame format."
+        },
+        {
+          "image": "",
+          "text": "The improved model was the Nikon S, long overdue when made available early in 1951; it is a Nikon M with flash sync contacts, two sockets at the upper left-hand edge of the body. All cameras sold with this feature are considered a Nikon S by the factory, even if marked M, though collectors do distinguish these as more valuable than the S.   The Nikon S sold well, and became the first Nikon imported to the US market.  A number of Nikon S cameras have one more serial number digit, known as the 8-digit Nikon S. When reaching 6099999 the engraver continued at 60910000, but it was soon realized that the long serial number was impractical, and after some 1200 cameras, the numbering reverted to 6100000. The 609 prefix in the serial number refers to the date the design was approved in September 1946.\nThe Nikon S was the last Nikon camera model to use a non-standard film format. Both it and the Nikon M used 24 x 34mm. Beginning with the Nikon S2, all subsequent models would use 24 x 36mm.",
+          "heading": "4. Nikon S (1951)"
+        },
+        {
+          "heading": "5. Nikon Professional Rangefinder cameras",
+          "text": "Several further Nikon rangefinder models were introduced throughout the 1950s: the S2, S3, S4, and SP.  The latter three were built on the same frame with different features; the Nikon F SLR shares the basic body configuration of the latest rangefinder models.",
+          "image": ""
+        }
+      ]
+    }
+  ]
+}

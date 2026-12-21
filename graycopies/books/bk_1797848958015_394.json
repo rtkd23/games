@@ -1,0 +1,71 @@
+{
+  "subtitle": "Why is ocean color change",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Ocean_color",
+      "title": "Wikipedia: Ocean color"
+    },
+    {
+      "title": "Open Library: Ocean Coloring Book — MiR Press House",
+      "url": "https://openlibrary.org/works/OL31093315W"
+    },
+    {
+      "title": "Open Library: Ocean Coloring Book for Adults Magic Life — Afrin Press House",
+      "url": "https://openlibrary.org/works/OL30950926W"
+    },
+    {
+      "title": "OpenAlex: Ocean color chlorophyll algorithms for SeaWiFS (1998)",
+      "url": "https://doi.org/10.1029/98jc02160"
+    },
+    {
+      "title": "OpenAlex: A semianalytic radiance model of ocean color (1988)",
+      "url": "https://doi.org/10.1029/jd093id09p10909"
+    },
+    {
+      "title": "Wikisource: Popular Science Monthly/Volume 28/February 1886/The Problem of Photography in Color",
+      "url": "https://en.wikisource.org/wiki/Popular_Science_Monthly%2FVolume_28%2FFebruary_1886%2FThe_Problem_of_Photography_in_Color"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/58/Blue_ocean_wave_%28Unsplash%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "updatedAt": 1797848958015,
+  "title": "Ocean color",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "category": "Environment",
+  "id": "bk_1797848958015_394",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Blue_ocean_wave_%28Unsplash%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "text": "Ocean color is the branch of ocean optics that specifically studies the color of the water and information that can be gained from looking at variations in color. The color of the ocean, while mainly blue, actually varies from blue to green or even yellow, brown or red in some cases. This field of study developed alongside water remote sensing, so it is focused mainly on how color is measured by instruments (like the sensors on satellites and airplanes).\nMost of the ocean is blue in color, but in some places the ocean is blue-green, green, or even yellow to brown. Blue ocean color is a result of several factors. First, water preferentially absorbs red light, which means that blue light remains and is reflected back out of the water. Red light is most easily absorbed and thus does not reach great depths, usually to less than 50 meters (164 ft). Blue light, in comparison, can penetrate up to 200 meters (656 ft). Second, water molecules and very tiny particles in ocean water preferentially scatter blue light more than light of other colors. Blue light scattering by water and tiny particles happens even in the very clearest ocean water, and is similar to blue light scattering in the sky. \nThe main substances that affect the color of the ocean include dissolved organic matter, living phytoplankton with chlorophyll pigments, and non-living particles like marine snow and mineral sediments. Chlorophyll can be measured by satellite observations and serves as a proxy for ocean productivity (marine primary productivity) in surface waters. In long term composite satellite images, regions with high ocean productivity show up in yellow and green colors because they contain more (green) phytoplankton, whereas areas of low productivity show up in blue."
+        },
+        {
+          "image": "",
+          "heading": "2. Overview",
+          "text": "Ocean color depends on how light interacts with the materials in the water. When light enters water, it can either be  absorbed (light gets used up, the water gets \"darker\"), scattered (light gets bounced around in different directions, the water remains \"bright\"), or a combination of both. How underwater absorption and scattering vary spectrally, or across the spectrum of visible to infrared light energy (about 400 nm to 2000 nm wavelengths) determines what \"color\" the water will appear to a sensor."
+        },
+        {
+          "image": "",
+          "heading": "3. Water types by color",
+          "text": "Most of the world's oceans appear blue because the light leaving water is brightest (has the highest reflectance value) in the blue part of the visible light spectrum. Nearer to land, coastal waters often appear green. Green waters appear this way because algae and dissolved substances are absorbing light in the blue and red portions of the spectrum.\n\n\n\n\nThe reason that open-ocean waters appear blue is that they are very clear, somewhat similar to pure water, and have few materials present or very tiny particles only. Pure water absorbs red light with depth. As red light is absorbed, blue light remains. Large quantities of pure water appear blue (even in a white-bottom swimming pool or white-painted bucket). The substances that are present in blue-colored open ocean waters are often very tiny particles which scatter light, scattering light especially strongly in the blue wavelengths. Light scattering in blue water is similar to the scattering in the atmosphere which makes the sky appear blue (called Rayleigh scattering). Some blue-colored clear water lakes appear blue for these same reasons, like Lake Tahoe in the United States.\n\n\n\n\nMicroscopic marine algae, called phytoplankton, a"
+        },
+        {
+          "image": "",
+          "text": "Ocean color remote sensing is also referred to as ocean color radiometry. Remote sensors on satellites, airplanes, and drones measure the spectrum of light energy coming from the water surface. The sensors used to measure light energy coming from the water are called radiometers (or spectrometers or spectroradiometers). Some radiometers are used in the field at earth's surface on ships or directly in the water. Other radiometers are designed specifically for airplanes or earth-orbiting satellite missions. Using radiometers, scientists measure the amount of light energy coming from the water at all colors of the electromagnetic spectrum from ultraviolet to near-infrared. From this reflected spectrum of light energy, or the apparent \"color,\" researchers derive other variables to understand the physics and biology of the oceans.\nOcean color measurements can be used to infer important information such as phytoplankton biomass or concentrations of other living and non-living material. The patterns of algal blooms from satellite over time, over large regions up to the scale of the global ocean, has been instrumental in characterizing variability of marine ecosystems. Ocean color data is ",
+          "heading": "4. Ocean color remote sensing"
+        },
+        {
+          "text": "Sensors used to measure ocean color are instruments that measure light at multiple wavelengths (multispectral) or a continuous spectrum of colors (hyperspectral), usually spectroradiometers or optical radiometers. Ocean color sensors can either be mounted on satellites or airplanes, or used at Earth's surface.\n\n\n\nThe sensors below are earth-orbiting satellite sensors. The same sensor can be mounted on multiple satellites to give more coverage over time (aka higher temporal resolution). For example, the MODIS sensor is mounted on both Aqua and Terra satellites. Additionally, the VIIRS sensor is mounted on both Suomi National Polar-Orbiting Partnership (Suomi-NPP or SNPP) and Joint Polar Satellite System (JPSS-1, now known as NOAA-20) satellites. \n\nCoastal Zone Color Scanner (CZCS)\nSea-viewing Wide Field-of-view Sensor (SeaWiFS) on OrbView-2 (aka SeaStar)\nModerate-resolution Imaging Spectroradiometer (MODIS) on Aqua and Terra satellites\nMedium Resolution Imaging Spectrometer (MERIS)\nPolarization and Directionality of the Earth's Reflectances (POLDER)\nGeostationary Ocean Color Imager(GOCI) on the Communication, Ocean, and Meteorological (COMS) satellite\nOcean Color Monitor (OCM) on Oc",
+          "heading": "5. Sensors",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "gradient": "from-[#3b3320] to-[#1e1a0f]"
+}

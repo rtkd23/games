@@ -1,0 +1,62 @@
+{
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "title": "Santa Marta Lighthouse",
+  "updatedAt": 1797806880587,
+  "category": "Art & Culture",
+  "contributors": [
+    "Zane",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "text": "The Santa Marta Lighthouse is situated to the south of the centre of Cascais, Lisbon District, Portugal, on the estuary of the River Tagus, providing a light for the Cascais Bay and for the town's new marina. It is a quadrangular masonry tower covered with white tiles, with blue horizontal stripes and a red lantern. The lighthouse was built on the grounds of the Santa Marta Fort, which now houses a lighthouse museum.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Farol_de_Santa_Marta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "The Fort of Santa Marta was probably built in the 1640s, later than of the other fortresses that are distributed along the coast of Cascais, since it was not mentioned in the inventory of forts of Cascais made in 1646.  This fortress was built with the intention of preventing the approach of enemies to the Cascais Bay area. In the second half of the eighteenth century the fortress was the object of additional work, the most significant being that of 1762–1763, during which the parapet was widened, and that of 1793, in which battery spaces and quarters were expanded.",
+          "image": "",
+          "heading": "2. History"
+        },
+        {
+          "text": "In 1864 the fort was considered to be no longer militarily necessary. However, the strategic position its location had for military reasons also applied to navigation and it was decided to build a lighthouse on the site.\nConcluded in 1867, the Santa Marta lighthouse started to signal its area of the coast of Cascais, crossing with the Guia Lighthouse. In 1868, a small tower was added. A report from 1897 stated that the lighthouse had a fixed red light, given by a dioptric lens directed by a catoptric apparatus. This light was replaced by a 5th-order, fixed-light catadioptric system in 1908. In 1936 the tower was increased in height by 8 meters, due to new buildings in the vicinity that impeded the existing light. In 1949 a foghorn system was installed featuring three seconds of sound followed by seven seconds of silence.\nThe lamp was electrified in 1953, and an automatic light source backup system was also installed, operated by acetylene incandescence. In 1964, a generator was installed thus negating the need for acetylene. Between 1980 and 1981 work was carried out on the complete automation of the lighthouse, which was included in the telecontrol network of the approaches of the",
+          "image": "",
+          "heading": "3. The Lighthouse"
+        },
+        {
+          "image": "",
+          "heading": "4. The Lighthouse Museum",
+          "text": "Throughout the twentieth century, the fort and lighthouse of Santa Marta gradually became degraded, leading to a proposal to revitalize the space. The restored fort and new Lighthouse Museum were subsequently opened in July 2007. The combination of a working lighthouse together with a lighthouse museum is unique in Portugal.\nThe collection of the Santa Marta Lighthouse Museum was entirely established by the Portuguese Navy. The exhibition area is divided into two spaces in the former residences of the lighthouse keepers.\n\nRoom 1 - Portuguese Lighthouses: This provides information on the history of lighthouses in Portugal and provides exhibits of the technology used. The exhibition includes large Fresnel lenses, with special emphasis on a panel the former Hyperradiant Fresnel lens of the Berlenga Lighthouse that is 3,70m tall.\nRoom 2 - Santa Marta, from Fort to Lighthouse and The Craft of the Lighthouseman focuses on the experience of the lighthouse of Santa Marta through the ages. It includes a keeper's diary, which records in great detail the occurrences of foggy days and illuminated nights.\nIn the small auditorium, a multilingual documentary film, The Lighthouses of Portugal - 5 "
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Lighthouse and lighthouse museum in Cascais, Portugal",
+  "references": [
+    {
+      "title": "Wikipedia: Santa Marta Lighthouse",
+      "url": "https://en.wikipedia.org/wiki/Santa_Marta_Lighthouse"
+    },
+    {
+      "title": "Open Library: Farol Museu de Santa Marta — Joaquim Manuel Ferreira Boiça",
+      "url": "https://openlibrary.org/works/OL18709497W"
+    },
+    {
+      "url": "https://openalex.org/W7219375124",
+      "title": "OpenAlex: INFLUÊNCIA DA CULTURA E DA IDENTIDADE NA OCUPAÇÃO TERRITORIAL Análise da paisagem do Farol de Santa Marta (SC-BR) [INFLUENCE OF CULTURE AND IDENTITY ON TERRITORIAL OCCUPATION Analysis of the landscape of Santa Marta Lighthouse (SC-BR)] (2021)"
+    },
+    {
+      "title": "OpenAlex: Fatores motivacionais para a prática do surfe da Associação de Surf e Tow-in Farol de Santa Marta - SC (2019)",
+      "url": "https://openalex.org/W3045975735"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FRome",
+      "title": "Wikisource: 1911 Encyclopædia Britannica/Rome"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Farol_de_Santa_Marta.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "id": "bk_1797806880587_756"
+}

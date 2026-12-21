@@ -1,0 +1,55 @@
+{
+  "updatedAt": 1797804844381,
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "University Hall, formerly Deady Hall, is a historic building located in Eugene, Oregon, United States. It was built from 1873 to 1876 by W. H. Abrams to a design by architect William W. Piper. It was the University of Oregon's first building, and remained the university's only building for almost ten years after its construction. After the university gained other buildings, it was known simply as the \"Old Building\", but in 1893 it was renamed \"Deady Hall\" in honor of Matthew Deady, Oregon's first federal judge. Ironically, Deady believed that state universities were of little use to anybody, and in 1857, during the Oregon Constitutional Convention, Deady moved to strike the section authorizing a university from the Oregon State Constitution. His efforts were initially successful, although by the 1870s a state university had become inevitable, and the building that bears his name was constructed in spite of Deady's earlier objections. In another twist of fate, Deady was first president of the university's Board of Regents.\nUniversity Hall is variously described as simplified Italianate with Second Empire details or simply as Second Empire (though not as elaborate an example as Villard Hall).\nThis building was listed on National Register of Historic Places in 1972. It and nearby Villard Hall were together designated as one National Historic Landmark in 1977.\nAt the Oregon Constitutional Convention in 1857, Matthew Deady had advocated for discrimination towards African Americans, who were not allowed to settle in the new state. Because of these views, Deady Hall became a target of an effort to remove his name from the building. On June 10, 2020, UO President Michael Schill sent a letter to the Board of Trustees recommending renaming Deady Hall because of Deady's racist views. On June 24, 2020, the University of Oregon's Board of Trustees announced that the name \"Deady\" would be removed as the name of the hall until a date when a new name can be chosen. In the interim, the hall will be named \"University Hall.\"",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/DeadyHallWest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        }
+      ]
+    }
+  ],
+  "contributors": [
+    "Nadia",
+    "Solis"
+  ],
+  "subtitle": "United States historic place",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "title": "University Hall (University of Oregon)",
+  "id": "bk_1797804844381_856",
+  "category": "Politics",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/54/DeadyHallWest.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/University_Hall_(University_of_Oregon)",
+      "title": "Wikipedia: University Hall (University of Oregon)"
+    },
+    {
+      "title": "Open Library: California and Oregon trail — Francis Parkman",
+      "url": "https://openlibrary.org/works/OL102799W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL44264405W",
+      "title": "Open Library: Addresses delivered at the inauguration of president Arnold Bennett Hall and the semicentennial of the University of Oregon — University of Oregon"
+    },
+    {
+      "title": "OpenAlex: \"Eaton Hall, Willamette University, Salem, Oregon\" (2018)",
+      "url": "https://doi.org/10.31096/wua033-pls90a120"
+    },
+    {
+      "url": "https://doi.org/10.31096/wua032-mfc18",
+      "title": "OpenAlex: \"Eaton Hall, Willamette University, Salem, Oregon\" (2018)"
+    },
+    {
+      "title": "Wikisource: History of Oregon Newspapers",
+      "url": "https://en.wikisource.org/wiki/History_of_Oregon_Newspapers"
+    },
+    {
+      "url": "https://archive.org/details/youtube-sZxGkTExGuU",
+      "title": "Internet Archive: Wazzu Recap: 3/5- Men's Basketball Beats Oregon In The Last Game Of Regular Season"
+    }
+  ]
+}

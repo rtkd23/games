@@ -1,0 +1,61 @@
+{
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Tim_Bergling_Foundation",
+      "title": "Wikipedia: Tim Bergling Foundation"
+    },
+    {
+      "title": "Crossref: Read [Pdf]&gt; Avicii: The Life and Music of Tim Bergling (Famous DJ Biography, Avicii Photography Book, Tim Bergling Flashbacks) by Annica Triberg (2026)",
+      "url": "https://doi.org/10.55277/researchhub.sbs8t97a.1"
+    },
+    {
+      "url": "https://doi.org/10.55277/researchhub.fdcqt4me.1",
+      "title": "Crossref: PDF/EPUB Download Avicii: The Life and Music of Tim Bergling (Famous DJ Biography, Avicii Photography Book, Tim Bergling Flashbacks) by Annica Triberg Full Book (2026)"
+    },
+    {
+      "title": "Europe PMC: Sexual harassment, sexual violence and subsequent depression and anxiety symptoms among Swedish university students: a cohort study. (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11522111/"
+    },
+    {
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8980731/",
+      "title": "Europe PMC: Sustainable UNiversity Life (SUN) study: protocol for a prospective cohort study of modifiable risk and prognostic factors for mental health problems and musculoskeletal pain among university students. (2022)"
+    },
+    {
+      "url": "https://www.metmuseum.org/art/collection/search/307142",
+      "title": "The Met: The Girl's and Boy's Slides"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/81/Tim_Bergling_Foundation_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "The Tim Bergling Foundation is a foundation created by the family of the Swedish DJ Tim Bergling, known as Avicii, in March 2019, to \"honour his memory and continue to act in his spirit\" after Bergling committed suicide due to mental health issues. In addition to mental health awareness and suicide prevention, the foundation supports initiatives where Avicii had a passion, such as climate change, global hunger, and wildlife conservation.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/8/81/Tim_Bergling_Foundation_Logo.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Funding",
+          "text": "The organization has received funding from the following sources:\n\nProceeds from the sale of Avicii's posthumous album Tim (2019).\nProceeds from the sale of Tim (2021), an official biography written by Måns Mosesson.\nProceeds from ticket sales to tribute concerts, including a concert at Friends Arena in December 2019.\nProceeds from ticket sales to Avicii Experience, a museum in Stockholm dedicated to Avicii.\nProceeds from the sale of 75% of Bergling's master recordings and publishing rights to Pophouse Entertainment in September 2022. The proceeds were estimated at over $100 million.",
+          "image": ""
+        },
+        {
+          "image": "",
+          "text": "The foundation's philanthropic activities include:\n\nFinancially supports suicide prevention organizations including Mind, Bris, and Suicide Zero\nEquips schools with podcast gear and training so healthcare personnel can talk openly with students about mental health and drug or alcohol risks\nBuilds music studios in Sweden to offer young people recreational spaces to process experiences.",
+          "heading": "3. Philanthropy"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "id": "bk_1797864086408_284",
+  "subtitle": "Mental health awareness foundation",
+  "title": "Tim Bergling Foundation",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "updatedAt": 1797864086409,
+  "contributors": [
+    "Tariq",
+    "Solis"
+  ],
+  "category": "Medicine & Health"
+}

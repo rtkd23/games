@@ -1,0 +1,36 @@
+{
+  "gradient": "from-[#1e3c36] to-[#0f1f1c]",
+  "contributors": [
+    "Elena",
+    "Solis"
+  ],
+  "category": "Film & Media",
+  "title": "Sampoorna Premayanam",
+  "updatedAt": 1797809974060,
+  "id": "bk_1797809974060_940",
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Sampoorna Premayanam (transl. Full-fledged love story) is a 1980s Telugu-language comedy film directed by N. B. Chakravarthy. Produced by Midde Rama Rao, the film stars Sobhan Babu and Jayaprada with music composed by Chakravarthy. The film was a commercial success.",
+          "image": "https://upload.wikimedia.org/wikipedia/en/2/2a/Sampoorna_Premayanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "image": "",
+          "text": "Sobhan Babu as Venu\nJaya Prada as Prema\nRao Gopal Rao as Gopala Rao\nSatyanarayana as Jagapathi Rao\nNutan Prasad as Dayanandam\nRajendra Prasad as Prasad\nSuthi Veerabhadra Rao as Bhadram\nSuthi Velu as Abba Rao\nNarra Venkateswara Rao as Joshi\nHema Sundar as Ramaiah\nK. K. Sarma\nTelephone Satyanarayana as checking inspector\nChidatala Appa Rao as Appa Rao\nAnnapurna as Parvatamma\nSilk Smitha as item number",
+          "heading": "2. Cast"
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "1980s Indian Telugu comedy film",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/en/2/2a/Sampoorna_Premayanam.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "title": "Wikipedia: Sampoorna Premayanam",
+      "url": "https://en.wikipedia.org/wiki/Sampoorna_Premayanam"
+    }
+  ]
+}

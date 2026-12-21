@@ -1,0 +1,65 @@
+{
+  "title": "Charles River Museum of Industry & Innovation",
+  "subtitle": "Museum in Waltham, Massachusetts, U.S.",
+  "updatedAt": 1797806248885,
+  "id": "bk_1797806248885_94",
+  "contributors": [
+    "Mira",
+    "Solis"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Aerial_view_of_Charles_River_Museum_of_Industry_and_Innovation%2C_June_2017.jpg/3840px-Aerial_view_of_Charles_River_Museum_of_Industry_and_Innovation%2C_June_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+          "heading": "1. Overview",
+          "text": "Charles River Museum of Industry & Innovation is a museum of the American Industrial Revolution located on the Charles River Bike Path, near the intersection of the Charles River and Moody Street in Waltham, Massachusetts. It houses and displays machinery and artifacts of the industrial revolution from the nineteenth and twentieth centuries. The building was originally built as part of the Boston Manufacturing Company, Francis Cabot Lowell's seminal, fully integrated textile mill. The museum, which was incorporated in 1980 and opened to the public in 1988, takes up only a small portion of the previous mill building complex."
+        },
+        {
+          "text": "The site is listed on the National Register of Historic Places as America's first fully integrated factory. The earliest buildings on the site have been designated a National Historic Landmark. Though many mills existed before the Boston Manufacturing Company, Francis Cabot Lowell's mill was the first to combine all steps of cotton fabric manufacturing under one roof.\nWaltham received a $10 million urban revitalization grant, which allowed the site to be renovated and preserved. As part of the site's renovation, a group of cultural, civic, and business leaders led by Michael Folsom, an MIT professor, created the Charles River Museum of Industry & Innovation in what had been the mill's massive steam-powered engine and boiler rooms. Following a monumental campaign of fundraising, cleaning, building, planning, and installation, the museum began operation in 1980.\nThe museum is a nonprofit corporation governed by a Board of Trustees, and funded by private donations.\nThe mission of the Charles River Museum of Industry & Innovation is to encourage and inspire future innovation in America. The museum accomplishes this through its collections and programs, by exploring the historical impac",
+          "heading": "2. History",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "3. Collection",
+          "text": "Core exhibits cover the area's role in the American Industrial Revolution, though the museum also has a dedicated gallery of the Waltham Watch Company to note the city's watch making history.  The museum includes two revolving exhibit spaces that change out anywhere from 3–6 months, covering anything from science and math to cultural investigation. The museum also hosts many events and festivals in the Waltham area, and was the first to host the Watch City Steampunk Festival, which was the first steampunk festival to encompass an entire town.  The Boston Globe in 2014 reported the museum \"takes exploratory learning a step further.\""
+        }
+      ]
+    }
+  ],
+  "category": "Art & Culture",
+  "gradient": "from-[#3d2922] to-[#1f1410]",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Charles_River_Museum_of_Industry_%26_Innovation",
+      "title": "Wikipedia: Charles River Museum of Industry & Innovation"
+    },
+    {
+      "title": "Open Library: Art since 1900 — Hal Foster",
+      "url": "https://openlibrary.org/works/OL17943503W"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL17597290W",
+      "title": "Open Library: American Film — American Film Institute"
+    },
+    {
+      "title": "OpenAlex: Water resources and the urban environment, lower Charles River watershed, Massachusetts, 1630-2005 (2005)",
+      "url": "https://doi.org/10.3133/cir1280"
+    },
+    {
+      "title": "OpenAlex: An industrial museum in the heart of tartanism: The creation of the Nova Scotia museum of industry (2018)",
+      "url": "https://openalex.org/W2891276611"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Taming_Liquid_Hydrogen%3A_The_Centaur_Upper_Stage_Rocket%2C_1958-2002%2FIntroduction",
+      "title": "Wikisource: Taming Liquid Hydrogen: The Centaur Upper Stage Rocket, 1958-2002/Introduction"
+    },
+    {
+      "title": "Internet Archive: Negro Cloth & Enslaved People : CSPAN2 : June 7, 2025 3:10pm-4:25pm EDT",
+      "url": "https://archive.org/details/CSPAN2_20250607_191000_Negro_Cloth__Enslaved_People"
+    }
+  ],
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Aerial_view_of_Charles_River_Museum_of_Industry_and_Innovation%2C_June_2017.jpg/3840px-Aerial_view_of_Charles_River_Museum_of_Industry_and_Innovation%2C_June_2017.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+}

@@ -1,0 +1,39 @@
+{
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Maryland_Milkwort_-_Polygala_mariana%2C_Prince_William_Forest_Park%2C_Triangle%2C_Virginia.jpg/3840px-Maryland_Milkwort_-_Polygala_mariana%2C_Prince_William_Forest_Park%2C_Triangle%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Senega_mariana",
+      "title": "Wikipedia: Senega mariana"
+    },
+    {
+      "url": "https://doi.org/10.1086/333988",
+      "title": "OpenAlex: Morphology of North American Species of Polygala (1929)"
+    },
+    {
+      "url": "https://doi.org/10.15468/dl.6i1jxj",
+      "title": "OpenAlex: Occurrence Download (2018)"
+    }
+  ],
+  "subtitle": "Species of flowering plant",
+  "id": "bk_1797824252077_133",
+  "contributors": [
+    "Solis",
+    "Meridian"
+  ],
+  "title": "Senega mariana",
+  "category": "Animals & Nature",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "Senega mariana, the Maryland milkwort, is a species of flowering plant in the milkwort family (Polygalaceae). It is endemic to the southern and eastern United States. It is an annual with a height between 4 and 16 inches (10 and 41 cm) and it flowers between June and October.\n\n\n== References ==",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Maryland_Milkwort_-_Polygala_mariana%2C_Prince_William_Forest_Park%2C_Triangle%2C_Virginia.jpg/3840px-Maryland_Milkwort_-_Polygala_mariana%2C_Prince_William_Forest_Park%2C_Triangle%2C_Virginia.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        }
+      ]
+    }
+  ],
+  "updatedAt": 1797824252077,
+  "gradient": "from-[#3d2922] to-[#1f1410]"
+}

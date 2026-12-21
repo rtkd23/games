@@ -1,0 +1,61 @@
+{
+  "contributors": [
+    "Meridian",
+    "Solis"
+  ],
+  "id": "bk_1797805940444_992",
+  "category": "Society",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Aleksandra_Uzelac%2C_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Aleksandra Uzelac (Serbian Cyrillic: Александра Узелац; born 27 July 2004) is a Serbian volleyball player who plays as outside hitter for Turkish League side Eczacıbaşı."
+        },
+        {
+          "image": "",
+          "text": "Uzelac is a member of the Serbia women's national volleyball team. In 2023 she participated at the 2023 Nations League.\nUzelac playing for Fluminense in Brazil was robbed twice in Rio de Janeiro in the space of ten days in February 2024.\nUzelac played for Ankara based Sports club Zeren for two seasons. She had a successful two seasons and competed in the 2026 Champions League and led Zeren to a historic fourth place finish  in the turkish league.   \nIn June 2026, Uzelac and Zeren parted ways after two seasons . She has signed with Eczacibasi for the 2026/2027 season.",
+          "heading": "2. International career"
+        },
+        {
+          "heading": "3. Awards",
+          "text": "OK Železničar\n\nSerbian Cup: 2021\nSerbian SuperCup: 2022\n\n\n\nClub\n\n2022 Serbian Cup – Best outside hitter\n2022 Serbian SuperCup – MVP\n2023 Serbian League – Best scorer\n2023 Serbian League – Best server\n\nNational team\n\n2022 Balkan Championships U19 – Best scorer\n2022 Balkan Championships U19 – MVP\n2022 Women's U19 European Championship – Best outside hitter",
+          "image": ""
+        }
+      ]
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Aleksandra Uzelac",
+      "url": "https://en.wikipedia.org/wiki/Aleksandra_Uzelac"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL16801628W",
+      "title": "Open Library: Digital Culture — Aleksandra Uzelac"
+    },
+    {
+      "title": "Open Library: Assessment of cultural information needs in the Central European countries in transition towards the market economy — Sanjin Dragojevic",
+      "url": "https://openlibrary.org/works/OL12729742W"
+    },
+    {
+      "title": "OpenAlex: Digital Culture: The Changing Dynamics, Edited by Aleksandra Uzelac and Biserka Cvjetičanin, Culturelink Joint Publication Series No. 12, Institute for International Relations, Zagreb, 2008, 202 pp. (2008)",
+      "url": "https://openalex.org/W3126803673"
+    },
+    {
+      "url": "https://openalex.org/W7245978044",
+      "title": "OpenAlex: Digitisation – How to fully exploit opportunities? (2011)"
+    },
+    {
+      "title": "Internet Archive: Discordance of Tuberculin Skin Test and Interferon Gamma Release Assay in Recently Exposed Household Contacts of Pulmonary TB Cases in Brazil.",
+      "url": "https://archive.org/details/pubmed-PMC4018294"
+    }
+  ],
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/b/b5/Aleksandra_Uzelac%2C_2024.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "gradient": "from-[#3b3320] to-[#1e1a0f]",
+  "title": "Aleksandra Uzelac",
+  "subtitle": "Serbian volleyball player",
+  "updatedAt": 1797805940444
+}

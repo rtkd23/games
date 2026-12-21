@@ -1,0 +1,73 @@
+{
+  "gradient": "from-[#1f3142] to-[#101924]",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/5/55/20110916-2119_Jeremy_Moore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Jeremy_Moore_(baseball)",
+      "title": "Wikipedia: Jeremy Moore (baseball)"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL29256924W",
+      "title": "Open Library: Written across the genres — Julaina Kleist-Corwin"
+    },
+    {
+      "url": "https://en.wikisource.org/wiki/Federal_Reporter%2FThird_series%2FVolume_95",
+      "title": "Wikisource: Federal Reporter/Third series/Volume 95"
+    },
+    {
+      "title": "Crossref: Moore, Maj.-Gen. Sir (John) Jeremy, (5 July 1928–15 Sept. 2007) (2007)",
+      "url": "https://doi.org/10.1093/ww/9780199540884.013.u27949"
+    },
+    {
+      "url": "https://doi.org/10.15760/honors.1626",
+      "title": "Crossref: LSP Needs Analysis in the Context of International Minor League Baseball"
+    },
+    {
+      "title": "Europe PMC: EPOS/POSNA Abstract Book (2024)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11062292/"
+    },
+    {
+      "title": "Europe PMC: The WISTAH hand study: a prospective cohort study of distal upper extremity musculoskeletal disorders. (2012)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3476983/"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/History_of_video_games%2FPrint_version%2FFourth_Generation_of_Video_Game_Consoles",
+      "title": "Wikibooks: History of video games/Print version/Fourth Generation of Video Game Consoles"
+    },
+    {
+      "url": "https://en.wikiquote.org/wiki/Into_the_Storm_(2014_film)",
+      "title": "Wikiquote: Into the Storm (2014 film)"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/20110916-2119_Jeremy_Moore.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+          "heading": "1. Overview",
+          "text": "Jeremy Jerome Moore (born June 29, 1987) is an American former professional baseball outfielder and current professional baseball coach in the Texas Rangers organization.  He played in Major League Baseball (MLB) for the Los Angeles Angels of Anaheim."
+        },
+        {
+          "image": "",
+          "heading": "2. Professional career",
+          "text": "Moore attended North Caddo High School in Vivian, Louisiana. Moore was drafted by the Los Angeles Angels of Anaheim in the 6th round of the 2005 MLB draft. With the AA Arkansas Travelers in 2010 he hit .303 with 13 homers and 61 RBI and was selected as a Texas League All-Star.\nHe was called up to the Angels on September 1, 2011 and made his debut as a pinch hitter against the Minnesota Twins on September 2, flying out to left field. He recorded his first Major League hit on a weak single to third off Michael Gonzalez of the Texas Rangers on September 27. It was his only hit in 8 at-bats that season. He subsequently missed the entire 2012 season after undergoing hip surgery.\n\n\n\nHe signed as a minor league free agent with the Los Angeles Dodgers on December 27, 2012. He got a late start due to his recovery from injury but eventually reported to the AAA Albuquerque Isotopes. He was later demoted to the AA Chattanooga Lookouts. He played in 80 games combined in the Dodgers minor league system in 2013, and hit only .211 with 7 homers and 31 RBI.\n\n\n\nMoore signed a minor league deal with the Tampa Bay Rays in January 2014. He became a free agent after the 2014 season and did not play prof"
+        },
+        {
+          "text": "Moore returned to professional baseball as a coach in 2017 with the Texas Rangers organization. In 2017, he was a coach for the Down East Wood Ducks. In 2018, he was a hitting coach for the AZL Rangers.",
+          "heading": "3. Coaching career",
+          "image": ""
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "category": "People",
+  "updatedAt": 1797864061099,
+  "subtitle": "American baseball player (born 1987)",
+  "id": "bk_1797864061098_620",
+  "contributors": [
+    "Iris",
+    "Solis"
+  ],
+  "title": "Jeremy Moore (baseball)"
+}

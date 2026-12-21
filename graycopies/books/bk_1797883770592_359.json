@@ -1,0 +1,125 @@
+{
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "id": "bk_1797883770592_359",
+  "title": "Signal",
+  "category": "Varying",
+  "updatedAt": 1797883770593,
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/8/83/William_Powell_Frith_The_signal_1858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "references": [
+    {
+      "url": "https://www.thehindu.com/news/cities/bangalore/signal-jumping-wrong-side-driving-to-invite-firs-in-bengaluru-125-booked-in-a-week/article71842504.ece",
+      "title": "The Hindu: Signal jumping, wrong-side driving to invite FIRs in Bengaluru; 125 booked in a week"
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Signal",
+      "title": "Wikipedia: Signal"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL3270906W",
+      "title": "Open Library: Signals and Systems — Alan V. Oppenheim"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL16700318W",
+      "title": "Open Library: The Signal and the Noise — Nate Silver"
+    },
+    {
+      "title": "OpenAlex: Signals, Signal Conditions, and the Direction of Evolution (1992)",
+      "url": "https://doi.org/10.1086/285308"
+    },
+    {
+      "url": "https://doi.org/10.1109/tmtt.2005.863060",
+      "title": "OpenAlex: Photonic signal processing of microwave signals (2006)"
+    },
+    {
+      "title": "Wikisource: A voice from the signal-box",
+      "url": "https://en.wikisource.org/wiki/A_voice_from_the_signal-box"
+    },
+    {
+      "url": "https://archive.org/details/5lkkhfhcrsvqamaaums6u0twq5a8ik8mxsputcyo",
+      "title": "Internet Archive: 725: Mikhaila Peterson's Personal Account of Treating Debilitating Disease Through Diet"
+    },
+    {
+      "url": "https://doi.org/10.5772/8535",
+      "title": "Crossref: Sparse Signal Decomposition for Periodic Signal Mixtures (2010)"
+    },
+    {
+      "title": "Crossref: Signal Peptides (signal sequence)",
+      "url": "https://doi.org/10.1007/springerreference_106024"
+    },
+    {
+      "title": "Europe PMC: High-Resolving-Power Mass Spectrometry in Targeted Metabolomics: A Necessity for Highly Sensitive Measurements of Bile Acids. (2027)",
+      "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13866711/"
+    },
+    {
+      "title": "Europe PMC: Toward a Geometric-Informational Unification of Physical Reality (2026)",
+      "url": "https://doi.org/10.20944/preprints202604.2233.v2"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/10286823/",
+      "title": "DOAJ: An Interference Sensing Algorithm Based on Duration Units of Frequency Points for Adaptive Frequency-Hopping System (2023)"
+    },
+    {
+      "url": "https://ieeexplore.ieee.org/document/10685111/",
+      "title": "DOAJ: An Unsupervised and End-to-End Registration Method Using Offset Field and Pseudodata for Video SAR Images (2024)"
+    },
+    {
+      "url": "https://en.wikibooks.org/wiki/C_programming%2Fsignal.h",
+      "title": "Wikibooks: C programming/signal.h"
+    },
+    {
+      "title": "Wikiquote: Sign",
+      "url": "https://en.wikiquote.org/wiki/Sign"
+    },
+    {
+      "url": "https://en.wiktionary.org/wiki/signal",
+      "title": "Free Dictionary: signal"
+    },
+    {
+      "title": "The Met: [Operation Crossroads: 21 Kiloton \"Baker\" Bomb Detonated Ninety Feet Underwater, Bikini Atoll Lagoon, South Pacific, July 25, 1946]",
+      "url": "https://www.metmuseum.org/art/collection/search/285321"
+    }
+  ],
+  "parts": [
+    {
+      "chapters": [
+        {
+          "heading": "1. Overview",
+          "text": "A signal is both the process and the result of transmission of data over some media accomplished by embedding some variation. Signals are important in multiple subject fields, including signal processing, information theory and biology. \nIn signal processing, a signal is a function that conveys information about a phenomenon. Any quantity that can vary over space or time can be used as a signal to share messages between observers. The IEEE Transactions on Signal Processing includes audio, video, speech, image, sonar, and radar as examples of signals. A signal may also be defined as any observable change in a quantity over space or time (a time series), even if it does not carry information.\nIn nature, signals can be actions done by an organism to alert other organisms, ranging from the release of plant chemicals to warn nearby plants of a predator, to sounds or motions made by animals to alert other animals of food. Signaling occurs in all organisms, even at cellular levels, with cell signaling. Signaling theory, in evolutionary biology, proposes that a substantial driver for evolution is the ability of animals to communicate with each other by developing ways of signaling. In human engineering, signals are typically provided by a sensor, and often the original form of a signal is converted to another form of energy using a transducer. For example, a microphone converts an acoustic signal to a voltage waveform, and a speaker does the reverse.\nAnother important property of a signal is its entropy or information content. Information theory serves as the formal study of signals and their content. The information of a signal is often accompanied by noise, which primarily refers to unwanted modifications of signals, but is often extended to include unwanted signals conflicting with desired signals (crosstalk). The reduction of noise is covered in part under the heading of signal integrity. The separation of desired signals from background noise is the field of signal recovery, one branch of which is estimation theory, a probabilistic approach to suppressing random disturbances.\nEngineering disciplines such as electrical engineering have advanced the design, study, and implementation of systems involving transmission, storage, and manipulation of information. In the latter half of the 20th century, electrical engineering itself separated into several disciplines: electronic engineering and computer engineering developed to specialize in the design and analysis of systems that manipulate physical signals, while design engineering developed to address the functional design of signals in user–machine interfaces.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/8/83/William_Powell_Frith_The_signal_1858.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "2. Definitions",
+          "image": "",
+          "text": "Definitions specific to sub-fields are common: \n\nIn electronics and telecommunications, signal refers to any time-varying voltage, current, or electromagnetic wave that carries information.\nIn signal processing, signals are analog and digital representations of analog physical quantities.\nIn information theory, a signal is a codified message, that is, the sequence of states in a communication channel that encodes a message.\nIn a communication system, a transmitter encodes a message to create a signal, which is carried to a receiver by the communication channel.  For example, the words \"Mary had a little lamb\" might be the message spoken into a telephone. The telephone transmitter converts the sounds into an electrical signal. The signal is transmitted to the receiving telephone by wires; at the receiver, it is reconverted into sounds.\nIn telephone networks, signaling, for example common-channel signaling, refers to phone number and other digital control information rather than the actual voice signal."
+        },
+        {
+          "heading": "3. Classification",
+          "image": "",
+          "text": "Signals can be categorized in various ways.  The most common distinction is between discrete and continuous spaces that the functions are defined over, for example, discrete and continuous-time domains.  Discrete-time signals are often referred to as time series in other fields.  Continuous-time signals are often referred to as continuous signals.\nA second important distinction is between discrete-valued and continuous-valued.  Particularly in digital signal processing, a digital signal may be defined as a sequence of discrete values, typically associated with an underlying continuous-valued physical process. In digital electronics, digital signals are the continuous-time waveform signals in a digital system, representing a bit-stream.\nSignals may also be categorized by their spatial distributions as either point source signals (PSSs) or distributed source signals (DSSs).\n\nIn Signals and Systems, signals can be classified according to many criteria, mainly: according to the different feature of values, classified into analog signals and digital signals; according to the determinacy of signals, classified into deterministic signals and random signals; according to the strength of signals, classified into energy signals and power signals.\n\n\n\n\nTwo main types of signals encountered in practice are analog and digital. The figure shows a digital signal that results from approximating an analog signal by its values at particular time instants.  Digital signals are quantized, while analog signals are continuous.\n\n\n\n\nAn analog signal is any continuous signal for which the time-varying feature of the signal is a representation of some other time-varying quantity, i.e., analogous to another time-varying signal.   For example, in an analog audio signal, the instantaneous voltage of the signal varies continuously with the sound pressure. It differs from a digital signal, in which the continuous quantity is a representation of a sequence of discrete values which can only take on one of a finite number of values.\nThe term analog signal usually refers to electrical signals; however, analog signals may use other mediums such as mechanical, pneumatic or hydraulic. An analog signal uses some property of the medium to convey the signal's information. For example, an aneroid barometer uses rotary position as the signal to convey pressure information.  In an electrical signal, the voltage, current, or frequency of the signal may be varied to represent the information.\nAny information may be conveyed by an analog signal; often, such a signal is a measured response to changes in physical phenomena, such as sound, light, temperature, position, or pressure.  The physical variable is converted to an analog signal by a transducer.   For example, in sound recording, fluctuations in air pressure (that is to say, sound) strike the diaphragm of a microphone, which induces corresponding electrical fluctuations.  The voltage or the current is said to be an analog of the sound.\n\n\n\n\nA digital signal is a signal that is constructed from a discrete set of waveforms of a physical quantity so as to represent a sequence of discrete values. A logic signal is a digital signal with only two possible values, and describes an arbitrary bit stream. Other types of digital signals can represent three-valued logic or higher-valued logics.\nAlternatively, a digital signal may be considered to be the sequence of codes represented by such a physical quantity. The physical quantity may be a"
+        },
+        {
+          "heading": "4. Examples",
+          "text": "Naturally occurring signals can be converted to electronic signals by various sensors. Examples include:\n\nMotion.  The motion of an object can be considered to be a signal and can be monitored by various sensors to provide electrical signals. For example, radar can provide an electromagnetic signal for following aircraft motion.  A motion signal is one-dimensional (time), and the range is generally three-dimensional.  Position is thus a 3-vector signal; the position and orientation of a rigid body is a 6-vector signal. Orientation signals can be generated using a gyroscope.\nSound.  Since a sound is a vibration of a medium (such as air), a sound signal associates a pressure value to every value of time and possibly three space coordinates indicating the direction of travel. A sound signal is converted to an electrical signal by a microphone, generating a voltage signal as an analog of the sound signal. Sound signals can be sampled at a discrete set of time points; for example, compact discs (CDs) contain discrete signals representing sound, recorded at 44,100 Hz; since CDs are recorded in stereo, each sample contains data for a left and right channel, which may be considered to be a 2-vector signal. The CD encoding is converted to an electrical signal by reading the information with a laser, converting the sound signal to an optical signal.\nImages.  A picture or image consists of a brightness or color signal, a function of a two-dimensional location. The object's appearance is presented as emitted or reflected light, an electromagnetic signal. It can be converted to voltage or current waveforms using devices such as the charge-coupled device.  A 2D image can have a continuous spatial domain, as in a traditional photograph or painting; or the image can be discretized in space, as in a digital image.  Color images are typically represented as a combination of monochrome images in three primary colors.\nVideos. A video signal is a sequence of images. A point in a video is identified by its two-dimensional position in the image and by the time at which it occurs, so a video signal has a three-dimensional domain. Analog video has one continuous domain dimension (across a scan line) and two discrete dimensions (frame and line).\nTemperature, conveyed for example by a thermocouple output.\npH or acidity, provided by a pH meter.\nBiosignals. A biosignal is any signal in a living organism that can be continually measured. The term biosignal is often used to refer to bioelectrical signals, but it may refer to both electrical and non-electrical signals. The usual understanding is to refer only to time-varying signals, although spatial parameter variations (e.g., the nucleotide sequence determining the genetic code) are sometimes subsumed as well.\nMembrane potential.  This biosignal is the voltage across a biological membrane.  The domain is more difficult to establish.  Some cells or organelles have the same membrane potential throughout; neurons generally have different potentials at different points.  These signals have very low energies, but are enough to make nervous systems work; they can be measured in aggregate by electrophysiology techniques.",
+          "image": ""
+        },
+        {
+          "image": "",
+          "heading": "5. Signal processing",
+          "text": "Signal processing is the analysis and manipulation of signals. A common example is signal transmission between different locations. The embodiment of a signal in electrical form is made by a transducer that converts the signal from its original form to a waveform expressed as a current or a voltage, or electromagnetic radiation, for example, an optical signal or radio transmission. Once expressed as an electronic signal, the signal is available for further processing by electrical devices such as electronic amplifiers and filters, and can be transmitted to a remote location by a transmitter and received using radio receivers."
+        },
+        {
+          "heading": "6. Signals and systems",
+          "image": "",
+          "text": "In electrical engineering (EE) programs, signals are covered in a class and field of study known as signals and systems. Depending on the school, undergraduate EE students generally take the class as juniors or seniors, normally depending on the number and level of previous linear algebra and differential equation classes they have taken.\nThe field studies input and output signals, and the mathematical representations between them known as systems, in four domains: time, frequency, s and z. Since signals and systems are both studied in these four domains, there are 8 major divisions of study. As an example, when working with continuous-time signals (t), one might transform from the time domain to a frequency or s domain; or from discrete time (n) to frequency or z domains. Systems can also be transformed between these domains, like signals, with continuous to s and discrete to z.\nSignals and systems is a subset of the field of mathematical modeling. It involves circuit analysis and design via mathematical modeling and some numerical methods, and was updated several decades ago with dynamical systems tools, including differential equations, and recently, Lagrangians. Students are expected to understand the modeling tools as well as the mathematics, physics, circuit analysis, and transformations between the 8 domains.\nBecause mechanical engineering (ME) topics like friction, dampening etc. have very close analogies in signal science (inductance, resistance, voltage, etc.), many of the tools originally used in ME transformations (Laplace and Fourier transforms, Lagrangians, sampling theory, probability, difference equations, etc.) have now been applied to signals, circuits, systems and their components, analysis and design in EE. Dynamical systems that involve noise, filtering and other random or chaotic attractors and repellers have now placed stochastic sciences and statistics between the more deterministic discrete and continuous functions in the field. (Deterministic, as used here, means signals that are completely determined as functions of time).\nEE taxonomists are still not decided where signals and systems falls within the whole field of signal processing vs. circuit analysis and mathematical modeling, but the common link of the topics that are covered in the course of study has brightened boundaries with dozens of books, journals, etc. called \"Signals and Systems\", and used as text and test prep for the EE, as well as, recently, computer engineering exams."
+        }
+      ],
+      "number": 1
+    }
+  ],
+  "subtitle": "Varying physical quantity that conveys information",
+  "contributors": [
+    "Dev",
+    "Solis",
+    "Pulse"
+  ]
+}

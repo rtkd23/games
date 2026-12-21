@@ -1,0 +1,61 @@
+{
+  "category": "Society",
+  "gradient": "from-[#2c3330] to-[#161a18]",
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "text": "Eva Elisabet Dahlbeck (8 March 1920 – 8 February 2008) was a Swedish stage, film, and television actress. She received a Cannes Film Festival Award for Best Actress for her performance in the film Brink of Life (1958). Dahlbeck retired from acting in 1970 and became an author.",
+          "heading": "1. Overview",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Eva_Dahlbeck_1942.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "text": "Eva Dahlbeck was born in Saltsjö-Duvnäs near Stockholm.  She attended the prestigious Royal Dramatic Training Academy from 1941 to 1944, and acted on the Theatre's stage from 1944 to 1964. She made her film debut in the role of Botilla in Ride Tonight! (Rid i natt!, 1942).\n\nAmong her roles in Swedish films were the shrewd celebrity reporter Vivi in Love Goes Up and Down (Kärlek och störtlopp, 1946), the working-class mother Rya-Rya in the drama Only a Mother (Bara en mor, 1949); Mrs. Larsson, the warmhearted mother of seven in the popular children's film Kastrullresan (1950), and the young primary school teacher in Gustaf Molander's Trots (1952), a film with a screenplay by Vilgot Sjöman.  In the mid-1950s Dahlbeck was one of Sweden's most popular and successful actresses. She became internationally known for her strong female leads in a number of Ingmar Bergman's films, in particular his comedies Secrets of Women (1952), A Lesson in Love (1954) and Smiles of a Summer Night (1955). In 1965 she won the award for Best Actress at the 2nd Guldbagge Awards for her role in the film The Cats (Kattorna, 1965). She also had a role in Agnès Varda's Les Créatures in 1966.\nIn the 1960s, Dahlbe",
+          "image": "",
+          "heading": "2. Biography"
+        },
+        {
+          "image": "",
+          "text": "1964: Hem till kaos (\"Home To Chaos\")\n1965: Sista spegeln: preludier (\"The Last Mirror: Preludes\")\n1966: Den sjunde natten: detaljer (The Seventh Night: Details\")\n1967: Domen (\"The Verdict\")\n1972: Med seende ögon (\"With Eyes That See\")\n1974: Hjärtslagen (\"The Heartbeats\")\n1976: Saknadens dal\n1979: Maktspråket (\"The Language of Power\")\n1980: I våra tomma rum (\"In Our Empty Rooms\")\n1988: Serveto och den eviga elden (\"Serveto and the Eternal Flame\")\n1991: Vapenhandlarens död: ett reportage från insidan (\"The Armsdealer's Death: An Inside Story\")\n1996: På kärlekens villkor: en vandring i ett laglöst land\n1999: Sökarljus (\"Searching Lights\")",
+          "heading": "3. Novels"
+        }
+      ]
+    }
+  ],
+  "subtitle": "Swedish actress (1920–2008)",
+  "contributors": [
+    "Sora",
+    "Solis"
+  ],
+  "references": [
+    {
+      "url": "https://en.wikipedia.org/wiki/Eva_Dahlbeck",
+      "title": "Wikipedia: Eva Dahlbeck"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL3818524W",
+      "title": "Open Library: Saknadens dal — Eva Dahlbeck"
+    },
+    {
+      "url": "https://openlibrary.org/works/OL10422271W",
+      "title": "Open Library: Den sjunde natten — Eva Dahlbeck"
+    },
+    {
+      "url": "https://doi.org/10.1386/jsca_00049_1",
+      "title": "OpenAlex: ‘Battleship Femininity’ deconstructed: Unmasking the myth of Eva Dahlbeck and Ingmar Bergman (2021)"
+    },
+    {
+      "url": "https://openalex.org/W7251554162",
+      "title": "OpenAlex: Eva Elisabeth Dahlbeck (2018)"
+    },
+    {
+      "title": "Internet Archive: STAFFAN STALLEDRÄNG",
+      "url": "https://archive.org/details/78_staffan-stalledrng_eva-dahlbeck-med-stig-holms-strkensemble_gbia7018968b"
+    }
+  ],
+  "id": "bk_1797806862543_645",
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Eva_Dahlbeck_1942.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "title": "Eva Dahlbeck",
+  "updatedAt": 1797806862543
+}
