@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1797917936301",
+    "title": "Turkey",
+    "subtitle": "Turkey, officially the Republic of Türkiye, is a country mainly located in Anatolia in West Asia, with a smaller part called East Thrace in Southeast Europe. It borders the Black S",
+    "category": "Art & Culture",
+    "file": "2026-12-22-free-turkey.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Flag_of_Turkey.svg/960px-Flag_of_Turkey.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1797917936301
+  },
+  {
     "id": "book-1797917674238",
     "file": "book-1797917674238.json",
     "title": "Waves of the Red Clay",
