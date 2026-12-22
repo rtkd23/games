@@ -1,0 +1,65 @@
+[
+  {
+    "id": "g-1",
+    "icon": "👑",
+    "title": "Raja Mantri Chor Sipahi",
+    "category": "Party Game",
+    "url": "https://games.peepalped.in/raja-mantri-chor-sipahi/",
+    "desc": "Classic Indian chit-picking guessing game built for quick mobile play.",
+    "status": "Live"
+  },
+  {
+    "id": "g-2",
+    "icon": "💬",
+    "title": "interpreting u",
+    "category": "Choice Game",
+    "url": "https://games.peepalped.in/interpreting-u/",
+    "desc": "Step into everyday moments and read between the lines of what people really mean.",
+    "status": "Live"
+  },
+  {
+    "id": "g-3",
+    "icon": "🗑️",
+    "title": "Throw Trash Here",
+    "category": "Arcade",
+    "url": "https://games.peepalped.in/throw-trash-here/",
+    "desc": "Lighthearted casual arcade game about aiming clean and beating your streak.",
+    "status": "Live"
+  },
+  {
+    "id": "g-4",
+    "icon": "🫏",
+    "title": "The Donkey",
+    "category": "Card Game",
+    "url": "https://games.peepalped.in/the-donkey/",
+    "desc": "Fast-paced classic card game where nobody wants to be the last one holding.",
+    "status": "Live"
+  },
+  {
+    "id": "g-5",
+    "icon": "📝",
+    "title": "graycopies",
+    "category": "Web App",
+    "url": "https://games.peepalped.in/graycopies/",
+    "desc": "Minimalist collaborative notes and writing workspace.",
+    "status": "Live"
+  },
+  {
+    "id": "g-6",
+    "icon": "🎨",
+    "title": "Peepalped Theme Studio",
+    "category": "Tool",
+    "url": "https://games.peepalped.in/peepalped-theme-studio/",
+    "desc": "Visual editor for crafting clean colors, fonts, and layouts for Peepalped.",
+    "status": "Live"
+  },
+  {
+    "id": "g-7",
+    "icon": "📡",
+    "title": "AIRLINK PTT",
+    "category": "Utility",
+    "url": "https://games.peepalped.in/airlink-ptt/",
+    "desc": "Lightweight push-to-talk web communication tool.",
+    "status": "Live"
+  }
+]
