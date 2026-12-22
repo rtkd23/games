@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1797917674238",
+    "file": "book-1797917674238.json",
+    "title": "Waves of the Red Clay",
+    "category": "Media",
+    "summary": "An exploration of WBAM-FM, tracing its acoustic footprint across the Montgomery metropolitan landscape. It examines the interplay between local broadcasting infrastructure and the enduring cultural resonance of country music.",
+    "sourceTopic": "WBAM-FM",
+    "createdAt": "2026-12-22T05:34:34.238Z"
+  },
+  {
     "id": "bk_1797891090435_334",
     "file": "bk_1797891090435_334.json",
     "title": "Error",

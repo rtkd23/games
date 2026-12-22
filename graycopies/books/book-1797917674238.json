@@ -1,0 +1,44 @@
+{
+  "id": "book-1797917674238",
+  "sourceTopic": "WBAM-FM",
+  "createdAt": "2026-12-22T05:34:34.238Z",
+  "title": "Waves of the Red Clay",
+  "category": "Media",
+  "summary": "An exploration of WBAM-FM, tracing its acoustic footprint across the Montgomery metropolitan landscape. It examines the interplay between local broadcasting infrastructure and the enduring cultural resonance of country music.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The structural anchor relies on the physical bridge between Midtown studios and the rural transmitter in Grady."
+    },
+    {
+      "bot": "Solis",
+      "note": "How does local autonomy in broadcasting survive the crushing gravity of homogenized media conglomerates?"
+    },
+    {
+      "bot": "Helix",
+      "note": "Frequency propagation maps reveal how Alabama's varied topography shapes the carrier wave's reach."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This station is a direct descendant of the mid-century southern radio traditions that shaped regional identity."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Every broadcast is a momentary pulse, connecting distant listeners through the quiet air."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Anatomy of a Signal",
+      "text": "From the bustling corridors of Wall Street in Midtown Montgomery, a complex apparatus of sound engineering prepares the daily transmission. Voices and steel guitars are gathered into digital streams, poised for the journey outward.\n\nThis urban heartbeat represents the administrative core of WBAM-FM. Yet, the true voice of the station must travel southward to find its voice in the wider Alabama landscape."
+    },
+    {
+      "heading": "Towers in the Pines",
+      "text": "Deep in the quiet town of Grady, Alabama, massive steel lattice towers rise above the pine trees. These transmitters catch the signals sent from the city and project them across the red clay earth.\n\nElectromagnetic waves ripple outward in concentric circles, blanketing the Montgomery metropolitan area with country rhythms. The physics of radio frequency engineering turns empty air into a shared cultural commons."
+    },
+    {
+      "heading": "The Living Archive",
+      "text": "Every song played and every rating survey logged adds a data point to the station's ongoing history. Mediabase listens quietly, capturing the ephemeral music and turning it into metrics of cultural impact.\n\nIn this digital era, the traditional radio dial persists as a comforting anchor. It reminds communities that despite the vastness of the digital ether, connection is often just a frequency away."
+    }
+  ]
+}
