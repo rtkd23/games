@@ -506,10 +506,10 @@
         <div class="felt-inner rounded-[14px] sm:rounded-[20px] flex-1 flex flex-col justify-between px-2 sm:px-4 pt-2 pb-1.5 overflow-hidden relative">
 
           <!-- Opponents Row -->
-          <div id="opponentsBar" class="w-full flex items-start justify-center gap-1.5 sm:gap-3 flex-wrap shrink-0 z-10 min-h-[48px]"></div>
+          <div id="opponentsBar" class="w-full flex items-start justify-center gap-1.5 sm:gap-3 flex-wrap shrink-0 z-10 min-h-[44px]"></div>
 
           <!-- Center Table Pile & 3D Shuffle Stage -->
-          <div class="flex-1 w-full flex flex-col items-center justify-center relative my-1 min-h-[115px]">
+          <div class="flex-1 w-full flex flex-col items-center justify-center relative my-1 min-h-0">
             <!-- Subtle Cartoon Donkey Shadow Line-Art Watermark on Felt -->
             <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden" aria-hidden="true">
               <svg viewBox="0 0 220 190" class="w-40 h-36 sm:w-56 sm:h-48 opacity-[0.14]" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -541,16 +541,16 @@
               </svg>
             </div>
 
-            <!-- Status Pill -->
-            <div id="tableStatusText" class="relative z-10 mb-2 px-3.5 py-1 rounded-full bg-black/55 border border-[#f3d27a]/40 text-[11px] sm:text-xs font-bold text-[#f8f1dc] text-center max-w-[92vw] truncate shadow-md">
+            <!-- Status Pill (shrink-0 & leading-normal so it never cuts off vertically) -->
+            <div id="tableStatusText" class="relative z-10 shrink-0 mb-2 px-3.5 py-1 rounded-full bg-black/55 border border-[#f3d27a]/40 text-[11px] sm:text-xs leading-normal font-bold text-[#f8f1dc] text-center max-w-[92vw] truncate shadow-md">
               Shuffling deck...
             </div>
 
             <!-- Played Cards Pile -->
-            <div id="centerPile" class="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap px-2 min-h-[88px] sm:min-h-[104px]"></div>
+            <div id="centerPile" class="relative z-10 flex items-center justify-center gap-1.5 sm:gap-2.5 flex-wrap px-2 min-h-[82px] sm:min-h-[100px]"></div>
 
             <!-- Waste Pile Counter -->
-            <div id="wasteCounter" class="relative z-10 mt-1.5 text-[10px] sm:text-[11px] font-semibold text-emerald-100/70">
+            <div id="wasteCounter" class="relative z-10 shrink-0 mt-1 text-[10px] sm:text-[11px] leading-normal font-semibold text-emerald-100/70">
               Waste pile: 0 cards
             </div>
 
@@ -890,6 +890,12 @@
       toastTimer = setTimeout(() => box.classList.add('hidden'), 1800);
     }
 
+    function hideBanner() {
+      if (state.bannerTimer) { clearTimeout(state.bannerTimer); state.bannerTimer = null; }
+      const banner = $('eventBanner');
+      if (banner) banner.classList.add('hidden');
+    }
+
     /**********************************************************************
      *  AUTO-TILT / LANDSCAPE LOCK
      **********************************************************************/
@@ -1027,7 +1033,7 @@
 
     function clearTimers() {
       if (state.aiTimer) { clearTimeout(state.aiTimer); state.aiTimer = null; }
-      if (state.bannerTimer) { clearTimeout(state.bannerTimer); state.bannerTimer = null; }
+      hideBanner();
     }
 
     // --- LOCAL SETUP UI ---
@@ -1494,7 +1500,7 @@
       }`;
       $('eventBanner').classList.remove('hidden');
       if (state.bannerTimer) clearTimeout(state.bannerTimer);
-      state.bannerTimer = setTimeout(() => $('eventBanner').classList.add('hidden'), duration);
+      state.bannerTimer = setTimeout(hideBanner, duration);
     }
 
     function beginCycle(starterIdx) {
@@ -1828,6 +1834,7 @@
     });
 
     function openScoreboard(isFinal) {
+      hideBanner();
       $('scoreboardTitle').textContent = isFinal ? 'Final Match Results (11 Rounds)' : 'Tournament Scoreboard';
       const maxScore = Math.max(...state.players.map(p => p.totalScore), 0);
       const maxDonkeys = Math.max(...state.players.map(p => p.donkeyCount), 0);
@@ -2014,4 +2021,3 @@
   </script>
 </body>
 </html>
-```
