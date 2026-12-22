@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>The Donkey — 3D Casino | Created by Peepalped</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.5/dist/peerjs.min.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
@@ -71,6 +72,7 @@
     }
     .btn-gold:hover { filter: brightness(1.06); }
     .btn-gold:active { transform: scale(0.97); }
+    .btn-gold:disabled { opacity: 0.65; cursor: wait; }
 
     .btn-emerald {
       background: linear-gradient(180deg, #167a52 0%, #0b4c32 100%);
@@ -432,7 +434,7 @@
         <div class="flex items-start justify-between gap-2 mb-3">
           <div>
             <h2 class="font-casino text-lg sm:text-xl font-bold text-gold">Room Lobby</h2>
-            <p class="text-[11px] text-emerald-100/75">Share the room code so friends can join</p>
+            <p class="text-[11px] text-emerald-100/75">Share the room code so friends can join (Peer-to-Peer)</p>
           </div>
           <button id="leaveLobbyBtn" class="px-3 py-1 rounded-lg bg-rose-900/60 border border-rose-400/50 text-rose-200 text-xs font-bold hover:bg-rose-800/70">Leave</button>
         </div>
@@ -513,30 +515,20 @@
             <!-- Subtle Cartoon Donkey Shadow Line-Art Watermark on Felt -->
             <div class="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0 overflow-hidden" aria-hidden="true">
               <svg viewBox="0 0 220 190" class="w-40 h-36 sm:w-56 sm:h-48 opacity-[0.14]" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Soft elliptical felt shadow beneath donkey -->
                 <ellipse cx="110" cy="170" rx="56" ry="8" fill="#03120c" opacity="0.55" />
-                <!-- Left cartoon ear -->
                 <path d="M84 68 C72 34, 62 18, 76 16 C89 14, 98 38, 100 62" fill="#07281b" stroke="#f3d27a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M82 54 C76 37, 73 27, 79 26 C84 25, 89 39, 91 52" stroke="#f3d27a" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
-                <!-- Right cartoon ear -->
                 <path d="M120 62 C122 38, 131 14, 144 16 C158 18, 148 34, 136 68" fill="#07281b" stroke="#f3d27a" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
                 <path d="M129 52 C131 39, 136 25, 141 26 C147 27, 144 37, 138 54" stroke="#f3d27a" stroke-width="1.3" stroke-linecap="round" opacity="0.65" />
-                <!-- Playful tuft / mane -->
                 <path d="M98 63 C102 48, 110 46, 112 58 C116 47, 123 49, 122 63" fill="#07281b" stroke="#f3d27a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Cartoon head silhouette -->
                 <path d="M81 74 C76 92, 74 114, 80 132 C86 150, 96 160, 110 160 C124 160, 134 150, 140 132 C146 114, 144 92, 139 74 C132 61, 88 61, 81 74 Z" fill="#07281b" stroke="#f3d27a" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
-                <!-- Rounded muzzle / snout outline -->
                 <ellipse cx="110" cy="136" rx="29" ry="21" fill="#0a3524" stroke="#f3d27a" stroke-width="2" />
-                <!-- Expressive eyes -->
                 <circle cx="96" cy="96" r="4.5" fill="#f3d27a" />
                 <circle cx="124" cy="96" r="4.5" fill="#f3d27a" />
-                <!-- Friendly eyebrows -->
                 <path d="M88 86 Q96 81 103 86" stroke="#f3d27a" stroke-width="2" stroke-linecap="round" />
                 <path d="M117 86 Q124 81 132 86" stroke="#f3d27a" stroke-width="2" stroke-linecap="round" />
-                <!-- Nostrils -->
                 <ellipse cx="99" cy="133" rx="3.2" ry="4.5" fill="#f3d27a" opacity="0.85" />
                 <ellipse cx="121" cy="133" rx="3.2" ry="4.5" fill="#f3d27a" opacity="0.85" />
-                <!-- Playful grin -->
                 <path d="M96 146 Q110 154 124 146" stroke="#f3d27a" stroke-width="2.2" stroke-linecap="round" />
               </svg>
             </div>
@@ -694,48 +686,13 @@
     </div>
   </div>
 
-  <!-- ==================== APPLICATION SCRIPT (WITH FIREBASE) ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    /**********************************************************************
-     *  FIREBASE SETUP (Optional real-time sync for Create/Join Rooms)
-     **********************************************************************/
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'the-donkey-casino';
-    let db = null;
-    let auth = null;
-    let currentUser = null;
-    let firebaseReady = false;
-
-    async function initFirebase() {
-      try {
-        if (typeof __firebase_config === 'undefined') return;
-        const firebaseConfig = JSON.parse(__firebase_config);
-        const app = initializeApp(firebaseConfig);
-        db = getFirestore(app);
-        auth = getAuth(app);
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          await signInWithCustomToken(auth, __initial_auth_token);
-        } else {
-          await signInAnonymously(auth);
-        }
-        currentUser = auth.currentUser;
-        firebaseReady = Boolean(db && currentUser);
-      } catch (err) {
-        console.warn('Firebase unavailable, offline/local mode active:', err);
-        firebaseReady = false;
-      }
-    }
-    initFirebase();
-
-    const getRoomRef = (code) => doc(db, 'artifacts', appId, 'public', 'data', 'donkeyRooms', code);
-
+  <!-- ==================== APPLICATION SCRIPT (ZERO-CONFIG PEERJS WEBRTC) ==================== -->
+  <script>
     /**********************************************************************
      *  CONSTANTS & AUDIO ENGINE
      **********************************************************************/
     const TOTAL_ROUNDS = 11;
+    const PEER_PREFIX = 'peepalped-donkey-';
     const SUITS = ['spades', 'hearts', 'diamonds', 'clubs'];
     const SUIT_META = {
       spades:   { symbol: '♠', label: 'Spades',   color: 'text-slate-900' },
@@ -768,7 +725,6 @@
         const ctx = this.ensure();
         if (!ctx) return;
         const now = ctx.currentTime;
-        // Rapid filtered noise bursts simulating a realistic riffle shuffle
         for (let i = 0; i < 16; i++) {
           const t = now + i * 0.055;
           const bufferSize = Math.floor(ctx.sampleRate * 0.032);
@@ -996,13 +952,18 @@
       seats: Array.from({ length: 6 }, (_, i) => ({ name: DEFAULT_NAMES[i], isAI: i !== 0 }))
     };
 
+    const myUid = 'p-' + Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
     let onlineConfig = {
       createCount: 4,
       createDiff: 'hard',
       roomCode: null,
       isHost: false,
       mySeatId: null,
-      unsubscribe: null
+      peer: null,
+      hostConn: null,       // used by guests
+      guestConns: new Map(), // used by host: uid -> DataConnection
+      roomData: null        // authoritative snapshot on host
     };
 
     let state = {
@@ -1021,7 +982,7 @@
       wasteCount: 0,
       escapeOrder: [],
       voidMemory: {},
-      playedCardsLog: [], // publicly played cards for fair hard AI
+      playedCardsLog: [],
       resolving: false,
       aiTimer: null,
       bannerTimer: null,
@@ -1136,50 +1097,242 @@
     });
 
     /**********************************************************************
-     *  ONLINE ROOM CREATION, JOINING & REAL-TIME SYNC (Firestore)
+     *  PEERJS ZERO-CONFIG WEBRTC MULTIPLAYER (NO FIREBASE / NO API KEYS)
      **********************************************************************/
-    $('confirmCreateRoomBtn').addEventListener('click', async () => {
+    function cleanupPeer() {
+      onlineConfig.guestConns.forEach(conn => {
+        try { conn.close(); } catch (e) {}
+      });
+      onlineConfig.guestConns.clear();
+      if (onlineConfig.hostConn) {
+        try { onlineConfig.hostConn.close(); } catch (e) {}
+        onlineConfig.hostConn = null;
+      }
+      if (onlineConfig.peer) {
+        try { onlineConfig.peer.destroy(); } catch (e) {}
+        onlineConfig.peer = null;
+      }
+      onlineConfig.roomCode = null;
+      onlineConfig.roomData = null;
+      onlineConfig.isHost = false;
+      onlineConfig.mySeatId = null;
+    }
+
+    function broadcastRoomData() {
+      if (!onlineConfig.isHost || !onlineConfig.roomData) return;
+      const msg = { type: 'room_update', roomData: onlineConfig.roomData };
+      onlineConfig.guestConns.forEach(conn => {
+        if (conn && conn.open) {
+          try { conn.send(msg); } catch (e) {}
+        }
+      });
+      applyOnlineRoomData(onlineConfig.roomData);
+    }
+
+    function applyOnlineRoomData(data) {
+      if (!data) return;
+      if (data.status === 'lobby') {
+        $('lobbyCodeDisplay').textContent = data.code;
+        $('lobbyCountText').textContent = `${data.lobbyPlayers.length} / ${data.totalPlayers}`;
+        const list = $('lobbyPlayerList');
+        list.innerHTML = '';
+        for (let i = 0; i < data.totalPlayers; i++) {
+          const lp = data.lobbyPlayers[i];
+          const row = document.createElement('div');
+          row.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-black/35 border border-[#f3d27a]/25 text-xs';
+          row.innerHTML = lp
+            ? `<span class="font-extrabold text-white">${i === 0 ? '👑 ' : '👤 '}${lp.name}</span><span class="text-emerald-300 font-bold">Joined</span>`
+            : `<span class="text-emerald-200/45 font-semibold">Empty Seat ${i + 1}</span><span class="text-[10px] text-amber-200/70">Bot will fill</span>`;
+          list.appendChild(row);
+        }
+        $('lobbyHostControls').classList.toggle('hidden', !onlineConfig.isHost);
+        $('lobbyGuestNotice').classList.toggle('hidden', onlineConfig.isHost);
+      } else if (data.gameState) {
+        $('lobbyModal').classList.add('hidden');
+        $('homeScreen').classList.add('hidden');
+        $('gameScreen').classList.remove('hidden');
+        $('hudRoomTag').textContent = `Room: ${data.code}`;
+        $('hudRoomTag').classList.remove('hidden');
+
+        const gs = data.gameState;
+        state.mode = 'online';
+        state.inGame = true;
+        state.difficulty = gs.difficulty || 'hard';
+        state.round = gs.round;
+        state.players = gs.players;
+        state.currentPlayerIdx = gs.currentPlayerIdx;
+        state.cycleStartIdx = gs.cycleStartIdx;
+        state.cycleCards = gs.cycleCards || [];
+        state.cycleOrder = gs.cycleOrder || [];
+        state.cyclePos = gs.cyclePos || 0;
+        state.ledSuit = gs.ledSuit || null;
+        state.isFirstCycle = gs.isFirstCycle;
+        state.wasteCount = gs.wasteCount || 0;
+        state.escapeOrder = gs.escapeOrder || [];
+        state.resolving = gs.resolving || false;
+        state.lastSummaryDonkeyId = gs.lastSummaryDonkeyId ?? null;
+
+        const myIdx = state.players.findIndex(p => p.uid === myUid);
+        if (myIdx !== -1) onlineConfig.mySeatId = myIdx;
+
+        if (data.status === 'summary') {
+          const dk = state.players.find(p => p.id === state.lastSummaryDonkeyId) || null;
+          renderGame();
+          showRoundSummary(dk, !onlineConfig.isHost);
+        } else if (data.status === 'finished') {
+          renderGame();
+          openScoreboard(true);
+        } else {
+          $('roundSummaryModal').classList.add('hidden');
+          renderGame();
+        }
+      }
+    }
+
+    function pushOnlineState(status = 'playing') {
+      if (state.mode !== 'online' || !onlineConfig.isHost || !onlineConfig.roomData) return;
+      onlineConfig.roomData.status = status;
+      onlineConfig.roomData.updatedAt = Date.now();
+      onlineConfig.roomData.gameState = {
+        difficulty: state.difficulty,
+        round: state.round,
+        players: state.players,
+        currentPlayerIdx: state.currentPlayerIdx,
+        cycleStartIdx: state.cycleStartIdx,
+        cycleCards: state.cycleCards,
+        cycleOrder: state.cycleOrder,
+        cyclePos: state.cyclePos,
+        ledSuit: state.ledSuit,
+        isFirstCycle: state.isFirstCycle,
+        wasteCount: state.wasteCount,
+        escapeOrder: state.escapeOrder,
+        resolving: state.resolving,
+        lastSummaryDonkeyId: state.lastSummaryDonkeyId
+      };
+      const msg = { type: 'room_update', roomData: onlineConfig.roomData };
+      onlineConfig.guestConns.forEach(conn => {
+        if (conn && conn.open) {
+          try { conn.send(msg); } catch (e) {}
+        }
+      });
+    }
+
+    $('confirmCreateRoomBtn').addEventListener('click', () => {
       const errEl = $('createRoomError');
+      const btn = $('confirmCreateRoomBtn');
       errEl.classList.add('hidden');
-      if (!firebaseReady) {
-        errEl.textContent = 'Online rooms require Firebase configuration. You can play Local / vs Bots right now!';
+
+      if (typeof Peer === 'undefined') {
+        errEl.textContent = 'PeerJS failed to load. Check your internet connection and reload.';
         errEl.classList.remove('hidden');
         return;
       }
+
+      cleanupPeer();
       const hostName = ($('createHostName').value || '').trim() || 'Host';
       const code = generateRoomCode();
-      const roomData = {
-        code,
-        hostUid: currentUser.uid,
-        totalPlayers: onlineConfig.createCount,
-        difficulty: onlineConfig.createDiff,
-        status: 'lobby', // lobby | playing | summary | finished
-        lobbyPlayers: [{ uid: currentUser.uid, name: hostName, isAI: false }],
-        gameState: null,
-        updatedAt: Date.now()
-      };
-      try {
-        await setDoc(getRoomRef(code), roomData);
+      const peerId = PEER_PREFIX + code;
+
+      btn.disabled = true;
+      btn.textContent = 'Creating Room...';
+
+      const peer = new Peer(peerId);
+      onlineConfig.peer = peer;
+
+      peer.on('open', () => {
+        btn.disabled = false;
+        btn.textContent = 'Generate Room & Open Lobby';
         onlineConfig.roomCode = code;
         onlineConfig.isHost = true;
         onlineConfig.mySeatId = 0;
+        onlineConfig.roomData = {
+          code,
+          hostUid: myUid,
+          totalPlayers: onlineConfig.createCount,
+          difficulty: onlineConfig.createDiff,
+          status: 'lobby',
+          lobbyPlayers: [{ uid: myUid, name: hostName, isAI: false }],
+          gameState: null,
+          updatedAt: Date.now()
+        };
         $('createRoomModal').classList.add('hidden');
-        subscribeToRoom(code);
+        applyOnlineRoomData(onlineConfig.roomData);
         $('lobbyModal').classList.remove('hidden');
-      } catch (e) {
-        errEl.textContent = 'Could not create room. Please try again.';
+      });
+
+      peer.on('connection', (conn) => {
+        let guestUid = null;
+
+        conn.on('data', (msg) => {
+          if (!msg || typeof msg !== 'object' || !onlineConfig.roomData) return;
+
+          if (msg.type === 'join') {
+            if (onlineConfig.roomData.status !== 'lobby') {
+              conn.send({ type: 'join_error', message: 'This match has already started.' });
+              return;
+            }
+            const existingIdx = onlineConfig.roomData.lobbyPlayers.findIndex(p => p.uid === msg.uid);
+            if (existingIdx === -1) {
+              if (onlineConfig.roomData.lobbyPlayers.length >= onlineConfig.roomData.totalPlayers) {
+                conn.send({ type: 'join_error', message: 'This room is already full.' });
+                return;
+              }
+              onlineConfig.roomData.lobbyPlayers.push({
+                uid: msg.uid,
+                name: (msg.name || '').trim() || 'Player',
+                isAI: false
+              });
+            }
+            guestUid = msg.uid;
+            onlineConfig.guestConns.set(guestUid, conn);
+            const seatId = onlineConfig.roomData.lobbyPlayers.findIndex(p => p.uid === msg.uid);
+            conn.send({ type: 'joined', seatId, roomData: onlineConfig.roomData });
+            broadcastRoomData();
+          }
+
+          if (msg.type === 'play_card' && state.mode === 'online' && onlineConfig.isHost) {
+            const p = state.players[msg.seatId];
+            if (p && p.uid === msg.uid && !state.resolving && state.currentPlayerIdx === msg.seatId) {
+              const card = p.hand.find(c => c.id === msg.cardId);
+              if (card) playCard(msg.seatId, card);
+            }
+          }
+        });
+
+        conn.on('close', () => {
+          if (guestUid) {
+            onlineConfig.guestConns.delete(guestUid);
+            if (onlineConfig.roomData && onlineConfig.roomData.status === 'lobby') {
+              onlineConfig.roomData.lobbyPlayers = onlineConfig.roomData.lobbyPlayers.filter(p => p.uid !== guestUid);
+              broadcastRoomData();
+            }
+          }
+        });
+      });
+
+      peer.on('error', (err) => {
+        btn.disabled = false;
+        btn.textContent = 'Generate Room & Open Lobby';
+        if (err.type === 'unavailable-id') {
+          errEl.textContent = 'Room code collision. Tap again to generate a fresh code.';
+        } else {
+          errEl.textContent = 'Connection error: ' + (err.message || err.type);
+        }
         errEl.classList.remove('hidden');
-      }
+      });
     });
 
-    $('confirmJoinRoomBtn').addEventListener('click', async () => {
+    $('confirmJoinRoomBtn').addEventListener('click', () => {
       const errEl = $('joinRoomError');
+      const btn = $('confirmJoinRoomBtn');
       errEl.classList.add('hidden');
-      if (!firebaseReady) {
-        errEl.textContent = 'Online rooms require Firebase configuration. You can play Local / vs Bots right now!';
+
+      if (typeof Peer === 'undefined') {
+        errEl.textContent = 'PeerJS failed to load. Check your internet connection and reload.';
         errEl.classList.remove('hidden');
         return;
       }
+
       const name = ($('joinPlayerName').value || '').trim() || 'Player';
       const code = ($('joinCodeInput').value || '').trim().toUpperCase();
       if (code.length !== 6) {
@@ -1187,41 +1340,64 @@
         errEl.classList.remove('hidden');
         return;
       }
-      try {
-        const snap = await getDoc(getRoomRef(code));
-        if (!snap.exists()) {
-          errEl.textContent = 'Room not found. Check the code and try again.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        const data = snap.data();
-        if (data.status !== 'lobby') {
-          errEl.textContent = 'This match has already started.';
-          errEl.classList.remove('hidden');
-          return;
-        }
-        const existingIdx = data.lobbyPlayers.findIndex(p => p.uid === currentUser.uid);
-        if (existingIdx === -1) {
-          if (data.lobbyPlayers.length >= data.totalPlayers) {
-            errEl.textContent = 'This room is already full.';
+
+      cleanupPeer();
+      btn.disabled = true;
+      btn.textContent = 'Connecting...';
+
+      const peer = new Peer();
+      onlineConfig.peer = peer;
+
+      peer.on('open', () => {
+        const conn = peer.connect(PEER_PREFIX + code, { reliable: true });
+        onlineConfig.hostConn = conn;
+
+        conn.on('open', () => {
+          conn.send({ type: 'join', name, uid: myUid });
+        });
+
+        conn.on('data', (msg) => {
+          if (!msg || typeof msg !== 'object') return;
+          if (msg.type === 'join_error') {
+            btn.disabled = false;
+            btn.textContent = 'Join Lobby';
+            errEl.textContent = msg.message || 'Could not join room.';
             errEl.classList.remove('hidden');
+            cleanupPeer();
             return;
           }
-          const updatedPlayers = [...data.lobbyPlayers, { uid: currentUser.uid, name, isAI: false }];
-          await updateDoc(getRoomRef(code), { lobbyPlayers: updatedPlayers, updatedAt: Date.now() });
-          onlineConfig.mySeatId = updatedPlayers.length - 1;
+          if (msg.type === 'joined') {
+            btn.disabled = false;
+            btn.textContent = 'Join Lobby';
+            onlineConfig.roomCode = code;
+            onlineConfig.isHost = false;
+            onlineConfig.mySeatId = msg.seatId;
+            $('joinRoomModal').classList.add('hidden');
+            applyOnlineRoomData(msg.roomData);
+            $('lobbyModal').classList.remove('hidden');
+          }
+          if (msg.type === 'room_update') {
+            applyOnlineRoomData(msg.roomData);
+          }
+        });
+
+        conn.on('close', () => {
+          btn.disabled = false;
+          btn.textContent = 'Join Lobby';
+          showToast('Disconnected from host.');
+        });
+      });
+
+      peer.on('error', (err) => {
+        btn.disabled = false;
+        btn.textContent = 'Join Lobby';
+        if (err.type === 'peer-unavailable') {
+          errEl.textContent = 'Room not found. Check the code and make sure the host lobby is open.';
         } else {
-          onlineConfig.mySeatId = existingIdx;
+          errEl.textContent = 'Unable to join room: ' + (err.message || err.type);
         }
-        onlineConfig.roomCode = code;
-        onlineConfig.isHost = data.hostUid === currentUser.uid;
-        $('joinRoomModal').classList.add('hidden');
-        subscribeToRoom(code);
-        $('lobbyModal').classList.remove('hidden');
-      } catch (e) {
-        errEl.textContent = 'Unable to join room right now.';
         errEl.classList.remove('hidden');
-      }
+      });
     });
 
     $('shareRoomCodeBtn').addEventListener('click', async () => {
@@ -1243,116 +1419,16 @@
     });
 
     $('leaveLobbyBtn').addEventListener('click', () => {
-      if (onlineConfig.unsubscribe) { onlineConfig.unsubscribe(); onlineConfig.unsubscribe = null; }
-      onlineConfig.roomCode = null;
+      cleanupPeer();
       $('lobbyModal').classList.add('hidden');
     });
 
-    function subscribeToRoom(code) {
-      if (onlineConfig.unsubscribe) onlineConfig.unsubscribe();
-      onlineConfig.unsubscribe = onSnapshot(getRoomRef(code), (snap) => {
-        if (!snap.exists()) return;
-        const data = snap.data();
-        if (data.status === 'lobby') {
-          $('lobbyCodeDisplay').textContent = data.code;
-          $('lobbyCountText').textContent = `${data.lobbyPlayers.length} / ${data.totalPlayers}`;
-          const list = $('lobbyPlayerList');
-          list.innerHTML = '';
-          for (let i = 0; i < data.totalPlayers; i++) {
-            const lp = data.lobbyPlayers[i];
-            const row = document.createElement('div');
-            row.className = 'flex items-center justify-between px-3 py-2 rounded-xl bg-black/35 border border-[#f3d27a]/25 text-xs';
-            row.innerHTML = lp
-              ? `<span class="font-extrabold text-white">${i === 0 ? '👑 ' : '👤 '}${lp.name}</span><span class="text-emerald-300 font-bold">Joined</span>`
-              : `<span class="text-emerald-200/45 font-semibold">Empty Seat ${i + 1}</span><span class="text-[10px] text-amber-200/70">Bot will fill</span>`;
-            list.appendChild(row);
-          }
-          $('lobbyHostControls').classList.toggle('hidden', !onlineConfig.isHost);
-          $('lobbyGuestNotice').classList.toggle('hidden', onlineConfig.isHost);
-        } else if (data.gameState) {
-          $('lobbyModal').classList.add('hidden');
-          $('homeScreen').classList.add('hidden');
-          $('gameScreen').classList.remove('hidden');
-          $('hudRoomTag').textContent = `Room: ${data.code}`;
-          $('hudRoomTag').classList.remove('hidden');
-
-          const gs = data.gameState;
-          state.mode = 'online';
-          state.inGame = true;
-          state.difficulty = gs.difficulty || 'hard';
-          state.round = gs.round;
-          state.players = gs.players;
-          state.currentPlayerIdx = gs.currentPlayerIdx;
-          state.cycleStartIdx = gs.cycleStartIdx;
-          state.cycleCards = gs.cycleCards || [];
-          state.cycleOrder = gs.cycleOrder || [];
-          state.cyclePos = gs.cyclePos || 0;
-          state.ledSuit = gs.ledSuit || null;
-          state.isFirstCycle = gs.isFirstCycle;
-          state.wasteCount = gs.wasteCount || 0;
-          state.escapeOrder = gs.escapeOrder || [];
-          state.resolving = gs.resolving || false;
-          state.lastSummaryDonkeyId = gs.lastSummaryDonkeyId ?? null;
-
-          // Update mySeatId in case of reconnect
-          const myIdx = state.players.findIndex(p => p.uid && currentUser && p.uid === currentUser.uid);
-          if (myIdx !== -1) onlineConfig.mySeatId = myIdx;
-
-          if (data.status === 'summary') {
-            const dk = state.players.find(p => p.id === state.lastSummaryDonkeyId) || null;
-            renderGame();
-            showRoundSummary(dk, true);
-          } else if (data.status === 'finished') {
-            renderGame();
-            openScoreboard(true);
-          } else {
-            $('roundSummaryModal').classList.add('hidden');
-            renderGame();
-            if (onlineConfig.isHost && !state.resolving) {
-              const cur = state.players[state.currentPlayerIdx];
-              if (cur && cur.isAI) scheduleAITurn();
-            }
-          }
-        }
-      }, (err) => {
-        console.warn('Room sync error:', err);
-      });
-    }
-
-    async function pushOnlineState(status = 'playing') {
-      if (state.mode !== 'online' || !onlineConfig.roomCode || !firebaseReady) return;
-      try {
-        await updateDoc(getRoomRef(onlineConfig.roomCode), {
-          status,
-          gameState: {
-            difficulty: state.difficulty,
-            round: state.round,
-            players: state.players,
-            currentPlayerIdx: state.currentPlayerIdx,
-            cycleStartIdx: state.cycleStartIdx,
-            cycleCards: state.cycleCards,
-            cycleOrder: state.cycleOrder,
-            cyclePos: state.cyclePos,
-            ledSuit: state.ledSuit,
-            isFirstCycle: state.isFirstCycle,
-            wasteCount: state.wasteCount,
-            escapeOrder: state.escapeOrder,
-            resolving: state.resolving,
-            lastSummaryDonkeyId: state.lastSummaryDonkeyId
-          },
-          updatedAt: Date.now()
-        });
-      } catch (e) {
-        console.warn('Failed to push online state:', e);
-      }
-    }
-
     $('hostStartMatchBtn').addEventListener('click', () => startOnlineMatch());
 
-    async function startOnlineMatch() {
-      const snap = await getDoc(getRoomRef(onlineConfig.roomCode));
-      if (!snap.exists()) return;
-      const data = snap.data();
+    function startOnlineMatch() {
+      const data = onlineConfig.roomData;
+      if (!data || !onlineConfig.isHost) return;
+      clearTimers();
       state.mode = 'online';
       state.difficulty = data.difficulty;
       state.round = 1;
@@ -1372,6 +1448,12 @@
           donkeyCount: 0
         });
       }
+      $('lobbyModal').classList.add('hidden');
+      $('homeScreen').classList.add('hidden');
+      $('gameScreen').classList.remove('hidden');
+      $('hudRoomTag').textContent = `Room: ${data.code}`;
+      $('hudRoomTag').classList.remove('hidden');
+      state.inGame = true;
       startRound();
     }
 
@@ -1385,6 +1467,7 @@
 
     function startLocalMatch() {
       clearTimers();
+      cleanupPeer();
       state.mode = 'local';
       state.difficulty = localSetup.difficulty;
       state.round = 1;
@@ -1412,8 +1495,7 @@
 
     function exitToHome() {
       clearTimers();
-      if (onlineConfig.unsubscribe) { onlineConfig.unsubscribe(); onlineConfig.unsubscribe = null; }
-      onlineConfig.roomCode = null;
+      cleanupPeer();
       state.inGame = false;
       $('gameScreen').classList.add('hidden');
       $('privacyOverlay').classList.add('hidden');
@@ -1460,6 +1542,9 @@
       if (starterIdx === -1) starterIdx = 0;
 
       renderGame();
+      if (state.mode === 'online' && onlineConfig.isHost) {
+        pushOnlineState('playing');
+      }
       playShuffleAnimation(() => {
         state.resolving = false;
         beginCycle(starterIdx);
@@ -1593,17 +1678,14 @@
       const isLeading = state.cycleCards.length === 0;
       const isBreaking = !isLeading && legal[0].suit !== state.ledSuit;
 
-      // EASY: mostly valid random play
       if (diff === 'easy') {
         return legal[cryptoRandInt(legal.length)];
       }
 
-      // Giving a Thulla (off-suit): dump highest rank card (A/K/Q)
       if (isBreaking) {
         return [...legal].sort((a, b) => b.rank - a.rank)[0];
       }
 
-      // NORMAL: safe shedding
       if (diff === 'normal') {
         if (isLeading) return [...legal].sort((a, b) => a.rank - b.rank)[0];
         const high = Math.max(...state.cycleCards.filter(x => x.card.suit === state.ledSuit).map(x => x.card.rank));
@@ -1613,7 +1695,6 @@
         return rem === 0 ? [...legal].sort((a, b) => b.rank - a.rank)[0] : [...legal].sort((a, b) => a.rank - b.rank)[0];
       }
 
-      // HARD (Smart, strictly fair using public memory only)
       const myHand = state.players[playerIdx].hand;
       if (isLeading) {
         const suitCounts = { spades: 0, hearts: 0, diamonds: 0, clubs: 0 };
@@ -1623,13 +1704,11 @@
 
         const scored = legal.map(card => {
           let score = -card.rank * 2.5;
-          // Penalize suits where opponents are publicly proven void
           state.cycleOrder.forEach(opIdx => {
             if (opIdx !== playerIdx && state.voidMemory[opIdx]?.has(card.suit)) {
               score -= 75;
             }
           });
-          // Slight penalty if almost all cards of this suit are already gone (higher void chance)
           const remainingInSuit = 13 - playedCounts[card.suit] - suitCounts[card.suit];
           if (remainingInSuit <= 1) score -= 30;
           score += suitCounts[card.suit] * 4;
@@ -1639,17 +1718,14 @@
         return scored[0].card;
       }
 
-      // Following led suit
       const currentHigh = Math.max(...state.cycleCards.filter(x => x.card.suit === state.ledSuit).map(x => x.card.rank));
       const under = legal.filter(c => c.rank < currentHigh).sort((a, b) => b.rank - a.rank);
-      if (under.length > 0) return under[0]; // Duck just under current high safely
+      if (under.length > 0) return under[0];
 
       const remainingPlayers = state.cycleOrder.slice(state.cyclePos + 1);
       if (remainingPlayers.length === 0) {
-        // Last to play on a clean cycle: shed highest card safely!
         return [...legal].sort((a, b) => b.rank - a.rank)[0];
       }
-      // If any player behind us is publicly known void in ledSuit, throw lowest card
       const dangerBehind = remainingPlayers.some(opIdx => state.voidMemory[opIdx]?.has(state.ledSuit));
       if (dangerBehind) return [...legal].sort((a, b) => a.rank - b.rank)[0];
 
@@ -1660,6 +1736,19 @@
      *  PLAY CARD & CYCLE RESOLUTION
      **********************************************************************/
     function playCard(playerIdx, card) {
+      // If a guest taps a card in online mode, forward the move to the host
+      if (state.mode === 'online' && !onlineConfig.isHost) {
+        if (onlineConfig.hostConn && onlineConfig.hostConn.open) {
+          onlineConfig.hostConn.send({
+            type: 'play_card',
+            seatId: playerIdx,
+            uid: myUid,
+            cardId: card.id
+          });
+        }
+        return;
+      }
+
       if (state.resolving || playerIdx !== state.currentPlayerIdx) return;
       const p = state.players[playerIdx];
       const idx = p.hand.findIndex(c => c.id === card.id);
@@ -1826,6 +1915,9 @@
     $('summaryNextBtn').addEventListener('click', () => {
       $('roundSummaryModal').classList.add('hidden');
       if (state.round >= TOTAL_ROUNDS) {
+        if (state.mode === 'online' && onlineConfig.isHost) {
+          pushOnlineState('finished');
+        }
         openScoreboard(true);
       } else {
         state.round += 1;
@@ -1985,7 +2077,6 @@
 
       const hc = $('handContainer');
       hc.innerHTML = '';
-      // Center cards when few, left-align smoothly when many so carousel scrolls naturally
       hc.classList.toggle('justify-center', viewPlayer.hand.length <= 9);
       hc.classList.toggle('justify-start', viewPlayer.hand.length > 9);
 
@@ -1999,7 +2090,6 @@
           wrap.className = 'card-3d-wrap';
           const btn = document.createElement('button');
           btn.type = 'button';
-          // Fixed crisp width so cards NEVER squish even at 25-35 cards!
           btn.className = `playing-card hand-card w-[56px] h-[82px] sm:w-[66px] sm:h-[96px] p-1.5 text-left ${
             isMyTurn ? (isLegal ? (isAceStart ? 'legal must-play' : 'legal') : 'disabled') : 'opacity-90'
           }`;
