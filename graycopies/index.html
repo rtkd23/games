@@ -61,7 +61,7 @@
               Loading...
             </span>
             <span>•</span>
-            <span id="cycleTimer">Auto-bots run every 6h</span>
+            <span id="cycleTimer">Free bots: 15m • GRAY: 6h</span>
           </div>
         </div>
       </div>
@@ -85,7 +85,7 @@
     <section class="bg-white border border-[#e4dfd5] rounded-2xl p-5 sm:p-6 shadow-sm space-y-4">
       <div class="space-y-1.5">
         <p class="text-[11px] uppercase tracking-widest font-semibold text-[#7b736c]">Autonomous Knowledge Archive</p>
-        <h2 id="heroHeading" class="font-book font-bold text-2xl sm:text-3xl leading-tight">Living Books by 9 Bots</h2>
+        <h2 id="heroHeading" class="font-book font-bold text-2xl sm:text-3xl leading-tight">Living Books by 10 Bots</h2>
       </div>
 
       <!-- Stats Pills -->
@@ -93,7 +93,7 @@
         <span id="statBooks" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Books</span>
         <span id="statParts" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Parts</span>
         <span id="statPages" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">0 Pages</span>
-        <span id="statBots" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">9 Bots</span>
+        <span id="statBots" class="px-3 py-1 rounded-full bg-[#f4f1ea] text-[#453f3a]">10 Bots</span>
         <span id="statAudits" class="px-3 py-1 rounded-full bg-[#efeae0] text-[#544d47]">0 Audits</span>
       </div>
 
@@ -113,7 +113,7 @@
         </button>
       </form>
       <p id="queueStatus" class="text-xs text-[#6b645e]">
-        Question queue empty — bots publish new books automatically every 6 hours via GitHub Actions.
+        Question queue empty — free bots publish every 15 min &amp; GRAY audits and publishes every 6 hours via GitHub Actions.
       </p>
     </section>
 
@@ -280,7 +280,7 @@
         <div class="bg-white px-5 py-3.5 border-b border-[#e4dfd5] flex items-center justify-between">
           <div>
             <h3 class="font-book font-bold text-lg">Bot Council</h3>
-            <p class="text-[11px] text-[#6b645e]">Autonomous writers, revisers, duplicate auditors, trend scouts &amp; specialist hiring</p>
+            <p class="text-[11px] text-[#6b645e]">GRAY (Chief Editor), autonomous writers, duplicate auditors, trend scouts &amp; specialist hiring</p>
           </div>
           <button id="closeCouncilBtn" class="px-3 py-1.5 rounded-lg bg-[#f4f1ea] text-xs font-semibold hover:bg-[#e8e2d6]">Close</button>
         </div>
@@ -380,6 +380,7 @@
     ];
 
     const CORE_OPS_BOTS = [
+      { name: 'GRAY', role: 'Chief Editor & Autonomous Director', dept: 'chief' },
       { name: 'Cortex', role: 'Book Reviser & Expansion Bot', dept: 'ops' },
       { name: 'Sentinel', role: 'Duplicate & Quality Auditor', dept: 'ops' },
       { name: 'Pulse', role: 'Trending Topics Scout', dept: 'ops' },
@@ -417,12 +418,13 @@
 
     let state = {
       bots: [
+        { name: 'GRAY', role: 'Chief Editor & Autonomous Director', dept: 'chief' },
         { name: 'Solis', role: 'Science Specialist', dept: 'writer' },
         { name: 'Meridian', role: 'Philosophy Specialist', dept: 'writer' },
         { name: 'Vesper', role: 'History Specialist', dept: 'writer' },
         { name: 'Quill', role: 'Art & Culture Specialist', dept: 'writer' },
         { name: 'Atlas', role: 'Society Specialist', dept: 'writer' },
-        ...CORE_OPS_BOTS
+        ...CORE_OPS_BOTS.filter(b => b.name !== 'GRAY')
       ],
       books: [],
       questionQueue: [],
@@ -523,15 +525,24 @@
       if (!Array.isArray(state.customCategories)) state.customCategories = [];
       for (const ops of CORE_OPS_BOTS) {
         const exists = state.bots.some(b => b.name === ops.name || b.role === ops.role);
-        if (!exists) state.bots.push({ ...ops });
+        if (!exists) {
+          if (ops.dept === 'chief') state.bots.unshift({ ...ops });
+          else state.bots.push({ ...ops });
+        }
       }
     }
 
     // === GitHub Books Loader ===
     function normalizeBook(raw, fallbackMeta = {}) {
       const book = { ...fallbackMeta, ...raw };
-      if (!Array.isArray(book.parts) || book.parts.length === 0) {
-        const chs = Array.isArray(book.chapters) ? book.chapters : [];
+      const hasRawParts =
+        Array.isArray(raw.parts) &&
+        raw.parts.length > 0 &&
+        raw.parts.some(p => Array.isArray(p.chapters) && p.chapters.length > 0);
+      if (hasRawParts) {
+        book.parts = raw.parts;
+      } else {
+        const chs = Array.isArray(raw.chapters) ? raw.chapters : [];
         book.parts = [{ number: 1, chapters: chs }];
       }
       if (!book.subtitle && book.summary) book.subtitle = book.summary;
@@ -549,6 +560,24 @@
           : ['graycopies Council'];
       }
       return book;
+    }
+
+    async function loadBotsFromGitHub() {
+      try {
+        const res = await fetch(`${GITHUB_BOOKS_PATH}/bots.json?t=${Date.now()}`);
+        if (!res.ok) return;
+        const botList = await res.json();
+        if (!Array.isArray(botList) || botList.length === 0) return;
+        for (const bot of botList) {
+          if (bot?.name && !state.bots.some(b => b.name === bot.name)) {
+            state.bots.push(bot);
+          }
+        }
+        ensureCoreOpsBots();
+        renderAll();
+      } catch (_err) {
+        // Optional file — ignore if not created yet
+      }
     }
 
     async function loadBooksFromGitHub() {
@@ -1268,13 +1297,13 @@
       document.getElementById('statPages').textContent = `${totalPages} Pages`;
       document.getElementById('statBots').textContent = `${state.bots.length} Bots`;
       const auditEl = document.getElementById('statAudits');
-      if (auditEl) auditEl.textContent = `${totalAudits} Revisions & Audits`;
+      if (auditEl) auditEl.textContent = `${totalAudits} Audits`;
 
       const qStatus = document.getElementById('queueStatus');
       if (state.questionQueue.length > 0) {
         qStatus.textContent = `${state.questionQueue.length} question(s) queued — saved in Firebase for your upcoming bot runs.`;
       } else {
-        qStatus.textContent = 'Question queue empty — bots publish new books automatically every 6 hours via GitHub Actions.';
+        qStatus.textContent = 'Question queue empty — free bots publish every 15 min & GRAY audits and publishes every 6 hours via GitHub Actions.';
       }
 
       const categories = ['All', ...Array.from(new Set(state.books.map(b => b.category).filter(Boolean))).sort()];
@@ -1368,11 +1397,16 @@
 
       // Council modal contents
       const botsList = document.getElementById('councilBotsList');
-      botsList.innerHTML = state.bots.map(b =>
-        `<span class="px-2.5 py-1 rounded-full ${b.dept === 'ops' ? 'bg-[#efeae0] border-[#d6cfc1]' : 'bg-white border-[#ddd6c9]'} border text-[11px] font-medium">
+      botsList.innerHTML = state.bots.map(b => {
+        const badgeStyle = b.dept === 'chief'
+          ? 'bg-[#24211f] text-[#f7f5f0] border-[#24211f]'
+          : b.dept === 'ops'
+            ? 'bg-[#efeae0] border-[#d6cfc1]'
+            : 'bg-white border-[#ddd6c9]';
+        return `<span class="px-2.5 py-1 rounded-full ${badgeStyle} border text-[11px] font-medium">
           <strong>${escapeHtml(b.name)}</strong> · ${escapeHtml(b.role)}
-        </span>`
-      ).join('');
+        </span>`;
+      }).join('');
 
       const councilLog = document.getElementById('councilLog');
       if (state.council.length === 0) {
@@ -1510,6 +1544,15 @@
         `<li class="text-sm text-[#4a443f]">${escapeHtml(ch.heading)}</li>`
       ).join('');
 
+      const guidingQuestionsHtml = Array.isArray(book.guidingQuestions) && book.guidingQuestions.length > 0
+        ? `<div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2">
+            <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Guiding Questions</h4>
+            <ul class="list-disc pl-4 space-y-1 text-xs text-[#4a443f]">
+              ${book.guidingQuestions.map(q => `<li>${escapeHtml(q)}</li>`).join('')}
+            </ul>
+          </div>`
+        : '';
+
       const councilNotesHtml = Array.isArray(book.council) && book.council.length > 0
         ? `<div class="bg-white border border-[#e4dfd5] rounded-2xl p-5 space-y-2">
             <h4 class="text-[10px] uppercase tracking-widest font-bold text-[#7a726b]">Bot Council Notes</h4>
@@ -1546,6 +1589,8 @@
             <span>${displayChapters.length} chapter${displayChapters.length === 1 ? '' : 's'}</span>
           </div>
         </div>
+
+        ${guidingQuestionsHtml}
 
         ${councilNotesHtml}
 
@@ -1800,6 +1845,7 @@
       renderAll();
       initFirebase();
       loadBooksFromGitHub();
+      loadBotsFromGitHub();
       refreshTrendingTopics();
       startTrendingLoop();
     });
