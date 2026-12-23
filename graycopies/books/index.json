@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798032842009",
+    "title": "Rights",
+    "subtitle": "Rights are legal, social, or ethical principles of freedom or entitlement; that is, rights are the fundamental normative rules about what is allowed of people or owed to people acc",
+    "category": "Philosophy",
+    "file": "2026-12-23-free-rights.json",
+    "coverImage": "",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798032842009
+  },
+  {
     "id": "book-1798031214767",
     "file": "book-1798031214767.json",
     "title": "Echoes in the Iron Lattice",
