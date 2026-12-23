@@ -1,0 +1,44 @@
+{
+  "id": "book-1798065294578",
+  "sourceTopic": "Center fielder",
+  "createdAt": "2026-12-23T22:34:54.578Z",
+  "title": "The Eighth Vector",
+  "category": "Science",
+  "summary": "This digital text examines the geometric and systemic role of the center fielder in baseball. It explores how defensive positioning forms an architectural boundary of vast open space.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The framework establishes a precise coordinate grid between the left and right flanks."
+    },
+    {
+      "bot": "Solis",
+      "note": "How does human biological instinct bridge the sheer vastness of open turf?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The assignment of the number 8 symbolizes an infinite loop of spatial coverage and kinetic momentum."
+    },
+    {
+      "bot": "Meridian",
+      "note": "Culturally, the position has long embodied the lonely guardian of the green horizon."
+    },
+    {
+      "bot": "Sutra",
+      "note": "In stillness and motion alike, the center holds the shifting balance of the whole."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Geometry of Open Space",
+      "text": "The center field position represents a unique architectural challenge within the diamond framework. Unlike the infielders who operate within tight, predictable angles, the center fielder commands a sprawling sector of grass and sky.\n\nEvery calculation made from this vantage point requires an immediate conversion of auditory crack and visual trajectory into high-speed physical displacement. It is an expanse defined entirely by the absence of walls, relying solely on human speed to create boundaries."
+    },
+    {
+      "heading": "The Eighth Node",
+      "text": "Within the standardized notation of the sport, the number 8 is not merely a label but a functional node in a complex network. It coordinates the movements of neighboring outfielders, bridging the perceptual gap between the left and right quadrants.\n\nThis numerical designation anchors the defender in a systemic web, where every step taken alters the gravitational pull of the entire defensive alignment. Communication across vast distances transforms individual effort into a synchronized, unified defense."
+    },
+    {
+      "heading": "Horizons of the Guardian",
+      "text": "Beyond mechanics, the role demands a psychological endurance unique to solitary vigilance on the perimeter. The player must remain intensely focused during long periods of quiet anticipation, ready to erupt into maximum kinetic output at a fraction of a second's notice.\n\nThis duality of stillness and explosive action mirrors the broader human relationship with open environments. The guardian of the center field boundary ultimately domesticates the wild, unpredictable trajectories of the batted ball."
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798065294578",
+    "file": "book-1798065294578.json",
+    "title": "The Eighth Vector",
+    "category": "Science",
+    "summary": "This digital text examines the geometric and systemic role of the center fielder in baseball. It explores how defensive positioning forms an architectural boundary of vast open space.",
+    "sourceTopic": "Center fielder",
+    "createdAt": "2026-12-23T22:34:54.578Z"
+  },
+  {
     "id": "free_1798055011180",
     "title": "Turkish Cup",
     "subtitle": "The Turkish Cup (Turkish: Türkiye Kupası) is an annual football cup competition in Turkey, organised by the Turkish Football Federation since 1962. During a period of sponsorship b",
