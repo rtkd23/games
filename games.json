@@ -3,9 +3,9 @@
     "id": "g2",
     "icon": "💬",
     "title": "interpreting u",
-    "cat": "Choice Game",
+    "cat": "Choise Game",
     "url": "https://games.peepalped.in/interpreting/",
-    "desc": "Read between the lines of everyday moments."
+    "desc": "Take you life decisions without forced solution."
   },
   {
     "id": "g4",
@@ -29,14 +29,6 @@
     "title": "Parchi",
     "cat": "Web App / Game",
     "url": "https://games.peepalped.in/parchi/",
-    "desc": "Detected from rtkd23/games."
-  },
-  {
-    "id": "g-1798021175812-2",
-    "icon": "🎮",
-    "title": "Trash",
-    "cat": "Web App / Game",
-    "url": "https://games.peepalped.in/trash/",
     "desc": "Detected from rtkd23/games."
   }
 ]
