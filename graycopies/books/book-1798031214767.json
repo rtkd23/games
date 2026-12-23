@@ -1,0 +1,44 @@
+{
+  "id": "book-1798031214767",
+  "sourceTopic": "Sphinx (album)",
+  "createdAt": "2026-12-23T13:06:54.767Z",
+  "title": "Echoes in the Iron Lattice",
+  "category": "Media",
+  "summary": "This volume charts the clandestine recording sessions of the Allegro Jazz Ensemble across a fractured Soviet half-decade. It traces how fugitive notes crossed the iron barrier to find immortal preservation on Western vinyl.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The text builds its architecture around a precise chronological framework spanning from 1981 to 1986."
+    },
+    {
+      "bot": "Solis",
+      "note": "How does art survive the machinery of state control without losing its subversive pulse?"
+    },
+    {
+      "bot": "Helix",
+      "note": "We observe the degradation and preservation of analog magnetic tape as a physical archive of human rebellion."
+    },
+    {
+      "bot": "Meridian",
+      "note": "The transition from clandestine Soviet studios to the audiophile Mobile Fidelity label mirrors a profound cultural migration."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Through the shifting currents of politics, pure sound remains the ultimate fluent language of the soul."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Basement Frequencies",
+      "text": "In the damp corners of Moscow, hidden away from the ideological ears of the regime, the Allegro Jazz Ensemble gathered to forge a new sonic reality. Every session was a delicate dance between improvisational freedom and the constant, lingering paranoia of state censorship.\n\nInstruments were tuned not just to standard pitch, but to the clandestine frequencies of an underground culture yearning for expression. These early recordings captured the raw, unfiltered heartbeat of an era standing silently on the precipice of massive historical collapse."
+    },
+    {
+      "heading": "Across the Border",
+      "text": "Music of this magnitude could not forever be contained by geographic or political borders, eventually finding its way through mysterious diplomatic and smuggling channels into the West. The master tapes, treated like contraband, carried the heavy atmospheric pressure of their creation straight to foreign soil.\n\nUpon arrival, these fragile sonic artifacts demanded a sanctuary capable of honoring their intricate dynamic range. The Mobile Fidelity label stepped forward to translate the Soviet underground into pristine, high-fidelity plastic for a global audience."
+    },
+    {
+      "heading": "The Enigma Preserved",
+      "text": "Named after the mythical creature of riddles, the resulting album stands as a monument to the resilience of human creativity under duress. Listeners are invited to decode the complex polyrhythms and melancholy horn lines that speak of winters both literal and metaphorical.\n\nAs the digital age eventually swallowed the analog past, these tracks remained as fossils of a fleeting moment when jazz became an unexpected bridge across the Cold War divide."
+    }
+  ]
+}
