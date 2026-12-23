@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798069963438",
+    "title": "Sydney Sweeney",
+    "subtitle": "Sydney Bernice Sweeney (born September 12, 1997) is an American actress and film producer. She has received nominations for two Primetime Emmy Awards and a Critics' Choice Televisi",
+    "category": "History",
+    "file": "2026-12-23-free-sydney-sweeney.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Sydney_Sweeney_at_the_2024_Toronto_International_Film_Festival_01_%283x4_cropped_and_rotated%29.jpg/960px-Sydney_Sweeney_at_the_2024_Toronto_International_Film_Festival_01_%283x4_cropped_and_rotated%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798069963438
+  },
+  {
     "id": "book-1798065294578",
     "file": "book-1798065294578.json",
     "title": "The Eighth Vector",
