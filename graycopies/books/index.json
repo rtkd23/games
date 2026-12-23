@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798001335946",
+    "file": "book-1798001335946.json",
+    "title": "Echoes of the Río de la Plata",
+    "category": "Media",
+    "summary": "This volume explores the artistic footprint of Uruguayan actress Alicia Alfonso within the modern theatrical landscape. It traces the interplay between southern hemisphere performance traditions and the digital transformation of cultural memory.",
+    "sourceTopic": "Alicia Alfonso",
+    "createdAt": "2026-12-23T04:48:55.946Z"
+  },
+  {
     "id": "free_1797984626850",
     "title": "Tamil Nadu State Transport Corporation",
     "subtitle": "Tamil Nadu State Transport Corporation Ltd (TNSTC) is a government owned public transport bus operator in Tamil Nadu, India. It operates Intercity bus services to cities within Tam",
