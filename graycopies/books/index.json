@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798005582353",
+    "title": "Christmas Eve",
+    "subtitle": "Christmas Eve is the day or evening before Christmas, the festival commemorating the birth of Jesus Christ. Christmas Eve is widely recognized as a full or partial holiday in antic",
+    "category": "Art & Culture",
+    "file": "2026-12-23-free-christmas-eve.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/ChristmasEve1878.jpg/960px-ChristmasEve1878.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798005582353
+  },
+  {
     "id": "book-1798001335946",
     "file": "book-1798001335946.json",
     "title": "Echoes of the Río de la Plata",
