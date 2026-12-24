@@ -1460,16 +1460,46 @@
       return UI[state.lang][key];
     }
 
-    function setLang(lang) {
-      state.lang = lang;
-      document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
-      document.getElementById('langHiBtn').classList.toggle('active', lang === 'hi');
-      document.querySelectorAll('[data-i18n]').forEach(el => {
-        const key = el.getAttribute('data-i18n');
-        if (typeof UI[lang][key] === 'string') el.textContent = UI[lang][key];
-      });
-      renderFooterHelplines();
-      render();
+    function applyPerspective(text, lang) {
+      if (state.setup.forWho !== 'friend' || !text) return text;
+      if (lang === 'hi') {
+        return text
+          .replace(/क्या आप पर/g, 'क्या उन पर')
+          .replace(/क्या आपको/g, 'क्या उन्हें')
+          .replace(/क्या आपके/g, 'क्या उनके')
+          .replace(/क्या आपकी/g, 'क्या उनकी')
+          .replace(/क्या आपका/g, 'क्या उनका')
+          .replace(/क्या आप/g, 'क्या वे')
+          .replace(/आपसे/g, 'उनसे')
+          .replace(/आपको/g, 'उन्हें')
+          .replace(/आपके/g, 'उनके')
+          .replace(/आपकी/g, 'उनकी')
+          .replace(/आपका/g, 'उनका')
+          .replace(/आप पर/g, 'उन पर')
+          .replace(/आप /g, 'वे ')
+          .replace(/खुद को/g, 'उन्हें खुद को')
+          .replace(/अपना /g, 'अपना ');
+      }
+      return text
+        .replace(/\byourself\b/gi, 'themselves')
+        .replace(/\byour\b/gi, 'their')
+        .replace(/\byou feel\b/gi, 'they feel')
+        .replace(/\byou believe\b/gi, 'they believe')
+        .replace(/\byou stay\b/gi, 'they stay')
+        .replace(/\byou constantly\b/gi, 'they constantly')
+        .replace(/\byou end up\b/gi, 'they end up')
+        .replace(/\bDo you\b/g, 'Do they')
+        .replace(/\bdo you\b/g, 'do they')
+        .replace(/\byou\b/g, 'them')
+        .replace(/\bYou\b/g, 'They')
+        .replace(/\bthem were\b/gi, 'they were')
+        .replace(/\bthem speak\b/gi, 'they speak')
+        .replace(/\bthem try\b/gi, 'they try')
+        .replace(/\bthem disagree\b/gi, 'they disagree')
+        .replace(/\bthem cannot\b/gi, 'they cannot')
+        .replace(/\bthem are\b/gi, 'they are')
+        .replace(/\bthem have\b/gi, 'they have')
+        .replace(/\bthem can\b/gi, 'they can');
     }
 
     function renderFooterHelplines() {
@@ -1632,7 +1662,22 @@
       };
     }
 
-    function render() {
+    function setLang(lang) {
+      state.lang = lang;
+      const enBtn = document.getElementById('langEnBtn');
+      const hiBtn = document.getElementById('langHiBtn');
+      if (enBtn) enBtn.classList.toggle('active', lang === 'en');
+      if (hiBtn) hiBtn.classList.toggle('active', lang === 'hi');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof UI[lang][key] === 'string') el.textContent = UI[lang][key];
+      });
+      renderFooterHelplines();
+      render(true);
+    }
+
+    function render(preserveScroll = false) {
+      const savedY = preserveScroll ? window.scrollY : null;
       const ws = document.getElementById('workspace');
 
       if (state.sharedSummary) {
@@ -1642,6 +1687,7 @@
 
       if (state.mode === 'log') {
         ws.innerHTML = renderLogView();
+        if (savedY !== null) window.scrollTo({ top: savedY, behavior: 'auto' });
         return;
       }
 
@@ -1676,7 +1722,11 @@
       }
 
       ws.innerHTML = html;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      if (savedY !== null) {
+        window.scrollTo({ top: savedY, behavior: 'auto' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
     }
 
     function renderSetupView() {
@@ -1695,7 +1745,7 @@
             <div class="option-grid">
               ${Object.entries(forOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.setup.forWho === k ? 'selected' : ''}"
-                  onclick="state.setup.forWho='${k}'; render();">${v}</button>
+                  onclick="state.setup.forWho='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
             ${state.setup.forWho === 'friend' ? `
@@ -1720,17 +1770,17 @@
             <div class="option-grid">
               ${Object.entries(relOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.setup.relType === k ? 'selected' : ''}"
-                  onclick="state.setup.relType='${k}'; render();">${v}</button>
+                  onclick="state.setup.relType='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
           </div>
 
           <div class="field-group">
-            <label class="field-label">${t('qChildrenLabel')}</label>
+            <label class="field-label">${applyPerspective(t('qChildrenLabel'), state.lang)}</label>
             <div class="option-grid" style="grid-template-columns:repeat(2,1fr);">
               ${Object.entries(childOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.setup.hasChildren === k ? 'selected' : ''}"
-                  onclick="state.setup.hasChildren='${k}'; render();">${v}</button>
+                  onclick="state.setup.hasChildren='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
             ${state.setup.hasChildren === 'yes' ? `
@@ -1740,7 +1790,7 @@
                   ${['1', '2', '3', '4+'].map(num => `
                     <button type="button" class="choice-btn ${state.setup.childCount === num ? 'selected' : ''}"
                       style="min-height:40px;padding:6px;"
-                      onclick="state.setup.childCount='${num}'; render();">${num}</button>
+                      onclick="state.setup.childCount='${num}'; render(true);">${num}</button>
                   `).join('')}
                 </div>
                 <label class="field-label" style="font-size:0.82rem;" for="childNotesInput">${t('qChildNotesLabel')}</label>
@@ -1755,7 +1805,7 @@
             <div class="option-grid">
               ${Object.entries(safeOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.setup.safeNow === k ? 'selected' : ''}"
-                  onclick="state.setup.safeNow='${k}'; render();">${v}</button>
+                  onclick="state.setup.safeNow='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
             ${state.setup.safeNow !== 'yes' ? `<p class="safety-note">${t('qSafeWarnText')}</p>` : ''}
@@ -1766,7 +1816,7 @@
             <div class="option-grid">
               ${Object.entries(legalOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.setup.legalView === k ? 'selected' : ''}"
-                  onclick="state.setup.legalView='${k}'; render();">${v}</button>
+                  onclick="state.setup.legalView='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
           </div>
@@ -1787,7 +1837,7 @@
 
       return `
         <div class="card">
-          <h2 class="card-title">${state.lang === 'en' ? sec.en : sec.hi}</h2>
+          <h2 class="card-title">${applyPerspective(state.lang === 'en' ? sec.en : sec.hi, state.lang)}</h2>
           <p class="card-subtitle">${isBinary ? (state.lang === 'en' ? 'Answer Yes or No honestly. Any Yes indicates serious danger.' : 'ईमानदारी से हाँ या नहीं चुनें। किसी भी हाँ का अर्थ गंभीर खतरा है।') : (state.lang === 'en' ? 'Select how often each action happens.' : 'चुनें कि यह व्यवहार कितनी बार होता है।')}</p>
 
           ${qs.map(q => {
@@ -1796,7 +1846,7 @@
             return `
               <div class="q-item">
                 <span class="q-badge ${q.critical ? 'critical-badge' : ''}">${q.id} • ${state.lang === 'en' ? q.tagEn : q.tagHi}</span>
-                <p class="q-text">${state.lang === 'en' ? q.en : q.hi}</p>
+                <p class="q-text">${applyPerspective(state.lang === 'en' ? q.en : q.hi, state.lang)}</p>
                 <div class="q-options ${isBinary ? 'binary' : ''}" style="${q.selfDefense ? 'grid-template-columns:repeat(3,1fr);' : ''}">
                   ${opts.map((label, idx) => {
                     const selClass = ans === idx ? (isBinary && idx === 1 ? 'selected-critical' : 'selected') : '';
@@ -1821,10 +1871,7 @@
       state.answers[qId] = val;
       const notice = document.getElementById('stepNotice');
       if (notice) notice.classList.remove('show');
-      // Re-render current view while preserving scroll position
-      const y = window.scrollY;
-      render();
-      window.scrollTo({ top: y, behavior: 'auto' });
+      render(true);
     }
 
     function renderSupportView() {
@@ -1832,25 +1879,25 @@
       const aOpts = t('supAccessOpts');
       return `
         <div class="card">
-          <h2 class="card-title">${t('supportTitle')}</h2>
+          <h2 class="card-title">${applyPerspective(t('supportTitle'), state.lang)}</h2>
           <p class="card-subtitle">${t('supportSub')}</p>
 
           <div class="field-group">
-            <label class="field-label">${t('supPersonQ')}</label>
+            <label class="field-label">${applyPerspective(t('supPersonQ'), state.lang)}</label>
             <div class="option-grid">
               ${Object.entries(pOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.support.person === k ? 'selected' : ''}"
-                  onclick="state.support.person='${k}'; render();">${v}</button>
+                  onclick="state.support.person='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
           </div>
 
           <div class="field-group">
-            <label class="field-label">${t('supAccessQ')}</label>
+            <label class="field-label">${applyPerspective(t('supAccessQ'), state.lang)}</label>
             <div class="option-grid">
               ${Object.entries(aOpts).map(([k, v]) => `
                 <button type="button" class="choice-btn ${state.support.access === k ? 'selected' : ''}"
-                  onclick="state.support.access='${k}'; render();">${v}</button>
+                  onclick="state.support.access='${k}'; render(true);">${v}</button>
               `).join('')}
             </div>
           </div>
