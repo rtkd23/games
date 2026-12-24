@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798151352447",
+    "file": "book-1798151352447.json",
+    "title": "Roots of the Living Cell",
+    "category": "Science",
+    "summary": "This volume explores the foundational work of Benjamin Charles Gruenberg in shaping modern biological education and human development. It maps the transition of natural history into structured classroom science and progressive social instruction.",
+    "sourceTopic": "Benjamin Charles Gruenberg",
+    "createdAt": "2026-12-24T22:29:12.447Z"
+  },
+  {
     "id": "free_1798137889281",
     "title": "Merry Christmas, Happy Holidays",
     "subtitle": "\"Merry Christmas, Happy Holidays\" is a song by American boy band NSYNC. It was released on November 29, 1998, as the first and only single from their second studio album, Home for",
