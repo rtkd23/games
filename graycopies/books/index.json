@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798088189113",
+    "title": "Saatvik Green Energy",
+    "subtitle": "Saatvik Green Energy is an Indian renewable energy company, headquartered in Gurgaon, Haryana, India. Founded in 2015, the company is primarily engaged in manufacturing solar photo",
+    "category": "Science",
+    "file": "2026-12-24-free-saatvik-green-energy.json",
+    "coverImage": "",
+    "partsCount": 1,
+    "chaptersCount": 5,
+    "createdAt": 1798088189113
+  },
+  {
     "id": "book-1798088050395",
     "file": "book-1798088050395.json",
     "title": "The Sweet Rigidity of Paths",
