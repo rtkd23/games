@@ -1464,42 +1464,39 @@
       if (state.setup.forWho !== 'friend' || !text) return text;
       if (lang === 'hi') {
         return text
-          .replace(/क्या आप पर/g, 'क्या उन पर')
-          .replace(/क्या आपको/g, 'क्या उन्हें')
-          .replace(/क्या आपके/g, 'क्या उनके')
-          .replace(/क्या आपकी/g, 'क्या उनकी')
-          .replace(/क्या आपका/g, 'क्या उनका')
-          .replace(/क्या आप/g, 'क्या वे')
+          // Clearly distinguish offender ("वे" -> "पार्टनर") from victim ("आप" -> "आपका दोस्त/परिजन")
+          .replace(/क्या वे /g, 'क्या पार्टनर ')
+          .replace(/क्या उन्होंने /g, 'क्या पार्टनर ने ')
+          .replace(/क्या उनके /g, 'क्या पार्टनर के ')
+          .replace(/क्या आप पर/g, 'क्या आपके दोस्त/परिजन पर')
+          .replace(/क्या आपको/g, 'क्या आपके दोस्त/परिजन को')
+          .replace(/क्या आपके/g, 'क्या आपके दोस्त/परिजन के')
+          .replace(/क्या आपकी/g, 'क्या आपके दोस्त/परिजन की')
+          .replace(/क्या आपका/g, 'क्या आपके दोस्त/परिजन का')
+          .replace(/क्या आप /g, 'क्या आपका दोस्त/परिजन ')
           .replace(/आपसे/g, 'उनसे')
-          .replace(/आपको/g, 'उन्हें')
-          .replace(/आपके/g, 'उनके')
-          .replace(/आपकी/g, 'उनकी')
-          .replace(/आपका/g, 'उनका')
+          .replace(/आपको/g, 'आपके दोस्त/परिजन को')
+          .replace(/आपके/g, 'आपके दोस्त/परिजन के')
+          .replace(/आपकी/g, 'आपके दोस्त/परिजन की')
+          .replace(/आपका/g, 'आपके दोस्त/परिजन का')
           .replace(/आप पर/g, 'उन पर')
           .replace(/आप /g, 'वे ')
-          .replace(/खुद को/g, 'उन्हें खुद को')
-          .replace(/अपना /g, 'अपना ');
+          .replace(/खुद को/g, 'खुद को');
       }
       return text
+        // Clearly distinguish offender ("they/their") from victim ("you/your")
+        .replace(/\bDo they\b/g, 'Does the partner')
+        .replace(/\bdo they\b/g, 'does the partner')
+        .replace(/\bHave they\b/g, 'Has the partner')
+        .replace(/\bDo their\b/g, "Do the partner's")
+        .replace(/\bwhen they\b/gi, 'when the partner')
+        .replace(/\bthey\b/gi, 'the partner')
+        .replace(/\btheir mood\b/gi, "the partner's mood")
         .replace(/\byourself\b/gi, 'themselves')
-        .replace(/\byour\b/gi, 'their')
-        .replace(/\byou feel\b/gi, 'they feel')
-        .replace(/\byou believe\b/gi, 'they believe')
-        .replace(/\byou stay\b/gi, 'they stay')
-        .replace(/\byou constantly\b/gi, 'they constantly')
-        .replace(/\byou end up\b/gi, 'they end up')
-        .replace(/\bDo you\b/g, 'Do they')
-        .replace(/\bdo you\b/g, 'do they')
-        .replace(/\byou\b/g, 'them')
-        .replace(/\bYou\b/g, 'They')
-        .replace(/\bthem were\b/gi, 'they were')
-        .replace(/\bthem speak\b/gi, 'they speak')
-        .replace(/\bthem try\b/gi, 'they try')
-        .replace(/\bthem disagree\b/gi, 'they disagree')
-        .replace(/\bthem cannot\b/gi, 'they cannot')
-        .replace(/\bthem are\b/gi, 'they are')
-        .replace(/\bthem have\b/gi, 'they have')
-        .replace(/\bthem can\b/gi, 'they can');
+        .replace(/\byour\b/gi, 'your friend/relative’s')
+        .replace(/\bDo you\b/g, 'Does your friend/relative')
+        .replace(/\bdo you\b/g, 'does your friend/relative')
+        .replace(/\byou\b/gi, 'your friend/relative');
     }
 
     function renderFooterHelplines() {
@@ -2260,4 +2257,3 @@
   </script>
 </body>
 </html>
-```
