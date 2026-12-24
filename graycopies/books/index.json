@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798118095320",
+    "file": "book-1798118095320.json",
+    "title": "The Architecture of Yearning",
+    "category": "Society",
+    "summary": "This volume examines the cultural resonance and structural ascension of Switchfoot's definitive anthem, 'Meant to Live'. It traces the trajectory of existential longing as it translated from underground alternative rock into mainstream commercial consciousness.",
+    "sourceTopic": "Meant to Live",
+    "createdAt": "2026-12-24T13:14:55.320Z"
+  },
+  {
     "id": "free_1798114271885",
     "title": "2024 Indian general election in Punjab",
     "subtitle": "The 2024 Indian general election was held in Punjab on 1 June 2024 to elect 13 members of the 18th Lok Sabha.",
