@@ -30,5 +30,13 @@
     "cat": "Chits Game",
     "url": "https://games.peepalped.in/parchi/",
     "desc": "Raja, mantri, chor , sipahi do you know this game?"
+  },
+  {
+    "id": "g-1798100252314-0",
+    "icon": "🎮",
+    "title": "Clear View",
+    "cat": "Web App / Game",
+    "url": "https://games.peepalped.in/clear-view/",
+    "desc": "Detected from rtkd23/games."
   }
 ]
