@@ -1,0 +1,2216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClearView — Personal Reflection Space</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    /* ============================================
+       CLEARVIEW — CALM, NEUTRAL 3D TACTILE THEME
+       Zero server uploads • Zero browser storage
+       ============================================ */
+    :root {
+      --bg: #f3f1ed;
+      --surface: #f7f5f2;
+      --surface-elevated: #faf9f7;
+      --text: #2c3333;
+      --text-muted: #5c6666;
+      --text-soft: #7b8585;
+      --accent: #4a7c7a;
+      --accent-dark: #386260;
+      --accent-light: #e4eeed;
+      --border: #e3dfd8;
+
+      /* Calm spectrum colors */
+      --green: #3d7a5a;
+      --green-bg: #e7f3ec;
+      --yellow: #b0842b;
+      --yellow-bg: #faf3e1;
+      --orange: #b86232;
+      --orange-bg: #faebe2;
+      --red: #9c3b3b;
+      --red-bg: #f7e6e6;
+
+      /* Soft 3D / Neumorphic shadows */
+      --shadow-out: 8px 8px 20px rgba(163, 158, 148, 0.28), -6px -6px 16px rgba(255, 255, 255, 0.9);
+      --shadow-soft: 4px 4px 12px rgba(163, 158, 148, 0.2), -3px -3px 10px rgba(255, 255, 255, 0.85);
+      --shadow-in: inset 3px 3px 7px rgba(163, 158, 148, 0.22), inset -3px -3px 7px rgba(255, 255, 255, 0.9);
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --transition: all 0.22s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', 'Noto Sans Devanagari', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      padding-bottom: 60px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle warm ambient backdrop */
+    .ambient-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(255, 255, 255, 0.7) 0%, transparent 45%),
+        radial-gradient(circle at 88% 85%, rgba(74, 124, 122, 0.06) 0%, transparent 40%);
+      z-index: 0;
+    }
+
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 16px 16px 40px;
+    }
+
+    /* ============================================
+       FIXED TOP-RIGHT QUICK EXIT BUTTON
+       ============================================ */
+    .quick-exit-btn {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 999;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid #d9d3c9;
+      background: rgba(247, 245, 242, 0.94);
+      backdrop-filter: blur(8px);
+      color: #4f4646;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .quick-exit-btn:hover {
+      background: #ece7df;
+      transform: translateY(-1px);
+      color: var(--red);
+    }
+
+    .quick-exit-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* ============================================
+       HEADER & LANGUAGE TOGGLE
+       ============================================ */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 44px;
+      margin-bottom: 20px;
+      padding: 18px 22px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-out);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      background: linear-gradient(145deg, #568b89, #42706e);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 4px 4px 10px rgba(74, 124, 122, 0.3), -2px -2px 6px rgba(255, 255, 255, 0.8);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    .brand p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background: var(--bg);
+      padding: 4px;
+      border-radius: 999px;
+      box-shadow: var(--shadow-in);
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .lang-btn.active {
+      background: var(--surface-elevated);
+      color: var(--accent-dark);
+      box-shadow: 2px 2px 6px rgba(163, 158, 148, 0.25), -2px -2px 5px rgba(255, 255, 255, 0.9);
+    }
+
+    /* Privacy ribbon */
+    .privacy-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--accent-light);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-bottom: 18px;
+      border: 1px solid rgba(74, 124, 122, 0.16);
+    }
+
+    .privacy-pill svg {
+      width: 16px;
+      height: 16px;
+      color: var(--accent);
+      flex-shrink: 0;
+    }
+
+    /* ============================================
+       MODE TABS
+       ============================================ */
+    .tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 12px 10px;
+      border-radius: var(--radius-md);
+      font-family: inherit;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .tab-btn:hover {
+      color: var(--text);
+      transform: translateY(-1px);
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      box-shadow: 4px 5px 14px rgba(74, 124, 122, 0.3), -2px -2px 8px rgba(255, 255, 255, 0.7);
+      border-color: transparent;
+    }
+
+    /* ============================================
+       3D TACTILE CARDS
+       ============================================ */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-out);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      margin-bottom: 18px;
+      animation: fadeUp 0.28s ease;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .card-subtitle {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    /* Progress bar */
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 7px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: var(--bg);
+      border-radius: 999px;
+      box-shadow: var(--shadow-in);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5c918e, #4a7c7a);
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    /* Form groups & pills */
+    .field-group {
+      margin-bottom: 18px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 0.92rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+    }
+
+    .choice-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      min-height: 48px;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      background: var(--surface-elevated);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: var(--transition);
+    }
+
+    .choice-btn:hover {
+      border-color: rgba(74, 124, 122, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .choice-btn.selected {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      border-color: var(--accent);
+      font-weight: 600;
+      box-shadow: var(--shadow-in);
+    }
+
+    /* Question card block */
+    .q-item {
+      padding: 16px;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      margin-bottom: 14px;
+    }
+
+    .q-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-dark);
+      background: var(--accent-light);
+      padding: 3px 9px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .q-badge.critical-badge {
+      color: var(--red);
+      background: var(--red-bg);
+    }
+
+    .q-text {
+      font-size: 0.96rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .q-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .q-options.binary {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .q-opt {
+      padding: 10px 8px;
+      border-radius: 10px;
+      border: 1px solid #e2ddd5;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+      min-height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .q-opt:hover {
+      border-color: var(--accent);
+      color: var(--text);
+    }
+
+    .q-opt.selected {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+      font-weight: 600;
+      box-shadow: 2px 3px 8px rgba(74, 124, 122, 0.28);
+    }
+
+    .q-opt.selected-critical {
+      background: var(--red);
+      color: #fff;
+      border-color: var(--red);
+      font-weight: 600;
+    }
+
+    /* Buttons row */
+    .nav-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: var(--radius-sm);
+      border: none;
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+      min-height: 46px;
+    }
+
+    .btn-primary {
+      background: linear-gradient(145deg, #548785, #43706e);
+      color: #fff;
+      box-shadow: 4px 5px 14px rgba(74, 124, 122, 0.3), -2px -2px 6px rgba(255, 255, 255, 0.7);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      background: linear-gradient(145deg, #4b7b79, #3b6361);
+    }
+
+    .btn-secondary {
+      background: var(--surface-elevated);
+      color: var(--text);
+      border: 1px solid #ded9d1;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .btn-secondary:hover {
+      background: #efece6;
+    }
+
+    .btn-subtle-danger {
+      background: var(--red-bg);
+      color: var(--red);
+      border: 1px solid rgba(156, 59, 59, 0.2);
+    }
+
+    .btn-subtle-danger:hover {
+      background: #f0d7d7;
+    }
+
+    /* Validation notice */
+    .inline-notice {
+      font-size: 0.84rem;
+      color: var(--orange);
+      background: var(--orange-bg);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      display: none;
+    }
+
+    .inline-notice.show {
+      display: block;
+    }
+
+    /* ============================================
+       RESULTS DASHBOARD
+       ============================================ */
+    .zone-header {
+      padding: 20px;
+      border-radius: var(--radius-md);
+      margin-bottom: 18px;
+      border: 1px solid transparent;
+    }
+
+    .zone-header.green { background: var(--green-bg); border-color: rgba(61, 122, 90, 0.2); color: var(--green); }
+    .zone-header.yellow { background: var(--yellow-bg); border-color: rgba(176, 132, 43, 0.25); color: #8c661c; }
+    .zone-header.orange { background: var(--orange-bg); border-color: rgba(184, 98, 50, 0.25); color: var(--orange); }
+    .zone-header.red { background: var(--red-bg); border-color: rgba(156, 59, 59, 0.25); color: var(--red); }
+
+    .zone-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .zone-badge {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.75);
+    }
+
+    .zone-score {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    .zone-header h2 {
+      font-size: 1.2rem;
+      margin-bottom: 6px;
+    }
+
+    .zone-header p {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    /* Spectrum bar */
+    .spectrum-box {
+      margin: 18px 0 22px;
+    }
+
+    .spectrum-bar {
+      position: relative;
+      height: 16px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #5da27a 0%, #5da27a 20%, #d4a644 42%, #d47b48 68%, #b34949 100%);
+      box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.14);
+    }
+
+    .spectrum-pin {
+      position: absolute;
+      top: -6px;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: #fff;
+      border: 4px solid var(--text);
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+      transform: translateX(-50%);
+      transition: left 0.5s ease;
+    }
+
+    .spectrum-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      margin-top: 8px;
+      font-weight: 500;
+    }
+
+    /* Breakdown grid */
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .sub-card {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      padding: 18px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .sub-card h3 {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .sub-card p, .sub-card li {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .sub-card ul {
+      padding-left: 18px;
+    }
+
+    .pattern-chip-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    .pattern-chip {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: var(--accent-light);
+      color: var(--accent-dark);
+    }
+
+    .pattern-chip.warn {
+      background: var(--orange-bg);
+      color: var(--orange);
+    }
+
+    .pattern-chip.high {
+      background: var(--red-bg);
+      color: var(--red);
+    }
+
+    /* Copy template box */
+    .template-box {
+      background: var(--bg);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+      box-shadow: var(--shadow-in);
+      font-size: 0.88rem;
+      color: var(--text);
+      margin: 10px 0 12px;
+      white-space: pre-wrap;
+    }
+
+    /* Helplines grid */
+    .helpline-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .helpline-item {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      padding: 12px 14px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .helpline-num {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .helpline-desc {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Export bar */
+    .export-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .safety-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: var(--bg);
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      margin-top: 12px;
+      border-left: 3px solid var(--accent);
+    }
+
+    /* ============================================
+       PRIVATE INCIDENT LOG
+       ============================================ */
+    .input, .textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid #dfd9d0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 0.9rem;
+      box-shadow: var(--shadow-in);
+      outline: none;
+      transition: var(--transition);
+    }
+
+    .input:focus, .textarea:focus {
+      border-color: var(--accent);
+      background: #fff;
+    }
+
+    .textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .log-entry {
+      background: var(--surface-elevated);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-soft);
+      margin-bottom: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.8);
+    }
+
+    .log-entry-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .log-date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent-dark);
+    }
+
+    .log-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .log-body {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+    }
+
+    .log-witness {
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      margin-top: 6px;
+      font-style: italic;
+    }
+
+    /* Incident Table & Printable Ruled Rows */
+    .log-table-wrap {
+      overflow-x: auto;
+      margin-top: 16px;
+    }
+
+    .log-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.85rem;
+      background: var(--surface-elevated);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+    }
+
+    .log-table th,
+    .log-table td {
+      padding: 10px 12px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    .log-table th {
+      background: var(--accent-light);
+      color: var(--accent-dark);
+      font-weight: 600;
+      font-size: 0.8rem;
+    }
+
+    .print-only {
+      display: none;
+    }
+
+    .blank-ruled-row td {
+      height: 36px;
+      border-bottom: 1px dashed #bbb;
+    }
+
+    /* Collapsible Helplines */
+    details.helpline-drawer {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      padding: 12px 16px;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      margin-top: 22px;
+      text-align: left;
+    }
+
+    details.helpline-drawer summary {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent-dark);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    details.helpline-drawer summary::-webkit-details-marker {
+      display: none;
+    }
+
+    /* Helper guide card */
+    .helper-guide {
+      margin-top: 14px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--accent-light);
+      border: 1px solid rgba(74, 124, 122, 0.22);
+    }
+
+    .helper-guide h4 {
+      font-size: 0.94rem;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+
+    .helper-cols {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      font-size: 0.84rem;
+    }
+
+    .helper-cols ul {
+      padding-left: 16px;
+      color: var(--text);
+    }
+
+    .helper-cols li {
+      margin-bottom: 4px;
+    }
+
+    @media (max-width: 640px) {
+      .helper-cols {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Toast message */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #2c3333;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 1000;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ============================================
+       FOOTER
+       ============================================ */
+    .footer {
+      text-align: center;
+      margin-top: 28px;
+      padding: 18px 16px;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    .footer .disclaimer {
+      max-width: 680px;
+      margin: 0 auto 10px;
+      line-height: 1.5;
+    }
+
+    .footer .credit {
+      font-weight: 500;
+      color: var(--text-muted);
+    }
+
+    .footer a {
+      color: var(--accent-dark);
+      text-decoration: none;
+    }
+
+    .footer a:hover {
+      text-decoration: underline;
+    }
+
+    .hidden { display: none !important; }
+
+    /* Mobile tweaks */
+    @media (max-width: 640px) {
+      .app-shell { padding: 12px 12px 32px; }
+      .header { margin-top: 48px; padding: 16px; }
+      .tabs { grid-template-columns: 1fr; }
+      .q-options { grid-template-columns: repeat(2, 1fr); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+      .nav-actions .btn { flex: 1; }
+    }
+
+    /* Print / Save as PDF stylesheet */
+    @media print {
+      body {
+        background: #fff !important;
+        color: #111 !important;
+        padding: 0 !important;
+      }
+      .ambient-bg,
+      .quick-exit-btn,
+      .tabs,
+      .lang-toggle,
+      .export-bar,
+      .no-print,
+      .toast,
+      .privacy-pill,
+      .helpline-drawer {
+        display: none !important;
+      }
+      .print-only {
+        display: table-row-group !important;
+      }
+      .print-only-block {
+        display: block !important;
+      }
+      .app-shell {
+        max-width: 100% !important;
+        padding: 0 !important;
+      }
+      .header, .card, .sub-card, .helpline-item {
+        box-shadow: none !important;
+        border: 1px solid #ddd !important;
+        background: #fff !important;
+        break-inside: avoid;
+      }
+      .log-table th, .log-table td {
+        border: 1px solid #ccc !important;
+      }
+      .header { margin-top: 0 !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="ambient-bg"></div>
+
+  <!-- Fixed Panic / Quick Exit Button -->
+  <button id="quickExitBtn" class="quick-exit-btn" type="button" onclick="quickExit()">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+      <polyline points="16 17 21 12 16 7"></polyline>
+      <line x1="21" y1="12" x2="9" y2="12"></line>
+    </svg>
+    <span data-i18n="quickExit">Quick Exit</span>
+  </button>
+
+  <main class="app-shell">
+    <!-- Header -->
+    <header class="header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="9"></circle>
+            <path d="M8 14s1.5 2 4 2 4-2 4-2"></path>
+            <line x1="9" y1="9" x2="9.01" y2="9"></line>
+            <line x1="15" y1="9" x2="15.01" y2="9"></line>
+          </svg>
+        </div>
+        <div>
+          <h1>ClearView</h1>
+          <p data-i18n="subtitle">Personal Reflection Space</p>
+        </div>
+      </div>
+
+      <div class="lang-toggle" role="group" aria-label="Language toggle">
+        <button type="button" id="langEnBtn" class="lang-btn active" onclick="setLang('en')">EN</button>
+        <button type="button" id="langHiBtn" class="lang-btn" onclick="setLang('hi')">हिंदी</button>
+      </div>
+    </header>
+
+    <!-- Zero-Storage Privacy Pill -->
+    <div class="privacy-pill">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+      </svg>
+      <span data-i18n="privacyPill">100% Private: Nothing is uploaded or saved in your browser. Closing or refreshing clears everything.</span>
+    </div>
+
+    <!-- Mode Tabs -->
+    <nav class="tabs no-print" aria-label="Mode selector">
+      <button type="button" class="tab-btn active" id="tabFull" onclick="switchMode('full')" data-i18n="tabFull">Full Assessment</button>
+      <button type="button" class="tab-btn" id="tabQuick" onclick="switchMode('quick')" data-i18n="tabQuick">Quick Action Check</button>
+      <button type="button" class="tab-btn" id="tabLog" onclick="switchMode('log')" data-i18n="tabLog">Private Incident Log (PDF)</button>
+    </nav>
+
+    <!-- Main Dynamic Workspace -->
+    <section id="workspace"></section>
+
+    <!-- Collapsible India Helplines -->
+    <details class="helpline-drawer no-print" id="helplineDrawer">
+      <summary>
+        <span data-i18n="drawerTitle">India Support &amp; Emergency Helplines (Tap to expand)</span>
+        <span>+</span>
+      </summary>
+      <div class="helpline-grid" id="footerHelplines" style="margin-top:12px;"></div>
+    </details>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p class="disclaimer" data-i18n="disclaimer">
+        Note: This tool is an assessment-based educational reflection guide, not a medical diagnosis, psychological verdict, or legal judgment. No answers are stored on any server or browser storage.
+      </p>
+      <p class="disclaimer" style="font-size:0.75rem;" data-i18n="methodologyNote">
+        Based on: One Love Foundation Healthy/Unhealthy indicators, Duluth Model Power &amp; Control Wheel, Dr. Jacquelyn Campbell’s Danger Assessment, Michael P. Johnson’s Intimate Partner Violence Typology, and Indian legal/support frameworks (PWDVA 2005, BNS 2023, NALSA).
+      </p>
+      <p class="credit">
+        Created under <strong>Peepalped Apps</strong> (<a href="https://peepalped.in" target="_blank" rel="noopener">peepalped.in</a>)
+      </p>
+    </footer>
+  </main>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    const UI = {
+      en: {
+        quickExit: 'Quick Exit',
+        subtitle: 'Personal Reflection Space',
+        privacyPill: '100% Private: Nothing is uploaded or saved in your browser. Closing or refreshing clears everything.',
+        tabFull: 'Full Assessment',
+        tabQuick: 'Quick Action Check',
+        tabLog: 'Private Incident Log (PDF)',
+        drawerTitle: 'India Support & Emergency Helplines (Tap to expand)',
+        disclaimer: 'Note: This tool is an assessment-based educational reflection guide, not a medical diagnosis, psychological verdict, or legal judgment. No answers are stored on any server or browser storage.',
+        methodologyNote: 'Based on: One Love Foundation Healthy/Unhealthy indicators, Duluth Model Power & Control Wheel, Dr. Jacquelyn Campbell’s Danger Assessment, Michael P. Johnson’s Intimate Partner Violence Typology, and Indian legal/support frameworks (PWDVA 2005, BNS 2023, NALSA).',
+        back: 'Back',
+        next: 'Next',
+        seeResults: 'See Assessment',
+        startOver: 'Start Fresh Reflection',
+        setupTitle: 'Step 1: Context (Optional & Private)',
+        setupSub: 'These answers help personalize the language of your summary. Behavioral scoring is 100% gender-neutral.',
+        qForLabel: 'Q1. Who are you filling this out for?',
+        qForOpts: { self: 'Myself', friend: 'A friend or family member', learn: 'Just understanding' },
+        helperTitle: 'Helping Someone Else — Calm Guide',
+        helperDontTitle: 'What NOT to say',
+        helperDonts: [
+          '“Just leave them right away.”',
+          '“Why did you tolerate this for so long?”',
+          '“Maybe you provoked them too.”'
+        ],
+        helperDoTitle: 'What works better',
+        helperDos: [
+          '“I believe you, and this is not your fault.”',
+          '“I am here whenever you are ready — we can go slow.”',
+          '“Let’s think about a safe way to talk or keep records.”'
+        ],
+        qRelLabel: 'Q2. Relationship type',
+        qRelOpts: { marriage: 'Marriage', dating: 'Live-in / Dating', family: 'Family / Parent–Child', ex: 'Ex-partner' },
+        qChildrenLabel: 'Do you have children?',
+        qChildrenOpts: { no: 'No', yes: 'Yes' },
+        qChildCountLabel: 'How many children?',
+        qChildNotesLabel: 'Optional: Ages or brief note (RAM only, used for PDF safety note)',
+        qSafeNowLabel: 'Q3. Are you safe right now while using this device?',
+        qSafeNowOpts: { yes: 'Yes, safe right now', unsure: 'Not fully sure', no: 'No — need caution' },
+        qSafeWarnText: 'Tip: Keep the Quick Exit button in reach, lower screen brightness, or switch to a neutral tab if someone walks in.',
+        qLegalLabel: 'Optional legal-info view (for accurate Indian law guidance only)',
+        qLegalOpts: { woman: 'Woman', man: 'Man', neutral: 'Prefer not to say' },
+        freqOpts: ['Never', 'Sometimes', 'Often', 'Always'],
+        binOpts: ['No', 'Yes'],
+        selfDefOpts: ['No', 'Sometimes', 'Yes'],
+        stepOf: (cur, tot) => `Step ${cur} of ${tot}`,
+        unansweredWarn: 'Please answer all questions in this step to continue.',
+        supportTitle: 'Who Is Supporting You?',
+        supportSub: 'In India, fear of family or society often makes taking action hard. Tell us your current support so we can give practical next steps.',
+        supPersonQ: 'Is there at least ONE trusted person you can call or stay with right now?',
+        supPersonOpts: { family: 'Yes, family', friend: 'Yes, a friend', mentor: 'Yes, colleague/mentor', none: 'No one right now' },
+        supAccessQ: 'Do you have independent access to money, your phone, and ID documents (Aadhaar/PAN/certificates)?',
+        supAccessOpts: { yes: 'Yes, full access', partial: 'Partially', no: 'No access' },
+        zoneNames: {
+          green: 'Green Zone — Healthy',
+          yellow: 'Yellow Zone — Warning Signs',
+          orange: 'Orange Zone — High Emotional / Control Risk',
+          red: 'Red Zone — Severe Danger'
+        },
+        zoneVerdicts: {
+          green: 'No strong abuse pattern was detected. Disagreements happen, and healthy boundaries keep both partners safe. Continue open, respectful communication.',
+          yellow: 'Unhealthy habits like jealousy, blaming, or occasional intimidation are showing up. Tolerance boundary: Do NOT ignore repeated patterns. Set clear limits calmly and consider counselling early.',
+          orange: 'A clear pattern of emotional, financial, social, or controlling harm appears. Tolerance boundary: Stop tolerating this as "normal love." Start quiet documentation, protect your independence, and speak to a trusted person or counsellor.',
+          red: 'Serious physical, sexual, or coercive-control danger is indicated. Tolerance boundary: Zero tolerance — this is NOT safe to fix alone. Do not confront suddenly if planning to leave; prepare a quiet safety plan and reach out to support immediately.'
+        },
+        criticalOverrideNote: 'Note: One or more critical danger indicators (Q17–Q20) were marked YES, which automatically sets this assessment to Critical Red regardless of the overall percentage.',
+        partnerCardTitle: 'Offender / Partner Action Patterns',
+        partnerCardEmpty: 'No significant controlling or harmful action patterns were frequently selected.',
+        impactCardTitle: 'Your Experience & Impact',
+        impactCardGreen: 'You generally seem to feel safe and heard. Trust your instincts and keep healthy boundaries.',
+        impactCardMod: 'Emotional strain such as self-blame, hiding feelings, or hesitation may be building up. Remember: these are normal survival responses, not your flaw.',
+        impactCardHigh: 'Carrying constant fear, walking on eggshells, or losing confidence is a heavy sign of prolonged harm. You deserve safety and respect.',
+        selfDefCardTitle: 'Self-Defense Context (Violent Resistance)',
+        selfDefCardText: 'You indicated that your angry reactions happen mostly when you feel cornered, scared, or after repeated provocation. In Michael P. Johnson’s typology, this reflects “Violent Resistance” (self-defense / protective reaction), NOT systematic coercive control. Do not blame yourself as the abuser for trying to survive.',
+        childrenCardTitle: 'Children Safety Note',
+        childrenCardText: (count, note) => `You noted having ${count} child${count === '1' ? '' : 'ren'}${note ? ` (${note})` : ''}. Keep school IDs, birth certificates, and vaccination records accessible. Avoid using children as messengers during conflict. For immediate child distress or protection, call Childline 1098 (24/7 toll-free).`,
+        quietChecklistTitle: 'Quiet Safety / Document Checklist (Orange & Red Zones)',
+        quietChecklistItems: [
+          'Original or clear photos of Aadhaar, PAN, passport, marriage/birth certificates, degree papers.',
+          'Bank passbook, ATM/UPI details, and a small amount of hidden emergency cash if safe.',
+          '2–3 memorized phone numbers (trusted person, 112, 15100, 181).',
+          'Basic medicines, medical records, and one extra set of essential keys/clothes.'
+        ],
+        supportCardTitle: 'Support Network & Next Steps',
+        hasSupportIntro: 'You mentioned having a trusted person. You do not have to explain everything at once. Here is a calm message you can copy and send:',
+        copyMsgBtn: 'Copy Message',
+        shareChecklist: [
+          'Share only when your phone and surroundings feel safe.',
+          'Keep screenshots or dated notes in a private email only you control.',
+          'Decide on a simple code word if you ever need them to call you or pick you up.'
+        ],
+        noSupportTitle: 'No One Supporting You Right Now? Start Small & Silent:',
+        noSupportSteps: [
+          '1. Quiet backup: Do not confront them while isolated. Create a separate private email/cloud note for dated incidents.',
+          '2. Micro-independence: Keep small emergency cash or a private UPI/bank option if safe, and memorize 2 helpline numbers.',
+          '3. External lifelines (no family permission needed): Use 15100 for free legal clarity, 112 for emergencies, 181/Sakhi (women) or 1930 (cyber blackmail).',
+          '4. Document first, act strategically: Seek one confidential talk with a counsellor or lawyer before making a major move.'
+        ],
+        legalCardTitle: 'Indian Legal & Helpline Avenues',
+        legalWoman: [
+          'PWDVA 2005 (Civil Protection): Covers physical, sexual, verbal/emotional & economic abuse (protection, residence, monetary, custody orders).',
+          'BNS Sections 85 & 86 (replaced IPC 498A): Criminal remedy for cruelty or dowry harassment by spouse or relatives.',
+          'One Stop Centres / Sakhi (181): Temporary shelter, medical aid, police help, legal aid & counselling.'
+        ],
+        legalMan: [
+          'India currently does not have a gender-neutral Domestic Violence Act, so legal steps use general criminal/civil law.',
+          'BNS Section 115: Filing a complaint/FIR for voluntarily causing hurt.',
+          'BNSS Section 223: Private complaint before a Magistrate if police refuse to act.',
+          'BNSS Section 528: Approaching the High Court to quash abusive or retaliatory FIRs.',
+          'Peer Support: Save Indian Family Foundation (SIFF) & Men Welfare Trust offer guidance.'
+        ],
+        legalNeutral: [
+          'Legal rights differ by gender in India. Select "Woman" or "Man" in Step 1 for tailored statutory details.',
+          'Everyone can use the neutral national emergency, legal-aid, cyber-crime, and mental-health helplines below.'
+        ],
+        copyLinkBtn: 'Copy Shareable Link',
+        printBtn: 'Print / Save Full Assessment as PDF',
+        dlTxtBtn: 'Download Summary (.txt)',
+        safetyWarn: 'Safety reminder: If someone checks your phone or Downloads folder, delete saved files after keeping them safely elsewhere.',
+        copiedMsg: 'Copied to clipboard',
+        sharedBanner: 'Viewing a shared ClearView summary decoded directly in your browser (nothing was sent to a server).',
+        logTitle: 'Private Incident Log (In-Memory Only)',
+        logSub: 'Record dated facts calmly. Entries live ONLY in RAM — print/save as PDF or download before closing this tab.',
+        logDate: 'Date',
+        logTime: 'Approx. Time',
+        logWho: 'Who was involved',
+        logDetails: 'Incident Description (Stick to clear facts)',
+        logWitness: 'Witnesses / Proof kept (screenshot, photo, message)',
+        logAdd: 'Add Entry',
+        logPrintPdf: 'Print / Save Incident Log as PDF',
+        logDl: 'Download Log (.txt)',
+        logClear: 'Clear All Now',
+        logEmpty: 'No entries added yet. Printed PDF will still include blank ruled rows for handwriting.',
+        logNeedText: 'Please write the incident description before adding an entry.',
+        helplines: [
+          { num: '112', desc: 'National Emergency (Police / Ambulance — Everyone)' },
+          { num: '15100', desc: 'NALSA Free Legal Aid Helpline (10 languages)' },
+          { num: '181', desc: 'Women’s Helpline & Sakhi One Stop Centre' },
+          { num: '1930', desc: 'Cyber Crime Helpline (online blackmail / photo threats)' },
+          { num: '14416', desc: 'Tele-MANAS 24/7 Free Mental Health Support' },
+          { num: '022-25521111', desc: 'iCall (TISS) Psycho-Social Counselling' },
+          { num: '1098', desc: 'Childline (24/7 for children in distress)' }
+        ]
+      },
+      hi: {
+        quickExit: 'तुरंत बाहर निकलें',
+        subtitle: 'व्यक्तिगत चिंतन स्थान',
+        privacyPill: '100% गोपनीय: कुछ भी सर्वर या ब्राउज़र में सेव नहीं होता। पेज बंद या रिफ्रेश करने पर सब हट जाता है।',
+        tabFull: 'पूरा मूल्यांकन',
+        tabQuick: 'त्वरित व्यवहार जांच',
+        tabLog: 'निजी घटना डायरी (PDF)',
+        drawerTitle: 'भारत सहायता व आपातकालीन हेल्पलाइन (खोलने के लिए टैप करें)',
+        disclaimer: 'नोट: यह टूल एक मूल्यांकन-आधारित शैक्षणिक चिंतन मार्गदर्शिका है, कोई चिकित्सीय निदान, मनोवैज्ञानिक फ़ैसला या कानूनी निर्णय नहीं है। कोई भी उत्तर सर्वर या ब्राउज़र में सेव नहीं किया जाता।',
+        methodologyNote: 'आधारित: One Love Foundation संकेतक, Duluth Model Power & Control Wheel, Dr. Jacquelyn Campbell Danger Assessment, Michael P. Johnson Typology, तथा भारतीय कानूनी व सहायता ढाँचे (PWDVA 2005, BNS 2023, NALSA)।',
+        back: 'पीछे',
+        next: 'आगे',
+        seeResults: 'परिणाम देखें',
+        startOver: 'नया चिंतन शुरू करें',
+        setupTitle: 'चरण 1: पृष्ठभूमि (वैकल्पिक व गोपनीय)',
+        setupSub: 'ये उत्तर आपकी रिपोर्ट की भाषा तय करने में मदद करते हैं। व्यवहार का स्कोर 100% लिंग-तटस्थ है।',
+        qForLabel: 'Q1. आप यह किसके लिए भर रहे हैं?',
+        qForOpts: { self: 'मेरे लिए', friend: 'दोस्त या परिवार के लिए', learn: 'सिर्फ समझने के लिए' },
+        helperTitle: 'किसी और की मदद कैसे करें — शांत मार्गदर्शिका',
+        helperDontTitle: 'क्या न कहें',
+        helperDonts: [
+          '“उसे अभी के अभी छोड़ दो।”',
+          '“तुमने इतने साल क्यों सहा?”',
+          '“शायद तुमने भी कुछ कह दिया होगा।”'
+        ],
+        helperDoTitle: 'क्या कहना बेहतर है',
+        helperDos: [
+          '“मैं तुम्हारी बात पर भरोसा करता/करती हूँ, यह तुम्हारी गलती नहीं है।”',
+          '“जब तुम तैयार हो, मैं साथ हूँ — हम धीरे-धीरे चल सकते हैं।”',
+          '“चलो सुरक्षित तरीके से बात करने या रिकॉर्ड रखने के बारे में सोचें।”'
+        ],
+        qRelLabel: 'Q2. रिश्ते का प्रकार',
+        qRelOpts: { marriage: 'शादी', dating: 'डेटिंग / लिव-इन', family: 'परिवार / माता-पिता-बच्चे', ex: 'पूर्व पार्टनर' },
+        qChildrenLabel: 'क्या आपके बच्चे हैं?',
+        qChildrenOpts: { no: 'नहीं', yes: 'हाँ' },
+        qChildCountLabel: 'कितने बच्चे हैं?',
+        qChildNotesLabel: 'वैकल्पिक: उम्र या छोटा नोट (केवल RAM में, PDF सुरक्षा नोट के लिए)',
+        qSafeNowLabel: 'Q3. क्या आप इस समय इस डिवाइस का उपयोग करते समय सुरक्षित हैं?',
+        qSafeNowOpts: { yes: 'हाँ, अभी सुरक्षित हूँ', unsure: 'पूरी तरह निश्चित नहीं', no: 'नहीं — सावधानी ज़रूरी है' },
+        qSafeWarnText: 'सुझाव: ऊपर दाईं ओर "तुरंत बाहर निकलें" बटन पास रखें, स्क्रीन की चमक कम करें या किसी के आने पर तुरंत बदल दें।',
+        qLegalLabel: 'वैकल्पिक कानूनी जानकारी (सही भारतीय कानून दिखाने के लिए)',
+        qLegalOpts: { woman: 'महिला', man: 'पुरुष', neutral: 'नहीं बताना चाहते' },
+        freqOpts: ['कभी नहीं', 'कभी-कभी', 'अक्सर', 'हमेशा'],
+        binOpts: ['नहीं', 'हाँ'],
+        selfDefOpts: ['नहीं', 'कभी-कभी', 'हाँ'],
+        stepOf: (cur, tot) => `चरण ${cur} / ${tot}`,
+        unansweredWarn: 'आगे बढ़ने के लिए कृपया इस चरण के सभी प्रश्नों का उत्तर दें।',
+        supportTitle: 'आपका साथ कौन दे रहा है?',
+        supportSub: 'भारत में परिवार या समाज के डर से कदम उठाना कठिन होता है। अपनी स्थिति बताएं ताकि हम व्यावहारिक उपाय दिखा सकें।',
+        supPersonQ: 'क्या कोई एक भी भरोसेमंद व्यक्ति है जिसे आप अभी फोन कर सकें या जिसके पास रुक सकें?',
+        supPersonOpts: { family: 'हाँ, परिवार', friend: 'हाँ, दोस्त', mentor: 'हाँ, सहकर्मी/मार्गदर्शक', none: 'अभी कोई नहीं' },
+        supAccessQ: 'क्या आपके पास पैसे, फोन और पहचान पत्र (आधार/पैन/सर्टिफिकेट) की स्वतंत्र पहुंच है?',
+        supAccessOpts: { yes: 'हाँ, पूरी पहुंच', partial: 'आंशिक रूप से', no: 'नहीं' },
+        zoneNames: {
+          green: 'हरा ज़ोन — सुरक्षित और स्वस्थ',
+          yellow: 'पीला ज़ोन — चेतावनी के संकेत',
+          orange: 'नारंगी ज़ोन — मानसिक व नियंत्रणात्मक खतरा',
+          red: 'लाल ज़ोन — गंभीर खतरा'
+        },
+        zoneVerdicts: {
+          green: 'कोई गंभीर दुर्व्यवहार पैटर्न नहीं मिला। मतभेद होना सामान्य है, लेकिन आपसी सम्मान और सीमाएं रिश्ते को सुरक्षित रखती हैं।',
+          yellow: 'जलन, दोष डालना या कभी-कभार डराना दिख रहा है। सहने की सीमा: बार-बार होने वाले संकेतों को नज़रअंदाज़ न करें। शांत रहकर सीमाएं तय करें और परामर्श पर विचार करें।',
+          orange: 'भावनात्मक, आर्थिक, सामाजिक या नियंत्रणात्मक दबाव का स्पष्ट पैटर्न है। सहने की सीमा: इसे "सामान्य प्यार" समझकर न सहें। चुपचाप रिकॉर्ड रखें, आर्थिक स्वतंत्रता बढ़ाएं और किसी भरोसेमंद या काउंसलर से बात करें।',
+          red: 'गंभीर शारीरिक, यौन या नियंत्रणकारी खतरे के संकेत हैं। सहने की सीमा: शून्य सहनशीलता — इसे अकेले ठीक करना सुरक्षित नहीं है। अचानक विरोध न करें; शांत सुरक्षा योजना बनाएं और तुरंत मदद लें।'
+        },
+        criticalOverrideNote: 'नोट: गंभीर खतरे के एक या अधिक प्रश्नों (Q17–Q20) का उत्तर "हाँ" है, इसलिए प्रतिशत कुछ भी हो, परिणाम को स्वतः गंभीर लाल ज़ोन माना गया है।',
+        partnerCardTitle: 'पार्टनर के व्यवहार के पैटर्न',
+        partnerCardEmpty: 'कोई बड़ा नियंत्रणकारी या हानिकारक व्यवहार पैटर्न अक्सर नहीं चुना गया।',
+        impactCardTitle: 'आपका अनुभव और असर',
+        impactCardGreen: 'आप सामान्यतः सुरक्षित और सुना हुआ महसूस करते हैं। अपनी सहज भावना पर भरोसा रखें।',
+        impactCardMod: 'खुद को दोष देना, भावनाएं छुपाना या डरकर बोलना धीरे-धीरे बढ़ सकता है। याद रखें: यह बचाव की स्वाभाविक प्रतिक्रिया है, आपकी गलती नहीं।',
+        impactCardHigh: 'लगातार डर, तनाव या आत्मविश्वास खोना लंबे नुकसान का बड़ा संकेत है। आप सुरक्षा और सम्मान के हकदार हैं।',
+        selfDefCardTitle: 'आत्मरक्षा का संदर्भ (Violent Resistance)',
+        selfDefCardText: 'आपने बताया कि आपका गुस्सा ज़्यादातर तब निकलता है जब आप घिरे हुए, डरे हुए या लगातार उकसाए गए होते हैं। Michael P. Johnson के मॉडल के अनुसार यह “Violent Resistance” (आत्मरक्षा / बचाव की प्रतिक्रिया) है, न कि नियंत्रण वाली हिंसा। खुद को दोषी न मानें।',
+        childrenCardTitle: 'बच्चों की सुरक्षा का नोट',
+        childrenCardText: (count, note) => `आपने ${count} बच्चे दर्ज किए हैं${note ? ` (${note})` : ''}। स्कूल ID, जन्म प्रमाण-पत्र और मेडिकल रिकॉर्ड सुरक्षित व पहुंच में रखें। झगड़े में बच्चों को संदेशवाहक न बनने दें। किसी भी तात्कालिक सहायता के लिए चाइल्डलाइन 1098 (24/7 मुफ़्त) पर कॉल करें।`,
+        quietChecklistTitle: 'चुपचाप सुरक्षा व दस्तावेज़ चेकलिस्ट (नारंगी व लाल ज़ोन)',
+        quietChecklistItems: [
+          'आधार, पैन, पासपोर्ट, शादी/जन्म प्रमाण-पत्र, डिग्री के मूल कागज़ या स्पष्ट फोटो।',
+          'बैंक पासबुक, ATM/UPI विवरण और सुरक्षित होने पर थोड़ा आपातकालीन कैश।',
+          '2–3 याद किए हुए फोन नंबर (भरोसेमंद व्यक्ति, 112, 15100, 181)।',
+          'ज़रूरी दवाइयां, मेडिकल रिकॉर्ड और एक अतिरिक्त चाबी/कपड़ों का सेट।'
+        ],
+        supportCardTitle: 'सहारा और अगले कदम',
+        hasSupportIntro: 'आपने बताया कि कोई भरोसेमंद व्यक्ति आपके साथ है। सब कुछ एक साथ समझाना ज़रूरी नहीं। यह शांत संदेश कॉपी करके भेज सकते हैं:',
+        copyMsgBtn: 'संदेश कॉपी करें',
+        shareChecklist: [
+          'संदेश तभी भेजें जब आपका फोन और आस-पास का माहौल सुरक्षित हो।',
+          'स्क्रीनशॉट या तारीख सहित नोट्स किसी निजी ईमेल पर रखें।',
+          'ज़रूरत पड़ने पर कॉल या मदद के लिए एक साधारण कोड वर्ड तय कर लें।'
+        ],
+        noSupportTitle: 'अभी कोई साथ नहीं है? छोटे व शांत कदमों से शुरुआत करें:',
+        noSupportSteps: [
+          '1. शांत बैकअप: अकेले रहते हुए सीधा टकराव न करें। तारीख सहित घटनाओं का रिकॉर्ड एक निजी ईमेल/नोट में रखें।',
+          '2. छोटी स्वतंत्रता: यदि सुरक्षित हो तो थोड़ा आपातकालीन कैश या निजी UPI/खाता रखें और 2 हेल्पलाइन नंबर याद रखें।',
+          '3. बाहरी मदद (परिवार की इजाज़त ज़रूरी नहीं): कानूनी समझ के लिए 15100, आपातकाल में 112, महिलाओं के लिए 181/सखी और साइबर धमकी के लिए 1930।',
+          '4. पहले दस्तावेज़, फिर कदम: बड़ा निर्णय लेने से पहले किसी काउंसलर या वकील से एक गोपनीय सलाह लें।'
+        ],
+        legalCardTitle: 'भारतीय कानूनी रास्ते व हेल्पलाइन',
+        legalWoman: [
+          'PWDVA 2005 (घरेलू हिंसा कानून): शारीरिक, यौन, भावनात्मक और आर्थिक दुर्व्यवहार से सुरक्षा, निवास, भरण-पोषण और कस्टडी आदेश।',
+          'BNS धारा 85 व 86 (पुरानी IPC 498A): पति या रिश्तेदारों द्वारा क्रूरता या दहेज प्रताड़ना के लिए कानूनी उपाय।',
+          'सखी वन स्टॉप सेंटर (181): अस्थायी आश्रय, मेडिकल, पुलिस, कानूनी मदद और काउंसलिंग।'
+        ],
+        legalMan: [
+          'भारत में अभी लिंग-तटस्थ घरेलू हिंसा कानून नहीं है, इसलिए सामान्य आपराधिक/दीवानी कानूनों का उपयोग होता है।',
+          'BNS धारा 115: जानबूझकर चोट पहुंचाने पर शिकायत/FIR।',
+          'BNSS धारा 223: पुलिस के कार्रवाई न करने पर मजिस्ट्रेट के सामने निजी शिकायत।',
+          'BNSS धारा 528: झूठी या प्रतिशोध वाली FIR रद्द कराने के लिए हाई कोर्ट।',
+          'सहायता समूह: Save Indian Family Foundation (SIFF) व Men Welfare Trust मार्गदर्शन देते हैं।'
+        ],
+        legalNeutral: [
+          'भारत में कानूनी अधिकार लिंग के आधार पर अलग हैं। सटीक जानकारी के लिए चरण 1 में "महिला" या "पुरुष" चुनें।',
+          'नीचे दी गई आपातकालीन, कानूनी सहायता, साइबर व मानसिक स्वास्थ्य हेल्पलाइन सभी के लिए उपलब्ध हैं।'
+        ],
+        copyLinkBtn: 'शेयर लिंक कॉपी करें',
+        printBtn: 'पूरा मूल्यांकन प्रिंट / PDF सेव करें',
+        dlTxtBtn: 'सारांश डाउनलोड करें (.txt)',
+        safetyWarn: 'सुरक्षा चेतावनी: यदि कोई आपका फोन या डाउनलोड फ़ोल्डर देखता है, तो फ़ाइल कहीं सुरक्षित रखकर यहाँ से हटा दें।',
+        copiedMsg: 'कॉपी हो गया',
+        sharedBanner: 'यह साझा किया गया ClearView सारांश सीधे आपके ब्राउज़र में डिकोड किया गया है (कुछ भी सर्वर पर नहीं गया)।',
+        logTitle: 'निजी घटना डायरी (केवल RAM में)',
+        logSub: 'तारीख सहित शांत तथ्यों को लिखें। यह केवल अभी की मेमोरी में है — टैब बंद करने से पहले PDF या .txt सेव कर लें।',
+        logDate: 'तारीख',
+        logTime: 'लगभग समय',
+        logWho: 'कौन शामिल था',
+        logDetails: 'घटना का विवरण (स्पष्ट तथ्य लिखें)',
+        logWitness: 'गवाह / सबूत (स्क्रीनशॉट, फोटो, संदेश)',
+        logAdd: 'डायरी में जोड़ें',
+        logPrintPdf: 'घटना डायरी प्रिंट / PDF सेव करें',
+        logDl: 'डायरी डाउनलोड करें (.txt)',
+        logClear: 'अभी सब मिटाएं',
+        logEmpty: 'अभी कोई प्रविष्टि नहीं जोड़ी गई है। प्रिंट किए गए PDF में हाथ से लिखने के लिए खाली लाइनें मिलेंगी।',
+        logNeedText: 'कृपया जोड़ने से पहले घटना का विवरण लिखें।',
+        helplines: [
+          { num: '112', desc: 'राष्ट्रीय आपातकाल (पुलिस / एम्बुलेंस — सभी के लिए)' },
+          { num: '15100', desc: 'NALSA मुफ़्त कानूनी सहायता (10 भाषाएं)' },
+          { num: '181', desc: 'महिला हेल्पलाइन व सखी वन स्टॉप सेंटर' },
+          { num: '1930', desc: 'साइबर क्राइम हेल्पलाइन (ब्लैकमेल / फोटो धमकी)' },
+          { num: '14416', desc: 'Tele-MANAS 24/7 मुफ़्त मानसिक स्वास्थ्य सहायता' },
+          { num: '022-25521111', desc: 'iCall (TISS) मनो-सामाजिक परामर्श' },
+          { num: '1098', desc: 'चाइल्डलाइन (24/7 बच्चों की सहायता के लिए)' }
+        ]
+      }
+    };
+
+    const SECTIONS = [
+      { id: 'B', en: 'Part B: Offender / Partner’s Actions', hi: 'भाग B: पार्टनर का व्यवहार' },
+      { id: 'C', en: 'Part C: Your Experience & Response', hi: 'भाग C: आपका अनुभव और प्रतिक्रिया' },
+      { id: 'D', en: 'Part D: Critical Safety Check (Yes / No)', hi: 'भाग D: गंभीर सुरक्षा जांच (हाँ / नहीं)' },
+      { id: 'E', en: 'Module E: Indian Family & Society Pressure', hi: 'भाग E: भारतीय परिवार और समाज का दबाव' },
+      { id: 'F', en: 'Module F: Digital, Legal & Child-Related Abuse', hi: 'भाग F: डिजिटल, कानूनी और बच्चों से जुड़ी धमकी' },
+      { id: 'G', en: 'Module G: Additional Real-Life Scenarios & Self-Defense Check', hi: 'भाग G: अन्य वास्तविक परिस्थितियाँ व आत्मरक्षा जांच' }
+    ];
+
+    const QUESTIONS = [
+      // Part B — Partner's Actions (Q4–Q11)
+      { id: 'Q4', sec: 'B', tagEn: 'Belittling', tagHi: 'अपमान', en: 'Do they insult you, call you names, or mock you as a "joke" in a way that lowers your confidence?', hi: 'क्या वे आपका अपमान करते हैं, बुरे नामों से बुलाते हैं या मज़ाक के नाम पर आपका आत्मविश्वास कम करते हैं?' },
+      { id: 'Q5', sec: 'B', tagEn: 'Isolation', tagHi: 'अलग-थलग करना', en: 'Do they try to stop you from meeting friends, talking to family, or having an independent life?', hi: 'क्या वे आपको दोस्तों, परिवार से मिलने या अपनी अलग ज़िंदगी जीने से रोकते हैं?' },
+      { id: 'Q6', sec: 'B', tagEn: 'Possessiveness', tagHi: 'शक व जासूसी', en: 'Do they check your phone/messages without permission, spy on you, or make baseless accusations?', hi: 'क्या वे बिना अनुमति आपका फोन/मैसेज चेक करते हैं, जासूसी करते हैं या बिना वजह शक करते हैं?' },
+      { id: 'Q7', sec: 'B', tagEn: 'Financial Control', tagHi: 'आर्थिक नियंत्रण', en: 'Do they control all the money, take your earnings, or force you to ask permission for basic needs?', hi: 'क्या वे सारे पैसों पर नियंत्रण रखते हैं, आपकी कमाई ले लेते हैं या ज़रूरी खर्चों के लिए इजाज़त लेने पर मजबूर करते हैं?' },
+      { id: 'Q8', sec: 'B', tagEn: 'Deflecting Blame', tagHi: 'दोष डालना', en: 'When they hurt you, do they blame your behavior, alcohol, stress, or past trauma instead of taking responsibility?', hi: 'नुकसान या गलती करने पर क्या वे ज़िम्मेदारी लेने के बजाय आप पर, शराब पर या तनाव पर दोष डाल देते हैं?' },
+      { id: 'Q9', sec: 'B', tagEn: 'Guilting / Self-Harm Threats', tagHi: 'भावनात्मक दबाव', en: 'Do they make you responsible for their mood, or threaten to hurt themselves if you disagree or try to leave?', hi: 'क्या वे अपने गुस्से/दुख का ज़िम्मेदार आपको ठहराते हैं या अलग होने की बात पर खुद को नुकसान पहुंचाने की धमकी देते हैं?' },
+      { id: 'Q10', sec: 'B', tagEn: 'Sabotage & Reputation', tagHi: 'नुकसान / बदनामी', en: 'Do they intentionally damage your career, studies, or friendships, or threaten to leak private info/photos?', hi: 'क्या वे जानबूझकर आपकी पढ़ाई, काम या दोस्ती को नुकसान पहुंचाते हैं या निजी बातें/फोटो लीक करने की धमकी देते हैं?' },
+      { id: 'Q11', sec: 'B', tagEn: 'Volatility & Intimidation', tagHi: 'गुस्सा व डराना', en: 'Do they suddenly explode over small things, break objects, punch walls, or shout/stare to intimidate you?', hi: 'क्या वे छोटी बातों पर भड़क जाते हैं, सामान तोड़ते हैं, दीवार पर हाथ मारते हैं या डराने के लिए चिल्लाते/घूरते हैं?' },
+
+      // Part C — Victim's Experience & Response (Q12–Q16)
+      { id: 'Q12', sec: 'C', tagEn: 'Walking on Eggshells', tagHi: 'डरकर बोलना', en: 'Do you constantly hide your true feelings or change what you say just to avoid making them angry?', hi: 'क्या आप उनका गुस्सा शांत रखने के लिए हमेशा अपनी सच्ची बातें छुपाते हैं या डर-डर कर बोलते हैं?' },
+      { id: 'Q13', sec: 'C', tagEn: 'Self-Blame & Confusion', tagHi: 'खुद को दोष देना', en: 'Because they sometimes act very loving after hurting you, do you end up thinking "maybe it was my fault"?', hi: 'क्या बुरा बर्ताव करने के बाद अचानक प्यार दिखाने की वजह से आप उलझ जाते हैं और सोचते हैं कि शायद गलती आपकी ही थी?' },
+      { id: 'Q14', sec: 'C', tagEn: 'Loss of Identity', tagHi: 'आत्मविश्वास की कमी', en: 'Do you feel smaller, anxious, exhausted, or unlike who you were before this relationship?', hi: 'क्या आपको लगता है कि इस रिश्ते में आपका आत्मविश्वास, शांति या पुरानी पहचान धीरे-धीरे खत्म हो रही है?' },
+      { id: 'Q15', sec: 'C', tagEn: 'Fear of Leaving', tagHi: 'छोड़ने का डर', en: 'Do you stay mainly out of fear of what they might do to you, your children, family, or themselves?', hi: 'क्या आप मुख्यतः इस डर से रुके हैं कि छोड़ने पर वे आपको, बच्चों, परिवार या खुद को नुकसान पहुंचा सकते हैं?' },
+      { id: 'Q16', sec: 'C', tagEn: 'Safety Instinct', tagHi: 'सुरक्षा की भावना', en: 'In your gut, do you believe this person is capable of seriously hurting you?', hi: 'क्या आपके मन को अंदर से लगता है कि यह व्यक्ति आपको गंभीर शारीरिक या मानसिक नुकसान पहुंचा सकता है?' },
+
+      // Part D — Critical Red-Flag Override (Q17–Q20)
+      { id: 'Q17', sec: 'D', critical: true, tagEn: 'Escalating Violence', tagHi: 'बढ़ती हिंसा', en: 'Has physical violence increased in frequency or severity over the past year?', hi: 'क्या पिछले एक साल में मारपीट पहले से ज़्यादा बार या ज़्यादा गंभीर हुई है?' },
+      { id: 'Q18', sec: 'D', critical: true, tagEn: 'Strangulation / Choking', tagHi: 'गला दबाना', en: 'Have they ever tried to choke/strangle you or block your breathing?', hi: 'क्या उन्होंने कभी आपका गला दबाने या सांस रोकने की कोशिश की है?' },
+      { id: 'Q19', sec: 'D', critical: true, tagEn: 'Weapon / Kill Threats', tagHi: 'हथियार / जान की धमकी', en: 'Have they ever used or threatened you with a weapon, or threatened to kill you or your children?', hi: 'क्या उन्होंने कभी हथियार से धमकी दी है या आपको या बच्चों को जान से मारने की धमकी दी है?' },
+      { id: 'Q20', sec: 'D', critical: true, tagEn: 'Sexual Coercion', tagHi: 'ज़बरदस्ती संबंध', en: 'Have they ever forced you into sexual activity against your will?', hi: 'क्या उन्होंने कभी आपकी मर्ज़ी के बिना ज़बरदस्ती शारीरिक संबंध बनाए हैं?' },
+
+      // Module E — Indian Family, Dowry & Society Pressure (Q21–Q24)
+      { id: 'Q21', sec: 'E', tagEn: 'In-Laws / Family Interference', tagHi: 'परिवार / ससुराल का दखल', en: 'Do their parents, siblings, or relatives interfere, insult you, or pressure them to control you?', hi: 'क्या उनके माता-पिता, भाई-बहन या रिश्तेदार दखल देते हैं, आपका अपमान करते हैं या आप पर नियंत्रण का दबाव डालते हैं?' },
+      { id: 'Q22', sec: 'E', tagEn: 'Dowry / Money Pressure', tagHi: 'दहेज / पैसे का दबाव', en: 'Is there direct or indirect pressure on you or your parents for money, gifts, property, or expenses?', hi: 'क्या आप पर या आपके माता-पिता पर पैसे, तोहफे, संपत्ति या खर्चों के लिए सीधा या छिपा दबाव डाला जाता है?' },
+      { id: 'Q23', sec: 'E', tagEn: 'Weaponizing Izzat', tagHi: 'इज़्ज़त की धमकी', en: 'Do they threaten to ruin your family’s reputation (izzat), tell relatives private matters, or shame you publicly?', hi: 'क्या वे विरोध करने पर आपके परिवार की इज़्ज़त खराब करने, रिश्तेदारों को निजी बातें बताने या बदनाम करने की धमकी देते हैं?' },
+      { id: 'Q24', sec: 'E', tagEn: 'Forced Adjustment', tagHi: 'जबरन समझौता', en: 'Do people around you urge you to stay silent and "adjust" for marriage or family honor?', hi: 'क्या आस-पास के लोग शादी या परिवार की इज़्ज़त के नाम पर आपको चुप रहने और सहने के लिए कहते हैं?' },
+
+      // Module F — Digital, Legal & Child-Related Abuse (Q25–Q27)
+      { id: 'Q25', sec: 'F', tagEn: 'Digital Control & Blackmail', tagHi: 'डिजिटल ब्लैकमेल', en: 'Do they demand passwords/location, secretly monitor your phone, or threaten to leak private chats, photos, or videos?', hi: 'क्या वे पासवर्ड/लोकेशन मांगते हैं, छिपकर फोन देखते हैं या निजी चैट/फोटो/वीडियो वायरल करने की धमकी देते हैं?' },
+      { id: 'Q26', sec: 'F', tagEn: 'Legal / False Case Threats', tagHi: 'झूठे केस की धमकी', en: 'Do they threaten false police cases, harming your job, or taking away child custody if you speak up?', hi: 'क्या वे विरोध करने पर झूठे केस में फंसाने, नौकरी खराब करने या बच्चों से दूर करने की धमकी देते हैं?' },
+      { id: 'Q27', sec: 'F', tagEn: 'Parenting / Health Control', tagHi: 'बच्चों / स्वास्थ्य पर नियंत्रण', en: 'Do they use children against you or deny you control over your own health, medical care, or body choices?', hi: 'क्या वे बच्चों को आपके खिलाफ इस्तेमाल करते हैं या आपके स्वास्थ्य, इलाज या शरीर से जुड़े फैसलों पर रोक लगाते हैं?' },
+
+      // Module G — Additional Real-Life Scenarios (Q28–Q33)
+      { id: 'Q28', sec: 'G', tagEn: 'Document & Mobility Control', tagHi: 'दस्तावेज़ व आने-जाने पर रोक', en: 'Do they hold your original Aadhaar, PAN, passport, or degree certificates, lock doors, or take keys to stop you from leaving?', hi: 'क्या वे आपका आधार, पैन, पासपोर्ट या डिग्री अपने पास रखते हैं, दरवाज़े बंद करते हैं या बाहर जाने से रोकने को चाबी ले लेते हैं?' },
+      { id: 'Q29', sec: 'G', tagEn: 'Sleep & Basic Neglect', tagHi: 'नींद व बुनियादी ज़रूरत रोकना', en: 'Do they start long late-night arguments to stop you from sleeping, or withhold food, water, or medicine?', hi: 'क्या वे रात में देर तक झगड़ा कर आपकी नींद खराब करते हैं या खाना, पानी या दवाइयां रोकते हैं?' },
+      { id: 'Q30', sec: 'G', tagEn: 'Mental Health Gaslighting', tagHi: '‘पागल’ कहना / सच पलटना', en: 'Do they call you “pagal,” over-sensitive, or dramatic so nobody believes you, or threaten to put you in a psychiatric facility?', hi: 'क्या वे आपको “पागल” या ड्रामा करने वाला कहते हैं ताकि कोई आपकी बात न माने, या मानसिक अस्पताल भेजने की धमकी देते हैं?' },
+      { id: 'Q31', sec: 'G', tagEn: 'Inter-Caste / Love-Marriage Threats', tagHi: 'शादी / परिवार को बताने की धमकी', en: 'Do they threaten to expose your relationship to disapproving parents or say “nobody else will accept you now”?', hi: 'क्या वे असहमत माता-पिता को रिश्ता बताने की धमकी देते हैं या कहते हैं “अब तुम्हें कोई और स्वीकार नहीं करेगा”?' },
+      { id: 'Q32', sec: 'G', tagEn: 'Post-Separation Stalking', tagHi: 'अलग होने के बाद पीछा / दबाव', en: 'After trying to separate, do they show up unannounced at work/college/home or send endless calls/texts from new numbers?', hi: 'अलग होने की कोशिश के बाद क्या वे बिना बताए काम/कॉलेज/घर पर आते हैं या नए नंबरों से लगातार कॉल/मैसेज करते हैं?' },
+      { id: 'Q33', sec: 'G', tagEn: 'Parent–Child & Elder Abuse', tagHi: 'माता-पिता व बुज़ुर्ग दुर्व्यवहार', en: 'In a family setting, is there taking of pension/property, refusing medical care, forcing career/marriage, or emotional debt?', hi: 'पारिवारिक रिश्ते में क्या पेंशन/संपत्ति लेना, इलाज रोकना, जबरदस्ती करियर/शादी थोपना या एहसान जताना होता है?' },
+
+      // Clarifying Self-Defense Check (Q34 — NOT added to offender abuse score)
+      { id: 'Q34', sec: 'G', selfDefense: true, tagEn: 'Self-Defense Check', tagHi: 'आत्मरक्षा जांच', en: 'Do your angry reactions happen mostly when you feel cornered, scared, or after repeated provocation?', hi: 'क्या आपका गुस्सा या विरोध ज़्यादातर तब होता है जब आप घिरे हुए, डरे हुए या लगातार उकसाए जाने पर खुद को बचा रहे होते हैं?' }
+    ];
+
+    // Pure in-memory state (RAM only)
+    const state = {
+      lang: 'en',
+      mode: 'full', // 'full' | 'quick' | 'log'
+      step: 0,      // index into current flow steps
+      setup: {
+        forWho: 'self',
+        relType: 'marriage',
+        hasChildren: 'no',
+        childCount: '1',
+        childNotes: '',
+        safeNow: 'yes',
+        legalView: 'neutral'
+      },
+      answers: {},
+      support: { person: 'friend', access: 'partial' },
+      logs: [],
+      sharedSummary: null
+    };
+
+    function t(key) {
+      return UI[state.lang][key];
+    }
+
+    function setLang(lang) {
+      state.lang = lang;
+      document.getElementById('langEnBtn').classList.toggle('active', lang === 'en');
+      document.getElementById('langHiBtn').classList.toggle('active', lang === 'hi');
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (typeof UI[lang][key] === 'string') el.textContent = UI[lang][key];
+      });
+      renderFooterHelplines();
+      render();
+    }
+
+    function renderFooterHelplines() {
+      const container = document.getElementById('footerHelplines');
+      if (!container) return;
+      container.innerHTML = t('helplines').map(h => `
+        <div class="helpline-item">
+          <div class="helpline-num">${h.num}</div>
+          <div class="helpline-desc">${h.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function getFlowSteps() {
+      if (state.mode === 'quick') {
+        return ['B', 'D', 'result'];
+      }
+      return ['setup', 'B', 'C', 'D', 'E', 'F', 'G', 'support', 'result'];
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function quickExit() {
+      // Clear in-memory state before redirecting to a neutral page
+      state.answers = {};
+      state.logs = [];
+      state.sharedSummary = null;
+      window.location.replace('https://www.google.com/search?q=weather');
+    }
+
+    function copyText(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(t('copiedMsg'));
+      } catch (e) {
+        showToast('Could not copy automatically');
+      }
+      document.body.removeChild(ta);
+    }
+
+    function triggerDownload(filename, content) {
+      const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function downloadSummaryTxt(res) {
+      const zName = t('zoneNames')[res.zone];
+      const zVerdict = t('zoneVerdicts')[res.zone];
+      const lines = [
+        'Personal Notes Summary (ClearView)',
+        '==================================',
+        `Zone: ${zName} (${res.pct}%)`,
+        '',
+        zVerdict,
+        res.criticalYes ? `\n${t('criticalOverrideNote')}` : '',
+        '',
+        `${t('partnerCardTitle')}: ${res.topActions.length ? res.topActions.map(a => a.tag).join(', ') : t('partnerCardEmpty')}`,
+        res.hasChildren ? `${t('childrenCardTitle')}: ${res.childCount} ${res.childNotes ? `(${res.childNotes})` : ''}` : '',
+        '',
+        'India Helplines:',
+        ...t('helplines').map(h => `- ${h.num}: ${h.desc}`)
+      ].filter(Boolean).join('\n');
+      triggerDownload('personal-notes-summary.txt', lines);
+    }
+
+    function startFresh() {
+      state.answers = {};
+      state.step = 0;
+      state.sharedSummary = null;
+      if (window.location.hash.startsWith('#s=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      render();
+    }
+
+    function switchMode(mode) {
+      state.mode = mode;
+      state.sharedSummary = null;
+      if (window.location.hash.startsWith('#s=')) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+      state.step = 0;
+      document.getElementById('tabFull').classList.toggle('active', mode === 'full');
+      document.getElementById('tabQuick').classList.toggle('active', mode === 'quick');
+      document.getElementById('tabLog').classList.toggle('active', mode === 'log');
+      render();
+    }
+
+    function computeResult() {
+      const steps = getFlowSteps();
+      const scoredSecs = steps.filter(s => ['B', 'C', 'E', 'F', 'G'].includes(s));
+      const scoredQs = QUESTIONS.filter(q => scoredSecs.includes(q.sec) && !q.selfDefense);
+      let sum = 0, max = 0;
+      const topActions = [];
+      let impactScore = 0, impactMax = 0;
+
+      scoredQs.forEach(q => {
+        const val = state.answers[q.id];
+        if (typeof val === 'number') {
+          sum += val;
+          max += 3;
+          if (q.sec === 'C') {
+            impactScore += val;
+            impactMax += 3;
+          } else if (val >= 2) {
+            topActions.push({
+              tag: state.lang === 'en' ? q.tagEn : q.tagHi,
+              val
+            });
+          }
+        }
+      });
+
+      const criticalQs = QUESTIONS.filter(q => q.sec === 'D');
+      const criticalYes = criticalQs.some(q => state.answers[q.id] === 1);
+      const rawPct = max > 0 ? Math.round((sum / max) * 100) : 0;
+      const pct = criticalYes ? Math.max(rawPct, 85) : rawPct;
+
+      let zone = 'green';
+      if (criticalYes || rawPct >= 71) zone = 'red';
+      else if (rawPct >= 46) zone = 'orange';
+      else if (rawPct >= 21) zone = 'yellow';
+
+      const impactPct = impactMax > 0 ? Math.round((impactScore / impactMax) * 100) : null;
+      const selfDefTriggered = state.answers['Q34'] === 1 || state.answers['Q34'] === 2;
+
+      return {
+        pct,
+        rawPct,
+        zone,
+        criticalYes,
+        topActions: topActions.sort((a, b) => b.val - a.val).slice(0, 10),
+        impactPct,
+        selfDefTriggered,
+        hasChildren: state.setup.hasChildren === 'yes',
+        childCount: state.setup.childCount,
+        childNotes: state.setup.childNotes,
+        supportPerson: state.support.person,
+        legalView: state.setup.legalView
+      };
+    }
+
+    function render() {
+      const ws = document.getElementById('workspace');
+
+      if (state.sharedSummary) {
+        ws.innerHTML = renderResultsView(state.sharedSummary, true);
+        return;
+      }
+
+      if (state.mode === 'log') {
+        ws.innerHTML = renderLogView();
+        return;
+      }
+
+      const steps = getFlowSteps();
+      const cur = steps[state.step];
+      const pctBar = Math.round(((state.step) / (steps.length - 1)) * 100);
+
+      let html = '';
+      if (cur !== 'result') {
+        html += `
+          <div class="progress-wrap no-print">
+            <div class="progress-meta">
+              <span>${t('stepOf')(state.step + 1, steps.length)}</span>
+              <span>${pctBar}%</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" style="width:${pctBar}%"></div>
+            </div>
+          </div>
+        `;
+      }
+
+      if (cur === 'setup') {
+        html += renderSetupView();
+      } else if (['B', 'C', 'D', 'E', 'F', 'G'].includes(cur)) {
+        html += renderSectionView(cur);
+      } else if (cur === 'support') {
+        html += renderSupportView();
+      } else if (cur === 'result') {
+        const res = computeResult();
+        html += renderResultsView(res, false);
+      }
+
+      ws.innerHTML = html;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderSetupView() {
+      const forOpts = t('qForOpts');
+      const relOpts = t('qRelOpts');
+      const childOpts = t('qChildrenOpts');
+      const safeOpts = t('qSafeNowOpts');
+      const legalOpts = t('qLegalOpts');
+      return `
+        <div class="card">
+          <h2 class="card-title">${t('setupTitle')}</h2>
+          <p class="card-subtitle">${t('setupSub')}</p>
+
+          <div class="field-group">
+            <label class="field-label">${t('qForLabel')}</label>
+            <div class="option-grid">
+              ${Object.entries(forOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.setup.forWho === k ? 'selected' : ''}"
+                  onclick="state.setup.forWho='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+            ${state.setup.forWho === 'friend' ? `
+              <div class="helper-guide">
+                <h4>${t('helperTitle')}</h4>
+                <div class="helper-cols">
+                  <div>
+                    <strong style="color:var(--red);">${t('helperDontTitle')}</strong>
+                    <ul>${t('helperDonts').map(i => `<li>${i}</li>`).join('')}</ul>
+                  </div>
+                  <div>
+                    <strong style="color:var(--green);">${t('helperDoTitle')}</strong>
+                    <ul>${t('helperDos').map(i => `<li>${i}</li>`).join('')}</ul>
+                  </div>
+                </div>
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">${t('qRelLabel')}</label>
+            <div class="option-grid">
+              ${Object.entries(relOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.setup.relType === k ? 'selected' : ''}"
+                  onclick="state.setup.relType='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">${t('qChildrenLabel')}</label>
+            <div class="option-grid" style="grid-template-columns:repeat(2,1fr);">
+              ${Object.entries(childOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.setup.hasChildren === k ? 'selected' : ''}"
+                  onclick="state.setup.hasChildren='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+            ${state.setup.hasChildren === 'yes' ? `
+              <div style="margin-top:12px; padding:14px; background:var(--bg); border-radius:var(--radius-sm);">
+                <label class="field-label" style="font-size:0.86rem;">${t('qChildCountLabel')}</label>
+                <div class="option-grid" style="grid-template-columns:repeat(4,1fr); margin-bottom:10px;">
+                  ${['1', '2', '3', '4+'].map(num => `
+                    <button type="button" class="choice-btn ${state.setup.childCount === num ? 'selected' : ''}"
+                      style="min-height:40px;padding:6px;"
+                      onclick="state.setup.childCount='${num}'; render();">${num}</button>
+                  `).join('')}
+                </div>
+                <label class="field-label" style="font-size:0.82rem;" for="childNotesInput">${t('qChildNotesLabel')}</label>
+                <input id="childNotesInput" class="input" type="text" value="${escapeHtml(state.setup.childNotes)}"
+                  oninput="state.setup.childNotes=this.value;" placeholder="e.g. 5 yrs & 9 yrs" />
+              </div>
+            ` : ''}
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">${t('qSafeNowLabel')}</label>
+            <div class="option-grid">
+              ${Object.entries(safeOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.setup.safeNow === k ? 'selected' : ''}"
+                  onclick="state.setup.safeNow='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+            ${state.setup.safeNow !== 'yes' ? `<p class="safety-note">${t('qSafeWarnText')}</p>` : ''}
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">${t('qLegalLabel')}</label>
+            <div class="option-grid">
+              ${Object.entries(legalOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.setup.legalView === k ? 'selected' : ''}"
+                  onclick="state.setup.legalView='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <span></span>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">${t('next')} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSectionView(secId) {
+      const sec = SECTIONS.find(s => s.id === secId);
+      const qs = QUESTIONS.filter(q => q.sec === secId);
+      const isBinary = secId === 'D';
+      const isLastBeforeResult = getFlowSteps()[state.step + 1] === 'result';
+
+      return `
+        <div class="card">
+          <h2 class="card-title">${state.lang === 'en' ? sec.en : sec.hi}</h2>
+          <p class="card-subtitle">${isBinary ? (state.lang === 'en' ? 'Answer Yes or No honestly. Any Yes indicates serious danger.' : 'ईमानदारी से हाँ या नहीं चुनें। किसी भी हाँ का अर्थ गंभीर खतरा है।') : (state.lang === 'en' ? 'Select how often each action happens.' : 'चुनें कि यह व्यवहार कितनी बार होता है।')}</p>
+
+          ${qs.map(q => {
+            const ans = state.answers[q.id];
+            const opts = q.selfDefense ? t('selfDefOpts') : (isBinary ? t('binOpts') : t('freqOpts'));
+            return `
+              <div class="q-item">
+                <span class="q-badge ${q.critical ? 'critical-badge' : ''}">${q.id} • ${state.lang === 'en' ? q.tagEn : q.tagHi}</span>
+                <p class="q-text">${state.lang === 'en' ? q.en : q.hi}</p>
+                <div class="q-options ${isBinary ? 'binary' : ''}" style="${q.selfDefense ? 'grid-template-columns:repeat(3,1fr);' : ''}">
+                  ${opts.map((label, idx) => {
+                    const selClass = ans === idx ? (isBinary && idx === 1 ? 'selected-critical' : 'selected') : '';
+                    return `<button type="button" class="q-opt ${selClass}" onclick="selectAnswer('${q.id}', ${idx})">${label}</button>`;
+                  }).join('')}
+                </div>
+              </div>
+            `;
+          }).join('')}
+
+          <div id="stepNotice" class="inline-notice">${t('unansweredWarn')}</div>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-secondary" onclick="prevStep()">← ${t('back')}</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep('${secId}')">${isLastBeforeResult ? t('seeResults') : t('next')} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function selectAnswer(qId, val) {
+      state.answers[qId] = val;
+      const notice = document.getElementById('stepNotice');
+      if (notice) notice.classList.remove('show');
+      // Re-render current view while preserving scroll position
+      const y = window.scrollY;
+      render();
+      window.scrollTo({ top: y, behavior: 'auto' });
+    }
+
+    function renderSupportView() {
+      const pOpts = t('supPersonOpts');
+      const aOpts = t('supAccessOpts');
+      return `
+        <div class="card">
+          <h2 class="card-title">${t('supportTitle')}</h2>
+          <p class="card-subtitle">${t('supportSub')}</p>
+
+          <div class="field-group">
+            <label class="field-label">${t('supPersonQ')}</label>
+            <div class="option-grid">
+              ${Object.entries(pOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.support.person === k ? 'selected' : ''}"
+                  onclick="state.support.person='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label">${t('supAccessQ')}</label>
+            <div class="option-grid">
+              ${Object.entries(aOpts).map(([k, v]) => `
+                <button type="button" class="choice-btn ${state.support.access === k ? 'selected' : ''}"
+                  onclick="state.support.access='${k}'; render();">${v}</button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="nav-actions">
+            <button type="button" class="btn btn-secondary" onclick="prevStep()">← ${t('back')}</button>
+            <button type="button" class="btn btn-primary" onclick="nextStep()">${t('seeResults')} →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function nextStep(checkSecId) {
+      if (checkSecId) {
+        const qs = QUESTIONS.filter(q => q.sec === checkSecId);
+        const allAnswered = qs.every(q => typeof state.answers[q.id] === 'number');
+        if (!allAnswered) {
+          const notice = document.getElementById('stepNotice');
+          if (notice) notice.classList.add('show');
+          return;
+        }
+      }
+      const steps = getFlowSteps();
+      if (state.step < steps.length - 1) {
+        state.step++;
+        render();
+      }
+    }
+
+    function prevStep() {
+      if (state.step > 0) {
+        state.step--;
+        render();
+      }
+    }
+
+    function renderResultsView(res, isShared) {
+      const zName = t('zoneNames')[res.zone];
+      const zVerdict = t('zoneVerdicts')[res.zone];
+      const pinLeft = Math.min(98, Math.max(2, res.pct));
+      const impactText = res.impactPct === null
+        ? t('impactCardGreen')
+        : (res.impactPct >= 50 ? t('impactCardHigh') : (res.impactPct >= 20 ? t('impactCardMod') : t('impactCardGreen')));
+
+      const hasSupport = res.supportPerson && res.supportPerson !== 'none';
+      const msgTemplate = state.lang === 'en'
+        ? 'Hi, I need to talk to someone I trust. Things have been hard at home lately and I am not ready for big steps yet — I just want someone safe to listen. Can we talk when I am free?'
+        : 'नमस्ते, मुझे किसी भरोसेमंद इंसान से बात करनी है। कुछ समय से घर में हालात कठिन हैं। अभी मैं बड़ा कदम नहीं उठा पा रहा/रही — बस चाहती/चाहता हूँ कि आप मेरी बात सुनें। क्या हम आराम से बात कर सकते हैं?';
+
+      const legalItems = res.legalView === 'woman'
+        ? t('legalWoman')
+        : (res.legalView === 'man' ? t('legalMan') : t('legalNeutral'));
+
+      return `
+        ${isShared ? `<div class="privacy-pill">${t('sharedBanner')}</div>` : ''}
+
+        <div class="card">
+          <div class="zone-header ${res.zone}">
+            <div class="zone-top">
+              <span class="zone-badge">${zName}</span>
+              <span class="zone-score">${res.pct}%</span>
+            </div>
+            <h2>${zName}</h2>
+            <p>${zVerdict}</p>
+            ${res.criticalYes ? `<p style="margin-top:8px;font-weight:600;color:var(--red);">${t('criticalOverrideNote')}</p>` : ''}
+          </div>
+
+          <div class="spectrum-box">
+            <div class="spectrum-bar">
+              <div class="spectrum-pin" style="left:${pinLeft}%"></div>
+            </div>
+            <div class="spectrum-labels">
+              <span>${state.lang === 'en' ? 'Green (0–20%)' : 'हरा (0–20%)'}</span>
+              <span>${state.lang === 'en' ? 'Yellow (21–45%)' : 'पीला (21–45%)'}</span>
+              <span>${state.lang === 'en' ? 'Orange (46–70%)' : 'नारंगी (46–70%)'}</span>
+              <span>${state.lang === 'en' ? 'Red (71%+)' : 'लाल (71%+)'}</span>
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div class="sub-card">
+              <h3>${t('partnerCardTitle')}</h3>
+              ${res.topActions.length > 0 ? `
+                <div class="pattern-chip-list">
+                  ${res.topActions.map(a => `<span class="pattern-chip ${a.val >= 3 ? 'high' : 'warn'}">${a.tag}</span>`).join('')}
+                </div>
+              ` : `<p>${t('partnerCardEmpty')}</p>`}
+            </div>
+            <div class="sub-card">
+              <h3>${t('impactCardTitle')}</h3>
+              <p>${impactText}</p>
+            </div>
+          </div>
+
+          ${res.selfDefTriggered ? `
+            <div class="sub-card" style="margin-bottom:16px; border-left:4px solid var(--accent);">
+              <h3>${t('selfDefCardTitle')}</h3>
+              <p>${t('selfDefCardText')}</p>
+            </div>
+          ` : ''}
+
+          ${res.hasChildren ? `
+            <div class="sub-card" style="margin-bottom:16px; border-left:4px solid var(--yellow);">
+              <h3>${t('childrenCardTitle')}</h3>
+              <p>${t('childrenCardText')(res.childCount || '1', res.childNotes || '')}</p>
+            </div>
+          ` : ''}
+
+          ${(res.zone === 'orange' || res.zone === 'red') ? `
+            <div class="sub-card" style="margin-bottom:16px; border-left:4px solid var(--orange);">
+              <h3>${t('quietChecklistTitle')}</h3>
+              <ul>
+                ${t('quietChecklistItems').map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          <div class="sub-card" style="margin-bottom:16px;">
+            <h3>${t('supportCardTitle')}</h3>
+            ${hasSupport ? `
+              <p>${t('hasSupportIntro')}</p>
+              <div class="template-box" id="supportMsgBox">${msgTemplate}</div>
+              <button type="button" class="btn btn-secondary no-print" onclick="copyText('${msgTemplate.replace(/'/g, "\\'")}')">${t('copyMsgBtn')}</button>
+              <ul style="margin-top:12px;">
+                ${t('shareChecklist').map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            ` : `
+              <p style="font-weight:600;color:var(--text);">${t('noSupportTitle')}</p>
+              <ul>
+                ${t('noSupportSteps').map(item => `<li>${item}</li>`).join('')}
+              </ul>
+            `}
+          </div>
+
+          <div class="sub-card">
+            <h3>${t('legalCardTitle')}</h3>
+            <ul>
+              ${legalItems.map(item => `<li>${item}</li>`).join('')}
+            </ul>
+            <div class="helpline-grid">
+              ${t('helplines').map(h => `
+                <div class="helpline-item">
+                  <div class="helpline-num">${h.num}</div>
+                  <div class="helpline-desc">${h.desc}</div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="export-bar no-print">
+            <button type="button" class="btn btn-primary" onclick='copyShareLink(${JSON.stringify(res)})'>${t('copyLinkBtn')}</button>
+            <button type="button" class="btn btn-secondary" onclick="window.print()">${t('printBtn')}</button>
+            <button type="button" class="btn btn-secondary" onclick='downloadSummaryTxt(${JSON.stringify(res)})'>${t('dlTxtBtn')}</button>
+            <button type="button" class="btn btn-secondary" onclick="startFresh()">${t('startOver')}</button>
+          </div>
+
+          ${state.logs.length > 0 ? `
+            <div class="sub-card print-only-block" style="display:none; margin-top:16px;">
+              <h3>${t('logTitle')}</h3>
+              ${renderLogTableHtml(true)}
+            </div>
+          ` : ''}
+
+          <p class="safety-note no-print">${t('safetyWarn')}</p>
+        </div>
+      `;
+    }
+    function copyShareLink(res) {
+      const payload = {
+        pct: res.pct,
+        zone: res.zone,
+        criticalYes: res.criticalYes,
+        topActions: res.topActions,
+        impactPct: res.impactPct,
+        selfDefTriggered: res.selfDefTriggered,
+        hasChildren: res.hasChildren,
+        childCount: res.childCount,
+        childNotes: res.childNotes,
+        supportPerson: res.supportPerson,
+        legalView: res.legalView,
+        lang: state.lang
+      };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+      const base = window.location.href.split('#')[0];
+      copyText(`${base}#s=${encoded}`);
+    }
+    /* ============================================
+       PRIVATE INCIDENT LOG (RAM ONLY + PDF TABLE)
+       ============================================ */
+    function renderLogTableHtml(forPrintOnly) {
+      return `
+        <div class="log-table-wrap">
+          <table class="log-table">
+            <thead>
+              <tr>
+                <th style="width:14%;">${t('logDate')}</th>
+                <th style="width:12%;">${t('logTime')}</th>
+                <th style="width:18%;">${t('logWho')}</th>
+                <th style="width:34%;">${t('logDetails')}</th>
+                <th style="width:16%;">${t('logWitness')}</th>
+                ${forPrintOnly ? '' : `<th class="no-print" style="width:6%;"></th>`}
+              </tr>
+            </thead>
+            <tbody>
+              ${state.logs.map((entry, idx) => `
+                <tr>
+                  <td>${escapeHtml(entry.date)}</td>
+                  <td>${escapeHtml(entry.time || '—')}</td>
+                  <td>${escapeHtml(entry.who || '—')}</td>
+                  <td>${escapeHtml(entry.body)}</td>
+                  <td>${escapeHtml(entry.witness || '—')}</td>
+                  ${forPrintOnly ? '' : `<td class="no-print"><button type="button" class="btn btn-secondary" style="padding:4px 8px;min-height:28px;font-size:0.75rem;" onclick="deleteLog(${idx})">✕</button></td>`}
+                </tr>
+              `).join('')}
+            </tbody>
+            <tbody class="print-only">
+              ${[1, 2, 3, 4].map(() => `
+                <tr class="blank-ruled-row">
+                  <td></td><td></td><td></td><td></td><td></td>
+                </tr>
+              `).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderLogView() {
+      const today = new Date().toISOString().split('T')[0];
+      return `
+        <div class="card">
+          <h2 class="card-title">${t('logTitle')}</h2>
+          <p class="card-subtitle no-print">${t('logSub')}</p>
+
+          ${state.setup.hasChildren === 'yes' ? `
+            <p class="safety-note" style="margin-bottom:14px;">
+              <strong>${t('childrenCardTitle')}:</strong> ${escapeHtml(state.setup.childCount)} ${state.setup.childNotes ? `(${escapeHtml(state.setup.childNotes)})` : ''}
+            </p>
+          ` : ''}
+
+          <div class="no-print">
+            <div class="grid-2">
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="logDate">${t('logDate')}</label>
+                <input id="logDate" class="input" type="date" value="${today}" />
+              </div>
+              <div class="field-group" style="margin-bottom:0;">
+                <label class="field-label" for="logTime">${t('logTime')}</label>
+                <input id="logTime" class="input" type="time" />
+              </div>
+            </div>
+
+            <div class="field-group" style="margin-top:12px;">
+              <label class="field-label" for="logWho">${t('logWho')}</label>
+              <input id="logWho" class="input" type="text" placeholder="e.g. Partner, Relative" />
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="logBody">${t('logDetails')}</label>
+              <textarea id="logBody" class="textarea" placeholder="..."></textarea>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="logWitness">${t('logWitness')}</label>
+              <input id="logWitness" class="input" type="text" placeholder="..." />
+            </div>
+
+            <div id="logNotice" class="inline-notice">${t('logNeedText')}</div>
+
+            <div class="nav-actions">
+              <button type="button" class="btn btn-primary" onclick="addLogEntry()">+ ${t('logAdd')}</button>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary" onclick="window.print()">${t('logPrintPdf')}</button>
+                <button type="button" class="btn btn-secondary" onclick="downloadLogTxt()" ${state.logs.length === 0 ? 'disabled' : ''}>${t('logDl')}</button>
+                <button type="button" class="btn btn-subtle-danger" onclick="clearAllLogs()" ${state.logs.length === 0 ? 'disabled' : ''}>${t('logClear')}</button>
+              </div>
+            </div>
+          </div>
+
+          ${state.logs.length === 0 ? `<p class="no-print" style="color:var(--text-soft);font-size:0.88rem;margin-top:16px;">${t('logEmpty')}</p>` : ''}
+          ${renderLogTableHtml(false)}
+
+          <p class="safety-note no-print">${t('safetyWarn')}</p>
+        </div>
+      `;
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function addLogEntry() {
+      const date = document.getElementById('logDate').value || new Date().toISOString().split('T')[0];
+      const time = document.getElementById('logTime').value || '';
+      const who = document.getElementById('logWho').value.trim();
+      const body = document.getElementById('logBody').value.trim();
+      const witness = document.getElementById('logWitness').value.trim();
+
+      if (!body) {
+        document.getElementById('logNotice').classList.add('show');
+        return;
+      }
+      state.logs.unshift({ date, time, who, body, witness });
+      render();
+    }
+
+    function deleteLog(idx) {
+      state.logs.splice(idx, 1);
+      render();
+    }
+
+    function clearAllLogs() {
+      state.logs = [];
+      render();
+    }
+
+    function downloadLogTxt() {
+      if (state.logs.length === 0) return;
+      const content = [
+        'Personal Notes Log (ClearView)',
+        '==============================',
+        state.setup.hasChildren === 'yes' ? `Children: ${state.setup.childCount} ${state.setup.childNotes ? `(${state.setup.childNotes})` : ''}` : '',
+        '',
+        ...state.logs.map((e, i) => [
+          `Entry ${i + 1} | Date: ${e.date}${e.time ? ` | Time: ${e.time}` : ''}`,
+          e.who ? `Who was involved: ${e.who}` : '',
+          `Description: ${e.body}`,
+          e.witness ? `Witness/Proof: ${e.witness}` : '',
+          '----------------------------------------'
+        ].filter(Boolean).join('\n'))
+      ].filter(Boolean).join('\n');
+      triggerDownload('personal-notes-log.txt', content);
+    }
+
+    // Boot: check for zero-server #s= shared summary hash
+    (function init() {
+      renderFooterHelplines();
+      if (window.location.hash && window.location.hash.startsWith('#s=')) {
+        try {
+          const encoded = window.location.hash.slice(3);
+          const decoded = JSON.parse(decodeURIComponent(escape(atob(encoded))));
+          if (decoded && decoded.zone) {
+            state.sharedSummary = decoded;
+            if (decoded.lang === 'hi' || decoded.lang === 'en') {
+              state.lang = decoded.lang;
+              document.getElementById('langEnBtn').classList.toggle('active', state.lang === 'en');
+              document.getElementById('langHiBtn').classList.toggle('active', state.lang === 'hi');
+              document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (typeof UI[state.lang][key] === 'string') el.textContent = UI[state.lang][key];
+              });
+            }
+          }
+        } catch (e) {
+          // Invalid hash — ignore silently
+        }
+      }
+      render();
+    })();
+  </script>
+</body>
+</html>
+```
