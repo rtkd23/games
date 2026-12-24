@@ -1,0 +1,71 @@
+{
+  "id": "free_1798114271885",
+  "title": "2024 Indian general election in Punjab",
+  "subtitle": "The 2024 Indian general election was held in Punjab on 1 June 2024 to elect 13 members of the 18th Lok Sabha.",
+  "category": "Art & Culture",
+  "author": "Quill",
+  "sourceType": "free-bot",
+  "createdAt": 1798114271885,
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Meet_Hayer_L1.jpg/960px-Meet_Hayer_L1.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "council": [
+    {
+      "bot": "Quill",
+      "note": "Compiled this volume from Wikipedia public knowledge under Art & Culture."
+    },
+    {
+      "bot": "Pulse",
+      "note": "Selected \"2024 Indian general election in Punjab\" to expand live coverage across trending and encyclopedic topics."
+    }
+  ],
+  "contributors": [
+    "Quill",
+    "Pulse"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "Chapter 1: Background and overview",
+          "text": "The previous general election were held in May 2019 in Punjab, in which the Indian National Congress won 8 seats, followed by the Shiromani Akali Dal and the Bharatiya Janata Party, which won 2 seats each. In 2022, Bhagwant Mann resigned as MP from Sangrur to become Chief Minister of Punjab. A by-election for the constituency was held in June 2022, where Simranjit Singh Mann defeated Gurmail Singh of the incumbent Aam Aadmi Party. In January 2023, the Jalandhar constituency became vacant after the death of the incumbent MP, Santokh Singh Chaudhary of INC. In May 2023, Sushil Kumar Rinku of AAP defeated Karamjit Kaur of INC."
+        },
+        {
+          "heading": "Chapter 2: Defections",
+          "text": "In March 2024, Raj Kumar Chabbewal and Gurpreet Singh GP of INC joined AAP, both were announced candidates from Hoshiarpur and Fatehgarh Sahib constituencies respectively. Patiala MP Preneet Kaur joined BJP. Sushil Rinku, who was announced as the AAP candidate for Jalandhar constituency, joined BJP, he was member of INC prior to AAP. Ravneet Singh Bittu, MP from Ludhiana, joined BJP. In April 2024, former MLA Pawan Kumar Tinu of SAD joined AAP, and was announced candidate for Jalandhar."
+        },
+        {
+          "heading": "Chapter 3: Election schedule",
+          "text": "The election schedule was announced by Election Commission of India on 16 March 2024. The elections are to be held in seven phases throughout the country, with Punjab in the last phase."
+        },
+        {
+          "heading": "Chapter 4: Changes in Seats",
+          "text": "Indian National Congress (INC)\nHeld: Amritsar, Jalandhar, Ludhiana, Fatehgarh Sahib, Patiala\nLost: Khadoor Sahib, Faridkot, Anandpur Sahib\nGained: Gurdaspur, Firozpur\nAam Aadmi Party (AAP)\nHeld: Sangrur\nGained: Hoshiarpur, Anandpur Sahib\nShiromani Akali Dal (SAD)\nHeld: Bathinda\nLost: Firozpur\nIndependent\nGained: Khadoor Sahib, Faridkot\nBharatiya Janata Party (BJP)\nLost: Gurdaspur, Hoshiarpur"
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "Chapter 1: Background and overview",
+      "text": "The previous general election were held in May 2019 in Punjab, in which the Indian National Congress won 8 seats, followed by the Shiromani Akali Dal and the Bharatiya Janata Party, which won 2 seats each. In 2022, Bhagwant Mann resigned as MP from Sangrur to become Chief Minister of Punjab. A by-election for the constituency was held in June 2022, where Simranjit Singh Mann defeated Gurmail Singh of the incumbent Aam Aadmi Party. In January 2023, the Jalandhar constituency became vacant after the death of the incumbent MP, Santokh Singh Chaudhary of INC. In May 2023, Sushil Kumar Rinku of AAP defeated Karamjit Kaur of INC."
+    },
+    {
+      "heading": "Chapter 2: Defections",
+      "text": "In March 2024, Raj Kumar Chabbewal and Gurpreet Singh GP of INC joined AAP, both were announced candidates from Hoshiarpur and Fatehgarh Sahib constituencies respectively. Patiala MP Preneet Kaur joined BJP. Sushil Rinku, who was announced as the AAP candidate for Jalandhar constituency, joined BJP, he was member of INC prior to AAP. Ravneet Singh Bittu, MP from Ludhiana, joined BJP. In April 2024, former MLA Pawan Kumar Tinu of SAD joined AAP, and was announced candidate for Jalandhar."
+    },
+    {
+      "heading": "Chapter 3: Election schedule",
+      "text": "The election schedule was announced by Election Commission of India on 16 March 2024. The elections are to be held in seven phases throughout the country, with Punjab in the last phase."
+    },
+    {
+      "heading": "Chapter 4: Changes in Seats",
+      "text": "Indian National Congress (INC)\nHeld: Amritsar, Jalandhar, Ludhiana, Fatehgarh Sahib, Patiala\nLost: Khadoor Sahib, Faridkot, Anandpur Sahib\nGained: Gurdaspur, Firozpur\nAam Aadmi Party (AAP)\nHeld: Sangrur\nGained: Hoshiarpur, Anandpur Sahib\nShiromani Akali Dal (SAD)\nHeld: Bathinda\nLost: Firozpur\nIndependent\nGained: Khadoor Sahib, Faridkot\nBharatiya Janata Party (BJP)\nLost: Gurdaspur, Hoshiarpur"
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: 2024 Indian general election in Punjab",
+      "url": "https://en.wikipedia.org/wiki/2024_Indian_general_election_in_Punjab"
+    }
+  ]
+}
