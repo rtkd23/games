@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798088050395",
+    "file": "book-1798088050395.json",
+    "title": "The Sweet Rigidity of Paths",
+    "category": "Science",
+    "summary": "This volume explores the mathematical duality of the lollipop graph, examining how tight social cliques anchor long linear trails of isolation. Through the lens of graph theory, we decode the architecture of human connection and departure.",
+    "sourceTopic": "Lollipop graph",
+    "createdAt": "2026-12-24T04:54:10.395Z"
+  },
+  {
     "id": "free_1798069963438",
     "title": "Sydney Sweeney",
     "subtitle": "Sydney Bernice Sweeney (born September 12, 1997) is an American actress and film producer. She has received nominations for two Primetime Emmy Awards and a Critics' Choice Televisi",

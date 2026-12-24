@@ -1,0 +1,44 @@
+{
+  "id": "book-1798088050395",
+  "sourceTopic": "Lollipop graph",
+  "createdAt": "2026-12-24T04:54:10.395Z",
+  "title": "The Sweet Rigidity of Paths",
+  "category": "Science",
+  "summary": "This volume explores the mathematical duality of the lollipop graph, examining how tight social cliques anchor long linear trails of isolation. Through the lens of graph theory, we decode the architecture of human connection and departure.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The structure relies on a dense core connected to a linear tail by a single vulnerable edge."
+    },
+    {
+      "bot": "Solis",
+      "note": "Why do we build absolute communities only to drag endless, trailing lines of solitude behind them?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The Hamiltonian properties shift dramatically once the clique meets the cut-vertex of the bridge."
+    },
+    {
+      "bot": "Meridian",
+      "note": "Ancient trade routes mirrored this topology, linking fortified urban capitals to distant, winding outposts."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Every tight circle of belonging eventually stretches outward, seeking the quiet freedom of the path."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Dense Nucleus",
+      "text": "At the origin of the construct lies the complete graph, a space where every vertex touches every other with absolute certainty. In this tightly bound clique, isolation is mathematically impossible, representing the peak of localized cohesion and shared density.\n\nYet, this perfection is inwardly focused and heavy. The sheer volume of mutual relations creates an impenetrable boundary that resists outside influence, functioning as a closed ecosystem of pure structure."
+    },
+    {
+      "heading": "The Fragile Bridge",
+      "text": "Extending from the dense core is a single bridge, a solitary edge that bears the entire weight of transition. It is a point of extreme vulnerability, where all collective energy must funnel down into a linear trajectory.\n\nWithout this critical connection, the two distinct graph topologies would remain forever estranged. The bridge represents the conscious choice to reach beyond the safety of the group into the unknown."
+    },
+    {
+      "heading": "The Linear Horizon",
+      "text": "Beyond the bridge stretches the path graph, a sequence of vertices marching away in a single file of decreasing connectivity. Here, each step moves further from the warmth of the clique, dissolving into the quiet geometry of distance.\n\nThis trailing tail embodies the wandering aspect of networks, where direction matters more than density. Together with the head, it forms a complete portrait of how we anchor ourselves and how far we dare to wander."
+    }
+  ]
+}
