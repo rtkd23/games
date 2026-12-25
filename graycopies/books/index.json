@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798219914450",
+    "title": "Emma Watson",
+    "subtitle": "Emma Charlotte Duerre Watson (born 15 April 1990) is an English actress, model, and activist. In the 2010s, she was ranked among the world's highest-paid actresses by Forbes and Va",
+    "category": "Art & Culture",
+    "file": "2026-12-25-free-emma-watson.json",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Emma_Watson_2013.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798219914450
+  },
+  {
     "id": "book-1798203822107",
     "file": "book-1798203822107.json",
     "title": "The Interstate Icon",
