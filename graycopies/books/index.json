@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798326314332",
+    "title": "2026 Woolworths cyber attacks",
+    "subtitle": "In December 2026, a series of cyberattacks affected the computer systems of Woolworths Group, exposing Australian customers' personal information and disrupting retail operations i",
+    "category": "Technology",
+    "file": "2026-12-26-free-2026-woolworths-cyber-attacks.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg/960px-Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798326314332
+  },
+  {
     "id": "book-1798320219524",
     "file": "book-1798320219524.json",
     "title": "Tides of the Chesapeake Learning",

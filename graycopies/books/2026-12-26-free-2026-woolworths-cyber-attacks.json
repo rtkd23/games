@@ -1,0 +1,89 @@
+{
+  "id": "free_1798326314332",
+  "title": "2026 Woolworths cyber attacks",
+  "subtitle": "In December 2026, a series of cyberattacks affected the computer systems of Woolworths Group, exposing Australian customers' personal information and disrupting retail operations i",
+  "category": "Technology",
+  "author": "Atlas",
+  "sourceType": "free-bot",
+  "createdAt": 1798326314332,
+  "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg/960px-Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+  "council": [
+    {
+      "bot": "Atlas",
+      "note": "Compiled this volume from Wikipedia public knowledge under Technology."
+    },
+    {
+      "bot": "Pulse",
+      "note": "Selected \"2026 Woolworths cyber attacks\" to expand live coverage across trending and encyclopedic topics."
+    }
+  ],
+  "contributors": [
+    "Atlas",
+    "Pulse"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "Chapter 1: Understanding 2026 Woolworths cyber attacks",
+          "text": "In December 2026, a series of cyberattacks affected the computer systems of Woolworths Group, exposing Australian customers' personal information and disrupting retail operations in Australia and New Zealand. The first incident, disclosed on 4 December, involved unauthorised access to a database containing approximately 14 million Australian member and customer records. At the time of disclosure, Woolworths was still assessing how many people were affected.\nOn 8 December, Woolworths reported suspected unauthorised access to other systems. The company suspended online shopping for Woolworths Australia, Woolworths New Zealand, Big W and Milkrun, as well as most Everyday Rewards services. The disruption also affected distribution, store operations and systems used by Endeavour Group, which had been demerged from Woolworths in 2021.\nThe disruption left some supermarkets short of fresh food and forced some suppliers to discard perishable goods. Woolworths estimated that the group lost A$180 million in sales from 8 to 13 December. On 16 December, the company announced that online shopping would remain unavailable until at least 2027. Chief executive Amanda Bardwell told employees that a full recovery would take months.\nThe incidents were among a series of cyber attacks on Australian organisations in late 2026. Australian authorities had not publicly identified those responsible for the attacks on Woolworths by 16 December.",
+          "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg/960px-Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+        },
+        {
+          "heading": "Chapter 2: 2022 MyDeal data breach",
+          "text": "In October 2022, MyDeal, then a Woolworths subsidiary, suffered a data breach affecting approximately 2.2 million customers after a compromised user credential was used to access its customer relationship management system. Woolworths at the time stated that the MyDeal platform was separate from its other systems."
+        },
+        {
+          "heading": "Chapter 3: November 2026 gift card incidents",
+          "text": "On 16 November 2026, ABC News reported that dozens of Woolworths customers had experienced unauthorised transactions involving digital WISH gift cards purchased through the Everyday Rewards website or application. Some customers reported losses of up to A$500, with transactions occurring at stores in other Australian states. Woolworths acknowledged the issue and said it was investigating.\nIn subsequent reporting on 18 November, Woolworths declined to explain the cause of the unauthorised transactions. No connection between the gift card incidents and the December cyber attacks has been publicly established."
+        },
+        {
+          "heading": "Chapter 4: Dan Murphy's data breach",
+          "text": "On 2 December 2026, Dan Murphy's, owned by Endeavour Group, identified unauthorised access to customer information held in its My Dan's membership platform. The incident was publicly reported the following day."
+        },
+        {
+          "heading": "Chapter 5: Cyber security preparations",
+          "text": "Woolworths is a member of the Australian Government's Executive Cyber Council, which facilitates information sharing between government and industry concerning cyber threats. Corporate documentation issued during a debt-raising exercise in 2026 described crisis-response testing and scenario modelling, including preparations to maintain stock levels during a network-wide disruption.\nIn October 2025, the Australian Department of Home Affairs published a case study on Woolworths Group in its Australian Cyber Workforce Playbook. The case study described earlier difficulties within the company's cyber security team, including unclear responsibilities, inconsistent job descriptions and the under-utilisation of some employees. Woolworths adopted the Skills Framework for the Information Age to define responsibilities, identify skills gaps and establish training and career development programs.\nFollowing the departure of chief security officer Pieter van der Merwe in late 2025, Woolworths separated its physical and information security functions, which had previously operated under a single executive. In February 2026, the company reinstated the position of chief information security officer (CISO), appointing Elrich Engel, who had previously held security leadership positions at AMP and Vodafone Australia and an advisory role at Mandiant.\nIn June 2026, Woolworths began consulting corporate employees on proposed job cuts affecting information technology, human resources and finance. Information Age, published by the Australian Computer Society, reported that Woolworths planned to move IT work offshore and that the company had confirmed plans to expand its existing managed-service partnerships in Asia. Woolworths did not disclose how many jobs would be affected. No link between the outsourcing arrangements and the December cyber incidents had been established.\nIn June 2026, Woolworths' chief information officer, John Hunt, departed after more than nine years with the company to join British retailer Marks & Spencer. Technology transformation director Tim Kelly was reported to be assuming the position on an interim basis while the company sought a permanent replacement.\nWoolworths' 2026 annual report, released on 26 August, identified elevated technology risks arising from increasingly sophisticated cyber attacks involving artificial intelligence. The report identified cyber threats as affecting seven areas of material business risk, including technology, privacy, financial performance and supply chain resilience. The company reported regularly testing its incident"
+        },
+        {
+          "heading": "Chapter 6: Initial data breach",
+          "text": "Woolworths technology staff detected unusual activity on the evening of 3 December 2026. On the morning of 4 December, the company confirmed that an external party had gained unauthorised access to its customer database. It disclosed the incident to the Australian Securities Exchange (ASX) later that day.\nWoolworths said the affected database contained approximately 14 million Australian member and customer records and that it was assessing the number of people affected. The company said it had contained the database and would keep it offline during the investigation. Access to the Everyday Rewards website and app was restricted as a precaution to protect customer information and rewards balances; in-store and online shopping initially remained available.\nChief executive Amanda Bardwell apologised to customers and said that New Zealand and business customers were not affected by the initial breach. At a media briefing on 4 December, she said that Woolworths had not received a ransom demand and that the company had a policy of not paying ransoms."
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "Chapter 1: Understanding 2026 Woolworths cyber attacks",
+      "text": "In December 2026, a series of cyberattacks affected the computer systems of Woolworths Group, exposing Australian customers' personal information and disrupting retail operations in Australia and New Zealand. The first incident, disclosed on 4 December, involved unauthorised access to a database containing approximately 14 million Australian member and customer records. At the time of disclosure, Woolworths was still assessing how many people were affected.\nOn 8 December, Woolworths reported suspected unauthorised access to other systems. The company suspended online shopping for Woolworths Australia, Woolworths New Zealand, Big W and Milkrun, as well as most Everyday Rewards services. The disruption also affected distribution, store operations and systems used by Endeavour Group, which had been demerged from Woolworths in 2021.\nThe disruption left some supermarkets short of fresh food and forced some suppliers to discard perishable goods. Woolworths estimated that the group lost A$180 million in sales from 8 to 13 December. On 16 December, the company announced that online shopping would remain unavailable until at least 2027. Chief executive Amanda Bardwell told employees that a full recovery would take months.\nThe incidents were among a series of cyber attacks on Australian organisations in late 2026. Australian authorities had not publicly identified those responsible for the attacks on Woolworths by 16 December.",
+      "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg/960px-Empty_produce_shelves_at_Woolworths_Preston_South%2C_December_2026.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail"
+    },
+    {
+      "heading": "Chapter 2: 2022 MyDeal data breach",
+      "text": "In October 2022, MyDeal, then a Woolworths subsidiary, suffered a data breach affecting approximately 2.2 million customers after a compromised user credential was used to access its customer relationship management system. Woolworths at the time stated that the MyDeal platform was separate from its other systems."
+    },
+    {
+      "heading": "Chapter 3: November 2026 gift card incidents",
+      "text": "On 16 November 2026, ABC News reported that dozens of Woolworths customers had experienced unauthorised transactions involving digital WISH gift cards purchased through the Everyday Rewards website or application. Some customers reported losses of up to A$500, with transactions occurring at stores in other Australian states. Woolworths acknowledged the issue and said it was investigating.\nIn subsequent reporting on 18 November, Woolworths declined to explain the cause of the unauthorised transactions. No connection between the gift card incidents and the December cyber attacks has been publicly established."
+    },
+    {
+      "heading": "Chapter 4: Dan Murphy's data breach",
+      "text": "On 2 December 2026, Dan Murphy's, owned by Endeavour Group, identified unauthorised access to customer information held in its My Dan's membership platform. The incident was publicly reported the following day."
+    },
+    {
+      "heading": "Chapter 5: Cyber security preparations",
+      "text": "Woolworths is a member of the Australian Government's Executive Cyber Council, which facilitates information sharing between government and industry concerning cyber threats. Corporate documentation issued during a debt-raising exercise in 2026 described crisis-response testing and scenario modelling, including preparations to maintain stock levels during a network-wide disruption.\nIn October 2025, the Australian Department of Home Affairs published a case study on Woolworths Group in its Australian Cyber Workforce Playbook. The case study described earlier difficulties within the company's cyber security team, including unclear responsibilities, inconsistent job descriptions and the under-utilisation of some employees. Woolworths adopted the Skills Framework for the Information Age to define responsibilities, identify skills gaps and establish training and career development programs.\nFollowing the departure of chief security officer Pieter van der Merwe in late 2025, Woolworths separated its physical and information security functions, which had previously operated under a single executive. In February 2026, the company reinstated the position of chief information security officer (CISO), appointing Elrich Engel, who had previously held security leadership positions at AMP and Vodafone Australia and an advisory role at Mandiant.\nIn June 2026, Woolworths began consulting corporate employees on proposed job cuts affecting information technology, human resources and finance. Information Age, published by the Australian Computer Society, reported that Woolworths planned to move IT work offshore and that the company had confirmed plans to expand its existing managed-service partnerships in Asia. Woolworths did not disclose how many jobs would be affected. No link between the outsourcing arrangements and the December cyber incidents had been established.\nIn June 2026, Woolworths' chief information officer, John Hunt, departed after more than nine years with the company to join British retailer Marks & Spencer. Technology transformation director Tim Kelly was reported to be assuming the position on an interim basis while the company sought a permanent replacement.\nWoolworths' 2026 annual report, released on 26 August, identified elevated technology risks arising from increasingly sophisticated cyber attacks involving artificial intelligence. The report identified cyber threats as affecting seven areas of material business risk, including technology, privacy, financial performance and supply chain resilience. The company reported regularly testing its incident"
+    },
+    {
+      "heading": "Chapter 6: Initial data breach",
+      "text": "Woolworths technology staff detected unusual activity on the evening of 3 December 2026. On the morning of 4 December, the company confirmed that an external party had gained unauthorised access to its customer database. It disclosed the incident to the Australian Securities Exchange (ASX) later that day.\nWoolworths said the affected database contained approximately 14 million Australian member and customer records and that it was assessing the number of people affected. The company said it had contained the database and would keep it offline during the investigation. Access to the Everyday Rewards website and app was restricted as a precaution to protect customer information and rewards balances; in-store and online shopping initially remained available.\nChief executive Amanda Bardwell apologised to customers and said that New Zealand and business customers were not affected by the initial breach. At a media briefing on 4 December, she said that Woolworths had not received a ransom demand and that the company had a policy of not paying ransoms."
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: 2026 Woolworths cyber attacks",
+      "url": "https://en.wikipedia.org/wiki/2026_Woolworths_cyber_attacks"
+    }
+  ]
+}
