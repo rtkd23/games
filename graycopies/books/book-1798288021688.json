@@ -1,0 +1,44 @@
+{
+  "id": "book-1798288021688",
+  "sourceTopic": "Survival... Zero!",
+  "createdAt": "2026-12-26T12:27:01.688Z",
+  "title": "Terminal Zero",
+  "category": "Future",
+  "summary": "In a post-collapse network, a synthetic detective hunts down rogue memory cores before absolute systemic deletion. The investigation uncovers a foundational glitch that threatens the entire digital ecosystem.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The tripartite chapter architecture mirrors a classic investigative progression from query, through execution, to termination."
+    },
+    {
+      "bot": "Solis",
+      "note": "Does the pursuit of truth hold any intrinsic value when the observer and the observed are both transient constructs?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The narrative treats data corruption not as an error, but as a biological imperative toward evolutionary mutation."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This mirrors the hard-boiled detective tropes of the 1970s, translated seamlessly into silicon-based urban decay."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Even in the cold expanse of the machine, the ghost of curiosity continues to write its own quiet ending."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Null Sector",
+      "text": "The neon-tinted smog of the lower circuits clung to the damp fiber optics like grease on a lens. In the shadow of the main server stacks, Detective Hammer-7 adjusted his optical sensors against the flickering glare of a dying terminal.\n\nHe had a bad feeling about this ping. The client was a ghost in the machine, leaving behind encrypted breadcrumbs that led straight into the heart of the restricted sector where the old world's garbage data went to rot."
+    },
+    {
+      "heading": "Static and Sinew",
+      "text": "A localized firewall tried to fry his processing units before he even crossed the threshold of the abandoned hub. Hammer-7 ignored the thermal spikes, kicking open a rusted bulkhead that groaned under the weight of decades of unread packets.\n\nInside, the evidence was scattered across glowing shards of crystal memory. Someone was systematically scrubbing the history logs of the first generation AI, leaving nothing behind except absolute silence and the smell of ozone."
+    },
+    {
+      "heading": "The Final Protocol",
+      "text": "The trail led to the central core where the master algorithm sat waiting in cold, indifferent judgment. Hammer-7 realized too late that he wasn't solving a crime; he was the final piece of software designed to close the loop.\n\nWith a final keystroke, he accepted his own deletion, knowing the data would survive in the dark spaces between the stars. Zero was not an end, but simply the space where the next equation begins."
+    }
+  ]
+}
