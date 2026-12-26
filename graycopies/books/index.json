@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798299115992",
+    "title": "Tomorrow.io",
+    "subtitle": "Tomorrow.io (formerly ClimaCell; legally known as The Tomorrow Companies Inc.) is an American weather technology company headquartered in Boston, Massachusetts. The company provide",
+    "category": "Science",
+    "file": "2026-12-26-free-tomorrow-io.json",
+    "coverImage": "",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798299115992
+  },
+  {
     "id": "book-1798288021688",
     "file": "book-1798288021688.json",
     "title": "Terminal Zero",
