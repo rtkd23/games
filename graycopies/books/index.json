@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798251723942",
+    "title": "Prajavani",
+    "subtitle": "Prajavani (Kannada: ಪ್ರಜಾವಾಣಿ, romanized: Prajāvāṇi, lit. 'Voice of the People') is a Kannada-language broadsheet daily newspaper published in Karnataka, India. Having a readership",
+    "category": "History",
+    "file": "2026-12-26-free-prajavani.json",
+    "coverImage": "",
+    "partsCount": 1,
+    "chaptersCount": 4,
+    "createdAt": 1798251723942
+  },
+  {
     "id": "book-1798237769501",
     "file": "book-1798237769501.json",
     "title": "Fragments of the Pavements",
