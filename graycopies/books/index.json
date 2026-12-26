@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798320219524",
+    "file": "book-1798320219524.json",
+    "title": "Tides of the Chesapeake Learning",
+    "category": "Society",
+    "summary": "This digital codex examines The Gunston School, an independent college preparatory institution bridging multiple Maryland counties and international borders. It explores the intersection of localized geographical pedagogy and contemporary coeducational structures.",
+    "sourceTopic": "The Gunston School",
+    "createdAt": "2026-12-26T21:23:39.524Z"
+  },
+  {
     "id": "free_1798314203871",
     "title": "Manchester City F.C.",
     "subtitle": "Manchester City Football Club, commonly referred to as Man City or simply City, is a professional football club based in Manchester, England. The club competes in the Premier Leagu",
