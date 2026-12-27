@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798363661220",
+    "title": "Bangladesh Police",
+    "subtitle": "The Bangladesh Police (Bengali: বাংলাদেশ পুলিশ, romanized: Baṅladeś Puliś) is the national law enforcement service of Bangladesh, operating under the Ministry of Home Affairs. It i",
+    "category": "Technology",
+    "file": "2026-12-27-free-bangladesh-police.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Bangladesh_Police_Insignia_Patch.svg/960px-Bangladesh_Police_Insignia_Patch.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798363661220
+  },
+  {
     "id": "book-1798345253702",
     "file": "book-1798345253702.json",
     "title": "Echoes of the Capital",
