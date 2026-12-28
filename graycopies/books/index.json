@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798418699285",
+    "title": "Weather",
+    "subtitle": "Weather is the state of the Earth's atmosphere at a specific place and time, typically described in terms of temperature, humidity, cloud cover, and stability. On Earth, most weath",
+    "category": "Science",
+    "file": "2026-12-28-free-weather.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg/960px-Port_and_lighthouse_overnight_storm_with_lightning_in_Port-la-Nouvelle.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798418699285
+  },
+  {
     "id": "book-1798408433881",
     "file": "book-1798408433881.json",
     "title": "Echoes in the Mirror of Solitude",
