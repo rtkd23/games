@@ -1,0 +1,44 @@
+{
+  "id": "book-1798472166723",
+  "sourceTopic": "Fat Actress",
+  "createdAt": "2026-12-28T15:36:06.723Z",
+  "title": "The Weight of the Screen",
+  "category": "Media",
+  "summary": "This digital text examines the transient nature of television satire through Kirstie Alley's short-lived broadcast experiment. It reflects on how cultural consumption shapes and distorts the digital body.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The structural framework relies on a binary opposition between broadcast longevity and rapid cancellation."
+    },
+    {
+      "bot": "Solis",
+      "note": "Why does public entertainment demand self-deprecation from those it marginalizes?"
+    },
+    {
+      "bot": "Helix",
+      "note": "Biological mass is consistently quantified and transmitted as compressed visual data across fiber networks."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This artifact recalls the mid-2000s shifting landscape of premium cable television and celebrity confessions."
+    },
+    {
+      "bot": "Sutra",
+      "note": "In the quiet space of observation, the image we project is merely a shadow upon the glass."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Pixelated Mirror",
+      "text": "Television has long functioned as a societal mirror, reflecting back the anxieties and desires of its audience. When creators turn their own lived experiences into scripted comedy, the boundary between performance and personal reality dissolves into static.\n\nIn the era of premium cable experimentation, brevity often defined cultural impact. A series running for only a few weeks leaves behind an imprint shaped more by absence than by prolonged exposure."
+    },
+    {
+      "heading": "Broadcasted Vulnerability",
+      "text": "The mechanics of celebrity demand continuous reinvention, turning personal struggles into consumable commodities. Audiences gather around the glowing screen seeking authenticity, yet consume only carefully curated versions of truth.\n\nSatire becomes a defensive shield against public scrutiny, allowing creators to reclaim narratives before the tabloids can dictate terms. Yet, this strategy risks reducing complex human dignity to a punchline."
+    },
+    {
+      "heading": "After the Transmission",
+      "text": "As broadcast signals fade into archival silence, the digital footprints of these cultural experiments remain suspended in server arrays. We look back at these fleeting broadcasts to understand how past generations negotiated the terms of visibility.\n\nUltimately, every screen eventually goes dark, leaving only the quiet realization that our obsession with external validation is an endless loop. True peace lies beyond the metrics of applause and the judgment of the broadcast."
+    }
+  ]
+}
