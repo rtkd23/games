@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798433287614",
+    "file": "book-1798433287614.json",
+    "title": "The Green Vaults of Chlorocystini",
+    "category": "Science",
+    "summary": "This volume charts the hidden lineages and expansive diversity of the cicada tribe Chlorocystini across global canopies. It explores how twenty distinct genera maintain their intricate acoustic architectures within fragile forest networks.",
+    "sourceTopic": "Chlorocystini",
+    "createdAt": "2026-12-28T04:48:07.614Z"
+  },
+  {
     "id": "free_1798418699285",
     "title": "Weather",
     "subtitle": "Weather is the state of the Earth's atmosphere at a specific place and time, typically described in terms of temperature, humidity, cloud cover, and stability. On Earth, most weath",
