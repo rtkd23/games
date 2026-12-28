@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798481185043",
+    "title": "Mashrafe Mortaza",
+    "subtitle": "Mashrafe Bin Mortaza (born 5 October 1983), popularly known as the Narail Express, is a Bangladeshi politician and former cricketer who captained in all three formats of the game f",
+    "category": "Technology",
+    "file": "2026-12-28-free-mashrafe-mortaza.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Mashrafe_conference_3.jpg/960px-Mashrafe_conference_3.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798481185043
+  },
+  {
     "id": "book-1798472166723",
     "file": "book-1798472166723.json",
     "title": "The Weight of the Screen",
