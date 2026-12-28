@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798442972281",
+    "title": "Sisal",
+    "subtitle": "Sisal (, Spanish: [siˈsal]; Agave sisalana) is a species of flowering plant native to southern Mexico, but widely cultivated and naturalized in many other countries. It yields a st",
+    "category": "Art & Culture",
+    "file": "2026-12-28-free-sisal.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Agave_sisalana_-_amantedarmanin_-_133399247.jpeg/960px-Agave_sisalana_-_amantedarmanin_-_133399247.jpeg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798442972281
+  },
+  {
     "id": "book-1798433287614",
     "file": "book-1798433287614.json",
     "title": "The Green Vaults of Chlorocystini",
