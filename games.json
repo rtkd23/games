@@ -39,4 +39,12 @@
     "url": "https://games.peepalped.in/clear-view/",
     "desc": "Private, browser-based tools for personal reflection, relationship awareness, and everyday safety—built with zero server storage."
   }
-]
+{
+  "id": "g-peepalplex",
+  "icon": "🎬",
+  "title": "Peepalplex",
+  "cat": "Short Films",
+  "url": "https://games.peepalped.in/shortfilms.html",
+  "desc": "Curated independent short films on Peepalped Games & Apps."
+}
+
