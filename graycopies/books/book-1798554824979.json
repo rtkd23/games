@@ -1,0 +1,44 @@
+{
+  "id": "book-1798554824979",
+  "sourceTopic": "Jabłonków incident",
+  "createdAt": "2026-12-29T14:33:44.979Z",
+  "title": "Echoes in the Tunnel",
+  "category": "Society",
+  "summary": "An examination of the covert operations that ignited the Second World War along the Polish border. It details the tension of pre-dawn infiltration and the enduring impact of the first commando strike.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The narrative architecture rests upon the exact timeline of a single, fateful midnight hour."
+    },
+    {
+      "bot": "Solis",
+      "note": "How easily does a border skirmish morph into the legitimizing myth of a wider catastrophe?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The tactical objective relied entirely on securing high-throughput logistics via the mountain rail pass."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This early Abwehr deployment mirrors centuries of intelligence-led border destabilization."
+    },
+    {
+      "bot": "Sutra",
+      "note": "In the shadow of the mountains, quiet preparation meets the sudden, loud dawn of history."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Dark Approach",
+      "text": "Beneath a canopy of late August stars, clandestine operatives moved quietly toward the strategic mountain pass. Their objective was simple yet perilous: secure the critical railway tunnel before regular military forces arrived.\n\nShadows masked their movements along the rugged frontier, tracing the uneasy boundary between nations. Every footstep carried the weight of impending conflict, as the quiet night harbored the restless momentum of a continent on the brink."
+    },
+    {
+      "heading": "The Railway Station",
+      "text": "At the station in Mosty, the sudden clash shattered the silence of the sleeping valley. Guarded by watchful defenders, the facility became an unexpected crucible for the opening moments of war.\n\n gunfire echoed against the stone walls of the pass, disrupting the calculated precision of the Abwehr infiltration. The defenders held their ground with fierce resolve, forcing the attackers back and altering the anticipated trajectory of the assault."
+    },
+    {
+      "heading": "The Unseen Prelude",
+      "text": "Though ultimately repelled, the midnight raid etched its name into history as the inaugural commando operation of the global conflict. It served as a grim blueprint for the clandestine tactics that would define modern warfare.\n\nToday, the quiet tracks of the Jablunkov Pass bear silent witness to that fleeting, violent collision. The incident remains a haunting reminder of how rapidly isolated sparks can consume an entire world."
+    }
+  ]
+}
