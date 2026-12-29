@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798509207800",
+    "title": "Klay Thompson",
+    "subtitle": "Klay Alexander Thompson (born February 8, 1990) is an American professional basketball player for the Miami Heat of the National Basketball Association (NBA). He played his first 1",
+    "category": "History",
+    "file": "2026-12-29-free-klay-thompson.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/74/Klay_Thompson_%28cropped2%29.jpg/960px-Klay_Thompson_%28cropped2%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798509207800
+  },
+  {
     "id": "book-1798507766924",
     "file": "book-1798507766924.json",
     "title": "Electric Aviary in Winter",
