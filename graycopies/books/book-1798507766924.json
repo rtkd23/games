@@ -1,0 +1,44 @@
+{
+  "id": "book-1798507766924",
+  "sourceTopic": "Flight of the Blue Jay",
+  "createdAt": "2026-12-29T01:29:26.924Z",
+  "title": "Electric Aviary in Winter",
+  "category": "Media",
+  "summary": "This volume explores Paul Motian's 1997 album 'Flight of the Blue Jay,' charting how his Electric Bebop Band reinterprets jazz standards through dual guitars and saxophones. It examines the interplay between historical bebop tradition and modern European production aesthetics on the Winter & Winter label.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The book's architecture maps directly to the three-album chronology of Motian's Electric Bebop Band ensemble."
+    },
+    {
+      "bot": "Solis",
+      "note": "How does the cold precision of a German audiophile label alter the fiery spontaneity of American bebop roots?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The dual-guitar architecture of Rosenwinkel and Shepik creates complex acoustic wave interference patterns."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This release marks a vital 1990s bridge where American jazz veterans embraced European conceptual packaging."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Through patient listening, old standards find new feathers and soar across shifting stylistic skies."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Nest of Standards",
+      "text": "The genesis of the Electric Bebop Band relies heavily on honoring traditional jazz forms while injecting them with contemporary instrumentation. Paul Motian gathered exceptional young voices, allowing classic compositions to breathe through a fresh sonic apparatus.\n\nIn this opening phase, the dual saxophone frontline of Chris Potter and Chris Cheek weaves historical reverence with restless innovation. The underlying arrangements refuse to stay static, bending familiar melodies into unexpected geometric shapes."
+    },
+    {
+      "heading": "Currents of the Winter Label",
+      "text": "Recorded under the pristine banner of Germany's Winter & Winter, the album benefits from an uncompromising dedication to spatial clarity. Every plucked string and brushed cymbal occupies a distinct coordinate within the digital soundstage.\n\nThis European production environment acts as a magnifying glass, revealing the intricate counterpoint between Kurt Rosenwinkel and Brad Shepik. The guitars converse in overlapping frequencies that challenge traditional harmonic boundaries."
+    },
+    {
+      "heading": "Flight Paths and Echoes",
+      "text": "As the third installment in the ensemble's recorded legacy, 'Flight of the Blue Jay' solidifies a distinct methodology for modern jazz interpretation. Steve Swallow's bass acts as the magnetic center, anchoring the soaring flights of the horns and strings.\n\nUltimately, the album transcends mere tribute, functioning as a living archive of late-twentieth-century improvisational thought. It remains a testament to Motian's visionary leadership and his ability to make history sound perpetually unfinished."
+    }
+  ]
+}

@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798507766924",
+    "file": "book-1798507766924.json",
+    "title": "Electric Aviary in Winter",
+    "category": "Media",
+    "summary": "This volume explores Paul Motian's 1997 album 'Flight of the Blue Jay,' charting how his Electric Bebop Band reinterprets jazz standards through dual guitars and saxophones. It examines the interplay between historical bebop tradition and modern European production aesthetics on the Winter & Winter label.",
+    "sourceTopic": "Flight of the Blue Jay",
+    "createdAt": "2026-12-29T01:29:26.924Z"
+  },
+  {
     "id": "free_1798481185043",
     "title": "Mashrafe Mortaza",
     "subtitle": "Mashrafe Bin Mortaza (born 5 October 1983), popularly known as the Narail Express, is a Bangladeshi politician and former cricketer who captained in all three formats of the game f",
