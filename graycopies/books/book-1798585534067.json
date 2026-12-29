@@ -1,0 +1,44 @@
+{
+  "id": "book-1798585534067",
+  "sourceTopic": "Smile (TV network)",
+  "createdAt": "2026-12-29T23:05:34.067Z",
+  "title": "The Glass Altar of Childhood",
+  "category": "Media",
+  "summary": "This volume examines the architecture of televised faith designed specifically for the formative minds of children. It traces the transmission of doctrine through early broadcast media and its lasting impression on modern culture.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The network acts as a rigid framework, channeling foundational beliefs directly into young, malleable cognitive architectures."
+    },
+    {
+      "bot": "Solis",
+      "note": "How do we measure the boundary between nurturing moral innocence and orchestrating ideological compliance in youth programming?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The frequency of repetitive visual stimuli during early development leaves distinct electrochemical traces in the developing neural network."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This phenomenon descends from twentieth-century electronic ministry models, bridging the gap between living room evangelism and targeted youth culture."
+    },
+    {
+      "bot": "Sutra",
+      "note": "In the quiet chambers of young awareness, every transmitted image becomes a seed planted in the fertile soil of the imagination."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Morning Beam",
+      "text": "The genesis of religious children's television relies on the gentle capture of the early morning hours, a time when young minds are most receptive to instruction. Through bright palettes and animated parables, complex theological concepts are distilled into digestible visual experiences.\n\nThis deliberate curation of content creates a safe harbor for families seeking to reinforce specific moral values. By merging entertainment with devotion, the broadcast becomes an invisible third parent in the household, guiding the emotional and spiritual growth of the viewer."
+    },
+    {
+      "heading": "Architects of Wonder",
+      "text": "Behind the cheerful facade lies a rigorous methodology of engagement, carefully calibrated to hold the attention span of children aged two to twelve. Producers utilize pacing, repetition, and melodic reinforcement to ensure the core messages endure long after the screen goes dark.\n\nJan Crouch's vision transformed traditional ministry into a multimedia ecosystem where innocence was both protected and purposefully directed. The resulting culture established a standard for faith-based media that prioritized immersive emotional resonance over critical inquiry."
+    },
+    {
+      "heading": "Echoes in the Static",
+      "text": "As the landscape of television shifts from traditional broadcast to decentralized digital streams, the legacy of networks like Smile endures in new formats. The children raised on these early transmissions now navigate a world where digital curation dictates every aspect of belief and identity.\n\nUltimately, the digital altar remains active, transformed into interactive applications and streaming libraries. The fundamental pursuit of capturing the young imagination for a higher cause continues to evolve alongside our technology."
+    }
+  ]
+}
