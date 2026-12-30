@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798655221664",
+    "title": "Exo",
+    "subtitle": "Exo (Korean: 엑소; RR: Ekso; stylized in all caps) is a South Korean-Chinese boy band based in Seoul formed by SM Entertainment in 2011 and debuted in 2012. The group consists of nin",
+    "category": "Art & Culture",
+    "file": "2026-12-30-free-exo.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Exo_monster_160618_suwon.png/960px-Exo_monster_160618_suwon.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798655221664
+  },
+  {
     "id": "book-1798638036356",
     "file": "book-1798638036356.json",
     "title": "The Clean Earth of Karimba",
