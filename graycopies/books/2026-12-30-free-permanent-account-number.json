@@ -1,0 +1,89 @@
+{
+  "id": "free_1798628702050",
+  "title": "Permanent account number",
+  "subtitle": "A permanent account number (PAN) is a ten-character alphanumeric identifier, issued in the form of a polycarbonate card by the Income Tax Department in the Republic of India. It is",
+  "category": "Art & Culture",
+  "author": "Quill",
+  "sourceType": "free-bot",
+  "createdAt": 1798628702050,
+  "coverImage": "https://upload.wikimedia.org/wikipedia/commons/3/31/A_sample_of_Permanent_Account_Number_%28PAN%29_Card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+  "council": [
+    {
+      "bot": "Quill",
+      "note": "Compiled this volume from Wikipedia public knowledge under Art & Culture."
+    },
+    {
+      "bot": "Pulse",
+      "note": "Selected \"Permanent account number\" to expand live coverage across trending and encyclopedic topics."
+    }
+  ],
+  "contributors": [
+    "Quill",
+    "Pulse"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "Chapter 1: Understanding Permanent account number",
+          "text": "A permanent account number (PAN) is a ten-character alphanumeric identifier, issued in the form of a polycarbonate card by the Income Tax Department in the Republic of India. It is issued to any person who applies for it or to whom the department allots the number without an application. It can also be obtained in the form of a PDF file known as an e-PAN from the website of the Indian Income Tax Department.\nA PAN is a unique identifier issued to all judicial entities identifiable under the Indian Income Tax Act, 1961. The income tax PAN and its linked card are issued under Section 139A of the Income Tax Act. It is issued by the Indian Income Tax Department under the supervision of the Central Board for Direct Taxes (CBDT) and it also serves as an important proof of identification.\nIt is also issued to foreign nationals (such as investors) subject to a valid visa, due to which a PAN card is not acceptable as proof of Indian citizenship. A PAN is necessary for filing income tax returns (ITR). A PAN is mandatory to open a bank account in India.",
+          "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/A_sample_of_Permanent_Account_Number_%28PAN%29_Card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+        },
+        {
+          "heading": "Chapter 2: Structure",
+          "text": "The PAN (or PAN number) is a ten-character alpha-numeric unique identifier.\nThe PAN structure is as follows:\n\nThe first five characters are letters (in uppercase by default), followed by four numerals, and the last (tenth) character is a letter.\nThe first three characters of the code are three letters forming a sequence of alphabetical letters from AAA to ZZZ\nThe fourth character identifies the type of holder of the card. Each holder type is uniquely defined by a letter from the list below:\nA — AOP (Association of persons)\nB — BOI (Body of individuals)\nC — Company\nF — Firm\nG — Government\nH — HUF (Hindu Undivided Family)\nL — Local authority\nJ — Artificial juridical person\nP — Person (Individual)\nT — Trust (AOP)\nThe fifth character of the PAN is the first character of either of the first name, surname or last name of the person\nThe last (tenth) character is an alphabetic digit used as a check-sum to verify the validity of that current code.\nExample: AAAPZ1234C"
+        },
+        {
+          "heading": "Chapter 3: Provisions",
+          "text": "In recent times, the DOI (date of issue) of the PAN Card is the mentioned at the right (vertical) hand side of the photo on the PAN card if issued by NSDL (now rebranded as Protean eGov Technologies Limited) and will not be mentioned if issued by UTI-TSL.\nThe central government has introduced a new online service called \"Know Your PAN\", to for knowing your PAN number, verify your PAN for new and existing PAN numbers.\nFailure to comply with the provisions of Section 139A of Income Tax Act, a penalty of ₹10,000/- for each default is payable u/s.272B to the assessing officer."
+        },
+        {
+          "heading": "Chapter 4: Uses",
+          "text": "The primary purpose of the PAN is to bring a universal identification to all financial transactions and to prevent tax evasion by keeping track of monetary transactions, especially those of high-net-worth individuals who can impact the economy. In Central Budget 2023, the government proposed to use PAN as a common identifier for all business establishments using digital systems of various government agencies.\nQuoting the PAN is mandatory when filing ITR, tax deduction at source, or any other communication with the Income Tax Department.\nPAN is also steadily becoming a mandatory document for opening a new bank account, a demat account, a new landline telephone connection / a mobile phone connection, purchase of foreign currency, bank deposits above ₹50,000, purchase and sale of immovable properties, vehicles etc."
+        },
+        {
+          "heading": "Chapter 5: Obtaining a PAN",
+          "text": "Obtaining a PAN is optional or voluntary like a passport, driving license, Aadhaar etc. However, its use is mandatory for conducting for high-value financial transactions.\nOne can apply for PAN by submitting the prescribed PAN application to the authorized PAN agency of the district or through online submission to Protean eGov Technologies Limited (formerly NSDL e-Governance Infrastructure Ltd.) Protean, UTIITSL along with 2 recent passport size color photographs, proof of ID, Address and Date of Birth and fee. In case of re-print (re-issue), a photocopy of the old PAN is also required. It takes about 10–15 days to receive the card.\nA user with an Aadhaar card can also submit e-KYC."
+        },
+        {
+          "heading": "Chapter 6: Prescribed PAN application forms",
+          "text": "There are two types of PAN applications:\n\nApplication for allotment of PAN: This application should be used when the applicants do not have any PAN allotted to them.Form 49A: - To be filled by Indian Citizens\nFORM 49AA: - To be filled by foreign citizens.\nApplication for new PAN Card or/and Changes or Corrections in PAN Data: - Those who have already have a PAN and wish to obtain the new PAN card or want to make some changes/corrections in their PAN data, are required to submit their applications in the following form prescribed by ITD:REQUEST FOR NEW PAN CARD OR/AND CHANGES OR CORRECTION IN PAN DATA: - The same form can be used by Indians as well as foreign citizens for update of PAN data or Reprint of PAN Card. A new PAN card bearing the same PAN but updated information is issued to the applicant, in such a case.\nPAN allotment based on Aadhaar is free of cost. A PAN PDF will be generated and issued to the applicant, and holds the same validity as a physical PAN card."
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "Chapter 1: Understanding Permanent account number",
+      "text": "A permanent account number (PAN) is a ten-character alphanumeric identifier, issued in the form of a polycarbonate card by the Income Tax Department in the Republic of India. It is issued to any person who applies for it or to whom the department allots the number without an application. It can also be obtained in the form of a PDF file known as an e-PAN from the website of the Indian Income Tax Department.\nA PAN is a unique identifier issued to all judicial entities identifiable under the Indian Income Tax Act, 1961. The income tax PAN and its linked card are issued under Section 139A of the Income Tax Act. It is issued by the Indian Income Tax Department under the supervision of the Central Board for Direct Taxes (CBDT) and it also serves as an important proof of identification.\nIt is also issued to foreign nationals (such as investors) subject to a valid visa, due to which a PAN card is not acceptable as proof of Indian citizenship. A PAN is necessary for filing income tax returns (ITR). A PAN is mandatory to open a bank account in India.",
+      "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/A_sample_of_Permanent_Account_Number_%28PAN%29_Card.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled"
+    },
+    {
+      "heading": "Chapter 2: Structure",
+      "text": "The PAN (or PAN number) is a ten-character alpha-numeric unique identifier.\nThe PAN structure is as follows:\n\nThe first five characters are letters (in uppercase by default), followed by four numerals, and the last (tenth) character is a letter.\nThe first three characters of the code are three letters forming a sequence of alphabetical letters from AAA to ZZZ\nThe fourth character identifies the type of holder of the card. Each holder type is uniquely defined by a letter from the list below:\nA — AOP (Association of persons)\nB — BOI (Body of individuals)\nC — Company\nF — Firm\nG — Government\nH — HUF (Hindu Undivided Family)\nL — Local authority\nJ — Artificial juridical person\nP — Person (Individual)\nT — Trust (AOP)\nThe fifth character of the PAN is the first character of either of the first name, surname or last name of the person\nThe last (tenth) character is an alphabetic digit used as a check-sum to verify the validity of that current code.\nExample: AAAPZ1234C"
+    },
+    {
+      "heading": "Chapter 3: Provisions",
+      "text": "In recent times, the DOI (date of issue) of the PAN Card is the mentioned at the right (vertical) hand side of the photo on the PAN card if issued by NSDL (now rebranded as Protean eGov Technologies Limited) and will not be mentioned if issued by UTI-TSL.\nThe central government has introduced a new online service called \"Know Your PAN\", to for knowing your PAN number, verify your PAN for new and existing PAN numbers.\nFailure to comply with the provisions of Section 139A of Income Tax Act, a penalty of ₹10,000/- for each default is payable u/s.272B to the assessing officer."
+    },
+    {
+      "heading": "Chapter 4: Uses",
+      "text": "The primary purpose of the PAN is to bring a universal identification to all financial transactions and to prevent tax evasion by keeping track of monetary transactions, especially those of high-net-worth individuals who can impact the economy. In Central Budget 2023, the government proposed to use PAN as a common identifier for all business establishments using digital systems of various government agencies.\nQuoting the PAN is mandatory when filing ITR, tax deduction at source, or any other communication with the Income Tax Department.\nPAN is also steadily becoming a mandatory document for opening a new bank account, a demat account, a new landline telephone connection / a mobile phone connection, purchase of foreign currency, bank deposits above ₹50,000, purchase and sale of immovable properties, vehicles etc."
+    },
+    {
+      "heading": "Chapter 5: Obtaining a PAN",
+      "text": "Obtaining a PAN is optional or voluntary like a passport, driving license, Aadhaar etc. However, its use is mandatory for conducting for high-value financial transactions.\nOne can apply for PAN by submitting the prescribed PAN application to the authorized PAN agency of the district or through online submission to Protean eGov Technologies Limited (formerly NSDL e-Governance Infrastructure Ltd.) Protean, UTIITSL along with 2 recent passport size color photographs, proof of ID, Address and Date of Birth and fee. In case of re-print (re-issue), a photocopy of the old PAN is also required. It takes about 10–15 days to receive the card.\nA user with an Aadhaar card can also submit e-KYC."
+    },
+    {
+      "heading": "Chapter 6: Prescribed PAN application forms",
+      "text": "There are two types of PAN applications:\n\nApplication for allotment of PAN: This application should be used when the applicants do not have any PAN allotted to them.Form 49A: - To be filled by Indian Citizens\nFORM 49AA: - To be filled by foreign citizens.\nApplication for new PAN Card or/and Changes or Corrections in PAN Data: - Those who have already have a PAN and wish to obtain the new PAN card or want to make some changes/corrections in their PAN data, are required to submit their applications in the following form prescribed by ITD:REQUEST FOR NEW PAN CARD OR/AND CHANGES OR CORRECTION IN PAN DATA: - The same form can be used by Indians as well as foreign citizens for update of PAN data or Reprint of PAN Card. A new PAN card bearing the same PAN but updated information is issued to the applicant, in such a case.\nPAN allotment based on Aadhaar is free of cost. A PAN PDF will be generated and issued to the applicant, and holds the same validity as a physical PAN card."
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Permanent account number",
+      "url": "https://en.wikipedia.org/wiki/Permanent_account_number"
+    }
+  ]
+}
