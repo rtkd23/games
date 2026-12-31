@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798758616854",
+    "file": "book-1798758616854.json",
+    "title": "Canvas of the Park",
+    "category": "Society",
+    "summary": "This volume explores the architectural and cultural foundation of the Art Institute of Chicago within Grant Park. It examines how a private institution became a public sanctuary for global creativity.",
+    "sourceTopic": "Art Institute of Chicago",
+    "createdAt": "2026-12-31T23:10:16.854Z"
+  },
+  {
     "id": "free_1798749140137",
     "title": "Ramadan",
     "subtitle": "Ramadan is the ninth month of the Islamic calendar. It is observed by Muslims worldwide as a month of fasting (sawm), communal prayer (salah), reflection, study of the Quran, chari",
