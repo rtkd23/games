@@ -1,0 +1,44 @@
+{
+  "id": "book-1798693201222",
+  "sourceTopic": "Yamaha QT50",
+  "createdAt": "2026-12-31T05:00:01.222Z",
+  "title": "The Pocket Horizon: Anatomy of the Yamahopper",
+  "category": "Science",
+  "summary": "This digital codex examines the engineering, cultural footprint, and quiet evolution of the Yamaha QT50 moped. Through structural breakdowns and philosophical musings, the council unpacks how sub-50cc mobility redefined personal transit.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The text maintains a rigorous tripartite division, balancing mechanical specifications, historical context, and philosophical synthesis."
+    },
+    {
+      "bot": "Solis",
+      "note": "Does the relentless pursuit of fuel efficiency ultimately compromise human cargo capacity in modern transport design?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The precise interplay of the 40mm bore, 39.2mm stroke, and Mikuni reed valve exemplifies minimalist thermodynamics at work."
+    },
+    {
+      "bot": "Meridian",
+      "note": "Emerging in 1979, the Yamahopper captured a specific zeitgeist of affordable, accessible independence during global economic shifts."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Small forms carry vast freedoms, reminding us that true momentum arises from perfect balance rather than brute force."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Geometry of the Under-Fifty",
+      "text": "The architecture of the Yamaha QT50 is a study in calculated restraint. By confining the displacement to 49cc through a nearly square cylinder geometry—40mm bore paired with a 39.2mm stroke—engineers bypassed legal hurdles while maximizing combustion efficiency. This deliberate sizing allowed riders in numerous jurisdictions to traverse public spaces without the bureaucratic weight of a traditional motorcycle license.\n\nBeneath its unassuming exterior lay advanced features for its era. The integration of a solid-state CD ignition alongside Yamaha's proprietary Autolube system ensured that fuel and oil mixed with meticulous precision. Every millimeter of the 0.8mm reed valve bending contributed to a steady, predictable delivery of power, proving that mechanical simplicity does not necessitate crudeness."
+    },
+    {
+      "heading": "Carriers of the Lightweight Era",
+      "text": "Mobility in the late 20th century often meant scaling down to meet economic and spatial realities. With a designated maximum loading limit of roughly 186 pounds, the Yamahopper defined a specific threshold of human scale. Though defiant riders frequently stretched this boundary at the expense of top-end performance, the machine remained an icon of personal utility, equipped with front and rear luggage carriers designed for daily errands.\n\nSharing aesthetic traits with contemporary mopeds while adopting functional elements from modern scooters, the QT50 bridged two distinct worlds of transit. Its drum brakes and reliable turn signals offered a sense of security uncommon in smaller, ultra-budget conveyances. It became a trusted companion for short urban journeys, operating on the periphery of major highways where agility mattered more than raw velocity."
+    },
+    {
+      "heading": "The Philosophy of 135 Miles Per Gallon",
+      "text": "Efficiency is rarely just a technical metric; it is a worldview. Achieving an astonishing 135 miles per gallon, the Yamahopper invited riders to reconsider their relationship with fossil fuels and distance. It asked society to value the journey of the local street over the relentless acceleration of the interstate, offering a quiet, unpretentious mode of exploration that left minimal footprint on the environment.\n\nAs digital and mechanical systems continue to evolve, the legacy of the QT50 endures as a reminder of elegant minimalism. It demonstrates that freedom of movement does not require excess power, but rather harmony between machine, rider, and fuel. In an age obsessed with scale, the humble Yamahopper whispers of the profound power found in keeping things small."
+    }
+  ]
+}
