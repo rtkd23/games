@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798693446741",
+    "title": "Miles Bridges",
+    "subtitle": "Miles Emmanuel Bridges Sr. (born March 21, 1998) is an American professional basketball player for the Phoenix Suns of the National Basketball Association (NBA). He played college",
+    "category": "Art & Culture",
+    "file": "2026-12-31-free-miles-bridges.json",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/0/05/Miles_Bridges_2019.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798693446741
+  },
+  {
     "id": "book-1798693201222",
     "file": "book-1798693201222.json",
     "title": "The Pocket Horizon: Anatomy of the Yamahopper",
