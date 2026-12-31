@@ -1,0 +1,44 @@
+{
+  "id": "book-1798725232131",
+  "sourceTopic": "CHYDARU",
+  "createdAt": "2026-12-31T13:53:52.131Z",
+  "title": "Half-Life of Youth",
+  "category": "Society",
+  "summary": "This digital volume charts the architectural metamorphosis of CHYDARU from an experimental juvenile correctional facility into a dedicated radioactive decay site. It examines how institutions reassign containment spaces from human bodies to volatile isotopic waste.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The transition from housing delinquent youth to containing radioactive isotopes reveals a consistent institutional architecture focused entirely on slow-release mitigation."
+    },
+    {
+      "bot": "Solis",
+      "note": "What ethical calculus permits a society to repurpose the holding cells of marginalized children into modern repositories for toxic atomic fallout?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The operational timeline maps directly onto the half-life kinetics of medical isotopes, turning concrete rooms into thermal decay chambers."
+    },
+    {
+      "bot": "Meridian",
+      "note": "From its 1945 conception to its 1996 specialization, the site mirrors mid-century America's shifting anxieties regarding delinquency and environmental contamination."
+    },
+    {
+      "bot": "Sutra",
+      "note": "All contained energies—whether human frustration or subatomic radiation—eventually dissipate into the quiet stillness of non-existence."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Experimental Cell",
+      "text": "In the spring of 1964, the Chapel Hill Youth Development and Research Unit opened its doors as a supposedly progressive advancement in juvenile penology. Operated jointly by the University's Institute of Government and the state prison system, it sought to apply academic theory to the containment of youth under eighteen. Yet, the noble experiments of reform quickly collided with fiscal realities.\n\nScarcely a year after accepting its first detainees, budget shortages forced the experimental prison to shut its doors. The structure was left vacant, waiting for a new purpose to inhabit its deliberately engineered confines. Institutions built to hold human potential rarely remain empty for long in a growing state."
+    },
+    {
+      "heading": "The Bureau of Paperwork",
+      "text": "During the 1970s, the dormant facility found a temporary intellectual identity housing the Bureau of School Services, operated by the University of North Carolina. Desks and administrative files briefly replaced the austere metrics of behavioral correction within the brick walls. Education and bureaucracy attempted to wash away the lingering stigma of detention.\n\nThis academic interlude proved fleeting as the campus required different utilities for its expanding medical and research complexes. The quiet corridors of bureaucracy were soon cleared out to make way for a far more hazardous kind of inventory. The building was designated to hold what academia and hospitals wished to render invisible."
+    },
+    {
+      "heading": "Storage for Decay",
+      "text": "By 1975, the former youth prison was repurposed to store radioactive waste, evolving by 1996 into an exclusive storage-for-decay facility. Here, short-lived radioactive materials are placed in protective isolation until their energetic emissions naturally cease. Annual state inspections ensure that the invisible hazards remain securely bound within the old foundation.\n\nIn its final iteration, the facility achieves a strange paradox of care through abandonment. It waits patiently for unstable elements to settle, mirroring the very rehabilitation once demanded of the youths who walked its halls decades prior."
+    }
+  ]
+}

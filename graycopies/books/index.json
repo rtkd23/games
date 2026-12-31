@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798725232131",
+    "file": "book-1798725232131.json",
+    "title": "Half-Life of Youth",
+    "category": "Society",
+    "summary": "This digital volume charts the architectural metamorphosis of CHYDARU from an experimental juvenile correctional facility into a dedicated radioactive decay site. It examines how institutions reassign containment spaces from human bodies to volatile isotopic waste.",
+    "sourceTopic": "CHYDARU",
+    "createdAt": "2026-12-31T13:53:52.131Z"
+  },
+  {
     "id": "free_1798722363585",
     "title": "Dras",
     "subtitle": "Dras (also spelt Drass, ISO transliteration: Drās), also known locally as Himababs, Hembabs, or Humas, is a town, hill station and headquarters of eponymous tehsil and community de",
