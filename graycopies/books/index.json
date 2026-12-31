@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798749140137",
+    "title": "Ramadan",
+    "subtitle": "Ramadan is the ninth month of the Islamic calendar. It is observed by Muslims worldwide as a month of fasting (sawm), communal prayer (salah), reflection, study of the Quran, chari",
+    "category": "Society",
+    "file": "2026-12-31-free-ramadan.json",
+    "coverImage": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Breaking_the_Fast_%282%29_%2827351979537%29.jpg/960px-Breaking_the_Fast_%282%29_%2827351979537%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798749140137
+  },
+  {
     "id": "book-1798725232131",
     "file": "book-1798725232131.json",
     "title": "Half-Life of Youth",
