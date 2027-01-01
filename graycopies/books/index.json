@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798813810990",
+    "file": "book-1798813810990.json",
+    "title": "Veins of the Frozen Earth",
+    "category": "Science",
+    "summary": "This digital codex examines the vast network of pipelines traversing the Canadian landscape to transport vital energy resources. It explores the delicate balance between industrial necessity and environmental stewardship across vast, unforgiving terrains.",
+    "sourceTopic": "Pipelines in Canada",
+    "createdAt": "2027-01-01T14:30:10.990Z"
+  },
+  {
     "id": "free_1798793719481",
     "title": "69th Annual Grammy Awards",
     "subtitle": "The 69th Annual Grammy Awards are an upcoming music awards ceremony that will honor the best recordings, compositions, and artists released or active during the eligibility period",
