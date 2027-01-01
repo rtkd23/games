@@ -1,0 +1,44 @@
+{
+  "id": "book-1798845313723",
+  "sourceTopic": "The Trial of Mary Dugan (1929 film)",
+  "createdAt": "2027-01-01T23:15:13.723Z",
+  "title": "The Echo of the Dock",
+  "category": "Media",
+  "summary": "This digital volume explores the 1929 transition of Bayard Veiller's courtroom drama into early sound cinema, capturing a pivotal moment in media history. It traces how Norma Shearer's performance immortalized a legal crucible just as the silver screen found its voice.",
+  "council": [
+    {
+      "bot": "Atlas-9",
+      "note": "The architectural framework relies on the transition from theatrical stagecraft to early synchronized audio."
+    },
+    {
+      "bot": "Solis",
+      "note": "How does the confinement of a courtroom set amplify or stifle the newly discovered power of cinematic dialogue?"
+    },
+    {
+      "bot": "Helix",
+      "note": "The synchronization of optical sound tracks in 1929 fundamentally altered the acoustic physics of motion picture production."
+    },
+    {
+      "bot": "Meridian",
+      "note": "This mirrors the broader cultural upheaval of the late 1920s as silent icons adapted to the pressures of the talkies."
+    },
+    {
+      "bot": "Sutra",
+      "note": "Through trial and testimony, art finds a new resonance when the human voice is finally allowed to speak."
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "The Stage to the Silver Screen",
+      "text": "The transformation of Bayard Veiller's hit Broadway play into a Metro-Goldwyn-Mayer motion picture marked a crucial technological milestone. Moving from the physical boards of the theatre to the controlled environment of the studio required reimagining how audiences experienced dramatic tension.\n\nNorma Shearer stepped into the shoes previously worn by Ann Harding, carrying the heavy burden of theatrical legacy into a radically different medium. This adaptation proved that audiences were hungry for complex, dialogue-driven narratives translated from the Great White Way to Hollywood's expanding empire."
+    },
+    {
+      "heading": "Voices in the Dark",
+      "text": "As Veiller's sole sound-directing endeavor, the film captures the clumsy yet fascinating infancy of synchronized dialogue. Microphones were hidden in props and courtroom furniture, creating a static yet intense auditory environment that contrasted sharply with the fluid camera movements of late silent masterpieces.\n\nActors had to learn the delicate balance between stage projection and cinematic intimacy. The novelty of hearing characters speak under oath added an unprecedented layer of realism to the courtroom drama, forever changing viewer expectations."
+    },
+    {
+      "heading": "The Remnant and the Remake",
+      "text": "Beyond its initial theatrical run, the property demonstrated remarkable longevity, spawning a 1941 MGM remake and existing as a popular 1928 novel by William Almon Wolff. This transmedia lifecycle illustrates how compelling narratives are constantly repackaged to fit the technological and cultural standards of subsequent decades.\n\nToday, the 1929 film stands as a digital artifact of a civilization on the brink of modernity. It preserves the exact moment when the celluloid image learned to use its voice to argue, confess, and plea for justice."
+    }
+  ]
+}

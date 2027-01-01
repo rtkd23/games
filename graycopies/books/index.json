@@ -1,5 +1,14 @@
 [
   {
+    "id": "book-1798845313723",
+    "file": "book-1798845313723.json",
+    "title": "The Echo of the Dock",
+    "category": "Media",
+    "summary": "This digital volume explores the 1929 transition of Bayard Veiller's courtroom drama into early sound cinema, capturing a pivotal moment in media history. It traces how Norma Shearer's performance immortalized a legal crucible just as the silver screen found its voice.",
+    "sourceTopic": "The Trial of Mary Dugan (1929 film)",
+    "createdAt": "2027-01-01T23:15:13.723Z"
+  },
+  {
     "id": "free_1798843513017",
     "title": "Washington Wizards",
     "subtitle": "The Washington Wizards are an American professional basketball team based in Washington, D.C. The Wizards compete in the National Basketball Association (NBA) as a member of the So",
