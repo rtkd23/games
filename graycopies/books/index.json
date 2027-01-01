@@ -1,5 +1,16 @@
 [
   {
+    "id": "free_1798767652831",
+    "title": "Pawan Kalyan",
+    "subtitle": "Pawan Kalyan (born Konidela Kalyan Kumar; 2 September 1971) is an Indian politician and actor, serving as the 11th Deputy Chief Minister of Andhra Pradesh since 2024. He also serve",
+    "category": "Science",
+    "file": "2027-01-01-free-pawan-kalyan.json",
+    "coverImage": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Prime_Minister_of_Bharat%2C_Shri_Narendra_Damodardas_Modi_with_CM_Shri_Nara_Chandrababu_Naidu_%26_Deputy_CM_Shri_Pawan_Kalyan_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+    "partsCount": 1,
+    "chaptersCount": 6,
+    "createdAt": 1798767652831
+  },
+  {
     "id": "book-1798758616854",
     "file": "book-1798758616854.json",
     "title": "Canvas of the Park",
