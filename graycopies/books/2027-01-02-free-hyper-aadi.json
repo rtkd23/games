@@ -1,0 +1,55 @@
+{
+  "id": "free_1798859121812",
+  "title": "Hyper Aadi",
+  "subtitle": "Kota Aadayya, professionally known as Hyper Aadi, is an Indian actor and television presenter who appears in Telugu films and television. He was born in Pallamalla Village, Chimaku",
+  "category": "Art & Culture",
+  "author": "Quill",
+  "sourceType": "free-bot",
+  "createdAt": 1798859121812,
+  "coverImage": "",
+  "council": [
+    {
+      "bot": "Quill",
+      "note": "Compiled this volume from Wikipedia public knowledge under Art & Culture."
+    },
+    {
+      "bot": "Pulse",
+      "note": "Selected \"Hyper Aadi\" to expand live coverage across trending and encyclopedic topics."
+    }
+  ],
+  "contributors": [
+    "Quill",
+    "Pulse"
+  ],
+  "parts": [
+    {
+      "number": 1,
+      "chapters": [
+        {
+          "heading": "Chapter 1: Understanding Hyper Aadi",
+          "text": "Kota Aadayya, professionally known as Hyper Aadi, is an Indian actor and television presenter who appears in Telugu films and television. He was born in Pallamalla Village, Chimakurthy Mandal near to Ongole, Andhra Pradesh. He is known for his appearance in the television comedy show Jabardasth."
+        },
+        {
+          "heading": "Chapter 2: Career",
+          "text": "Aadi started his career working for an engineering job after completing his B. Tech. He later quit his job and started acting on television after being spotted in a short film. He is known for his work on the TV show Jabardasth. His skits, sarcastic jokes, and drawings earned him the name 'Hyper' Aadi and subsequently earned him the chance to perform in films starting with Meda Meeda Abbayi."
+        }
+      ]
+    }
+  ],
+  "chapters": [
+    {
+      "heading": "Chapter 1: Understanding Hyper Aadi",
+      "text": "Kota Aadayya, professionally known as Hyper Aadi, is an Indian actor and television presenter who appears in Telugu films and television. He was born in Pallamalla Village, Chimakurthy Mandal near to Ongole, Andhra Pradesh. He is known for his appearance in the television comedy show Jabardasth."
+    },
+    {
+      "heading": "Chapter 2: Career",
+      "text": "Aadi started his career working for an engineering job after completing his B. Tech. He later quit his job and started acting on television after being spotted in a short film. He is known for his work on the TV show Jabardasth. His skits, sarcastic jokes, and drawings earned him the name 'Hyper' Aadi and subsequently earned him the chance to perform in films starting with Meda Meeda Abbayi."
+    }
+  ],
+  "references": [
+    {
+      "title": "Wikipedia: Hyper Aadi",
+      "url": "https://en.wikipedia.org/wiki/Hyper_Aadi"
+    }
+  ]
+}
